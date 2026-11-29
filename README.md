@@ -8,6 +8,8 @@ University of Warwick, Department of Computer Science. Author: Abhimanyu Pallavi
 latexmk -pdf main.tex     # produces main.pdf (settings in ./latexmkrc)
 ```
 
+`main.pdf` is committed so the current thesis can be read without building it. Rebuild and commit it together with any source change, so it never lags behind the sources.
+
 After editing any `bib/<chapter>.bib`, regenerate the merged bibliography:
 
 ```bash
