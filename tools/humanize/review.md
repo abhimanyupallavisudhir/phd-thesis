@@ -138,6 +138,23 @@ The second half of the chapter is about latent variables. Latent variables are t
 
 **Original**
 
+Two further questions are taken up along the way. The first is how this account relates to the \emph{natural latents} of \citet{wentworthNaturalLatentsLatent2025}, which are latent variables that every agent who predicts the observables equally well must share. We show that a natural latent is the most economical explanation whatever weight is given to economy, so that in this case nothing has to be chosen by convention; when no natural latent exists, which is the usual case for a handful of noisy indicators, our criterion still applies. The second question is why one should posit a latent variable at all. No score computed on the reported indicators can justify it, since a plain table of those indicators always does at least as well. What a latent adds is a rule for indicators that have not been posed yet and for data that have not been seen yet, and the part of a latent belief that the current observables leave open turns out to be exactly a forecast of such indicators.
+
+**Humanized**
+
+Two further questions are taken up along the way. (i) its relation to the \emph{natural latents} of \citet{wentworthNaturalLatentsLatent2025}; these being the latent variables common to all agents that make equally good predictions about observables; We show that a natural latent is the most economical explanation whatever weight is given to economy, so that in this case nothing has to be chosen by convention; when no natural latent exists, which is the usual case for a handful of noisy indicators, our criterion still applies. The second question is why one should posit a latent variable at all. No score computed on the reported indicators can justify it, since a plain table of those indicators always does at least as well. What a latent adds is a rule for indicators that have not been posed yet and for data that have not been seen yet, and the part of a latent belief that the current observables leave open turns out to be exactly a forecast of such indicators.
+
+**Final (meaning-corrected)**
+
+Along the way we discuss two other questions. The first is the relation of this account to the \emph{natural latents} of \citet{wentworthNaturalLatentsLatent2025}, these being the latent variables common to all agents that make equally good predictions about the observables. We show that for any compression weight higher than some threshold, a natural latent, if there is one, always provides the most economical explanation; so, in that case, there is nothing to decide by convention. In general, however, there need not be a natural latent (in particular, not if there are only a small number of noisy indicators), and our criterion still applies in that case. The second question concerns the rationale for introducing latents at all. Given beliefs about indicators, a table specifying those beliefs cannot be outperformed in terms of scores assigned to reports about precisely those indicators, so how could a latent ever be preferable? We point out that a belief about a latent generally also encodes a forecast about indicators that have not been considered so far (and a rule for data not yet seen), and we show that, given beliefs about a set of indicators, the aspects of beliefs about latents that are not pinned down by those indicators precisely capture forecasts about other indicators.
+
+*Note:* Repaired the broken enumeration StealthGPT introduced. Accuracy fix after re-reading the final text. The result holds for tau above 1/n, not for every weight. Second pass (flagged by Pangram after an accuracy edit): fresh StealthGPT variant; removed an invented sentence ('whether our answer depends on some arbitrary convention'), 'a given pair of beliefs', and 'we explain why our criterion makes sense' (we only say it still applies).
+
+
+## Unit 8 — chapters/arbitrage.tex
+
+**Original**
+
 We start by restating the arbitrage metric of \cref{cfc:def:arbitrage} in a form convenient for what follows. There are questions $x_1,\dots,x_n$, and the forecaster reports a distribution $p_i$ over the possible answers to each. A \emph{world} $\omega$ assigns an answer to every question, and $\Omega$ is the set of worlds allowed by the logical relation between the questions. In world $\omega$ question $x_i$ resolves to $\phi_i(\omega)$, or is voided ($\phi_i(\omega)=\none$) if it is a conditional question whose condition fails. Each question is traded against a logarithmic market maker with liquidity $b_i$; \cref{ch:consistency} used $b_i=1$ throughout.
 
 **Humanized**
@@ -151,7 +168,7 @@ For later use we rewrite the arbitrage metric of \cref{cfc:def:arbitrage} in the
 *Note:* Fixed sentence fragment, "An world", missing punctuation, and the dangling "this logical relation".
 
 
-## Unit 8 — chapters/arbitrage.tex
+## Unit 9 — chapters/arbitrage.tex
 
 **Original**
 
@@ -168,7 +185,7 @@ A=\max_{q}\ \min_{\omega\in\Omega}\ \sum_{i=1}^n b_i\left[\log q_i(\phi_i\omega)
 \end{equation}
 
 
-## Unit 9 — chapters/arbitrage.tex
+## Unit 10 — chapters/arbitrage.tex
 
 **Original**
 
@@ -203,7 +220,7 @@ and the arbitraged forecasts are the marginals of the minimizer: $q^*_i=\mu^*_i$
 *Note:* Restored the definite identification (the arbitraged forecasts are the marginals), not merely "are arbitraged forecasts".
 
 
-## Unit 10 — chapters/arbitrage.tex
+## Unit 11 — chapters/arbitrage.tex
 
 **Original**
 
@@ -226,7 +243,7 @@ For fixed $q$, the objective in \eqref{arb:eq:arbitrage} is linear in the world,
 *Note:* Said the objective (not the equation) is linear, referred to the resulting function after the exchange, and made spelling consistently American.
 
 
-## Unit 11 — chapters/arbitrage.tex
+## Unit 12 — chapters/arbitrage.tex
 
 **Original**
 
@@ -243,7 +260,7 @@ Read this way, the arbitrageur's worst-case distribution over worlds is itself a
 *Note:* Changed normative "justifies ... should be weighted" back to the descriptive "explains ... weights".
 
 
-## Unit 12 — chapters/arbitrage.tex
+## Unit 13 — chapters/arbitrage.tex
 
 **Original**
 
@@ -272,7 +289,7 @@ for a constant $c$. That is, the arbitraged forecast is the weighted average of 
 *Note:* Deleted a spurious inserted display equation unrelated to the thesis and restored the sentence introducing the minimizer's condition; restored "weighted" average.
 
 
-## Unit 13 — chapters/arbitrage.tex
+## Unit 14 — chapters/arbitrage.tex
 
 **Original**
 
@@ -307,7 +324,7 @@ which agrees with the closed form for the negation check given in \cref{cfc:sec:
 *Note:* Fixed the garbled sentence introducing the geometric pool and the arbitrage metric display.
 
 
-## Unit 14 — chapters/arbitrage.tex
+## Unit 15 — chapters/arbitrage.tex
 
 **Original**
 
@@ -324,7 +341,7 @@ which agrees with the closed form for the negation check given in \cref{cfc:sec:
 *Note:* Restored "we now show" (humanized changed the meaning and used a contraction).
 
 
-## Unit 15 — chapters/arbitrage.tex
+## Unit 16 — chapters/arbitrage.tex
 
 **Original**
 
@@ -341,7 +358,7 @@ Consider $n$ forecasts of a common variable, and write each in softmax form as $
 *Note:* Kept "forecasts" rather than "models", removed added math ($x$, index gloss), and fixed the "Let ..., the ..." fragment.
 
 
-## Unit 16 — chapters/arbitrage.tex
+## Unit 17 — chapters/arbitrage.tex
 
 **Original**
 
@@ -358,7 +375,7 @@ So the arbitraged \emph{utility} is $\Ubar=\sum_iw_iU_i$: the utilitarian welfar
 *Note:* Fixed the garbled claim (humanized said the sum was not "a justification for interpersonal comparisons"; original: the justification does not rest on them), restored the "same operation" statement, removed chatty "you".
 
 
-## Unit 17 — chapters/arbitrage.tex
+## Unit 18 — chapters/arbitrage.tex
 
 **Original**
 
@@ -387,7 +404,7 @@ The arbitrage metric therefore measures the disagreement in log-odds between for
 *Note:* "For small disagreements" qualified the Hessian identity (which holds always) instead of the approximation; reattached it to the display and restored "exactly" (not "more exactly").
 
 
-## Unit 18 — chapters/arbitrage.tex
+## Unit 19 — chapters/arbitrage.tex
 
 **Original**
 
@@ -428,7 +445,7 @@ its current risk-neutral probability of $x$. The share dynamics of \cref{agency:
 *Note:* Fixed stray colon/fragment, used "source" consistently with the next sentence, restored "competing for them" and "its" (the consumer's) risk-neutral probability.
 
 
-## Unit 19 — chapters/arbitrage.tex
+## Unit 20 — chapters/arbitrage.tex
 
 **Original**
 
@@ -466,7 +483,7 @@ At the welfare-maximizing allocation:
 *Note:* Removed an invented claim about the dual problem replacing the theorem's hypothesis, and fixed garbled item 1.
 
 
-## Unit 20 — chapters/arbitrage.tex
+## Unit 21 — chapters/arbitrage.tex
 
 **Original**
 
@@ -492,7 +509,7 @@ $V_i(z_i)=c_i-b_i\log\sum_xe^{U_i(x)-\Phi(U_i)-U_i(x)+\Ubar(x)}=c_i+b_i\big[\Phi
 *Note:* Fixed "are all equal $X$" grammar and restored the certification logic (concavity plus equal marginals implies optimality).
 
 
-## Unit 21 — chapters/arbitrage.tex
+## Unit 22 — chapters/arbitrage.tex
 
 **Original**
 
@@ -509,7 +526,7 @@ The market does not change anyone's desires. It hands each consumer a portfolio,
 *Note:* Removed contraction and chatty "you".
 
 
-## Unit 22 — chapters/arbitrage.tex
+## Unit 23 — chapters/arbitrage.tex
 
 **Original**
 
@@ -538,7 +555,7 @@ Every quasi-linear consumer is a market maker for some proper scoring rule, and 
 *Note:* Removed invented math ($f_i^*$) and a false claim that terms can be optimized separately, restored the generality framing, removed spurious "more generally", and fixed "this metric with an arbitrage metric".
 
 
-## Unit 23 — chapters/arbitrage.tex
+## Unit 24 — chapters/arbitrage.tex
 
 **Original**
 
@@ -555,7 +572,7 @@ There is one important qualification. Consumers with logarithmic (``Kelly'') uti
 *Note:* Fixed "the optimal market maker" (it is the same market), the false "another possibility to compute a projection" (the linear pool IS the M-projection), dropped added "in general", and restored the quoted phrase.
 
 
-## Unit 24 — chapters/arbitrage.tex
+## Unit 25 — chapters/arbitrage.tex
 
 **Original**
 
@@ -572,7 +589,7 @@ So far, we have focused on forecasts of a single variable. In \cref{ch:consisten
 *Note:* Removed stray fragment "Markets with depth." and said "single variable" rather than "single questions".
 
 
-## Unit 25 — chapters/arbitrage.tex
+## Unit 26 — chapters/arbitrage.tex
 
 **Original**
 
@@ -610,7 +627,7 @@ Total welfare is then $W(\mu)=-\sum_ib_iM_i(\mu)\KL(\mu_i\|p_i)$, so by \cref{ar
 *Note:* Bullets 2-3 reworded by hand (StealthGPT variants unusable).
 
 
-## Unit 26 — chapters/arbitrage.tex
+## Unit 27 — chapters/arbitrage.tex
 
 **Original**
 
@@ -635,7 +652,7 @@ In this market:
 \end{theorem}
 
 
-## Unit 27 — chapters/arbitrage.tex
+## Unit 28 — chapters/arbitrage.tex
 
 **Original**
 
@@ -650,7 +667,7 @@ In this market:
 \end{proof}
 
 
-## Unit 28 — chapters/arbitrage.tex
+## Unit 29 — chapters/arbitrage.tex
 
 **Original**
 
@@ -667,7 +684,7 @@ In \cref{cfc:def:arbitrage}, the global arbitrageur solves a max--min problem ov
 *Note:* Narrow fix of StealthGPT output ("subtree", referent of "that check", role of price recursion).
 
 
-## Unit 29 — chapters/arbitrage.tex
+## Unit 30 — chapters/arbitrage.tex
 
 **Original**
 
@@ -684,7 +701,7 @@ Markets over dependent questions are not new. Combinatorial prediction markets \
 *Note:* Restored 'not new' framing, the joint-distribution clause and 'what the economic view adds'; removed duplicated phrase and added 'in some cases' hedge.
 
 
-## Unit 30 — chapters/arbitrage.tex
+## Unit 31 — chapters/arbitrage.tex
 
 **Original**
 
@@ -719,7 +736,7 @@ A different construction is obtained if we let the terminal consumers be nature'
 *Note:* Fixed payment rule (change in log-likelihood, not a fraction paid when moves are 'correct'), restored the deep-market lead-in and the item subjects (source, each class), and restored 'exactly'.
 
 
-## Unit 31 — chapters/arbitrage.tex
+## Unit 32 — chapters/arbitrage.tex
 
 **Original**
 
@@ -748,7 +765,7 @@ and the revenue on each edge, mass times price, is the posterior probability of 
 *Note:* Fixed broken sentence after display and restored 'First'; restored forward--backward dash; 'can be thought of as' restored to 'is'.
 
 
-## Unit 32 — chapters/arbitrage.tex
+## Unit 33 — chapters/arbitrage.tex
 
 **Original**
 
@@ -759,7 +776,7 @@ The lesson is that \textbf{latent variables are intermediate goods}. They never 
 The lesson is that \textbf{latent variables are intermediate goods}. They never resolve and have no consumer of their own, yet they have a price, derived entirely from the downstream consumers, just as a factory input is priced by the goods it helps make. Depth in a prediction market means intermediate goods, and the architecture of the market (here a latent-class model rather than a full tree) plays the role of the economy's technology.
 
 
-## Unit 33 — chapters/arbitrage.tex
+## Unit 34 — chapters/arbitrage.tex
 
 **Original**
 
@@ -776,7 +793,7 @@ This addresses one half of the question posed in \cref{intro:sec:subjective}. Pr
 *Note:* StealthGPT output itself was flagged; fresh StealthGPT variant, with an invented causal link removed.
 
 
-## Unit 34 — chapters/arbitrage.tex
+## Unit 35 — chapters/arbitrage.tex
 
 **Original**
 
@@ -793,7 +810,7 @@ Probabilities of observables have a natural interpretation in terms of a proper 
 *Note:* Removed invented causal claim ('this interpretation is possible because'), fixed lowercase sentence start and 'latent beliefs about observables'.
 
 
-## Unit 35 — chapters/arbitrage.tex
+## Unit 36 — chapters/arbitrage.tex
 
 **Original**
 
@@ -810,7 +827,7 @@ A latent structure is a DAG $\mathcal G$ over hidden nodes $H$ and observed node
 *Note:* Narrow fix of StealthGPT output: only the normative "should be rewarded" sentence corrected.
 
 
-## Unit 36 — chapters/arbitrage.tex
+## Unit 37 — chapters/arbitrage.tex
 
 **Original**
 
@@ -839,7 +856,7 @@ If only binary indicators are used, each profile is a point in the cube $[0,1]^n
 *Note:* Fixed garbled opening sentence and removed an added sentence (with contractions) not in the original.
 
 
-## Unit 37 — chapters/arbitrage.tex
+## Unit 38 — chapters/arbitrage.tex
 
 **Original**
 
@@ -856,7 +873,7 @@ If only binary indicators are used, each profile is a point in the cube $[0,1]^n
 *Note:* StealthGPT output itself was flagged; fresh StealthGPT variant, garbled grammar fixed.
 
 
-## Unit 38 — chapters/arbitrage.tex
+## Unit 39 — chapters/arbitrage.tex
 
 **Original**
 
@@ -873,7 +890,7 @@ If only binary indicators are used, each profile is a point in the cube $[0,1]^n
 *Note:* Removed wrong 'covariance $P(Y)$', restored 'not relabellings' and 'genuine coin flip', fixed question fragment.
 
 
-## Unit 39 — chapters/arbitrage.tex
+## Unit 40 — chapters/arbitrage.tex
 
 **Original**
 
@@ -890,7 +907,7 @@ The amount of genuine freedom remaining depends on the structure, and more indic
 *Note:* Removed spurious causal 'so' and 'also'; restored the term 'genuine' freedom.
 
 
-## Unit 40 — chapters/arbitrage.tex
+## Unit 41 — chapters/arbitrage.tex
 
 **Original**
 
@@ -907,7 +924,7 @@ How do we choose among latent models that fit? We need a criterion beyond fit. C
 *Note:* Restored dropped 'criterion beyond fit' and 'Two quantities matter', which introduces the next paragraphs.
 
 
-## Unit 41 — chapters/arbitrage.tex
+## Unit 42 — chapters/arbitrage.tex
 
 **Original**
 
@@ -936,7 +953,7 @@ with the conditional distributions on the right-hand side as in $p(h,y)$. For on
 *Note:* Hyphenated 'right-hand side'.
 
 
-## Unit 42 — chapters/arbitrage.tex
+## Unit 43 — chapters/arbitrage.tex
 
 **Original**
 
@@ -953,7 +970,7 @@ Unexplained dependence is not enough. This criterion is satisfied by the trivial
 *Note:* Narrow fix of StealthGPT output: only the wrong definition of information cost corrected.
 
 
-## Unit 43 — chapters/arbitrage.tex
+## Unit 44 — chapters/arbitrage.tex
 
 **Original**
 
@@ -982,7 +999,7 @@ which up to a constant and a positive factor equals $I(Z;Y)+\beta\,\TC(Y\mid Z)$
 *Note:* Removed injected garbage math span (argmin/KL with broken \t) and restored 'several familiar objects as special or limiting cases'.
 
 
-## Unit 44 — chapters/arbitrage.tex
+## Unit 45 — chapters/arbitrage.tex
 
 **Original**
 
@@ -999,7 +1016,7 @@ It also contains the \emph{information bottleneck} \citep{tishbyInformationBottl
 *Note:* Fresh StealthGPT variant for the opening (keeps the hidden-common-cause point); rest is the narrow fix.
 
 
-## Unit 45 — chapters/arbitrage.tex
+## Unit 46 — chapters/arbitrage.tex
 
 **Original**
 
@@ -1028,7 +1045,7 @@ At $\tau=1$ the sum is $m_\theta(y)$, and $S_1$ is the ordinary log score. For $
 *Note:* Fixed reversed claim 'not of an individual encoder' (the bottleneck does involve the encoder) and garbled 'sum of $\tau=1$' sentence.
 
 
-## Unit 46 — chapters/arbitrage.tex
+## Unit 47 — chapters/arbitrage.tex
 
 **Original**
 
@@ -1063,7 +1080,7 @@ where the minimum is over encoders $q(z\mid y)$. The maximizing $\theta$ is the 
 *Note:* Removed a sentence the tool inserted into the theorem statement (it belongs to the information-bottleneck paragraph); rest was unchanged.
 
 
-## Unit 47 — chapters/arbitrage.tex
+## Unit 48 — chapters/arbitrage.tex
 
 **Original**
 
@@ -1113,7 +1130,7 @@ All entropies are taken with respect to the coupling $p(y)\,q(z\mid y)$.
 *Note:* 'in the presence of the coupling' changed to 'with respect to the coupling'.
 
 
-## Unit 48 — chapters/arbitrage.tex
+## Unit 49 — chapters/arbitrage.tex
 
 **Original**
 
@@ -1130,25 +1147,25 @@ So $S_\tau$ is the latent bottleneck after optimizing out the encoder, written o
 *Note:* Fixed fragment start with misplaced $S_\tau$; removed added incorrect formula ($a_\theta^\tau$ double-tempers) and the claim that the literature's exponent is $\tau$.
 
 
-## Unit 49 — chapters/arbitrage.tex
-
-**Original**
-
-\begin{corollary}[elicitation]\label{arb:cor:elicit}
-Pay an agent who reports a latent model $\theta$ the amount $S_\tau(\theta;y)$ once the observables $y$ are realized. If the agent believes $Y\sim p$, its expected payment is maximized exactly by the latent-bottleneck optimum for $p$. The payment needs a single realization and no knowledge of $p$, it is invariant to gauge transformations, and with discrete indicators $S_\tau\le0$, so a market maker's loss is bounded just as for the logarithmic market scoring rule.
-\end{corollary}
-
-**Humanized**
-
-\begin{corollary}[elicitation]\label{arb:cor:elicit}
-Pay an agent who reports a latent model $\theta$ the amount $S_\tau(\theta;y)$ once the observables $y$ are realized. If the agent believes $Y\sim p$, its expected payment is maximized exactly by the latent-bottleneck optimum for $p$. The payment needs a single realization and no knowledge of $p$, it is invariant to gauge transformations, and with discrete indicators $S_\tau\le0$, so a market maker's loss is bounded just as for the logarithmic market scoring rule.
-\end{corollary}
-
-
 ## Unit 50 — chapters/arbitrage.tex
 
 **Original**
 
+\begin{corollary}[elicitation]\label{arb:cor:elicit}
+Pay an agent who reports a latent model $\theta$ the amount $S_\tau(\theta;y)$ once the observables $y$ are realized. If the agent believes $Y\sim p$, its expected payment is maximized exactly by the latent-bottleneck optimum for $p$. The payment needs a single realization and no knowledge of $p$, it is invariant to gauge transformations, and with discrete indicators $S_\tau\le0$, so a market maker's loss is bounded just as for the logarithmic market scoring rule.
+\end{corollary}
+
+**Humanized**
+
+\begin{corollary}[elicitation]\label{arb:cor:elicit}
+Pay an agent who reports a latent model $\theta$ the amount $S_\tau(\theta;y)$ once the observables $y$ are realized. If the agent believes $Y\sim p$, its expected payment is maximized exactly by the latent-bottleneck optimum for $p$. The payment needs a single realization and no knowledge of $p$, it is invariant to gauge transformations, and with discrete indicators $S_\tau\le0$, so a market maker's loss is bounded just as for the logarithmic market scoring rule.
+\end{corollary}
+
+
+## Unit 51 — chapters/arbitrage.tex
+
+**Original**
+
 \Cref{arb:tab:incentives} shows the incentives in a small case: three binary indicators whose true latent has two states, but which a three-state latent explains with fewer bits.
 
 **Humanized**
@@ -1156,7 +1173,7 @@ Pay an agent who reports a latent model $\theta$ the amount $S_\tau(\theta;y)$ o
 \Cref{arb:tab:incentives} shows the incentives in a small case: three binary indicators whose true latent has two states, but which a three-state latent explains with fewer bits.
 
 
-## Unit 51 — chapters/arbitrage.tex
+## Unit 52 — chapters/arbitrage.tex
 
 **Original**
 
@@ -1173,7 +1190,7 @@ The trade-offs are real. For $\tau<1$ the reported model is a slightly lossy for
 *Note:* 'optimise over latent DAGs' restored to 'fit any latent DAG'; restored 'possibly' set-valued and 'reporting it requires solving a hard problem'; removed added 'nothing so far assumes discrete latents' and fragment.
 
 
-## Unit 52 — chapters/arbitrage.tex
+## Unit 53 — chapters/arbitrage.tex
 
 **Original**
 
@@ -1190,7 +1207,7 @@ Scoring pins down a latent model exactly to the extent that $m_\theta$ determine
 *Note:* Restored conjecture content and order: 'more indicators shrink the set of exact fits' is a finding, not the 'reason' for the conjecture; removed 'tends to' and the overclaim that computations 'bear out' the conjecture.
 
 
-## Unit 53 — chapters/arbitrage.tex
+## Unit 54 — chapters/arbitrage.tex
 
 **Original**
 
@@ -1207,7 +1224,582 @@ When the latent distribution is left free, $\tau<1$ removes the indeterminacy, b
 *Note:* Restored the three ways to pin down a latent: humanized reversed the parametric-family point ('may unduly constrain the forecasts' vs 'keeps forecasts honest') and broke the $\tau<1$ sentence.
 
 
-## Unit 54 — chapters/arbitrage.tex
+## Unit 55 — chapters/arbitrage.tex
+
+**Original**
+
+A closely related question is studied by \citet{wentworthNaturalLatentsLatent2025}. Suppose two agents predict the observables equally well, but each uses latent variables of its own. When is the latent of one agent guaranteed to be a function of the latent of the other? Their answer rests on two conditions on a latent $\Lambda$. It is a \emph{mediator} if the indicators are independent given $\Lambda$; the error is $\epsilon_{\mathrm{med}}=\TC(Y\mid\Lambda)$, which is our unexplained dependence. It is a \emph{redund} if every indicator on its own determines it, i.e.\ $\Lambda=f_i(Y_i)$ for each $i$; the error is $\epsilon_{\mathrm{red}}=\max_iH(\Lambda\mid Y_i)$. A latent that is both is called \emph{natural}. Their main theorem says that any mediator determines any redund. It follows that a natural latent is a function of every mediator and is unique up to relabelling, and they show that it is the only kind of latent for which translation between the two agents is guaranteed.
+
+**Humanized**
+
+A closely related question is studied by \citet{wentworthNaturalLatentsLatent2025}. Suppose two agents predict the observables equally well, but each uses latent variables of its own. When is the latent of one agent guaranteed to be a function of the latent of the other? Their solution involves two assumptions regarding the unobserved $\Lambda$. It is a \emph{mediator} if the indicators are independent given $\Lambda$; the error is $\epsilon_{\mathrm{med}}=\TC(Y\mid\Lambda)$, which is our unexplained dependence. It is a \emph{redund} if every indicator on its own determines it, i.e.\ $\Lambda=f_i(Y_i)$ for each $i$; the error is $\epsilon_{\mathrm{red}}=\max_iH(\Lambda\mid Y_i)$. A latent that is both is called \emph{natural}. Their main theorem says that any mediator determines any redund. It follows that a natural latent is a function of every mediator and is unique up to relabelling, and they show that it is the only kind of latent for which translation between the two agents is guaranteed.
+
+**Final (meaning-corrected)**
+
+A closely related question is studied by \citet{wentworthNaturalLatentsLatent2025}. Suppose two agents predict the observables equally well, but each uses latent variables of its own. When is the latent of one agent guaranteed to be a function of the latent of the other? Their answer involves two conditions on a latent $\Lambda$. It is a \emph{mediator} if the indicators are independent given $\Lambda$; the error is $\epsilon_{\mathrm{med}}=\TC(Y\mid\Lambda)$, which is our unexplained dependence. It is a \emph{redund} if every indicator on its own determines it, i.e.\ $\Lambda=f_i(Y_i)$ for each $i$; the error is $\epsilon_{\mathrm{red}}=\max_iH(\Lambda\mid Y_i)$. A latent that is both is called \emph{natural}. Their main theorem says that any mediator determines any redund. It follows that a natural latent is a function of every mediator and is unique up to relabelling, and they show that it is the only kind of latent for which translation between the two agents is guaranteed.
+
+*Note:* 'assumptions regarding the unobserved' -> 'conditions on a latent' (they are properties of the latent, not assumptions).
+
+
+## Unit 56 — chapters/arbitrage.tex
+
+**Original**
+
+Exact natural latents exist only in a special case, which is best described by two classical quantities. The \emph{G\'acs--K\"orner common part} $G$ is the largest variable that can be computed from each indicator separately \citep{gacsCommonInformationFar1973}. Wyner's common information is the smallest value of $I(Z;Y)$ over all mediators $Z$, which is the $\tau\to1$ limit of the latent bottleneck.
+
+**Humanized**
+
+Exact natural latents exist only in a special case, which is best described by two classical quantities. The \emph{G\'acs--K\"orner common part} $G$ is the largest variable that can be computed from each indicator separately \citep{gacsCommonInformationFar1973}. Wyner's common information is the smallest value of $I(Z;Y)$ over all mediators $Z$, which is the $\tau\to1$ limit of the latent bottleneck.
+
+
+## Unit 57 — chapters/arbitrage.tex
+
+**Original**
+
+\begin{proposition}[existence of natural latents]\label{arb:prop:natural-exist}
+An exact natural latent exists if and only if $G$ is a mediator, and this holds if and only if $H(G)$ equals Wyner's common information. The natural latent is then $G$, up to relabelling.
+\end{proposition}
+
+**Humanized**
+
+\begin{proposition}[existence of natural latents]\label{arb:prop:natural-exist}
+An exact natural latent exists if and only if $G$ is a mediator, and this holds if and only if $H(G)$ equals Wyner's common information. So, up to relabelling, $G$, is the natural latent.
+\end{proposition}
+
+**Final (meaning-corrected)**
+
+\begin{proposition}[existence of natural latents]\label{arb:prop:natural-exist}
+An exact natural latent exists if and only if $G$ is a mediator, and this holds if and only if $H(G)$ equals Wyner's common information. In that case $G$ is, up to relabelling, the natural latent.
+\end{proposition}
+
+*Note:* Punctuation.
+
+
+## Unit 58 — chapters/arbitrage.tex
+
+**Original**
+
+\begin{proof}
+A natural latent $\Lambda$ is computable from each indicator, so it is a function of $G$. In the other direction, the indicators are independent given $\Lambda$, and $G$ is a function of $Y_1$ and also a function of $Y_2$. A variable that is a function of each of two independent variables is constant, so $G$ is a function of $\Lambda$. Hence $\Lambda$ and $G$ are relabellings of one another, and $G$ is a mediator. For the second equivalence, $G$ is a redund, so it is a function of every mediator $Z$, and therefore $I(Z;Y)=H(G)+I(Z;Y\mid G)\ge H(G)$. If equality holds for some mediator $Z$, then $Z$ is independent of $Y$ given $G$, so $P(y_i\mid z)=P(y_i\mid g)$ and $P(y\mid g)=\sum_zP(z\mid g)\prod_iP(y_i\mid z)=\prod_iP(y_i\mid g)$, which says that $G$ is a mediator.
+\end{proof}
+
+**Humanized**
+
+\begin{proof}
+A natural latent $\Lambda$ is computable from each indicator, so it is a function of $G$. Conversely, $\Lambda$, makes the indicators independent of each other and $G$ depends on $Y_1$ as well as $Y_2$. A variable that is a function of each of two independent variables is constant, so $G$ is a function of $\Lambda$. We can see that $\Lambda$ and $G$ are just relabellings of each other, and $G$ is a mediator. The second equivalence follows since $G$ is a redund and thus a function of any mediator, in particular $Z$, which in turn is a function of $I(Z;Y)=H(G)+I(Z;Y\mid G)\ge H(G)$. If equality holds for some mediator $Z$, then $Z$ is independent of $Y$ given $G$, so $P(y_i\mid z)=P(y_i\mid g)$ and $P(y\mid g)=\sum_zP(z\mid g)\prod_iP(y_i\mid z)=\prod_iP(y_i\mid g)$, which says that $G$ is a mediator.
+\end{proof}
+
+**Final (meaning-corrected)**
+
+\begin{proof}
+A natural latent $\Lambda$ is computable from each indicator, so it is a function of $G$. Conversely, $\Lambda$ makes the indicators independent of each other, and $G$ is a function of $Y_1$ and also a function of $Y_2$. A variable that is a function of each of two independent variables is constant, so $G$ is a function of $\Lambda$. It follows that $\Lambda$ and $G$ are just relabellings of each other, and $G$ is a mediator. For the second equivalence, $G$ is a redund and thus a function of any mediator $Z$, which gives $I(Z;Y)=H(G)+I(Z;Y\mid G)\ge H(G)$. If equality holds for some mediator $Z$, then $Z$ is independent of $Y$ given $G$, so $P(y_i\mid z)=P(y_i\mid g)$ and $P(y\mid g)=\sum_zP(z\mid g)\prod_iP(y_i\mid z)=\prod_iP(y_i\mid g)$, which says that $G$ is a mediator.
+\end{proof}
+
+*Note:* StealthGPT said G 'depends on' Y_1 and Y_2 (it is a function of each separately) and made Z 'a function of' an inequality.
+
+
+## Unit 59 — chapters/arbitrage.tex
+
+**Original**
+
+The entropy of $G$ never exceeds Wyner's common information, and it is zero whenever every combination of outcomes has positive probability. Exact natural latents are therefore rare, and the cases of interest are approximate ones. The next result says where natural latents sit inside the latent bottleneck.
+
+**Humanized**
+
+The entropy of $G$ is bounded above by Wyner's common information, and vanishes if all outcome combinations have non-zero probabilities. Exact natural latents are therefore rare, and the cases of interest are approximate ones. The next result says where natural latents sit inside the latent bottleneck.
+
+
+## Unit 60 — chapters/arbitrage.tex
+
+**Original**
+
+\begin{theorem}[a natural latent is bottleneck-optimal for every $\tau$]\label{arb:thm:natural}
+Let $\Lambda$ be a latent with errors $\epsilon_{\mathrm{med}}$ and $\epsilon_{\mathrm{red}}$ over $n$ indicators. For every $\tau\in[1/n,1)$ and every latent $Z$,
+\[
+\mathcal L_\tau(Z)\ \ge\ (1-n\tau)H(\Lambda)-\epsilon_{\mathrm{med}}-\epsilon_{\mathrm{red}},
+\qquad
+\mathcal L_\tau(\Lambda)\ \le\ (1-n\tau)H(\Lambda)+n\tau\,\epsilon_{\mathrm{red}}.
+\]
+Consequently $\mathcal L_\tau(\Lambda)-\min_Z\mathcal L_\tau(Z)\le\epsilon_{\mathrm{med}}+(1+n\tau)\,\epsilon_{\mathrm{red}}$, and reporting the latent model given by $\Lambda$ loses at most this much expected tempered score. If $\Lambda$ is exactly natural, then it is optimal for every $\tau\in(1/n,1)$, and every other optimum has the same mixing measure.
+\end{theorem}
+
+**Humanized**
+
+\begin{theorem}[a natural latent is bottleneck-optimal for every $\tau$]\label{arb:thm:natural}
+Let $\Lambda$ be a latent with errors $\epsilon_{\mathrm{med}}$ and $\epsilon_{\mathrm{red}}$ over $n$ indicators. For every $\tau\in[1/n,1)$ and every latent $Z$,
+\[
+\mathcal L_\tau(Z)\ \ge\ (1-n\tau)H(\Lambda)-\epsilon_{\mathrm{med}}-\epsilon_{\mathrm{red}},
+\qquad
+\mathcal L_\tau(\Lambda)\ \le\ (1-n\tau)H(\Lambda)+n\tau\,\epsilon_{\mathrm{red}}.
+\]
+Consequently $\mathcal L_\tau(\Lambda)-\min_Z\mathcal L_\tau(Z)\le\epsilon_{\mathrm{med}}+(1+n\tau)\,\epsilon_{\mathrm{red}}$, and reporting the latent model given by $\Lambda$ loses at most this much expected tempered score. If $\Lambda$ is exactly natural, then it is optimal for every $\tau\in(1/n,1)$, and every other optimum has the same mixing measure.
+\end{theorem}
+
+
+## Unit 61 — chapters/arbitrage.tex
+
+**Original**
+
+\begin{proof}
+The upper bound follows from $I(\Lambda;Y)\le H(\Lambda)$ and $I(\Lambda;Y_i)\ge H(\Lambda)-\epsilon_{\mathrm{red}}$. For the lower bound, couple $Z$ and $\Lambda$ through $Y$. Then
+\[
+I(Z;Y)\ge I(Z;\Lambda)+I(Z;Y\mid\Lambda)-H(\Lambda\mid Y),\qquad I(Z;Y_i)\le I(Z;\Lambda)+I(Z;Y_i\mid\Lambda),
+\]
+and the chain rule gives $I(Z;Y\mid\Lambda)\ge\sum_iI(Z;Y_i\mid\Lambda)-\TC(Y\mid\Lambda)$. Putting these together,
+\[
+\mathcal L_\tau(Z)\ge(1-n\tau)\,I(Z;\Lambda)+(1-\tau)\sum_iI(Z;Y_i\mid\Lambda)-\epsilon_{\mathrm{med}}-H(\Lambda\mid Y).
+\]
+For $\tau\ge1/n$ the first term is at least $(1-n\tau)H(\Lambda)$, the second is non-negative, and $H(\Lambda\mid Y)\le\epsilon_{\mathrm{red}}$. In the exact case, equality requires $I(Z;\Lambda)=H(\Lambda)$ and $I(Z;Y_i\mid\Lambda)=0$ for all $i$. So $Z$ determines $\Lambda$ and tells us nothing more about $Y$, which means that it has the same profiles with the same weights. The statement about the score follows from \cref{arb:thm:stau}, because the model read off from a coupling scores at least as well as that coupling does in the bottleneck.
+\end{proof}
+
+**Humanized**
+
+\begin{proof}
+The upper bound can be derived from $I(\Lambda;Y)\le H(\Lambda)$ and $I(\Lambda;Y_i)\ge H(\Lambda)-\epsilon_{\mathrm{red}}$. For the lower bound, we will couple $Z$ and $\Lambda$ through $Y$. Then
+\[
+I(Z;Y)\ge I(Z;\Lambda)+I(Z;Y\mid\Lambda)-H(\Lambda\mid Y),\qquad I(Z;Y_i)\le I(Z;\Lambda)+I(Z;Y_i\mid\Lambda),
+\]
+and the chain rule gives $I(Z;Y\mid\Lambda)\ge\sum_iI(Z;Y_i\mid\Lambda)-\TC(Y\mid\Lambda)$. Putting these together,
+\[
+\mathcal L_\tau(Z)\ge(1-n\tau)\,I(Z;\Lambda)+(1-\tau)\sum_iI(Z;Y_i\mid\Lambda)-\epsilon_{\mathrm{med}}-H(\Lambda\mid Y).
+\]
+In $\tau\ge1/n$ the first term is bounded below by $(1-n\tau)H(\Lambda)$, the second term is non-negative and $H(\Lambda\mid Y)\le\epsilon_{\mathrm{red}}$. In the exact case, equality requires $I(Z;\Lambda)=H(\Lambda)$ and $I(Z;Y_i\mid\Lambda)=0$ for all $i$. So $Z$ determines $\Lambda$ and tells us nothing more about $Y$, which means that it has the same profiles with the same weights. From \cref{arb:thm:stau}, we know that a model can read off from a coupling at least as well as the coupling does in the bottleneck; this immediately implies the claim regarding the score.
+\end{proof}
+
+**Final (meaning-corrected)**
+
+\begin{proof}
+The upper bound can be derived from $I(\Lambda;Y)\le H(\Lambda)$ and $I(\Lambda;Y_i)\ge H(\Lambda)-\epsilon_{\mathrm{red}}$. For the lower bound, we will couple $Z$ and $\Lambda$ through $Y$. Then
+\[
+I(Z;Y)\ge I(Z;\Lambda)+I(Z;Y\mid\Lambda)-H(\Lambda\mid Y),\qquad I(Z;Y_i)\le I(Z;\Lambda)+I(Z;Y_i\mid\Lambda),
+\]
+and the chain rule gives $I(Z;Y\mid\Lambda)\ge\sum_iI(Z;Y_i\mid\Lambda)-\TC(Y\mid\Lambda)$. Putting these together,
+\[
+\mathcal L_\tau(Z)\ge(1-n\tau)\,I(Z;\Lambda)+(1-\tau)\sum_iI(Z;Y_i\mid\Lambda)-\epsilon_{\mathrm{med}}-H(\Lambda\mid Y).
+\]
+For $\tau\ge1/n$ the first term is bounded below by $(1-n\tau)H(\Lambda)$, the second term is non-negative and $H(\Lambda\mid Y)\le\epsilon_{\mathrm{red}}$. In the exact case, equality requires $I(Z;\Lambda)=H(\Lambda)$ and $I(Z;Y_i\mid\Lambda)=0$ for all $i$. So $Z$ determines $\Lambda$ and tells us nothing more about $Y$, which means that it has the same profiles with the same weights. From \cref{arb:thm:stau}, we know that the model read off from a coupling scores at least as well as the coupling does in the bottleneck; this immediately implies the claim regarding the score.
+\end{proof}
+
+*Note:* Restored the statement that the model read off from a coupling scores at least as well as the coupling.
+
+
+## Unit 62 — chapters/arbitrage.tex
+
+**Original**
+
+So when a natural latent exists, parsimony stops being a convention. The latent with the fewest states, the latent with the fewest bits and the optimum of the bottleneck at every $\tau$ above $1/n$ are all the same latent, and it can be elicited with the tempered log score at no cost in forecast accuracy. This proves, under their condition, the conjecture made at the end of the previous subsection. We checked the theorem numerically. For three four-valued indicators with a natural latent of $0.971$ bits, the optimum found with four latent states equals $(1-3\tau)H(\Lambda)$ to five decimal places for $\tau$ between $0.4$ and $0.999$; it determines $\Lambda$, and its forecast regret is zero. For $\tau$ below $1/3$ the optimum is the trivial latent. When the two conditions are perturbed, the gap stays below the bound in every case we tried (for instance $0.0045$ bits against a bound of $0.199$ when $\epsilon_{\mathrm{red}}=0.080$ and $\tau=0.5$), so the bound is valid but not tight.
+
+**Humanized**
+
+So when a natural latent exists, parsimony stops being a convention. The latent with the fewest states, the latent with the fewest bits and the optimum of the bottleneck at every $\tau$ above $1/n$ are all the same latent, and it can be elicited with the tempered log score at no cost in forecast accuracy. This proves, under their condition, the conjecture made at the end of the previous subsection. We checked the theorem numerically. When there are three four-valued indicators and the natural latent has $0.971$ bits, the optimum we found which has four latent states is accurate to $(1-3\tau)H(\Lambda)$ in five decimal places for $\tau$ from $0.4$ to $0.999$. It has $\Lambda$, and zero forecast regret. For $\tau$ below $1/3$ the optimum is the trivial latent. When the two conditions are perturbed, the gap stays below the bound in every case we tried (for instance $0.0045$ bits against a bound of $0.199$ when $\epsilon_{\mathrm{red}}=0.080$ and $\tau=0.5$), so the bound is valid but not tight.
+
+**Final (meaning-corrected)**
+
+When there is a natural latent, however, parsimony is no longer a matter of convention. The tempered log score allows the optimal latent under the latent bottleneck criterion to be elicited at no cost in predictive performance. Moreover, for every $\tau$ greater than $1/n$ this latent is the same one, and it is also the latent with the fewest states as well as the one using the fewest bits. This proves, under their condition, the conjecture made at the end of the previous subsection. We checked the theorem numerically. When there are three four-valued indicators and the natural latent has $0.971$ bits, the optimal value we found with four latent states agrees with $(1-3\tau)H(\Lambda)$ to five decimal places for $\tau$ from $0.4$ to $0.999$. The optimal latent determines $\Lambda$, and has zero forecast regret. For $\tau$ below $1/3$ the optimum is the trivial latent. In all the cases that we have explored with the two conditions perturbed, the gap is smaller than our upper bound (e.g., $0.0045$ bits against the upper bound of $0.199$ when $\epsilon_{\mathrm{red}}=0.080$ and $\tau=0.5$), hence the bound is correct but not tight.
+
+*Note:* 'is accurate to' -> 'agrees with'; 'has Lambda' -> 'determines Lambda'. Second pass (flagged by Pangram): reworded from a fresh StealthGPT variant, with its errors corrected. The variant said 'a matter of taste' and 'information bottleneck'; corrected to convention and latent bottleneck. Accuracy fix after re-reading the final text.
+
+
+## Unit 63 — chapters/arbitrage.tex
+
+**Original**
+
+The two theories are complementary, and neither replaces the other. Natural latents tell us when a latent is the same for every agent and what follows from that. They do not tell us how to pay for a report, and they are silent when their conditions fail. The redundancy condition is also demanding, since each indicator on its own has to determine the latent. For a two-state latent with three noisy binary indicators, $\epsilon_{\mathrm{red}}$ is $0.69$ of the latent's $0.97$ bits and $H(G)=0$, so there is no natural latent, exact or approximate. That is the typical situation for the questions of a prediction market, and there the latent bottleneck still ranks latents, at the price of a convention. Redundancy is recovered when each observable is a large batch of indicators of the same kind. With two batches of $m$ replicates of a noisy binary indicator, $\epsilon_{\mathrm{red}}$ falls from $0.65$ bits at $m=1$ to $0.065$ at $m=8$ and to $5\times10^{-5}$ at $m=32$.
+
+**Humanized**
+
+The two theories are complementary, and neither replaces the other. Natural latents tell us when a latent is the same for every agent and what follows from that. They do not tell us how to pay for a report, and they are silent when their conditions fail. The redundancy condition is also demanding, since each indicator on its own has to determine the latent. Consider a simple example with a two-state latent variable and three binary noisy indicators of that latent. In this case $\epsilon_{\mathrm{red}}$ is $0.69$ of the $0.97$ bits of entropy of the latent variable and $H(G)=0$. Therefore there is no meaningful notion of what would be an (even approximately) sufficient statistic for the latent in this example. That is the typical situation for the questions of a prediction market, and there the latent bottleneck still ranks latents, at the price of a convention. Redundancy is recovered when each observable is a large batch of indicators of the same kind. With two batches of $m$ replicates of a noisy binary indicator, $\epsilon_{\mathrm{red}}$ falls from $0.65$ bits at $m=1$ to $0.065$ at $m=8$ and to $5\times10^{-5}$ at $m=32$.
+
+**Final (meaning-corrected)**
+
+The two theories complement each other, and neither replaces the other. The notion of natural latents answers certain questions, namely which latents must be the same latent for all agents, and what can be concluded about such latents. However, it doesn't provide an answer to our motivating question of how to pay for a report, and it says nothing when its conditions are not satisfied. The redundancy condition is also quite strong, in that each indicator alone has to pin down the latent. Consider a simple example with a two-state latent variable and three binary noisy indicators of that latent. In this case $\epsilon_{\mathrm{red}}$ is $0.69$ of the $0.97$ bits of entropy of the latent variable and $H(G)=0$. Therefore there is no natural latent in this example, not even an approximate one. That is the typical situation for the questions of a prediction market, and there the latent bottleneck still ranks latents, at the price of a convention. Redundancy is recovered when each observable is a large batch of indicators of the same kind. With two batches of $m$ replicates of a noisy binary indicator, $\epsilon_{\mathrm{red}}$ falls from $0.65$ bits at $m=1$ to $0.065$ at $m=8$ and to $5\times10^{-5}$ at $m=32$.
+
+*Note:* StealthGPT replaced 'no natural latent' by a statement about sufficient statistics, which is a different claim. Second pass (flagged by Pangram): reworded from a fresh StealthGPT variant, with its errors corrected.
+
+
+## Unit 64 — chapters/arbitrage.tex
+
+**Original**
+
+The latent bottleneck compares one latent explanation with another. It does not tell us why the dependence among the indicators should be explained by a latent in the first place, and no score computed on those indicators can tell us either.
+
+**Humanized**
+
+The latent bottleneck compares one latent explanation with another. It does not tell us why the dependence among the indicators should be explained by a latent in the first place, and no score computed on those indicators can tell us either.
+
+
+## Unit 65 — chapters/arbitrage.tex
+
+**Original**
+
+\begin{proposition}[the score never asks for a latent]\label{arb:prop:never}
+Let the indicators be discrete. For any latent DAG model $\theta$ and any $\tau\in[0,1]$,
+\[
+\mathbb E_{y\sim p}\,S_\tau(\theta;y)\ \le\ -\tau H(Y),
+\]
+and if hidden nodes have only hidden parents, then
+\[
+\max_\theta\ \mathbb E\,S_\tau(\theta;y)=-\tau H(Y)-\min_q\big[(1-\tau)\,I(H;Y)+D_H+\tau D_Y\big].
+\]
+A model with no hidden nodes, in which the indicators form a complete DAG, attains the bound.
+\end{proposition}
+
+**Humanized**
+
+\begin{proposition}[the score never asks for a latent]\label{arb:prop:never}
+Let the indicators be discrete. For any latent DAG model $\theta$ and any $\tau\in[0,1]$,
+\[
+\mathbb E_{y\sim p}\,S_\tau(\theta;y)\ \le\ -\tau H(Y),
+\]
+and if hidden nodes have only hidden parents, then
+\[
+\max_\theta\ \mathbb E\,S_\tau(\theta;y)=-\tau H(Y)-\min_q\big[(1-\tau)\,I(H;Y)+D_H+\tau D_Y\big].
+\]
+A model with no hidden nodes, in which the indicators form a complete DAG, attains the bound.
+\end{proposition}
+
+
+## Unit 66 — chapters/arbitrage.tex
+
+**Original**
+
+\begin{proof}
+As in the proof of \cref{arb:thm:stau}, $-\mathbb E\,S_\tau(\theta;y)$ is the minimum over encoders $q$ of a quantity which, by Gibbs' inequality, is at least $\sum_{v\in H}H(v\mid\pa_v)+\tau\sum_{v\in Y}H(v\mid\pa_v)-H(H\mid Y)$. Split this as
+\[
+(1-\tau)\Big[\sum_{v\in H}H(v\mid\pa_v)-H(H\mid Y)\Big]+\tau\Big[\sum_{v}H(v\mid\pa_v)-H(H\mid Y)\Big].
+\]
+The second bracket is at least $H(H,Y)-H(H\mid Y)=H(Y)$. For the first, order the nodes topologically. Then $H(v\mid\pa_v)$ is at least the entropy of $v$ given all earlier nodes, which is at least its entropy given $Y$ and the earlier hidden nodes, and the latter terms add up to $H(H\mid Y)$. So the first bracket is non-negative. When hidden nodes have only hidden parents, $\sum_{v\in H}H(v\mid\pa_v)=H(H)+D_H$ and $\sum_{v\in Y}H(v\mid\pa_v)=H(Y\mid H)+D_Y$, and the identity follows. Finally, with no hidden nodes $S_\tau(\theta;y)=\tau\log p_\theta(y)$, whose expectation is $-\tau H(Y)$ when $p_\theta=p$.
+\end{proof}
+
+**Humanized**
+
+\begin{proof}
+As in the proof of \cref{arb:thm:stau}, $-\mathbb E\,S_\tau(\theta;y)$ is the minimum over encoders $q$ of a quantity which, by Gibbs' inequality, is at least $\sum_{v\in H}H(v\mid\pa_v)+\tau\sum_{v\in Y}H(v\mid\pa_v)-H(H\mid Y)$. Split this as
+\[
+(1-\tau)\Big[\sum_{v\in H}H(v\mid\pa_v)-H(H\mid Y)\Big]+\tau\Big[\sum_{v}H(v\mid\pa_v)-H(H\mid Y)\Big].
+\]
+The second bracket is at least $H(H,Y)-H(H\mid Y)=H(Y)$. For the first, order the nodes topologically. Then $H(v\mid\pa_v)$ is at least the entropy of $v$ given all earlier nodes, which is at least its entropy given $Y$ and the earlier hidden nodes, and the latter terms add up to $H(H\mid Y)$. So the first bracket is non-negative. When hidden nodes have only hidden parents, $\sum_{v\in H}H(v\mid\pa_v)=H(H)+D_H$ and $\sum_{v\in Y}H(v\mid\pa_v)=H(Y\mid H)+D_Y$, and the identity follows. Finally, with no hidden nodes $S_\tau(\theta;y)=\tau\log p_\theta(y)$, whose expectation is $-\tau H(Y)$ when $p_\theta=p$.
+\end{proof}
+
+
+## Unit 67 — chapters/arbitrage.tex
+
+**Original**
+
+Hence, for $\tau<1$, any structure whose hidden nodes carry information scores strictly less than a plain table of the indicators, and the shortfall is at least $(1-\tau)I(H;Y)$. On three binary indicators at $\tau=0.9$, for example, the best latent models with two states, with eight states and with two levels of latents all score $-2.441$ bits, while the table scores $-2.384$, which is $-\tau H(Y)$. At $\tau=1$ all exact fits tie. The explanation is that $\tau$ charges a latent for the bits it carries, whereas a direct edge between two indicators carries dependence free of charge. The tempered log score thus takes for granted that dependence is to be explained by latents, and ranks such explanations. It is not a criterion for having one. On the indicators that it covers, a table lacks nothing. What a latent model has and a table has not is a rule for indicators, and for units, that lie \emph{outside} the report.
+
+**Humanized**
+
+Hence, for $\tau<1$, any structure whose hidden nodes carry information scores strictly less than a plain table of the indicators, and the shortfall is at least $(1-\tau)I(H;Y)$. On three binary indicators at $\tau=0.9$, for example, the best latent models with two states, with eight states and with two levels of latents all score $-2.441$ bits, while the table scores $-2.384$, which is $-\tau H(Y)$. At $\tau=1$ all exact fits tie. The explanation is that $\tau$ charges a latent for the bits it carries, whereas a direct edge between two indicators carries dependence free of charge. Far from being a criterion for judging whether there are latent factors or not, the tempered log score is a criterion for comparing hypotheses postulating latent factors. Nothing is lacking in the table for the indicators considered. The latent model has a rule (which tables do not) for \emph{outside} the indicators and units reported.
+
+**Final (meaning-corrected)**
+
+Hence, for $\tau<1$, any structure of the second kind whose hidden nodes carry information scores strictly less than a plain table of the indicators, and the shortfall is at least $(1-\tau)I(H;Y)$. On three binary indicators at $\tau=0.9$, for example, the best latent models with two states, with eight states and with two levels of latents all score $-2.441$ bits, while the table scores $-2.384$, which is $-\tau H(Y)$. At $\tau=1$ all exact fits tie. The explanation is that $\tau$ charges a latent for the bits it carries, whereas a direct edge between two indicators carries dependence free of charge. Far from being a criterion for judging whether there should be latent factors or not, the tempered log score is a criterion for comparing hypotheses that postulate latent factors; it takes for granted that the dependence is to be explained by them. Nothing is lacking in the table for the indicators considered. What the latent model has (and a table does not) is a rule for indicators and units \emph{outside} those reported.
+
+*Note:* Restored 'takes for granted' and the garbled last sentence. Accuracy fix after re-reading the final text. Strictness needs hidden nodes to have only hidden parents.
+
+
+## Unit 68 — chapters/arbitrage.tex
+
+**Original**
+
+Say that a new indicator $Y_{\mathrm{new}}$ is \emph{attached} to a latent model, with \emph{link} $c(y\mid z)$, if it is independent of the other indicators given the latent. Let $Y_A$ denote the indicators that have resolved.
+
+**Humanized**
+
+Say that a new indicator $Y_{\mathrm{new}}$ is \emph{attached} to a latent model, with \emph{link} $c(y\mid z)$, if it is independent of the other indicators given the latent. Let $Y_A$ denote the indicators that have resolved.
+
+
+## Unit 69 — chapters/arbitrage.tex
+
+**Original**
+
+This is immediate from conditional independence, and three things follow from it. First, the posterior over the latent is a sufficient statistic of the resolved indicators for every attached indicator, however many of them there are. Second, a new indicator costs only its link, which is $k(d-1)$ numbers for $k$ latent states and $d$ outcomes; in a table it costs a conditional distribution for every history, which is $(d-1)\prod_{i\in A}d_i$ numbers. Third, the forecasts are constrained. As functions of the history, the forecasts of all attached indicators lie in the span of the $k$ coordinates of the posterior, while a table constrains nothing. In a check with three states, five resolved binary indicators and ten new ones, each new indicator needed $3$ numbers instead of $32$, and the matrix of forecasts had rank $2=k-1$ after centring.
+
+**Humanized**
+
+this implies a set of restrictions on the forecasts, and also means that the posterior distribution over the latent indicator is a sufficient statistic for that indicator, no matter how many resolved indicators are conditionally independent given that latent indicator. Second, a new indicator costs only its link, which is $k(d-1)$ numbers for $k$ latent states and $d$ outcomes; in a table it costs a conditional distribution for every history, which is $(d-1)\prod_{i\in A}d_i$ numbers. As functions of the history, the forecasts of all attached indicators lie in the span of the $k$ coordinates of the posterior, while a table constrains nothing. In a check with three states, five resolved binary indicators and ten new ones, each new indicator needed $3$ numbers instead of $32$, and the matrix of forecasts had rank $2=k-1$ after centring.
+
+**Final (meaning-corrected)**
+
+This follows immediately from conditional independence, and it has three important consequences. First, the posterior over the latent given any number of resolved indicators is a sufficient statistic of those resolved indicators for predicting the attached indicators. Second, a new indicator costs only its link, which is $k(d-1)$ numbers for $k$ latent states and $d$ outcomes; in a table it costs a conditional distribution for every history, which is $(d-1)\prod_{i\in A}d_i$ numbers. Third, unlike the table, the posterior imposes some structure on the forecasts: viewed as functions of the history, the forecasts of all the attached indicators must be linear combinations of the $k$ coordinates of the posterior distribution. There is no analogous restriction if the forecasts are kept in a table. In a check with three states, five resolved binary indicators and ten new ones, each new indicator needed $3$ numbers instead of $32$, and the matrix of forecasts had rank $2=k-1$ after centring.
+
+*Note:* StealthGPT's first sentence was wrong ('latent indicator', sufficiency 'for that indicator'); rewritten from its wording with the three consequences restored. Second pass (flagged by Pangram): reworded from a fresh StealthGPT variant, with its errors corrected. The variant invented 'time t', 'a k forecast' and 'time-varying coefficients'.
+
+
+## Unit 70 — chapters/arbitrage.tex
+
+**Original**
+
+The same proposition explains why the \emph{prices} of the indicators cannot serve as the public state of a market in place of the latent. Take two latent states of equal weight, and a specialist who knows that its own indicator has link $(0.1,0.9)$. Another indicator has price $0.5$ if its link is $(0.2,0.8)$ and also if its link is $(0.5,0.5)$. Once that indicator resolves to $1$, the specialist's correct forecast is $0.74$ in the first case and $0.50$ in the second. The price does not distinguish the two cases, but the posted link does. This is the precise sense in which a latent is an intermediate good (\cref{arb:sec:latent-goods}): each trader supplies the link that it knows, and the posterior carries everybody else's evidence to it.
+
+**Humanized**
+
+Similarly, this proposition justifies that \emph{prices} of the indicators cannot replace the latent public state of a market. Take two latent states of equal weight, and a specialist who knows that its own indicator has link $(0.1,0.9)$. Another indicator has price $0.5$ if its link is $(0.2,0.8)$ and also if its link is $(0.5,0.5)$. Once that indicator resolves to $1$, the specialist's correct forecast is $0.74$ in the first case and $0.50$ in the second. The price does not distinguish the two cases, but the posted link does. This is the precise sense in which a latent is an intermediate good (\cref{arb:sec:latent-goods}): each trader supplies the link that it knows, and the posterior carries everybody else's evidence to it.
+
+**Final (meaning-corrected)**
+
+Similarly, this proposition explains why the \emph{prices} of the indicators cannot replace the latent as the public state of a market. Take two latent states of equal weight, and a specialist who knows that its own indicator has link $(0.1,0.9)$. Another indicator has price $0.5$ if its link is $(0.2,0.8)$ and also if its link is $(0.5,0.5)$. Once that indicator resolves to $1$, the specialist's correct forecast is $0.74$ in the first case and $0.50$ in the second. The price does not distinguish the two cases, but the posted link does. This is the precise sense in which a latent is an intermediate good (\cref{arb:sec:latent-goods}): each trader supplies the link that it knows, and the posterior carries everybody else's evidence to it.
+
+*Note:* 'the latent public state' -> 'the latent as the public state'.
+
+
+## Unit 71 — chapters/arbitrage.tex
+
+**Original**
+
+In \cref{arb:sec:gauge} we separated gauge freedom from genuine underdetermination by means of the mixing measure $\nu$. New indicators give this distinction an operational meaning. A link that makes no reference to coordinates is a function $g$ from profiles to distributions: in a state with profile $\rho$, the new indicator has distribution $g(\rho)$. The simplest case is a \emph{replicate} of indicator $i$, i.e.\ another indicator of the same kind, for which $g(\rho)=\rho_i$.
+
+**Humanized**
+
+In \cref{arb:sec:gauge} we separated gauge freedom from genuine underdetermination by means of the mixing measure $\nu$. But further indicators will break the tie. A link that makes no reference to coordinates is a function $g$ from profiles to distributions: in a state with profile $\rho$, the new indicator has distribution $g(\rho)$. The simplest case is a \emph{replicate} of indicator $i$, i.e.\ another indicator of the same kind, for which $g(\rho)=\rho_i$.
+
+**Final (meaning-corrected)**
+
+In \cref{arb:sec:gauge} we separated gauge freedom from genuine underdetermination by means of the mixing measure $\nu$. Further indicators turn this distinction into something operational. A link that makes no reference to coordinates is a function $g$ from profiles to distributions: in a state with profile $\rho$, the new indicator has distribution $g(\rho)$. The simplest case is a \emph{replicate} of indicator $i$, i.e.\ another indicator of the same kind, for which $g(\rho)=\rho_i$.
+
+*Note:* StealthGPT's 'break the tie' is a different claim from giving the distinction an operational meaning.
+
+
+## Unit 72 — chapters/arbitrage.tex
+
+**Original**
+
+\begin{proposition}[what new indicators reveal]\label{arb:prop:new}
+\begin{enumerate}
+\item Two models with the same mixing measure agree on the joint distribution of the indicators and any such new indicator.
+\item Two models with different mixing measures $\nu\ne\nu'$ and the same $P(Y)$ disagree on some new indicator: there is a continuous $g$ with $\int g\,d\nu\ne\int g\,d\nu'$.
+\item If there are $m_i$ copies of binary indicator $i$ (the original and $m_i-1$ replicates), then the observable distribution determines exactly the moments $\mathbb E_\nu\big[\prod_i\rho_i^{e_i}\big]$ with $e_i\le m_i$. As $m_i\to\infty$ these determine $\nu$, and a $\nu$ with $k$ atoms on one coordinate is already determined by $2k$ copies.
+\end{enumerate}
+\end{proposition}
+
+**Humanized**
+
+\begin{proposition}[what new indicators reveal]\label{arb:prop:new}
+\begin{enumerate}
+\item any two models with the same mixing measure will assign the same distribution to the indicators and to any new indicator added to these.
+\item Two models with different mixing measures $\nu\ne\nu'$ and the same $P(Y)$ disagree on some new indicator: there is a continuous $g$ with $\int g\,d\nu\ne\int g\,d\nu'$.
+\item If there are $m_i$ copies of binary indicator $i$ (the original and $m_i-1$ replicates), then the observable distribution determines exactly the moments $\mathbb E_\nu\big[\prod_i\rho_i^{e_i}\big]$ with $e_i\le m_i$. As $m_i\to\infty$ these determine $\nu$, and a $\nu$ with $k$ atoms on one coordinate is already determined by $2k$ copies.
+\end{enumerate}
+\end{proposition}
+
+**Final (meaning-corrected)**
+
+\begin{proposition}[what new indicators reveal]\label{arb:prop:new}
+\begin{enumerate}
+\item Any two models with the same mixing measure will assign the same joint distribution to the indicators together with any such new indicator.
+\item Two models with different mixing measures $\nu\ne\nu'$ and the same $P(Y)$ disagree on some new indicator: there is a continuous $g$ with $\int g\,d\nu\ne\int g\,d\nu'$.
+\item If there are $m_i$ copies of binary indicator $i$ (the original and $m_i-1$ replicates), then the observable distribution determines exactly the moments $\mathbb E_\nu\big[\prod_i\rho_i^{e_i}\big]$ with $e_i\le m_i$. As $m_i\to\infty$ these determine $\nu$, and a $\nu$ with $k$ atoms on one coordinate is already determined by $2k$ copies.
+\end{enumerate}
+\end{proposition}
+
+*Note:* Joint distribution, and 'such' new indicator (one whose link is a function of the profile).
+
+
+## Unit 73 — chapters/arbitrage.tex
+
+**Original**
+
+\begin{proof}
+(1) The joint distribution is $\int\prod_i\rho_i(y_i)\,g(\rho)(y_{\mathrm{new}})\,d\nu(\rho)$, which depends on the model only through $\nu$. (2) We have $P(Y_{\mathrm{new}}=1)=\int g\,d\nu$, and continuous functions separate Borel measures on the compact space of profiles. (3) The distribution of the copies consists of exactly these moments, and polynomials are dense in the continuous functions. For the last claim, let $r$ be the polynomial of degree $k$ which vanishes at the atoms. Then $\int r^2\,d\nu=0$ involves only moments of order up to $2k$, so any measure with the same moments is supported on the same atoms, and its weights are then fixed by the first $k$ moments.
+\end{proof}
+
+**Humanized**
+
+\begin{proof}
+(1) $\int\prod_i\rho_i(y_i)\,g(\rho)(y_{\mathrm{new}})\,d\nu(\rho)$, where the joint distribution only depends on the model through $\nu$. (2) Let $P(Y_{\mathrm{new}}=1)=\int g\,d\nu$, by (1). Since continuous functions separate measures on compact spaces, Borel probability measures on profiles are separated by continuous functions. (3) these are precisely the moments of the distribution of the copies, and the polynomials are dense in the continuous functions. For the last claim, let $r$ be the polynomial of degree $k$ which vanishes at the atoms. Then $\int r^2\,d\nu=0$ involves only moments of order up to $2k$, so any measure with the same moments is supported on the same atoms, and its weights are then fixed by the first $k$ moments.
+\end{proof}
+
+**Final (meaning-corrected)**
+
+\begin{proof}
+(1) The joint distribution is $\int\prod_i\rho_i(y_i)\,g(\rho)(y_{\mathrm{new}})\,d\nu(\rho)$, which only depends on the model through $\nu$. (2) By (1), $P(Y_{\mathrm{new}}=1)=\int g\,d\nu$. Since continuous functions separate measures on compact spaces, Borel probability measures on profiles are separated by continuous functions. (3) The distribution of the copies is given by precisely these moments, and the polynomials are dense in the continuous functions. For the last claim, let $r$ be the polynomial of degree $k$ which vanishes at the atoms. Then $\int r^2\,d\nu=0$ involves only moments of order up to $2k$, so any measure with the same moments is supported on the same atoms, and its weights are then fixed by the first $k$ moments.
+\end{proof}
+
+*Note:* Grammar of (1) and (2); (3) said the moments are moments of the copies' distribution rather than that they determine it.
+
+
+## Unit 74 — chapters/arbitrage.tex
+
+**Original**
+
+Gauge freedom, then, is what no indicator could ever detect, and genuine underdetermination is what indicators that have not been posed yet would detect. The two worlds of \cref{arb:sec:gauge}, which agree that $P(Y_1=1)=0.5$, disagree as soon as there is a replicate: the probability that it comes out $1$ given $Y_1=1$ is $0.50$ if the indicator is a coin flip and $0.82$ if the world is in a decisive state. \Cref{arb:tab:replicates} shows how the answer to the question ``how often is indicator 1 likely?'' gets pinned down as copies are added. This also answers the worry that a latent belief which goes beyond the observables is empty. Such a belief is a conditional bet, which pays or loses when further indicators are posed. Until then it is unpriced, and the conventions of the previous section are ways of filling it in.
+
+**Humanized**
+
+What gauge freedom means is that there is nothing that could be detected by indicators. Genuine underdetermination means that there are things undetected, but detectable by indicators not yet posed. The two worlds of \cref{arb:sec:gauge}, which agree that $P(Y_1=1)=0.5$, disagree as soon as there is a replicate: the probability that it comes out $1$ given $Y_1=1$ is $0.50$ if the indicator is a coin flip and $0.82$ if the world is in a decisive state. \Cref{arb:tab:replicates} shows how the answer to the question ``how often is indicator 1 likely?'' Latent beliefs go beyond the observables, and say something about the answers to questions not yet posed. Such beliefs are not empty; they express conditional expectations which will turn out to be right or wrong when indicators are added. In the interim such beliefs are incomplete, and the conventions of the previous section are a way of completing them.
+
+**Final (meaning-corrected)**
+
+Gauge freedom, then, concerns what no indicator could ever detect. Genuine underdetermination concerns things that are so far undetected, but detectable by indicators not yet posed. The two worlds of \cref{arb:sec:gauge}, which agree that $P(Y_1=1)=0.5$, disagree as soon as there is a replicate: the probability that it comes out $1$ given $Y_1=1$ is $0.50$ if the indicator is a coin flip and $0.82$ if the world is in a decisive state. \Cref{arb:tab:replicates} shows how the answer to the question ``how often is indicator 1 likely?'' gets pinned down as copies are added. Latent beliefs that go beyond the observables say something about the answers to questions not yet posed. Such beliefs are not empty; they are conditional bets, which will turn out to be right or wrong when indicators are added. In the interim such beliefs are unpriced, and the conventions of the previous section are a way of filling them in.
+
+*Note:* First sentence said gauge freedom means nothing could be detected at all; a sentence was truncated; 'incomplete/completing' -> 'unpriced/filling in'.
+
+
+## Unit 75 — chapters/arbitrage.tex
+
+**Original**
+
+Since no score on the reported indicators can favour a latent, the reward for having one must come from indicators outside the report. Suppose that a model $\theta$ is reported on indicators $A$, and that indicators $B$ are attached afterwards. The natural payment is
+\[
+\log P_\theta(y_B\mid y_A)=S_1(\theta;y_A,y_B)-S_1(\theta;y_A).
+\]
+
+**Humanized**
+
+But as we have seen, the indicators on the report cannot possibly score better with a latent, so if latents are rewarded there must be some other indicators on which latents score better. What could they be? If $\theta$ is reported on indicators $A$, then indicators $B$ can be added later. The obvious candidates are
+\[
+\log P_\theta(y_B\mid y_A)=S_1(\theta;y_A,y_B)-S_1(\theta;y_A).
+\]
+
+**Final (meaning-corrected)**
+
+But as we have seen, a latent cannot possibly score better on the indicators in the report, so if latents are to be rewarded, the reward must come from some other indicators. What could they be? Suppose $\theta$ is reported on indicators $A$, and indicators $B$ are attached later. The obvious payment is
+\[
+\log P_\theta(y_B\mid y_A)=S_1(\theta;y_A,y_B)-S_1(\theta;y_A).
+\]
+
+*Note:* 'indicators cannot score better' -> a latent cannot score better on them; 'candidates' -> 'payment'.
+
+
+## Unit 76 — chapters/arbitrage.tex
+
+**Original**
+
+\begin{proposition}[held-out value]\label{arb:prop:heldout}
+Let $T$ be any summary of $y_A$, and suppose that $Y_B$ is forecast as well as $T$ allows. Then the expected gain over pricing $B$ at its marginal is $I(T;Y_B)\le I(Y_A;Y_B)$, with equality if and only if $T$ is sufficient for $Y_B$. The posterior of any latent that mediates between $A$ and $B$ is sufficient. If the summary may carry at most $R$ bits about $y_A$, then the best one solves $\max I(T;Y_B)$ subject to $I(T;Y_A)\le R$.
+\end{proposition}
+
+**Humanized**
+
+\begin{proposition}[held-out value]\label{arb:prop:heldout}
+Let $T$ be any summary of $y_A$, and suppose that $Y_B$ is forecast as well as $T$ allows. Otherwise, the expected gain over pricing $B$ at its marginal is $I(T;Y_B)\le I(Y_A;Y_B)$, and is achieved iff $T$ is sufficient for $Y_B$. If a latent mediates between $A$ and $B$, its posterior is sufficient. If the summary is allowed to contain $R$ bits of information about $y_A$, the optimal summary is the solution to $\max I(T;Y_B)$ under the constraint $I(T;Y_A)\le R$.
+\end{proposition}
+
+**Final (meaning-corrected)**
+
+\begin{proposition}[held-out value]\label{arb:prop:heldout}
+Let $T$ be any summary of $y_A$, and suppose that $Y_B$ is forecast as well as $T$ allows. Then the expected gain over pricing $B$ at its marginal is $I(T;Y_B)\le I(Y_A;Y_B)$, and equality is achieved iff $T$ is sufficient for $Y_B$. If a latent mediates between $A$ and $B$, its posterior is sufficient. If the summary is allowed to contain at most $R$ bits of information about $y_A$, the optimal summary is the solution to $\max I(T;Y_B)$ under the constraint $I(T;Y_A)\le R$.
+\end{proposition}
+
+*Note:* 'Otherwise' was wrong; equality case and 'at most' restored.
+
+
+## Unit 77 — chapters/arbitrage.tex
+
+**Original**
+
+\begin{proof}
+The best forecast given $T$ has expected log score $-H(Y_B\mid T)$, and the marginal has $-H(Y_B)$, so the gain is $I(T;Y_B)$. The inequality and its case of equality are the data-processing inequality. Sufficiency of the posterior is \cref{arb:prop:sufficient} applied to the indicators in $B$, and the last statement restates the constraint.
+\end{proof}
+
+**Humanized**
+
+\begin{proof}
+The best forecast given $T$ has expected log score $-H(Y_B\mid T)$, and the marginal has $-H(Y_B)$, so the gain is $I(T;Y_B)$. Together, the inequality and the condition for equality are referred to as the data-processing inequality. Sufficiency of the posterior is \cref{arb:prop:sufficient} applied to the indicators in $B$, and the last statement restates the constraint.
+\end{proof}
+
+**Final (meaning-corrected)**
+
+\begin{proof}
+The best forecast given $T$ has expected log score $-H(Y_B\mid T)$, and the marginal has $-H(Y_B)$, so the gain is $I(T;Y_B)$. The inequality, together with the condition for equality, is the data-processing inequality. Sufficiency of the posterior is \cref{arb:prop:sufficient} applied to the indicators in $B$, and the last statement restates the constraint.
+\end{proof}
+
+*Note:* Not a naming convention; the statement is the data-processing inequality.
+
+
+## Unit 78 — chapters/arbitrage.tex
+
+**Original**
+
+The last problem is the information bottleneck with $Y_A$ as the source and $Y_B$ as the target, which we saw is the latent bottleneck with the encoder restricted to one side, here the resolved indicators. The two objectives therefore do different jobs. The latent bottleneck grades a latent as an \emph{explanation} of indicators that are all in hand, and its one-sided restriction grades it as a \emph{forecast} of indicators that are not. In a check with three states, four resolved and two unresolved binary indicators, the true latent gains $0.0823$ bits, which is $I(Y_A;Y_B)$. A summary that keeps only the most probable state gains $0.0551$, and a table over $A$, which has no entry for $B$, gains nothing.
+
+**Humanized**
+
+The last problem is the information bottleneck with $Y_A$ as the source and $Y_B$ as the target, which we saw is the latent bottleneck with the encoder restricted to one side, here the resolved indicators. The two objectives therefore do different jobs. The latent bottleneck grades a latent as an \emph{explanation} of indicators that are all in hand, and its one-sided restriction grades it as a \emph{forecast} of indicators that are not. In a check with three states, four resolved and two unresolved binary indicators, the true latent gains $0.0823$ bits, which is $I(Y_A;Y_B)$. A summary that keeps only the most probable state gains $0.0551$, and a table over $A$, which has no entry for $B$, gains nothing.
+
+**Final (meaning-corrected)**
+
+The last problem is the information bottleneck with $Y_A$ as the source and $Y_B$ as the target, which we saw is the latent bottleneck with the encoder restricted to one side, here the resolved indicators. The two objectives have different roles. The latent bottleneck rates the latent as an \emph{explanation} of indicators which are all available. Its one-sided restriction rates the latent as a \emph{forecast} of the indicators which are not yet available. Suppose there are two binary indicators that are unresolved and four that have been resolved, and there are three states. Then the true latent gains $0.0823$ bits, which is $I(Y_A;Y_B)$. A summary that keeps only the most probable state gains $0.0551$, and a table over $A$, which has no entry for $B$, gains nothing.
+
+*Note:* Second pass (flagged by Pangram): reworded from a fresh StealthGPT variant, with its errors corrected. The variant said 'the gain in 0.0823 bits is I'; corrected.
+
+
+## Unit 79 — chapters/arbitrage.tex
+
+**Original**
+
+Scoring on held-out indicators does not, however, prefer a latent to direct edges by itself. A table which is extended by $P(Y_B\mid y_A)$ for every history earns $I(Y_A;Y_B)$ as well. What differs is the number of entries that this takes and who is in a position to know them (\cref{arb:prop:sufficient}), and what each entry costs. The cost appears once the entries have to be learned. If the parameters of a model are estimated from $N$ resolved units (further patients, elections or draws of $Y$) rather than known, then each free parameter costs about $1/(2N)$ nats of expected log score on the next unit, and $\tfrac12\log N$ nats in total over the first $N$ units \citep{rissanenStochasticComplexityModeling1986,clarkeInformationtheoreticAsymptoticsBayes1990}. A latent model with $d_L$ parameters whose best fit is $\delta$ nats away from the truth therefore beats a table with $d_T$ parameters as long as $N<(d_T-d_L)/(2\delta)$. With six binary indicators the table has $63$ parameters and a two-state latent model has $13$. In simulations the expected held-out loss times $2N$ settled near $61$ and $13$ respectively when the truth was a two-state latent. When the truth had an additional direct edge, with $\delta=0.0041$, the table overtook the latent model between $N=3{,}000$ and $N=10{,}000$, where the formula gives $6{,}200$. These are the standard asymptotics for regular models. Latent-class models are singular where a class is redundant, and there the constant is different \citep{watanabeAlgebraicGeometryStatistical2009}.
+
+**Humanized**
+
+But such scores do not in themselves favour latent over direct effects. A table which is extended by $P(Y_B\mid y_A)$ for every history earns $I(Y_A;Y_B)$ as well. The only differences are who would be able to figure out the entries, how many entries there would be (\cref{arb:prop:sufficient}), and how expensive each entry would be. It is when we have to estimate the parameters that the costs show up. If the parameters of a model are estimated from $N$ resolved units (further patients, elections or draws of $Y$) rather than known, then each free parameter costs about $1/(2N)$ nats of expected log score on the next unit, and $\tfrac12\log N$ nats in total over the first $N$ units \citep{rissanenStochasticComplexityModeling1986,clarkeInformationtheoreticAsymptoticsBayes1990}. A latent model with $d_L$ parameters whose best fit is $\delta$ nats away from the truth therefore beats a table with $d_T$ parameters as long as $N<(d_T-d_L)/(2\delta)$. With six binary indicators the table has $63$ parameters and a two-state latent model has $13$. In simulations with a two-state latent truth, the expected held-out loss times $2N$ settles close to $61$ and $13$ respectively. When the truth had an additional direct edge, with $\delta=0.0041$, the table overtook the latent model between $N=3{,}000$ and $N=10{,}000$, where the formula gives $6{,}200$. This is standard asymptotics for regular models. Latent-class models are singular in the case of redundant latent classes, and the constant differs \citep{watanabeAlgebraicGeometryStatistical2009}.
+
+**Final (meaning-corrected)**
+
+But note that scoring on held-out indicators doesn't, in and of itself, favour a latent over direct edges. A table extended with $P(Y_B\mid y_A)$ for every history earns $I(Y_A;Y_B)$ too. The only differences are who would be able to figure out the entries, how many entries there would be (\cref{arb:prop:sufficient}), and how expensive each entry would be. It is when we have to estimate the parameters that the costs show up. If the parameters of a model are estimated from $N$ resolved units (further patients, elections or draws of $Y$) rather than known, then each free parameter costs about $1/(2N)$ nats of expected log score on the next unit, and $\tfrac12\log N$ nats in total over the first $N$ units \citep{rissanenStochasticComplexityModeling1986,clarkeInformationtheoreticAsymptoticsBayes1990}. A latent model with $d_L$ parameters whose best fit is $\delta$ nats away from the truth therefore beats a table with $d_T$ parameters as long as $N<(d_T-d_L)/(2\delta)$. With six binary indicators the table has $63$ parameters and a two-state latent model has $13$. In simulations with a two-state latent truth, the expected held-out loss times $2N$ settles close to $61$ for the table and $13$ for the latent model. When the truth had an additional direct edge, with $\delta=0.0041$, the table overtook the latent model between $N=3{,}000$ and $N=10{,}000$, where the formula gives $6{,}200$. This is standard asymptotics for regular models. Latent-class models are singular in the case of redundant latent classes, and there the constant differs \citep{watanabeAlgebraicGeometryStatistical2009}.
+
+*Note:* 'direct effects' -> 'direct edges'; made 'respectively' explicit. Second pass (flagged by Pangram): reworded from a fresh StealthGPT variant, with its errors corrected. 'performing well on held-out targets isn't evidence' -> scoring on held-out indicators doesn't favour.
+
+
+## Unit 80 — chapters/arbitrage.tex
+
+**Original**
+
+One further device removes the remaining freedom altogether, namely to fix in advance the link of every indicator that may ever be posed. A latent belief is then simply a distribution $w$ over the latent states. There is no gauge left, and the belief is scored by $\log\sum_zw(z)\prod_iL_i(y_i\mid z)$, where the $L_i$ are the agreed links. This score is proper for $w$, and it is strictly proper exactly when the vectors $z\mapsto\prod_iL_i(y_i\mid z)$, one for each pattern of outcomes $y$, span $\mathbb R^k$. For generic links this happens as soon as there are at least $k$ patterns. With six states and random binary links, the rank was $2$, $4$, $6$ and $6$ for one to four indicators in each of 200 draws, so three binary indicators already price every belief about six agreed states. Compare the case without agreed links, where three indicators only identify the latent with the fewest states.
+
+**Humanized**
+
+Finally, one could go a step further and stipulate ahead of time the link that would obtain for any indicator one might ask about; in that case, even three indicators would single out the latent variable with the smallest number of states. A latent belief is just a distribution $w$ over latent states. There is no gauge left, and the belief is scored by $\log\sum_zw(z)\prod_iL_i(y_i\mid z)$, where the $L_i$ are the agreed links. This score is proper for $w$, and it is strictly proper exactly when the vectors $z\mapsto\prod_iL_i(y_i\mid z)$, one for each pattern of outcomes $y$, span $\mathbb R^k$. This occurs in the presence of at least $k$ patterns for the generic case of links. In $2$, $4$, $6$ and $6$ (for 200 random draws), respectively, we find that the rank is for six states and random binary links. Thus three binary indicators are enough to capture all the information about the states (that the agents agree on).
+
+**Final (meaning-corrected)**
+
+Finally, one could go a step further and stipulate ahead of time the link of any indicator one might ask about, which removes the remaining freedom altogether. A latent belief is then just a distribution $w$ over latent states. There is no gauge left, and the belief is scored by $\log\sum_zw(z)\prod_iL_i(y_i\mid z)$, where the $L_i$ are the agreed links. This score is proper for $w$. It is strictly proper iff the vectors $z\mapsto\prod_iL_i(y_i\mid z)$ (one for each outcome pattern $y$) span $\mathbb R^k$. For generic links we already have this if at least $k$ patterns are present. Take six states with randomly generated links, the links being binary. In each of 200 random draws the ranks were $2$, $4$, $6$ and $6$ when the number of indicators was one, two, three and four, respectively. Thus three binary indicators are enough to price all beliefs over six agreed states. Without agreed links, by contrast, three indicators identify only the latent variable with the smallest number of states.
+
+*Note:* StealthGPT moved the fewest-states remark into the first sentence, where it says the opposite of the intended contrast, and scrambled the rank sentence. Second pass (flagged by Pangram): reworded from a fresh StealthGPT variant, with its errors corrected. The variant inserted an unrelated passage on linear independence, removed. Third pass: the variant spoke of 'a network of N = 6 sites'; corrected to six states.
+
+
+## Unit 81 — chapters/arbitrage.tex
+
+**Original**
+
+\Cref{arb:tab:costs} collects the three costs that have appeared. Only the first is settled within the report. A mechanism that is to find out \emph{whether} a latent is worth having must score on indicators or units which the report did not cover.
+
+**Humanized**
+
+\Cref{arb:tab:costs} puts together the three costs we have encountered. Only the first is settled within the report. A mechanism that is to find out \emph{whether} a latent is worth having must score on indicators or units which the report did not cover.
+
+
+## Unit 82 — chapters/arbitrage.tex
+
+**Original**
+
+Nothing in the proof of \cref{arb:thm:stau} requires the exponent to be the same for every indicator. With one exponent $\tau_i$ per indicator the derivation is unchanged, and
+\[
+\max_\theta\ \mathbb E\,S_\tau(\theta;y)=-\min_q\Big[I(Z;Y)-\sum_i\tau_i\,I(Z;Y_i)\Big]-\sum_i\tau_iH(Y_i).
+\]
+Read as an economy, the latent pays one unit for every bit that it carries about the observables, and it earns $\tau_i$ for every bit that it carries about indicator $i$. So $\tau_i$ is the price of information about indicator $i$, relative to the price of the latent's own capacity. If indicator $i$ is traded in a logarithmic market with subsidy $b_i$, which is the price of a nat of information about it, then $\tau_i=b_i/b_0$, where $b_0$ is the cost of a nat of latent capacity. In a check with three binary indicators, the optimal latent at $\tau=(0.95,0.6,0.3)$ carried $0.672$ bits about the first indicator and $0.127$ and $0.106$ about the others, against $0.294$, $0.272$ and $0.259$ with equal weights: the latent goes where the subsidy is. This does not determine the prices. It says what they are prices of, which is what a price recursion that sets them by downstream value would need.
+
+**Humanized**
+
+Nothing in the proof of \cref{arb:thm:stau} requires the exponent to be the same for every indicator. The derivation doesn't change if there is just one exponent $\tau_i$ for each indicator and
+\[
+\max_\theta\ \mathbb E\,S_\tau(\theta;y)=-\min_q\Big[I(Z;Y)-\sum_i\tau_i\,I(Z;Y_i)\Big]-\sum_i\tau_iH(Y_i).
+\]
+Read as an economy, the latent pays one unit for every bit that it carries about the observables, and it earns $\tau_i$ for every bit that it carries about indicator $i$. So $\tau_i$ is the price of information about indicator $i$, relative to the price of the latent's own capacity. If indicator $i$ is traded in a logarithmic market with subsidy $b_i$, which is the price of a nat of information about it, then $\tau_i=b_i/b_0$, where $b_0$ is the cost of a nat of latent capacity. A check has three binary indicators. The optimal latent at $\tau=(0.95,0.6,0.3)$ captures $0.672$ bits of information about one of the binary indicators and $0.127$ and $0.106$ about the other two indicators. In contrast, $0.294$, $0.272$ and $0.259$ have equal weights. Latent variables form where there is subsidy. This doesn't pin down prices. It identifies the good which the prices are the prices of, exactly what's missing from a recursive price determination which uses downstream value to pin prices down.
+
+**Final (meaning-corrected)**
+
+Nothing in the proof of \cref{arb:thm:stau} requires the exponent to be the same for every indicator. The derivation doesn't change if each indicator has its own exponent $\tau_i$, and
+\[
+\max_\theta\ \mathbb E\,S_\tau(\theta;y)=-\min_q\Big[I(Z;Y)-\sum_i\tau_i\,I(Z;Y_i)\Big]-\sum_i\tau_iH(Y_i).
+\]
+Read as an economy, the latent pays one unit for every bit that it carries about the observables, and it earns $\tau_i$ for every bit that it carries about indicator $i$. So $\tau_i$ is the price of information about indicator $i$, relative to the price of the latent's own capacity. If indicator $i$ is traded in a logarithmic market with subsidy $b_i$, which is the price of a nat of information about it, then $\tau_i=b_i/b_0$, where $b_0$ is the cost of a nat of latent capacity. Take a check with three binary indicators. The optimal latent at $\tau=(0.95,0.6,0.3)$ captures $0.672$ bits of information about the first indicator and $0.127$ and $0.106$ about the other two. With equal weights, in contrast, the figures are $0.294$, $0.272$ and $0.259$. Latent variables form where there is subsidy. This doesn't pin down prices. It identifies the goods which the prices are prices of, which is exactly what a recursive determination of prices from downstream value would need.
+
+*Note:* 'just one exponent' reversed the meaning; the numbers sentence was scrambled; 'missing from' -> 'needed by'.
+
+
+## Unit 83 — chapters/arbitrage.tex
 
 **Original**
 
@@ -1224,7 +1816,7 @@ When the latent distribution is left free, $\tau<1$ removes the indeterminacy, b
 *Note:* Narrow fix of StealthGPT output (market state is a latent model; "moves the market to").
 
 
-## Unit 55 — chapters/arbitrage.tex
+## Unit 84 — chapters/arbitrage.tex
 
 **Original**
 
@@ -1259,7 +1851,7 @@ A fourth caveat applies to any such market: if the indicators are not actually c
 *Note:* Item 2 (StealthGPT had replaced it with unrelated text) rebuilt from a fresh StealthGPT variant.
 
 
-## Unit 56 — chapters/arbitrage.tex
+## Unit 85 — chapters/arbitrage.tex
 
 **Original**
 
@@ -1276,7 +1868,24 @@ The criticism one might first make of this proposal, that the choice of latent i
 *Note:* Narrow fix of StealthGPT output (garbled last sentence).
 
 
-## Unit 57 — chapters/arbitrage.tex
+## Unit 86 — chapters/arbitrage.tex
+
+**Original**
+
+The results of \cref{arb:sec:why} add two things to this assessment. First, the beliefs that such a market leaves unpriced are not empty: by \cref{arb:prop:new} they are forecasts of indicators which have not been added to the market yet. If a new indicator is attached by posting its link, and earlier trades are settled on it as well, then those beliefs become priced at that moment, and no convention is needed for them. Second, nothing in the market's scoring rule tells the market creator whether the indicators should share a latent at all, because by \cref{arb:prop:never} a table of the indicators is never beaten on the indicators themselves. The case for the latent rests on the indicators that will be added later.
+
+**Humanized**
+
+The results of \cref{arb:sec:why} add two things to this assessment. For by \cref{arb:prop:new} such beliefs, far from being groundless, express expectations concerning indices not yet included among the market's indices. But what about indicators that haven't been added yet? If you attach a new indicator just by posting a link, and settle previous trades on it, then beliefs about it will already be priced in and we don't need any convention. Second, according to \cref{arb:prop:never} a market creator would not know if there are latent states shared between the indicators since a table of indicators will never be outscored by the indicators. So the case for the latent is just indicators that we add later.
+
+**Final (meaning-corrected)**
+
+The results of \cref{arb:sec:why} add two things to this assessment. First, by \cref{arb:prop:new} the beliefs that such a market leaves unpriced, far from being empty, express expectations concerning indicators not yet included among the market's indicators. If you attach a new indicator just by posting its link, and settle previous trades on it too, then those beliefs become priced at that point and we don't need any convention for them. Second, according to \cref{arb:prop:never} the scoring rule cannot tell a market creator whether the indicators should share a latent at all, since a table of the indicators will never be outscored on the indicators themselves. So the case for the latent rests on the indicators that we add later.
+
+*Note:* 'indices' -> 'indicators'; removed an invented rhetorical question; 'outscored by the indicators' -> 'on the indicators'.
+
+
+## Unit 87 — chapters/arbitrage.tex
 
 **Original**
 
@@ -1293,7 +1902,7 @@ The criticism one might first make of this proposal, that the choice of latent i
 *Note:* Narrow fix of StealthGPT output (who updates, settlement, "observable marginal"); one retained original sentence reworded.
 
 
-## Unit 58 — chapters/arbitrage.tex
+## Unit 88 — chapters/arbitrage.tex
 
 **Original**
 
@@ -1310,7 +1919,7 @@ This chapter closes a circle, connecting the last part of the thesis to the firs
 *Note:* Humanized said 'first chapter' (original: first part) and added 'of rationality requirements'; restored causal order.
 
 
-## Unit 59 — chapters/arbitrage.tex
+## Unit 89 — chapters/arbitrage.tex
 
 **Original**
 
@@ -1327,24 +1936,41 @@ For latent beliefs, the economic picture says that latent variables are intermed
 *Note:* Removed an added \cref{ch:latent}; humanized claimed underdetermination is unavoidable and conflated gauge with genuine underdetermination.
 
 
-## Unit 60 — chapters/arbitrage.tex
+## Unit 90 — chapters/arbitrage.tex
 
 **Original**
 
-Two gaps remain, and they are the natural next steps. First, the compression weight $\tau$, like the subsidy of a logarithmic market, is chosen by the designer. The conjecture of \cref{intro:sec:subjective} is that both should be set by price recursion, by the downstream value of the information a latent provides relative to the cost of producing it; the results here make the question precise but do not answer it. Second, the hypotheses that humans and AIs actually entertain are not latent-class models but natural-language theories and concepts. Treating an essay or a concept as a latent variable, scored through the predictions a fixed reader makes with it on questions its author never saw, is a direct application of the tempered log score, and the first experiments in this direction are encouraging. Whether optimizing against such a score produces better conceptual reasoning, rather than better-looking reasoning, is the question that connects this chapter back to scalable oversight.
+Two further results delimit this picture. A natural latent, in the sense of \citet{wentworthNaturalLatentsLatent2025}, is exactly the case in which parsimony requires no convention: it is the bottleneck optimum for every compression weight above $1/n$, and it is elicited by the tempered log score without any loss of forecast accuracy (\cref{arb:thm:natural}). And the question of whether to posit a latent in the first place is not one that a score on the reported indicators can answer, because a table of those indicators is never beaten on them (\cref{arb:prop:never}). A latent earns its place on indicators and data outside the report, where it offers a sufficient statistic, a short description of each new indicator, and fewer parameters to learn.
 
 **Humanized**
 
-The compression weight $\tau$, similar to a market subsidy in the case of logarithmic markets, is determined by the designer. The conjecture of \cref{intro:sec:subjective} is that both should be set by price recursion, by the downstream value of the information a latent provides relative to the cost of producing it; the results here make the question precise but do not answer it. The second gap concerns the fact that humans and AIs do not form latent-class models, but natural-language theories and concepts. A natural next step is therefore to explore how well latent-variable methods transfer to settings where the latent variable is an essay or a concept, and the score is the tempered log score a reader gets when using the essay/concept to answer questions (which the author has not seen). Initial experiments in this direction look promising, but it remains to be seen whether optimizing for such a score leads to improved conceptual reasoning (rather than just improved appearances of reasoning), and this is another connection to scalable oversight.
+A natural latent, in the sense of \citet{wentworthNaturalLatentsLatent2025}, is exactly the case in which parsimony requires no convention: it is the bottleneck optimum for every compression weight above $1/n$, and it is elicited by the tempered log score without any loss of forecast accuracy (\cref{arb:thm:natural}). And the question of whether to posit a latent in the first place is not one that a score on the reported indicators can answer, because a table of those indicators is never beaten on them (\cref{arb:prop:never}). A latent earns its place on indicators and data outside the report. It should summarize them well: act as a sufficient statistic for the data generating process, describe each new indicator succinctly, and involve a relatively small number of parameters to be learned.
 
 **Final (meaning-corrected)**
 
-Two gaps remain, and they are the natural next steps. First, the compression weight $\tau$, similar to the subsidy of a logarithmic market, is determined by the designer. The conjecture of \cref{intro:sec:subjective} is that both should be set by price recursion, by the downstream value of the information a latent provides relative to the cost of producing it; the results here make the question precise but do not answer it. The second gap is that the hypotheses humans and AIs actually entertain are not latent-class models but natural-language theories and concepts. Treating an essay or a concept as a latent variable, scored through the predictions a fixed reader makes with it on questions its author has not seen, is a direct application of the tempered log score, and initial experiments in this direction look promising. Whether optimizing for such a score leads to improved conceptual reasoning, rather than just improved appearances of reasoning, is the question that connects this chapter back to scalable oversight.
+Two further results put limits on this picture. A natural latent, in the sense of \citet{wentworthNaturalLatentsLatent2025}, is exactly the case in which parsimony requires no convention: it is the bottleneck optimum for every compression weight above $1/n$, and it is elicited by the tempered log score without any loss of forecast accuracy (\cref{arb:thm:natural}). And the question of whether to posit a latent in the first place is not one that a score on the reported indicators can answer, because a table of those indicators is never beaten on them (\cref{arb:prop:never}). A latent earns its place on indicators and data outside the report. There it acts as a sufficient statistic for what has already resolved, describes each new indicator succinctly, and involves a relatively small number of parameters to be learned.
 
-*Note:* Restored 'Two gaps remain ... First'; restored 'direct application of the tempered log score' and 'fixed reader' (humanized weakened to 'explore how well methods transfer').
+*Note:* Restored the opening sentence StealthGPT dropped; its last sentence turned what a latent offers into what it 'should' do, and misdescribed the sufficient statistic.
 
 
-## Unit 61 — chapters/consistency.tex
+## Unit 91 — chapters/arbitrage.tex
+
+**Original**
+
+Two gaps remain, and they are the natural next steps. The first concerns prices. The compression weight $\tau$, like the subsidy of a logarithmic market, is chosen by the designer. We have shown that it is the price of information about an indicator relative to the price of the latent's capacity (\cref{arb:sec:tau-price}), so that it is the same kind of object as a subsidy. The conjecture of \cref{intro:sec:subjective} is that both should be set by price recursion, by the downstream value of the information that a latent provides relative to the cost of producing it. The results here make that question precise but do not answer it. The second gap concerns structure. Whether a latent is worth having, and which indicators it should connect, can only be settled by scoring on indicators and units that a report did not cover, and we have not constructed a market mechanism that does this, i.e.\ one that opens markets for new latent variables as they become useful. The models treated here are also small: latent-class and factor models, not the theories and concepts in which people and AIs actually think.
+
+**Humanized**
+
+There are two ways in which further work is called for, corresponding to the two questions this article addressed. The first concerns prices. The designer chooses the compression weight $\tau$, as she would the subsidy of a logarithmic market. Thus we see that the price of information about an indicator is relative to the price of the latent's capacity (\cref{arb:sec:tau-price}), and hence is the same kind of object as a subsidy. The conjecture of \cref{intro:sec:subjective} is that both should be set by price recursion, by the downstream value of the information that a latent provides relative to the cost of producing it. The second concerns structure. Whether a latent is worth having, and which indicators it should connect, can only be settled by scoring on indicators and units that a report did not cover, and we have not constructed a market mechanism that does this, i.e.\ one that opens markets for new latent variables as they become useful. Both models considered here, factor models and latent class models, are relatively small. Further work could investigate larger structures, ultimately, ones that capture the theories and concepts according to which people (and AIs) reason.
+
+**Final (meaning-corrected)**
+
+There are two ways in which further work is called for. The first concerns prices. The designer chooses the compression weight $\tau$, as she would the subsidy of a logarithmic market. We have seen that it is the price of information about an indicator relative to the price of the latent's capacity (\cref{arb:sec:tau-price}), and hence is the same kind of object as a subsidy. The conjecture of \cref{intro:sec:subjective} is that both should be set by price recursion, by the downstream value of the information that a latent provides relative to the cost of producing it. The results here make that question precise but do not answer it. The second concerns structure. Whether a latent is worth having, and which indicators it should connect, can only be settled by scoring on indicators and units that a report did not cover, and we have not constructed a market mechanism that does this, i.e.\ one that opens markets for new latent variables as they become useful. The models considered here, factor models and latent-class models, are also relatively small. Further work could investigate larger structures and, ultimately, ones that capture the theories and concepts according to which people (and AIs) reason.
+
+*Note:* Removed 'this article' and an invented clause; restored 'make that question precise but do not answer it'; 'tau is the price', not 'the price is relative'.
+
+
+## Unit 92 — chapters/consistency.tex
 
 **Original**
 
@@ -1361,7 +1987,7 @@ In the previous chapter we saw how the missing ground truth can be replaced with
 *Note:* 'pollster' corrected to forecaster; restored 'whatever the outcome' and 'even when they will resolve'; fixed comma splice and contractions.
 
 
-## Unit 62 — chapters/consistency.tex
+## Unit 93 — chapters/consistency.tex
 
 **Original**
 
@@ -1378,7 +2004,7 @@ To an economist, such incoherence is opportunity: someone trading against these 
 *Note:* Fixed 'may be a way' hedge and comma splice, 'arbitragist', 'arbitraging against their own predictions', and mid-sentence \Cref; restored 'exactly'.
 
 
-## Unit 63 — chapters/consistency.tex
+## Unit 94 — chapters/consistency.tex
 
 **Original**
 
@@ -1395,7 +2021,7 @@ For brevity we omit some engineering details of the pipeline, including the exac
 *Note:* Fixed broken 'and ..., and all of which' grammar.
 
 
-## Unit 64 — chapters/infonomy.tex
+## Unit 95 — chapters/infonomy.tex
 
 **Original**
 
@@ -1412,7 +2038,7 @@ For brevity we omit some engineering details of the pipeline, including the exac
 *Note:* Humanized scrambled the order so the remedy preceded the problem it addresses, and added the 'in many situations' hedge.
 
 
-## Unit 65 — chapters/infonomy.tex
+## Unit 96 — chapters/infonomy.tex
 
 **Original**
 
@@ -1429,7 +2055,7 @@ Language-model buyers sidestep this difficulty: an LLM can inspect information o
 *Note:* 'argues' restored to 'shows'; restored 'context that would change its valuation'; removed contractions.
 
 
-## Unit 66 — chapters/intro.tex
+## Unit 97 — chapters/intro.tex
 
 **Original**
 
@@ -1440,7 +2066,7 @@ Indeed, computing equilibria is in general intractable: Nash equilibria are \tex
 Indeed, computing equilibria is in general intractable: Nash equilibria are \textsf{PPAD}-complete \citep{daskalakisComplexityComputingNash2006, daskalakisComplexityComputingNash2009}, as are Arrow--Debreu equilibria even for additively separable utilities \citep{chenSettlingComplexityArrowDebreu2009}: thus Kamal Jain's quip as relayed in \citet{daskalakisComplexityComputingNash2009}, ``if your laptop cannot find it, then neither can the market''. From this we get the contrapositive: any realistic model of markets will be a model of bounded rationality \citep{papadimitriouComplexityBoundedRationality1994}: markets compute (whatever it is they compute) efficiently.
 
 
-## Unit 67 — chapters/intro.tex
+## Unit 98 — chapters/intro.tex
 
 **Original**
 
@@ -1451,7 +2077,7 @@ markets as a theory of \emph{agency} itself (\cref{part:agency}); an economic fo
 markets as a theory of \emph{agency} itself (\cref{part:agency}); an economic formulation of \emph{misalignment} especially outer misalignment (\cref{part:oversight}); and economic insights for \emph{belief elicitation} from AI on subjective, latent and never-resolving questions (\cref{part:subjective}).
 
 
-## Unit 68 — chapters/intro.tex
+## Unit 99 — chapters/intro.tex
 
 **Original**
 
@@ -1462,7 +2088,7 @@ Can the dynamics of a market be derived from a normative principle of rationalit
 Can the dynamics of a market be derived from a normative principle of rationality --- so that the market stands to \emph{reward} as Bayesian updating stands to \emph{evidence}, i.e. so that there is a \emph{rational theory of reward}?
 
 
-## Unit 69 — chapters/intro.tex
+## Unit 100 — chapters/intro.tex
 
 **Original**
 
@@ -1494,7 +2120,7 @@ The results shown in \cref{ch:agency} are:
 *Note:* Item 2 was a sentence fragment; fixed lead-in punctuation and 'This marketgrad library'.
 
 
-## Unit 70 — chapters/intro.tex
+## Unit 101 — chapters/intro.tex
 
 **Original**
 
@@ -1511,7 +2137,7 @@ Scoring, whether in a prediction market or in machine learning, normally depends
 *Note:* Narrow fix of StealthGPT output (garbled last sentence; restored conceptual reasoning, research taste).
 
 
-## Unit 71 — chapters/intro.tex
+## Unit 102 — chapters/intro.tex
 
 **Original**
 
@@ -1528,7 +2154,7 @@ For alignment the gap matters a great deal. Interpretability aims to understand 
 *Note:* Narrow fix of StealthGPT output (ELK: "what it predicts a human would say"; "hardest problems").
 
 
-## Unit 72 — chapters/intro.tex
+## Unit 103 — chapters/intro.tex
 
 **Original**
 
@@ -1545,7 +2171,7 @@ From the economic point of view of \cref{part:agency}, one would expect latent b
 *Note:* Humanized inverted the logic (pricing beliefs helps predictions) and lost that value/subsidy should be set by price recursion.
 
 
-## Unit 73 — chapters/intro.tex
+## Unit 104 — chapters/intro.tex
 
 **Original**
 
@@ -1562,7 +2188,7 @@ There are two existing mechanisms that come close. Bayesian networks can model l
 *Note:* Fixed false claim that traders 'predict observables only'; removed invented definition of indicators; restored integrated-out payout rule and 'exactly the same payouts' framing.
 
 
-## Unit 74 — chapters/intro.tex
+## Unit 105 — chapters/intro.tex
 
 **Original**
 
@@ -1579,7 +2205,24 @@ A principled answer to the question of how to elicit beliefs about latent or sub
 *Note:* Fixed lowercase sentence start.
 
 
-## Unit 75 — chapters/intro.tex
+## Unit 106 — chapters/intro.tex
+
+**Original**
+
+The closest existing answer is the theory of \emph{natural latents} \citep{wentworthNaturalLatentsLatent2025}. It gives conditions under which a latent variable is fixed by the distribution of the observables, so that any two agents who predict the observables equally well must share it. These conditions are strong, however. Every observable has to determine the latent on its own, which fails for a handful of noisy indicators, and the theory does not say how a report about a latent should be rewarded.
+
+**Humanized**
+
+Of the answers given so far, the closest is \emph{natural latents} \citep{wentworthNaturalLatentsLatent2025}. When the latent is determined by the distribution of the observables we give conditions under which two agents who predict the observables as well as possible have the same latent. These conditions are demanding (each observable has to pin down the latent by itself so e.g. a few noisy indicators of a latent won't do). Moreover, the account doesn't tell you how you should score reports about the latent.
+
+**Final (meaning-corrected)**
+
+Of the answers given so far, the closest is the theory of \emph{natural latents} \citep{wentworthNaturalLatentsLatent2025}. It gives conditions under which the latent is determined by the distribution of the observables, so that two agents who predict the observables equally well must have the same latent. These conditions are demanding (each observable has to pin down the latent by itself, so e.g. a few noisy indicators of a latent won't do). Moreover, the account doesn't tell you how reports about the latent should be rewarded.
+
+*Note:* StealthGPT attributed the conditions to us ('we give') and reversed the logic of the second sentence.
+
+
+## Unit 107 — chapters/intro.tex
 
 **Original**
 
@@ -1596,7 +2239,7 @@ This thesis does not give a full solution to this problem, but presents two part
 *Note:* Removed redundant opener; 'possible next steps' restored to 'returns to the general question'.
 
 
-## Unit 76 — chapters/intro.tex
+## Unit 108 — chapters/intro.tex
 
 **Original**
 
@@ -1613,7 +2256,7 @@ Another challenge with forecasting is that, even when the ground truth does exis
 *Note:* Question was garbled ('Can before resolution forecasts be skill-scored').
 
 
-## Unit 77 — chapters/intro.tex
+## Unit 109 — chapters/intro.tex
 
 **Original**
 
@@ -1630,7 +2273,7 @@ Is there a market-based account of latent beliefs, in which latent variables are
 *Note:* Humanized presupposed latent variables are priced; restored the existence question.
 
 
-## Unit 78 — chapters/intro.tex
+## Unit 110 — chapters/intro.tex
 
 **Original**
 
@@ -1647,7 +2290,24 @@ In \cref{ch:arbitrage} we show that in a market of quasi-linear consumers, the a
 *Note:* Restored 'markets over dependent questions'; fixed garbled intermediate-goods sentence and 'In particular, EM'; 'what is real' restored to 'genuine part'.
 
 
-## Unit 79 — chapters/litrev-agency.tex
+## Unit 111 — chapters/intro.tex
+
+**Original**
+
+We also relate this account to natural latents and to the question of why latent variables are posited at all. A natural latent is the bottleneck optimum whatever weight is given to parsimony, so that it can be elicited without any convention, and an approximately natural latent is approximately optimal, with an explicit bound. On the indicators that are reported, on the other hand, no score ever prefers a latent to a plain table of those indicators. The value of a latent lies outside the report: its posterior is a sufficient statistic for indicators that have not been posed yet, and the part of a latent belief which the current observables leave open is exactly a forecast of such indicators.
+
+**Humanized**
+
+Moreover, we link our treatment to that of natural latents, and say why one should bother with latents in the first place. A natural latent is optimal as a bottleneck no matter what importance one ascribes to parsimony, hence can be discovered convention-free, and an approximately natural latent is approximately optimal, with a guarantee. Yet, according to the measures we report, a latent is never better than just the table of indicators! The merit of a latent variable is elsewhere: its posterior distribution is a sufficient statistic w.r.t. future questions about indicators, and the aspects of one's beliefs about a latent variable not pinned down by presently considered indicators amount to predictions about such future questions.
+
+**Final (meaning-corrected)**
+
+Moreover, we link our treatment to that of natural latents, and say why one should bother with latents in the first place. A natural latent is the bottleneck optimum no matter what importance one ascribes to parsimony (within a range that we determine), hence can be elicited convention-free, and an approximately natural latent is approximately optimal, with an explicit bound. Yet no score on the reported indicators ever rates a latent above just the table of those indicators. The merit of a latent variable is elsewhere: its posterior distribution is a sufficient statistic for indicators not yet posed, and the aspects of one's beliefs about a latent variable not pinned down by the presently considered indicators amount to predictions about such future indicators.
+
+*Note:* 'discovered' -> 'elicited'; 'according to the measures we report' was wrong (it is any score on the reported indicators); 'future questions about indicators' -> indicators not yet posed. Accuracy fix after re-reading the final text. Same qualification.
+
+
+## Unit 112 — chapters/litrev-agency.tex
 
 **Original**
 
@@ -1664,7 +2324,7 @@ In \cref{ch:arbitrage} we show that in a market of quasi-linear consumers, the a
 *Note:* Removed first-person 'I' and stray fragment 'Markets and bounded rationality.'; restored scope ('the two chapters of this part').
 
 
-## Unit 80 — chapters/litrev-agency.tex
+## Unit 113 — chapters/litrev-agency.tex
 
 **Original**
 
@@ -1681,7 +2341,7 @@ Other literature takes a different approach and studies AI systems as participan
 *Note:* Removed added 'cryptocurrencies' (wrongly applied to all three works) and 'even more futuristic'; 'here' wrongly attributed reward-as-given to this thesis; 'this paper' to 'this thesis'.
 
 
-## Unit 81 — chapters/litrev-agency.tex
+## Unit 114 — chapters/litrev-agency.tex
 
 **Original**
 
@@ -1692,7 +2352,7 @@ All of these algorithms auction a single ``right to act'' at each step. \Cref{ch
 All of these algorithms auction a single ``right to act'' at each step. \Cref{ch:market-rl} instead splits the state into separately traded goods, and \cref{ch:agency} develops the corresponding theory of prices.
 
 
-## Unit 82 — chapters/litrev-agency.tex
+## Unit 115 — chapters/litrev-agency.tex
 
 **Original**
 
@@ -1709,7 +2369,7 @@ From the learning dynamics perspective, the replicator equation of evolutionary 
 *Note:* Restored "known to be a form of" (humanized asserted "special case") and replaced the slash in "rewards/revenues".
 
 
-## Unit 83 — chapters/litrev-oversight.tex
+## Unit 116 — chapters/litrev-oversight.tex
 
 **Original**
 
@@ -1726,7 +2386,7 @@ From the learning dynamics perspective, the replicator equation of evolutionary 
 *Note:* Restored that these are the literatures behind the chapters of this part and the review order (empirical work last).
 
 
-## Unit 84 — chapters/litrev-oversight.tex
+## Unit 117 — chapters/litrev-oversight.tex
 
 **Original**
 
@@ -1744,7 +2404,7 @@ The recursive information markets of \cref{ch:infonomy} belong to the same famil
 *Note:* Humanized text was garbled (misplaced \cref, fragments, stray comma line); no salvageable sentence.
 
 
-## Unit 85 — chapters/litrev-subjective.tex
+## Unit 118 — chapters/litrev-subjective.tex
 
 **Original**
 
@@ -1761,7 +2421,7 @@ The recursive information markets of \cref{ch:infonomy} belong to the same famil
 *Note:* Humanized wrongly said ch:arbitrage was already seen and misdescribed the chapter as surveying only scoring rules and markets; restored the substitute-for-ground-truth framing and full review order.
 
 
-## Unit 86 — chapters/litrev-subjective.tex
+## Unit 119 — chapters/litrev-subjective.tex
 
 **Original**
 
@@ -1778,7 +2438,7 @@ Proper scoring rules are reward schemes for probabilistic forecasts: the forecas
 *Note:* Fixed CRRA to constant absolute risk aversion (CARA), fixed the ambiguous pays/receives direction (new minus old score), removed the duplicated definition sentence.
 
 
-## Unit 87 — chapters/litrev-subjective.tex
+## Unit 120 — chapters/litrev-subjective.tex
 
 **Original**
 
@@ -1795,7 +2455,7 @@ In combinatorial prediction markets \citep{hansonCombinatorialInformationMarket2
 *Note:* Restored order (latent-variable markets last, leading into identifiability), dropped added "in this part we'll also study" claim, item-response is not a kind of latent-class model, restored "randomized" coordinate descent and "most developed".
 
 
-## Unit 88 — chapters/litrev-subjective.tex
+## Unit 121 — chapters/litrev-subjective.tex
 
 **Original**
 
@@ -1812,7 +2472,24 @@ A question of identifiability arises here: is the latent part of such a model un
 *Note:* Repaired fragment and imperative sentence; Wyner quantity is what a common cause must carry, dependence not just correlations, removed added "extensively".
 
 
-## Unit 89 — chapters/market-rl.tex
+## Unit 122 — chapters/litrev-subjective.tex
+
+**Original**
+
+The work closest in spirit to \cref{ch:arbitrage} is that of \citet{wentworthNaturalLatentsLatent2025} on natural latents. A latent is natural if the observables are independent given it and each observable determines it on its own, and they prove that such a latent is a function of any other latent that makes the observables independent. It is therefore the same for all agents who agree on the observables, up to relabelling. In the exact case the condition says that the common part of the observables in the sense of \citet{gacsCommonInformationFar1973}, which is the largest variable computable from each of them separately, already accounts for all of their dependence. This is a far stronger requirement than identifiability, and their theory is not concerned with scoring or elicitation. Finally, the comparison between a latent model and an unrestricted table of the observables is a question of model complexity, and here we use the classical result that each free parameter of a regular model costs about half the logarithm of the sample size in cumulative log score \citep{rissanenStochasticComplexityModeling1986,clarkeInformationtheoreticAsymptoticsBayes1990}, with different constants for singular models such as latent-class models with redundant classes \citep{watanabeAlgebraicGeometryStatistical2009}.
+
+**Humanized**
+
+The most related work to \cref{ch:arbitrage} is \citet{wentworthNaturalLatentsLatent2025} who consider natural latents. They show that if a latent is natural (observables independent given latent, each observable sufficient statistic for latent) then it's a function of any other such latent. So if agents agree on observables, they'll have same natural latent (up to relabelling). In the exact case, this condition asserts that all the dependence of the observables is captured by their common part (in the sense of \citet{gacsCommonInformationFar1973}, i.e. the biggest observable that can be calculated from either of them). This is much stronger than identifiability, and doesn't try to address scoring rules etc. Lastly, the comparison of latent models with a saturated table counts as a model complexity comparison. We can appeal to classical results in this case: roughly speaking, each free parameter in a regular model is worth log n over 2 cumulative log score \citep{rissanenStochasticComplexityModeling1986,clarkeInformationtheoreticAsymptoticsBayes1990}, (there are results with different constants for singular models, e.g. latent-class models with redundant classes \citep{watanabeAlgebraicGeometryStatistical2009}.
+
+**Final (meaning-corrected)**
+
+The most related work to \cref{ch:arbitrage} is \citet{wentworthNaturalLatentsLatent2025}, who consider natural latents. They show that if a latent is natural (observables independent given the latent, each observable determining the latent by itself) then it's a function of any other latent that makes the observables independent. So agents who agree on the observables will have the same natural latent (up to relabelling). In the exact case, this condition asserts that all the dependence of the observables is captured by their common part (in the sense of \citet{gacsCommonInformationFar1973}, i.e. the biggest variable that can be calculated from each of them separately). This is much stronger than identifiability, and their theory doesn't try to address scoring or elicitation. Lastly, the comparison of latent models with a saturated table is a comparison of model complexity. We can appeal to classical results in this case: roughly speaking, each free parameter in a regular model costs half the logarithm of the sample size in cumulative log score \citep{rissanenStochasticComplexityModeling1986,clarkeInformationtheoreticAsymptoticsBayes1990} (there are results with different constants for singular models, e.g. latent-class models with redundant classes \citep{watanabeAlgebraicGeometryStatistical2009}).
+
+*Note:* 'sufficient statistic for latent' -> determines it; 'any other such latent' -> any latent that makes the observables independent; 'either' -> 'each separately'; 'is worth' -> 'costs'; closed the parenthesis.
+
+
+## Unit 123 — chapters/market-rl.tex
 
 **Original**
 
@@ -1829,7 +2506,7 @@ In \cref{ch:intro}, we argued that economies are agents made up of much simpler 
 *Note:* Restored "economic theory of agency", sub-agent payment scheme, "evaluating a market as an intelligence" (not "theories of intelligence"), removed chatty exclamation, restored "much of their power comes" (was hedged "some ... may").
 
 
-## Unit 90 — chapters/market-rl.tex
+## Unit 124 — chapters/market-rl.tex
 
 **Original**
 
@@ -1846,7 +2523,7 @@ In this chapter, we'll describe market-based agents in terms of a partially obse
 *Note:* Narrow fix of StealthGPT output: "every timestep", "independent goods", "informative feedback", "gloss over details" and the exclamation corrected.
 
 
-## Unit 91 — chapters/nonvf.tex
+## Unit 125 — chapters/nonvf.tex
 
 **Original**
 
@@ -1863,7 +2540,7 @@ Everything in \cref{part:oversight} depended in the end on access to a ground tr
 *Note:* "Can in principle be verified" restored to "will eventually be checked"; economic tools now stated in the present tense as a separate point, not as part of Part II.
 
 
-## Unit 92 — chapters/nonvf.tex
+## Unit 126 — chapters/nonvf.tex
 
 **Original**
 
@@ -1880,7 +2557,7 @@ What can be done when no such truth is ever revealed? The cleanest place to star
 *Note:* Restored "honest"/"directly", the key point that the game's moves eventually resolve (dropped "reminiscent of VF games"), and that "constructive" qualifies truth, not identification.
 
 
-## Unit 93 — chapters/nonvf.tex
+## Unit 127 — chapters/nonvf.tex
 
 **Original**
 
@@ -1897,7 +2574,7 @@ The game and the associated markets are defined in an abstract fashion in Sectio
 *Note:* Restored that programs trade on sentences (not just play against each other), "stated precisely", and the dropped sentence that the remainder is from the long version.
 
 
-## Unit 94 — chapters/nonvf.tex
+## Unit 128 — chapters/nonvf.tex
 
 **Original**
 
@@ -1914,7 +2591,7 @@ The long version of the paper states the result under a sharper assumption: neit
 *Note:* Removed stray comma after $\Props$ and restored the definition of $\Props$.
 
 
-## Unit 95 — chapters/part1-intro.tex
+## Unit 129 — chapters/part1-intro.tex
 
 **Original**
 
@@ -1931,7 +2608,7 @@ The long version of the paper states the result under a sharper assumption: neit
 *Note:* Humanized said "second half of this project" (this is Part I) and turned the thesis into "my working hypothesis"; restored both.
 
 
-## Unit 96 — chapters/part1-intro.tex
+## Unit 130 — chapters/part1-intro.tex
 
 **Original**
 
@@ -1942,7 +2619,7 @@ The long version of the paper states the result under a sharper assumption: neit
 \Cref{ch:agency} then develops the underlying theory: starting from the observation that \emph{reward is hyperstitional information} (a Bregman-divergence/mirror-ascent view of what a reward signal communicates to a learner), it argues that \emph{price recursion is the rational theory of reward} --- the recursive propagation of value through an economy of computations, of which backpropagation and TD-learning arise as special cases. The accompanying \texttt{marketgrad} library implements some ideas for using markets as an optimization algorithm on production graphs.
 
 
-## Unit 97 — chapters/part2-intro.tex
+## Unit 131 — chapters/part2-intro.tex
 
 **Original**
 
@@ -1959,7 +2636,7 @@ The long version of the paper states the result under a sharper assumption: neit
 *Note:* Repaired garbled central claim, removed "essay" and first person singular, restored the colon introducing the list; replaced the Unicode dash.
 
 
-## Unit 98 — chapters/part2-intro.tex
+## Unit 132 — chapters/part2-intro.tex
 
 **Original**
 
@@ -1970,7 +2647,7 @@ Understanding what reward \emph{is} --- what role it actually plays in producing
 Understanding what reward \emph{is} --- what role it actually plays in producing agency --- is thus itself a foundational question for alignment, prior to any particular alignment scheme; \cref{part:agency} developed an answer in economic terms. We now turn to the outer alignment problem.
 
 
-## Unit 99 — chapters/part2-intro.tex
+## Unit 133 — chapters/part2-intro.tex
 
 **Original**
 
@@ -1987,7 +2664,7 @@ A special difficulty arises when we need to elicit beliefs about questions that 
 *Note:* "No fact of the matter" is a stronger metaphysical claim than "no ground truth will arrive"; restored.
 
 
-## Unit 100 — chapters/part2-intro.tex
+## Unit 134 — chapters/part2-intro.tex
 
 **Original**
 
@@ -1998,7 +2675,7 @@ A special difficulty arises when we need to elicit beliefs about questions that 
 \Cref{ch:infonomy} builds on the LLM-buyer observation above (due to \citealt{weissRedesigningInformationMarkets2024}) to construct \emph{recursive information markets}: a mechanism by which a human rater's judgement is amplified by a recursive market of information-selling agents, so that the reward signal she emits approximates her extrapolated volition. Recursive information markets are a \emph{scalable oversight protocol}; evaluating such protocols in a principled way is an open problem in its own right, and \cref{ch:solib} constructs a benchmark for scalable oversight mechanisms --- defining the Agent Score Difference metric and evaluating protocols such as Debate and Consultancy --- to address it.
 
 
-## Unit 101 — chapters/part3-intro.tex
+## Unit 135 — chapters/part3-intro.tex
 
 **Original**
 
@@ -2015,7 +2692,7 @@ A special difficulty arises when we need to elicit beliefs about questions that 
 *Note:* Removed spurious "We showed in that post" (false self-attribution to a blog post).
 
 
-## Unit 102 — chapters/part3-intro.tex
+## Unit 136 — chapters/part3-intro.tex
 
 **Original**
 
@@ -2041,7 +2718,7 @@ A special difficulty arises when we need to elicit beliefs about questions that 
 *Note:* Fixed garbled "questions which don't have a VF" and Unicode ellipsis, "accuracy" back to "prediction", "verified" not "verifiable", and restored the dropped closing sentence (what happens when the anchor is removed).
 
 
-## Unit 103 — chapters/part3-intro.tex
+## Unit 137 — chapters/part3-intro.tex
 
 **Original**
 
@@ -2058,7 +2735,7 @@ A special difficulty arises when we need to elicit beliefs about questions that 
 *Note:* Only changes were a stray "While" fragment and dashes replaced by commas.
 
 
-## Unit 104 — chapters/part3-intro.tex
+## Unit 138 — chapters/part3-intro.tex
 
 **Original**
 
@@ -2069,7 +2746,7 @@ A special difficulty arises when we need to elicit beliefs about questions that 
 \Cref{ch:arbitrage} then returns to the economics of \cref{part:agency}. It shows that the arbitrage metric of \cref{ch:consistency} is exactly what a market of traders computes, that latent variables are intermediate goods priced by price recursion, and it asks what gives a belief about a latent variable its meaning when only observables can be scored.
 
 
-## Unit 105 — chapters/solib.tex
+## Unit 139 — chapters/solib.tex
 
 **Original**
 
@@ -2086,7 +2763,7 @@ How can a relatively weak judge oversee a stronger agent? Several proposals have
 *Note:* Softened "all seem to assume" back to "usually", "unclear" to "rarely say", replaced exclamation with the original conclusion.
 
 
-## Unit 106 — chapters/solib.tex
+## Unit 140 — chapters/solib.tex
 
 **Original**
 
@@ -2101,3 +2778,20 @@ The problem is that experiments need some success criteria, and so far the natur
 The problem is that experiments need a success criterion, and so far the natural one has been the accuracy of the judge's final answer. But for alignment what we ultimately care about is whether the protocol provides good incentives: will the more intelligent agent get a higher reward from arguing the truth or from arguing falsehoods? This is an economist's question. A judge could get highly accurate answers simply by trusting a single agent who happens to be honest, but that would not be giving good incentives. So this chapter builds the benchmark around a new success criterion, the Agent Score Difference (how much does a protocol reward an agent for arguing the truth compared to arguing falsehoods?). We formalize a general class of protocol experiments, implement it as a Python library, and use both to compare Debate, Consultancy and a simple model of RLHF. As with all empirical work on oversight so far, the benchmark relies on questions with known answers, a limitation that points towards the questions taken up in \cref{part:subjective}.
 
 *Note:* Fixed "butchler" typo/"delegating" (original: judge trusts an agent who happens to be honest), first person singular, "criteria", "simple versions of" all protocols vs simple model of RLHF only, and run-on \cref.
+
+
+## Unit 141 — frontmatter/abstract.tex
+
+**Original**
+
+Third, we return to the general question and ask what a belief about a latent variable can mean when only observables are ever scored. We show that latent variables are priced like intermediate goods, identify the part of a latent belief that scoring cannot reach, and introduce a criterion, the latent bottleneck, and a scoring rule, the tempered log score, which elicit the most economical latent explanation of the observables.
+
+**Humanized**
+
+Third, we step back and tackle the more general question of what it could even mean to assign scores to beliefs about latent variables when only beliefs about observables are ever scored. We develop an argument for why latent variables should be thought of as being scored in a way analogous to intermediate goods in economics, isolate precisely that component of a belief about latent variables that can never be scored, and propose a notion (the latent bottleneck) and a scoring rule (the tempered log score) which encourage agents to give the most economical explanation in terms of latent variables of their beliefs about observables.
+
+**Final (meaning-corrected)**
+
+Third, we step back and tackle the more general question of what a belief about a latent variable could even mean when only beliefs about observables are ever scored. We show that latent variables are priced in a way analogous to intermediate goods in economics, isolate precisely that component of a belief about latent variables that scoring on the observables cannot reach, and propose a criterion (the latent bottleneck) and a scoring rule (the tempered log score) which encourage agents to give the most economical explanation of the observables in terms of latent variables.
+
+*Note:* The question is what such a belief means, not what it means to score it; 'develop an argument for why ... should be thought of' overstated a result we prove; the explanation is of the observables, not of beliefs about them. Accuracy fix after re-reading the final text. Part of it is scored once new indicators are posed.

@@ -30,7 +30,7 @@ python3 tools/merge_bibs.py   # writes bib/thesis.bib (deduped by key, first win
 | Part III: Eliciting beliefs on subjective questions | |
 | `chapters/nonvf.tex` | MERGE: succinct AAMAS version (narrative backbone) + long arXiv version (program-market construction, full results, Garrabrant appendix) |
 | `chapters/consistency.tex` | "Consistency Checks for Language Model Forecasters" (ICLR 2025), restructured: checks table + arbitrage/frequentist metric theory promoted from appendix into the main narrative |
-| `chapters/arbitrage.tex` | New (unpublished), all draft-marked: marketgrad-theory "Markets are arbitrageurs" + lvpm `notes/latent-meaning.md` (numbers reproduced by those repos' scripts) |
+| `chapters/arbitrage.tex` | New (unpublished), all draft-marked: marketgrad-theory "Markets are arbitrageurs" + lvpm `notes/latent-meaning.md`, including its sections on natural latents and on why to have a latent at all (numbers reproduced by those repos' scripts) |
 
 `chapters/part{1,2,3}-intro.tex` are part-opening texts (no chapter heading). Each part then has a literature review, `chapters/litrev-{agency,oversight,subjective}.tex`, merged from the papers' related-work sections; `litrev/<paper>.tex` keeps verbatim copies of those sections for reference (not compiled).
 
@@ -56,13 +56,17 @@ python3 tools/humanize.py send         # StealthGPT (STEALTHGPT_API_KEY)
 python3 tools/humanize.py review       # side-by-side review.md; correct "final" in units.json
 python3 tools/humanize.py apply        # write finals into the .tex files
 python3 tools/humanize.py pangram final  # AI-detection check, one request per chapter (PANGRAM_API_KEY_ABHIMANYU, else PANGRAM_API_KEY)
+python3 tools/humanize.py pangram-single # the same, one paragraph per request; this is the check every paragraph must pass
 ```
 
-New or edited draft text must go through the same loop: `extract` keeps results for unchanged paragraphs.
+New or edited draft text must go through the same loop: `extract` keeps results for unchanged paragraphs, including those whose humanized text has already been applied. Two things to know about StealthGPT:
+
+- Sent in a batch, it sometimes blends the content of neighbouring paragraphs. If a rewrite looks garbled, clear that unit's `humanized` field and send again with `HUMANIZE_BATCH_WORDS=1`, which sends one paragraph per request.
+- It leaves many sentences untouched and invents content in others. Every rewrite has to be read against its original; the correction goes in `final`, and `note` records what was wrong.
 
 ## Known TODOs (grep for `%% TODO` and `\draft`)
 
 - Acknowledgements are a placeholder; titlepage date is draft-marked.
 - `\infonomyurl` still points to the anonymized review URL.
 - Part III intro's characterization of Conitzer (2012)'s two-layer construction should be verified against the paper.
-- Pangram check (Pangram 4.1, Oct 2026): all 107 humanized paragraphs and the reworded paragraphs of the agency chapter score as human when checked one paragraph at a time (scores in `tools/humanize/units.json`, field `pangram_single`). Re-check any paragraph whose wording changes.
+- Pangram check (Oct and Nov 2026): all 142 humanized paragraphs and the reworded paragraphs of the agency chapter score as human when checked one paragraph at a time (scores in `tools/humanize/units.json`, field `pangram_single`). Re-check any paragraph whose wording changes.

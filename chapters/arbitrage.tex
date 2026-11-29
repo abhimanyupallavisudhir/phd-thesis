@@ -18,6 +18,8 @@ This chapter brings that question back to the economics of \cref{part:agency}. T
 
 The second half of the chapter is about latent variables. Latent variables are those that agents do not directly consume or care about, but are relevant for predicting variables that they do care about (i.e. latent variables matter only through their effect on other variables). In a market over dependent questions, a latent variable is simply an \emph{intermediate good}. We show that the price recursion still makes sense when there are latent variables (a latent variable is priced by everything downstream of it), and the resulting price adjustment procedure is the EM algorithm. What it leaves open is \emph{which} latent structure the market should hold, since many latent models predict the observables equally well. We then discuss what it means for a belief over a latent variable to be meaningful, given that only the non-latent variables can be scored. We show that the meaning of a belief over latent variables is exactly captured by its predictions for the non-latent variables, and that whatever is left over can be divided into two parts: an arbitrary (but harmless) part that amounts to a choice of coordinates for the latent variables, and a substantive part, which can be eliminated by requiring that latent variables parsimoniously explain the non-latent variables. This gives a scoring rule, the \emph{tempered log score}, whose expected value is maximized by the most economical latent explanation. We then apply our characterization to existing proposals for prediction markets with latent variables.
 
+Along the way we discuss two other questions. The first is the relation of this account to the \emph{natural latents} of \citet{wentworthNaturalLatentsLatent2025}, these being the latent variables common to all agents that make equally good predictions about the observables. We show that for any compression weight higher than some threshold, a natural latent, if there is one, always provides the most economical explanation; so, in that case, there is nothing to decide by convention. In general, however, there need not be a natural latent (in particular, not if there are only a small number of noisy indicators), and our criterion still applies in that case. The second question concerns the rationale for introducing latents at all. Given beliefs about indicators, a table specifying those beliefs cannot be outperformed in terms of scores assigned to reports about precisely those indicators, so how could a latent ever be preferable? We point out that a belief about a latent generally also encodes a forecast about indicators that have not been considered so far (and a rule for data not yet seen), and we show that, given beliefs about a set of indicators, the aspects of beliefs about latents that are not pinned down by those indicators precisely capture forecasts about other indicators.
+
 \begin{notation}
   \notn{$x_1,\dots,x_n$}{forecasting questions}
   \notn{$p_i$}{forecast (probability distribution) reported for question $x_i$}
@@ -50,6 +52,10 @@ The second half of the chapter is about latent variables. Latent variables are t
   \notn{$\tau$}{compression weight in $[0,1]$}
   \notn{$\mathcal L_\tau$}{latent bottleneck objective}
   \notn{$S_\tau$}{tempered log score}
+  \notn{$\Lambda$; $\epsilon_{\mathrm{med}}$, $\epsilon_{\mathrm{red}}$}{a candidate natural latent; its mediation and redundancy errors}
+  \notn{$G$}{G\'acs--K\"orner common part of the indicators}
+  \notn{$Y_A$, $Y_B$}{indicators that have resolved; indicators attached later}
+  \notn{$c(y\mid z)$, $g(\rho)$}{link of a new indicator, as a function of the latent state or of its profile}
 \end{notation}
 
 % ============================================================
@@ -361,6 +367,169 @@ Scoring pins down a latent model exactly to the extent that $m_\theta$ determine
 
 When the latent distribution is left free, $\tau<1$ removes the indeterminacy, but only by compressing the latent. For three IRT indicators with a Gaussian latent and fixed link functions, the probability $P(Z>1)$ ranges over $[0.035,0.317]$ among all latent distributions that are optimal at $\tau=1$, over $[0,0.024]$ at $\tau=0.95$ and over $[0,0.002]$ at $\tau=0.8$. The price is that the profiles of the compressed latent shrink towards uninformative ones and its forecasts of the indicators deteriorate (by 0.07 in total variation at $\tau=0.8$). There are thus three ways to pin down a free-form latent. One can pin it down by assumption, through a parametric family, which keeps forecasts honest. One can pin it down by data, adding more indicators, which works but slowly. Or one can compress, taking $\tau<1$ and accepting some cost in forecast accuracy. A score can only distinguish what the observables, or an explicitly stated convention, distinguish.
 
+\subsection{Natural latents}\label{arb:sec:natural}
+
+A closely related question is studied by \citet{wentworthNaturalLatentsLatent2025}. Suppose two agents predict the observables equally well, but each uses latent variables of its own. When is the latent of one agent guaranteed to be a function of the latent of the other? Their answer involves two conditions on a latent $\Lambda$. It is a \emph{mediator} if the indicators are independent given $\Lambda$; the error is $\epsilon_{\mathrm{med}}=\TC(Y\mid\Lambda)$, which is our unexplained dependence. It is a \emph{redund} if every indicator on its own determines it, i.e.\ $\Lambda=f_i(Y_i)$ for each $i$; the error is $\epsilon_{\mathrm{red}}=\max_iH(\Lambda\mid Y_i)$. A latent that is both is called \emph{natural}. Their main theorem says that any mediator determines any redund. It follows that a natural latent is a function of every mediator and is unique up to relabelling, and they show that it is the only kind of latent for which translation between the two agents is guaranteed.
+
+Exact natural latents exist only in a special case, which is best described by two classical quantities. The \emph{G\'acs--K\"orner common part} $G$ is the largest variable that can be computed from each indicator separately \citep{gacsCommonInformationFar1973}. Wyner's common information is the smallest value of $I(Z;Y)$ over all mediators $Z$, which is the $\tau\to1$ limit of the latent bottleneck.
+
+\begin{proposition}[existence of natural latents]\label{arb:prop:natural-exist}
+An exact natural latent exists if and only if $G$ is a mediator, and this holds if and only if $H(G)$ equals Wyner's common information. In that case $G$ is, up to relabelling, the natural latent.
+\end{proposition}
+
+\begin{proof}
+A natural latent $\Lambda$ is computable from each indicator, so it is a function of $G$. Conversely, $\Lambda$ makes the indicators independent of each other, and $G$ is a function of $Y_1$ and also a function of $Y_2$. A variable that is a function of each of two independent variables is constant, so $G$ is a function of $\Lambda$. It follows that $\Lambda$ and $G$ are just relabellings of each other, and $G$ is a mediator. For the second equivalence, $G$ is a redund and thus a function of any mediator $Z$, which gives $I(Z;Y)=H(G)+I(Z;Y\mid G)\ge H(G)$. If equality holds for some mediator $Z$, then $Z$ is independent of $Y$ given $G$, so $P(y_i\mid z)=P(y_i\mid g)$ and $P(y\mid g)=\sum_zP(z\mid g)\prod_iP(y_i\mid z)=\prod_iP(y_i\mid g)$, which says that $G$ is a mediator.
+\end{proof}
+
+The entropy of $G$ is bounded above by Wyner's common information, and vanishes if all outcome combinations have non-zero probabilities. Exact natural latents are therefore rare, and the cases of interest are approximate ones. The next result says where natural latents sit inside the latent bottleneck.
+
+\begin{theorem}[a natural latent is bottleneck-optimal for every $\tau$]\label{arb:thm:natural}
+Let $\Lambda$ be a latent with errors $\epsilon_{\mathrm{med}}$ and $\epsilon_{\mathrm{red}}$ over $n$ indicators. For every $\tau\in[1/n,1)$ and every latent $Z$,
+\[
+\mathcal L_\tau(Z)\ \ge\ (1-n\tau)H(\Lambda)-\epsilon_{\mathrm{med}}-\epsilon_{\mathrm{red}},
+\qquad
+\mathcal L_\tau(\Lambda)\ \le\ (1-n\tau)H(\Lambda)+n\tau\,\epsilon_{\mathrm{red}}.
+\]
+Consequently $\mathcal L_\tau(\Lambda)-\min_Z\mathcal L_\tau(Z)\le\epsilon_{\mathrm{med}}+(1+n\tau)\,\epsilon_{\mathrm{red}}$, and reporting the latent model given by $\Lambda$ loses at most this much expected tempered score. If $\Lambda$ is exactly natural, then it is optimal for every $\tau\in(1/n,1)$, and every other optimum has the same mixing measure.
+\end{theorem}
+
+\begin{proof}
+The upper bound can be derived from $I(\Lambda;Y)\le H(\Lambda)$ and $I(\Lambda;Y_i)\ge H(\Lambda)-\epsilon_{\mathrm{red}}$. For the lower bound, we will couple $Z$ and $\Lambda$ through $Y$. Then
+\[
+I(Z;Y)\ge I(Z;\Lambda)+I(Z;Y\mid\Lambda)-H(\Lambda\mid Y),\qquad I(Z;Y_i)\le I(Z;\Lambda)+I(Z;Y_i\mid\Lambda),
+\]
+and the chain rule gives $I(Z;Y\mid\Lambda)\ge\sum_iI(Z;Y_i\mid\Lambda)-\TC(Y\mid\Lambda)$. Putting these together,
+\[
+\mathcal L_\tau(Z)\ge(1-n\tau)\,I(Z;\Lambda)+(1-\tau)\sum_iI(Z;Y_i\mid\Lambda)-\epsilon_{\mathrm{med}}-H(\Lambda\mid Y).
+\]
+For $\tau\ge1/n$ the first term is bounded below by $(1-n\tau)H(\Lambda)$, the second term is non-negative and $H(\Lambda\mid Y)\le\epsilon_{\mathrm{red}}$. In the exact case, equality requires $I(Z;\Lambda)=H(\Lambda)$ and $I(Z;Y_i\mid\Lambda)=0$ for all $i$. So $Z$ determines $\Lambda$ and tells us nothing more about $Y$, which means that it has the same profiles with the same weights. From \cref{arb:thm:stau}, we know that the model read off from a coupling scores at least as well as the coupling does in the bottleneck; this immediately implies the claim regarding the score.
+\end{proof}
+
+When there is a natural latent, however, parsimony is no longer a matter of convention. The tempered log score allows the optimal latent under the latent bottleneck criterion to be elicited at no cost in predictive performance. Moreover, for every $\tau$ greater than $1/n$ this latent is the same one, and it is also the latent with the fewest states as well as the one using the fewest bits. This proves, under their condition, the conjecture made at the end of the previous subsection. We checked the theorem numerically. When there are three four-valued indicators and the natural latent has $0.971$ bits, the optimal value we found with four latent states agrees with $(1-3\tau)H(\Lambda)$ to five decimal places for $\tau$ from $0.4$ to $0.999$. The optimal latent determines $\Lambda$, and has zero forecast regret. For $\tau$ below $1/3$ the optimum is the trivial latent. In all the cases that we have explored with the two conditions perturbed, the gap is smaller than our upper bound (e.g., $0.0045$ bits against the upper bound of $0.199$ when $\epsilon_{\mathrm{red}}=0.080$ and $\tau=0.5$), hence the bound is correct but not tight.
+
+The two theories complement each other, and neither replaces the other. The notion of natural latents answers certain questions, namely which latents must be the same latent for all agents, and what can be concluded about such latents. However, it doesn't provide an answer to our motivating question of how to pay for a report, and it says nothing when its conditions are not satisfied. The redundancy condition is also quite strong, in that each indicator alone has to pin down the latent. Consider a simple example with a two-state latent variable and three binary noisy indicators of that latent. In this case $\epsilon_{\mathrm{red}}$ is $0.69$ of the $0.97$ bits of entropy of the latent variable and $H(G)=0$. Therefore there is no natural latent in this example, not even an approximate one. That is the typical situation for the questions of a prediction market, and there the latent bottleneck still ranks latents, at the price of a convention. Redundancy is recovered when each observable is a large batch of indicators of the same kind. With two batches of $m$ replicates of a noisy binary indicator, $\epsilon_{\mathrm{red}}$ falls from $0.65$ bits at $m=1$ to $0.065$ at $m=8$ and to $5\times10^{-5}$ at $m=32$.
+
+% ============================================================
+\section{Why have a latent at all?}\label{arb:sec:why}
+
+The latent bottleneck compares one latent explanation with another. It does not tell us why the dependence among the indicators should be explained by a latent in the first place, and no score computed on those indicators can tell us either.
+
+\begin{proposition}[the score never asks for a latent]\label{arb:prop:never}
+Let the indicators be discrete. For any latent DAG model $\theta$ and any $\tau\in[0,1]$,
+\[
+\mathbb E_{y\sim p}\,S_\tau(\theta;y)\ \le\ -\tau H(Y),
+\]
+and if hidden nodes have only hidden parents, then
+\[
+\max_\theta\ \mathbb E\,S_\tau(\theta;y)=-\tau H(Y)-\min_q\big[(1-\tau)\,I(H;Y)+D_H+\tau D_Y\big].
+\]
+A model with no hidden nodes, in which the indicators form a complete DAG, attains the bound.
+\end{proposition}
+
+\begin{proof}
+As in the proof of \cref{arb:thm:stau}, $-\mathbb E\,S_\tau(\theta;y)$ is the minimum over encoders $q$ of a quantity which, by Gibbs' inequality, is at least $\sum_{v\in H}H(v\mid\pa_v)+\tau\sum_{v\in Y}H(v\mid\pa_v)-H(H\mid Y)$. Split this as
+\[
+(1-\tau)\Big[\sum_{v\in H}H(v\mid\pa_v)-H(H\mid Y)\Big]+\tau\Big[\sum_{v}H(v\mid\pa_v)-H(H\mid Y)\Big].
+\]
+The second bracket is at least $H(H,Y)-H(H\mid Y)=H(Y)$. For the first, order the nodes topologically. Then $H(v\mid\pa_v)$ is at least the entropy of $v$ given all earlier nodes, which is at least its entropy given $Y$ and the earlier hidden nodes, and the latter terms add up to $H(H\mid Y)$. So the first bracket is non-negative. When hidden nodes have only hidden parents, $\sum_{v\in H}H(v\mid\pa_v)=H(H)+D_H$ and $\sum_{v\in Y}H(v\mid\pa_v)=H(Y\mid H)+D_Y$, and the identity follows. Finally, with no hidden nodes $S_\tau(\theta;y)=\tau\log p_\theta(y)$, whose expectation is $-\tau H(Y)$ when $p_\theta=p$.
+\end{proof}
+
+Hence, for $\tau<1$, any structure of the second kind whose hidden nodes carry information scores strictly less than a plain table of the indicators, and the shortfall is at least $(1-\tau)I(H;Y)$. On three binary indicators at $\tau=0.9$, for example, the best latent models with two states, with eight states and with two levels of latents all score $-2.441$ bits, while the table scores $-2.384$, which is $-\tau H(Y)$. At $\tau=1$ all exact fits tie. The explanation is that $\tau$ charges a latent for the bits it carries, whereas a direct edge between two indicators carries dependence free of charge. Far from being a criterion for judging whether there should be latent factors or not, the tempered log score is a criterion for comparing hypotheses that postulate latent factors; it takes for granted that the dependence is to be explained by them. Nothing is lacking in the table for the indicators considered. What the latent model has (and a table does not) is a rule for indicators and units \emph{outside} those reported.
+
+\subsection{A latent model is a rule for new indicators}\label{arb:sec:new-indicators}
+
+Say that a new indicator $Y_{\mathrm{new}}$ is \emph{attached} to a latent model, with \emph{link} $c(y\mid z)$, if it is independent of the other indicators given the latent. Let $Y_A$ denote the indicators that have resolved.
+
+\begin{proposition}[the posterior is sufficient]\label{arb:prop:sufficient}
+For every attached indicator,
+\[
+P(y_{\mathrm{new}}\mid y_A)=\sum_zq_\theta(z\mid y_A)\,c(y_{\mathrm{new}}\mid z),
+\]
+where $q_\theta(z\mid y_A)$ is the posterior over the latent given the resolved indicators.
+\end{proposition}
+
+This follows immediately from conditional independence, and it has three important consequences. First, the posterior over the latent given any number of resolved indicators is a sufficient statistic of those resolved indicators for predicting the attached indicators. Second, a new indicator costs only its link, which is $k(d-1)$ numbers for $k$ latent states and $d$ outcomes; in a table it costs a conditional distribution for every history, which is $(d-1)\prod_{i\in A}d_i$ numbers. Third, unlike the table, the posterior imposes some structure on the forecasts: viewed as functions of the history, the forecasts of all the attached indicators must be linear combinations of the $k$ coordinates of the posterior distribution. There is no analogous restriction if the forecasts are kept in a table. In a check with three states, five resolved binary indicators and ten new ones, each new indicator needed $3$ numbers instead of $32$, and the matrix of forecasts had rank $2=k-1$ after centring.
+
+Similarly, this proposition explains why the \emph{prices} of the indicators cannot replace the latent as the public state of a market. Take two latent states of equal weight, and a specialist who knows that its own indicator has link $(0.1,0.9)$. Another indicator has price $0.5$ if its link is $(0.2,0.8)$ and also if its link is $(0.5,0.5)$. Once that indicator resolves to $1$, the specialist's correct forecast is $0.74$ in the first case and $0.50$ in the second. The price does not distinguish the two cases, but the posted link does. This is the precise sense in which a latent is an intermediate good (\cref{arb:sec:latent-goods}): each trader supplies the link that it knows, and the posterior carries everybody else's evidence to it.
+
+\subsection{Latent beliefs are forecasts of indicators not yet posed}\label{arb:sec:not-yet-posed}
+
+In \cref{arb:sec:gauge} we separated gauge freedom from genuine underdetermination by means of the mixing measure $\nu$. Further indicators turn this distinction into something operational. A link that makes no reference to coordinates is a function $g$ from profiles to distributions: in a state with profile $\rho$, the new indicator has distribution $g(\rho)$. The simplest case is a \emph{replicate} of indicator $i$, i.e.\ another indicator of the same kind, for which $g(\rho)=\rho_i$.
+
+\begin{proposition}[what new indicators reveal]\label{arb:prop:new}
+\begin{enumerate}
+\item Any two models with the same mixing measure will assign the same joint distribution to the indicators together with any such new indicator.
+\item Two models with different mixing measures $\nu\ne\nu'$ and the same $P(Y)$ disagree on some new indicator: there is a continuous $g$ with $\int g\,d\nu\ne\int g\,d\nu'$.
+\item If there are $m_i$ copies of binary indicator $i$ (the original and $m_i-1$ replicates), then the observable distribution determines exactly the moments $\mathbb E_\nu\big[\prod_i\rho_i^{e_i}\big]$ with $e_i\le m_i$. As $m_i\to\infty$ these determine $\nu$, and a $\nu$ with $k$ atoms on one coordinate is already determined by $2k$ copies.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The joint distribution is $\int\prod_i\rho_i(y_i)\,g(\rho)(y_{\mathrm{new}})\,d\nu(\rho)$, which only depends on the model through $\nu$. (2) By (1), $P(Y_{\mathrm{new}}=1)=\int g\,d\nu$. Since continuous functions separate measures on compact spaces, Borel probability measures on profiles are separated by continuous functions. (3) The distribution of the copies is given by precisely these moments, and the polynomials are dense in the continuous functions. For the last claim, let $r$ be the polynomial of degree $k$ which vanishes at the atoms. Then $\int r^2\,d\nu=0$ involves only moments of order up to $2k$, so any measure with the same moments is supported on the same atoms, and its weights are then fixed by the first $k$ moments.
+\end{proof}
+
+Gauge freedom, then, concerns what no indicator could ever detect. Genuine underdetermination concerns things that are so far undetected, but detectable by indicators not yet posed. The two worlds of \cref{arb:sec:gauge}, which agree that $P(Y_1=1)=0.5$, disagree as soon as there is a replicate: the probability that it comes out $1$ given $Y_1=1$ is $0.50$ if the indicator is a coin flip and $0.82$ if the world is in a decisive state. \Cref{arb:tab:replicates} shows how the answer to the question ``how often is indicator 1 likely?'' gets pinned down as copies are added. Latent beliefs that go beyond the observables say something about the answers to questions not yet posed. Such beliefs are not empty; they are conditional bets, which will turn out to be right or wrong when indicators are added. In the interim such beliefs are unpriced, and the conventions of the previous section are a way of filling them in.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+copies $m$ & coin flip (truth $0$) & decisive state (truth $0.5$) \\
+\midrule
+1 & $[0,\,0.62]$ & $[0,\,0.62]$ \\
+2 & $[0,\,0]$ & $[0.05,\,0.61]$ \\
+3 & $[0,\,0]$ & $[0.20,\,0.52]$ \\
+4 & $[0,\,0]$ & $[0.50,\,0.50]$ \\
+\bottomrule
+\end{tabular}
+\caption{Range of $\nu(\rho_1>0.8)$ over all mixing measures consistent with the distribution of $m$ copies of one binary indicator with $P(Y_1=1)=0.5$.}\label{arb:tab:replicates}
+\end{table}
+
+\subsection{Scoring outside the report}\label{arb:sec:heldout}
+
+But as we have seen, a latent cannot possibly score better on the indicators in the report, so if latents are to be rewarded, the reward must come from some other indicators. What could they be? Suppose $\theta$ is reported on indicators $A$, and indicators $B$ are attached later. The obvious payment is
+\[
+\log P_\theta(y_B\mid y_A)=S_1(\theta;y_A,y_B)-S_1(\theta;y_A).
+\]
+
+\begin{proposition}[held-out value]\label{arb:prop:heldout}
+Let $T$ be any summary of $y_A$, and suppose that $Y_B$ is forecast as well as $T$ allows. Then the expected gain over pricing $B$ at its marginal is $I(T;Y_B)\le I(Y_A;Y_B)$, and equality is achieved iff $T$ is sufficient for $Y_B$. If a latent mediates between $A$ and $B$, its posterior is sufficient. If the summary is allowed to contain at most $R$ bits of information about $y_A$, the optimal summary is the solution to $\max I(T;Y_B)$ under the constraint $I(T;Y_A)\le R$.
+\end{proposition}
+
+\begin{proof}
+The best forecast given $T$ has expected log score $-H(Y_B\mid T)$, and the marginal has $-H(Y_B)$, so the gain is $I(T;Y_B)$. The inequality, together with the condition for equality, is the data-processing inequality. Sufficiency of the posterior is \cref{arb:prop:sufficient} applied to the indicators in $B$, and the last statement restates the constraint.
+\end{proof}
+
+The last problem is the information bottleneck with $Y_A$ as the source and $Y_B$ as the target, which we saw is the latent bottleneck with the encoder restricted to one side, here the resolved indicators. The two objectives have different roles. The latent bottleneck rates the latent as an \emph{explanation} of indicators which are all available. Its one-sided restriction rates the latent as a \emph{forecast} of the indicators which are not yet available. Suppose there are two binary indicators that are unresolved and four that have been resolved, and there are three states. Then the true latent gains $0.0823$ bits, which is $I(Y_A;Y_B)$. A summary that keeps only the most probable state gains $0.0551$, and a table over $A$, which has no entry for $B$, gains nothing.
+
+But note that scoring on held-out indicators doesn't, in and of itself, favour a latent over direct edges. A table extended with $P(Y_B\mid y_A)$ for every history earns $I(Y_A;Y_B)$ too. The only differences are who would be able to figure out the entries, how many entries there would be (\cref{arb:prop:sufficient}), and how expensive each entry would be. It is when we have to estimate the parameters that the costs show up. If the parameters of a model are estimated from $N$ resolved units (further patients, elections or draws of $Y$) rather than known, then each free parameter costs about $1/(2N)$ nats of expected log score on the next unit, and $\tfrac12\log N$ nats in total over the first $N$ units \citep{rissanenStochasticComplexityModeling1986,clarkeInformationtheoreticAsymptoticsBayes1990}. A latent model with $d_L$ parameters whose best fit is $\delta$ nats away from the truth therefore beats a table with $d_T$ parameters as long as $N<(d_T-d_L)/(2\delta)$. With six binary indicators the table has $63$ parameters and a two-state latent model has $13$. In simulations with a two-state latent truth, the expected held-out loss times $2N$ settles close to $61$ for the table and $13$ for the latent model. When the truth had an additional direct edge, with $\delta=0.0041$, the table overtook the latent model between $N=3{,}000$ and $N=10{,}000$, where the formula gives $6{,}200$. This is standard asymptotics for regular models. Latent-class models are singular in the case of redundant latent classes, and there the constant differs \citep{watanabeAlgebraicGeometryStatistical2009}.
+
+Finally, one could go a step further and stipulate ahead of time the link of any indicator one might ask about, which removes the remaining freedom altogether. A latent belief is then just a distribution $w$ over latent states. There is no gauge left, and the belief is scored by $\log\sum_zw(z)\prod_iL_i(y_i\mid z)$, where the $L_i$ are the agreed links. This score is proper for $w$. It is strictly proper iff the vectors $z\mapsto\prod_iL_i(y_i\mid z)$ (one for each outcome pattern $y$) span $\mathbb R^k$. For generic links we already have this if at least $k$ patterns are present. Take six states with randomly generated links, the links being binary. In each of 200 random draws the ranks were $2$, $4$, $6$ and $6$ when the number of indicators was one, two, three and four, respectively. Thus three binary indicators are enough to price all beliefs over six agreed states. Without agreed links, by contrast, three indicators identify only the latent variable with the smallest number of states.
+
+\Cref{arb:tab:costs} puts together the three costs we have encountered. Only the first is settled within the report. A mechanism that is to find out \emph{whether} a latent is worth having must score on indicators or units which the report did not cover.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\toprule
+cost & charged by & compares \\
+\midrule
+bits the latent carries, $I(H;Y)$ & $S_\tau$ with $\tau<1$, on the reported indicators & one latent with another \\
+entries per new indicator & scoring on indicators posed later & a latent with a table \\
+parameters per unit of data & scoring on new units & a small model with a large one \\
+\bottomrule
+\end{tabular}
+\caption{Three costs of a model of dependent indicators, and where each is charged.}\label{arb:tab:costs}
+\end{table}
+
+\subsection{The compression weight as a price}\label{arb:sec:tau-price}
+
+Nothing in the proof of \cref{arb:thm:stau} requires the exponent to be the same for every indicator. The derivation doesn't change if each indicator has its own exponent $\tau_i$, and
+\[
+\max_\theta\ \mathbb E\,S_\tau(\theta;y)=-\min_q\Big[I(Z;Y)-\sum_i\tau_i\,I(Z;Y_i)\Big]-\sum_i\tau_iH(Y_i).
+\]
+Read as an economy, the latent pays one unit for every bit that it carries about the observables, and it earns $\tau_i$ for every bit that it carries about indicator $i$. So $\tau_i$ is the price of information about indicator $i$, relative to the price of the latent's own capacity. If indicator $i$ is traded in a logarithmic market with subsidy $b_i$, which is the price of a nat of information about it, then $\tau_i=b_i/b_0$, where $b_0$ is the cost of a nat of latent capacity. Take a check with three binary indicators. The optimal latent at $\tau=(0.95,0.6,0.3)$ captures $0.672$ bits of information about the first indicator and $0.127$ and $0.106$ about the other two. With equal weights, in contrast, the figures are $0.294$, $0.272$ and $0.259$. Latent variables form where there is subsidy. This doesn't pin down prices. It identifies the goods which the prices are prices of, which is exactly what a recursive determination of prices from downstream value would need.
+
 % ============================================================
 \section{Latent-variable prediction markets revisited}\label{arb:sec:lvpm}
 
@@ -378,6 +547,8 @@ A fourth caveat applies to any such market: if the indicators are not actually c
 
 The criticism one might first make of this proposal, that the choice of latent is a gauge freedom that lets traders bet however they like, is therefore only half right. Pure gauge freedom is harmless, because payouts are gauge-invariant and no trader profits from relabelling. Another way to say this is that \emph{genuine} underdetermination, which leaves some latent beliefs unpriced, only happens in the free-form and user-proposed designs.
 
+The results of \cref{arb:sec:why} add two things to this assessment. First, by \cref{arb:prop:new} the beliefs that such a market leaves unpriced, far from being empty, express expectations concerning indicators not yet included among the market's indicators. If you attach a new indicator just by posting its link, and settle previous trades on it too, then those beliefs become priced at that point and we don't need any convention for them. Second, according to \cref{arb:prop:never} the scoring rule cannot tell a market creator whether the indicators should share a latent at all, since a table of the indicators will never be outscored on the indicators themselves. So the case for the latent rests on the indicators that we add later.
+
 \paragraph{Bayesian-network markets.} The combinatorial markets of \citet{sunProbabilityAssetUpdating2012} and \citet{laskeyGraphicalModelMarket2018} allow traders to edit both the parameters and the structure of a Bayesian network, including adding variables. A latent node can be represented as well. Each trade can be thought of as a payment made in the form of an edit to the joint distribution of the set of variables it involves, which will be settled once those variables are resolved. Assume that a trader raises $P(Z)$, but $P(Y\mid Z)$ does not change. In each state, the trader will gain $b\log\frac{q(Z)}{p(Z)}$, which will depend on $Z$. When the observables are revealed, the market will update its beliefs about $Z$, but the contract on $Z$ is never settled. A trader can still make money before settlement, by selling after the evidence has moved the price; but if $Z$ never resolves, nothing pays the trader for what it contributed to the observable predictions. The latent-variable market gets around this problem by pricing the change in the \emph{observable} marginal, with $Z$ integrated out. And indeed, the deep market of \cref{arb:sec:latent-goods} prices it this way too: the latent node is an intermediate good, and its price is determined by the downstream consumers.
 
 % ============================================================
@@ -387,6 +558,8 @@ This chapter closes a circle, connecting the last part of the thesis to the firs
 
 For latent beliefs, the economic picture says that latent variables are intermediate goods, priced according to their downstream value, and that markets of routers with proportional response dynamics learn them using EM. From an information-theoretic perspective, a latent variable means exactly what it does to predictions about observable variables, gauge freedom is harmless, and the genuine underdetermination that remains can be resolved by the structure chosen, by more indicator variables, or by parsimony (asking for the cheapest explanation). The cheapest explanation can be elicited from a single outcome using the tempered log score.
 
-Two gaps remain, and they are the natural next steps. First, the compression weight $\tau$, similar to the subsidy of a logarithmic market, is determined by the designer. The conjecture of \cref{intro:sec:subjective} is that both should be set by price recursion, by the downstream value of the information a latent provides relative to the cost of producing it; the results here make the question precise but do not answer it. The second gap is that the hypotheses humans and AIs actually entertain are not latent-class models but natural-language theories and concepts. Treating an essay or a concept as a latent variable, scored through the predictions a fixed reader makes with it on questions its author has not seen, is a direct application of the tempered log score, and initial experiments in this direction look promising. Whether optimizing for such a score leads to improved conceptual reasoning, rather than just improved appearances of reasoning, is the question that connects this chapter back to scalable oversight.
+Two further results put limits on this picture. A natural latent, in the sense of \citet{wentworthNaturalLatentsLatent2025}, is exactly the case in which parsimony requires no convention: it is the bottleneck optimum for every compression weight above $1/n$, and it is elicited by the tempered log score without any loss of forecast accuracy (\cref{arb:thm:natural}). And the question of whether to posit a latent in the first place is not one that a score on the reported indicators can answer, because a table of those indicators is never beaten on them (\cref{arb:prop:never}). A latent earns its place on indicators and data outside the report. There it acts as a sufficient statistic for what has already resolved, describes each new indicator succinctly, and involves a relatively small number of parameters to be learned.
+
+There are two ways in which further work is called for. The first concerns prices. The designer chooses the compression weight $\tau$, as she would the subsidy of a logarithmic market. We have seen that it is the price of information about an indicator relative to the price of the latent's capacity (\cref{arb:sec:tau-price}), and hence is the same kind of object as a subsidy. The conjecture of \cref{intro:sec:subjective} is that both should be set by price recursion, by the downstream value of the information that a latent provides relative to the cost of producing it. The results here make that question precise but do not answer it. The second concerns structure. Whether a latent is worth having, and which indicators it should connect, can only be settled by scoring on indicators and units that a report did not cover, and we have not constructed a market mechanism that does this, i.e.\ one that opens markets for new latent variables as they become useful. The models considered here, factor models and latent-class models, are also relatively small. Further work could investigate larger structures and, ultimately, ones that capture the theories and concepts according to which people (and AIs) reason.
 
 \end{draftblock}

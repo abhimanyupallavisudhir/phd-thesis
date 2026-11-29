@@ -24,7 +24,11 @@ rewrite can be audited against its original):
   #   ... check each rewrite means what the original meant; edit the
   #   "final" field in units.json where it does not ...
   python3 tools/humanize.py apply              # write "final" texts into .tex
-  python3 tools/humanize.py pangram            # optional AI-detection check
+  python3 tools/humanize.py pangram            # AI-detection check, one request per file
+  python3 tools/humanize.py pangram-single     # the same, one paragraph per request
+
+`extract` recognises paragraphs whose humanized text is already in the .tex
+files, so after `apply` only new or edited paragraphs are sent again.
 
 Environment: STEALTHGPT_API_KEY, PANGRAM_API_KEY.
 """
@@ -207,16 +211,21 @@ def extract():
                     continue
                 units.append({"id": len(units), "file": str(f.relative_to(ROOT)), "original": core})
     STATE.mkdir(parents=True, exist_ok=True)
-    old = {}
+    old, applied = {}, {}
     if UNITS.exists():
-        old = {(u["file"], u["original"]): u for u in json.loads(UNITS.read_text())}
+        for v in json.loads(UNITS.read_text()):
+            old[(v["file"], v["original"])] = v
+            done = v.get("final") or v.get("humanized")
+            if done:  # after `apply` the .tex file holds this text, not the original
+                applied[(v["file"], done)] = v
     for u in units:  # keep earlier results for unchanged units
-        prev = old.get((u["file"], u["original"]))
+        prev = old.get((u["file"], u["original"])) or applied.get((u["file"], u["original"]))
         if prev:
             u.update({k: v for k, v in prev.items() if k not in ("id",)})
     UNITS.write_text(json.dumps(units, indent=1, ensure_ascii=False))
-    total = sum(prose_words(u["original"]) for u in units)
-    print(f"{len(units)} units, {total} prose words -> {UNITS}")
+    todo = [u for u in units if not u.get("humanized")]
+    print(f"{len(units)} units, {len(todo)} not yet humanized "
+          f"({sum(prose_words(u['original']) for u in todo)} prose words) -> {UNITS}")
 
 
 def stealth(prompt, model):
@@ -309,6 +318,8 @@ def apply():
         s = p.read_text()
         for old, new in reps:
             n = s.count(old)
+            if n == 0 and s.count(new) == 1:
+                continue  # already applied
             if n != 1:
                 print(f"  ! {fn}: original found {n} times, skipped: {old[:60]}...")
                 continue
@@ -387,15 +398,37 @@ def pangram(field="final", ids=None):
     print(f"{field}: flagged (score >= 0.5): {flagged}")
 
 
+def pangram_single(field="final", ids=None):
+    """Score units one paragraph per request (the check the thesis is held to:
+    every humanized paragraph should come back as human on its own). Without
+    ids, only units that have no single-paragraph score for `field` are sent."""
+    units = json.loads(UNITS.read_text())
+    flagged = []
+    for u in units:
+        have = field in u.get("pangram_single", {})
+        if (ids is None and have) or (ids is not None and u["id"] not in ids):
+            continue
+        r = pangram_call(plain(u.get(field) or u["original"]))
+        score = max((w["ai_assistance_score"] for w in r.get("windows", [])), default=r.get("fraction_ai"))
+        u.setdefault("pangram_single", {})[field] = score
+        u["pangram_single"][field + "_detail"] = {k: r.get(k) for k in (
+            "fraction_ai", "fraction_ai_assisted", "fraction_human", "prediction_short")}
+        print(f"unit {u['id']} ({u['file']}): {r.get('prediction_short')}, highest window score {score:.3g}")
+        if (score or 0) >= 0.5:
+            flagged.append(u["id"])
+        UNITS.write_text(json.dumps(units, indent=1, ensure_ascii=False))
+    print(f"{field}: flagged (some window >= 0.5): {flagged}")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "extract"
     if cmd == "send":
         model = sys.argv[sys.argv.index("--model") + 1] if "--model" in sys.argv else "super"
         send(model)
     else:
-        if cmd == "pangram":
+        if cmd in ("pangram", "pangram-single"):
             field = sys.argv[2] if len(sys.argv) > 2 else "final"
             ids = [int(i) for i in sys.argv[3].split(",")] if len(sys.argv) > 3 else None
-            pangram(field, ids)
+            (pangram if cmd == "pangram" else pangram_single)(field, ids)
         else:
             {"extract": extract, "review": review, "apply": apply}[cmd]()
