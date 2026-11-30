@@ -414,6 +414,8 @@ Equation \eqref{mba:eq:backprop} follows from the chain rule applied to $v_\ell(
 \end{proof}
 
 \Cref{ch:agency} generalizes Theorem~\ref{mba:thm:backprop} to arbitrary DAG and cyclic production economies via \emph{price recursion} and entropic mirror ascent on routing shares.
+
+The two results of this section are special cases of the theory of \cref{ch:agency}, and it may help to say how. \Cref{mba:thm:backprop} is \cref{agency:thm:chainmlp} with a discount $\gamma$ between layers and a reward at each layer. There the same statement is read off the general price recursion \eqref{agency:eq:adjoint-a}--\eqref{agency:eq:adjoint-b}, in which a reward is the utility of an intermediate node. The price half of \cref{mba:thm:pagerank} is that recursion for an economy that only routes goods, where it is the Bellman equation of \cref{agency:sec:mdp}. What the present chapter adds to those statements is the mechanism. Here the prices are the outcome of an auction among agents with limited budgets, and they are not adjoint variables computed by a planner.
 \end{draftblock}
 
 \subsection{Search, dynamic scale, complete feedback, and LLM markets}
