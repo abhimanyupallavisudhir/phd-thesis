@@ -23,7 +23,7 @@ In this chapter, we make the following contributions:
 \begin{draftblock}
 \textbf{Unified deep markets and exact reductions (\cref{mba:sec:deep}, \cref{mba:app:special}).} We formalize the \emph{deep market} with explicit holding/discount factor $\gamma \in (0,1]$ (simultaneously implementing MDP discounting and a Harberger holding tax eliminating self-sale holdouts) and establish exact reductions of Schmidhuber's bucket brigade, Baum's Hayek Machine, Kwee et al.'s POMDP market, Chang et al.'s Vickrey market, Oesterheld et al.'s BRIA, and Holland's LCS.
 
-\textbf{Clean MDP and POMDP wide markets (\cref{mba:sec:wide}).} We formulate \emph{wide markets} over factored resource cones $\Reals_{\ge 0}^d$ with private holdings and exact Quasilinear Fisher (Eisenberg--Gale) clearing---handling both substitutes and Leontief complements in polynomial time while recovering deep markets as a unit-supply special case---and introduce a \emph{pooled-quality} POMDP formulation via linear marginalization and pro-rata allocation.
+\textbf{MDP and POMDP wide markets and general RL casting (\cref{mba:sec:wide}).} We formulate \emph{wide markets} over factored resource cones $\Reals_{\ge 0}^d$ with private holdings and exact Quasilinear Fisher (Eisenberg--Gale) clearing---handling both substitutes and Leontief complements in polynomial time while recovering deep markets as a unit-supply special case---introduce a \emph{pooled-quality} POMDP formulation via linear marginalization and pro-rata allocation, and prove that casting general resource-coupled multi-entity RL into wide markets recovers exact decentralized \emph{Lagrangian decomposition} of weakly coupled MDPs.
 
 \textbf{Optimality, exponential takeover, and separation (\cref{mba:sec:optimality}).} We prove Bellman optimality and a tight 3-state Vickrey monopoly counterexample for deep markets, static LP welfare optimality (First Welfare Theorem) and an $O(\delta^{-1}\log(1/w_0))$ mistake bound establishing dynamic exponential takeover even under adversarial overbidders for wide markets, and an exponential combinatorial separation against both sequential and joint-action deep markets.
 
@@ -257,6 +257,30 @@ Items (1) and (2) follow immediately by summing \eqref{mba:eq:pro-rata} over $h 
 \end{proof}
 
 In Definition~\ref{mba:def:pomdp-wide}, buyers of an unlabeled good $g$ receive a representative draw from the hidden quality mix (discrete-lot markets replace \eqref{mba:eq:pro-rata} by multivariate hypergeometric sampling; seller-reputation markets index observable goods by $(g, \text{seller})$). Crucially, an \emph{assaying or certification firm} can purchase pooled good $g$, inspect its hidden quality via a local transition mapping $(g, h) \mapsto (g_h, h)$ into labeled observable goods $g_h$, and sell certified lots at a premium, as verified empirically in \cref{mba:sec:exp-lemons}.
+
+\subsection{Casting general resource-coupled RL into wide markets}
+\label{mba:sec:general-rl}
+
+To apply wide markets beyond literal commodity economies to general discrete RL tasks---such as multi-robot spatial navigation, warehouse dispatch, cloud server scheduling, or multi-stack planning---consider a \emph{resource-coupled multi-entity MDP} with $K$ discrete entities $k \in \{1,\dots,K\}$ (local states $u_k \in \mathcal{U}_k$, local actions $a_k \in \mathcal{A}_k$, transitions $P_k(\cdot \mid u_k, a_k)$, local rewards $r_k(u_k, a_k, u'_k)$) coupled by $R$ shared renewable resources with capacities $C_j \ge 0$ ($\sum_{k=1}^K d_{k,j}(u_k, a_k) \le C_j$ for all $j = 1,\dots,R$).
+
+\begin{proposition}[Wide markets as decentralized Lagrangian decomposition]
+Any resource-coupled multi-entity MDP embeds into a factored resource MDP (Definition~\ref{mba:def:factor-mdp}) with active good set $G = \big(\bigsqcup_{k=1}^K \mathcal{U}_k\big) \sqcup \{1,\dots,R\}$, per-step supply $\statevec_t = \sum_{k=1}^K \mathbf{e}_{(k, u_{k,t})} + \sum_{j=1}^R C_j \mathbf{e}_j$, and local specialist agents $\agent = (k, u_k, a_k)$ submitting Leontief bids for $\mathbf{a}_\agent = \mathbf{e}_{(k, u_k)} + \sum_{j=1}^R d_{k,j}(u_k, a_k)\mathbf{e}_j$ with online-learned gross valuation $Q_{k,a_k}(u_k)$. At non-binding Quasilinear Fisher equilibrium \eqref{mba:eq:qleg}:
+\begin{enumerate}[leftmargin=*]
+    \item Clearing prices $\price_{\mathrm{res}} = (p_1, \dots, p_R) \in \Reals_{\ge 0}^R$ act as exact \emph{Lagrangian decomposition multipliers} \citep{hawkinsLagrangianDecomposition2003, adelmanRelaxationsWeaklyCoupled2008}, and entity-state prices satisfy the exact decomposed Bellman equation
+    \begin{equation}
+        p_{(k, u_k)} = \max_{a_k \in \mathcal{A}_k} \left( \Expect\big[r_k(u_k, a_k, u'_k) + \gamma\, p_{(k, u'_k)}\big] - \sum_{j=1}^R p_j\, d_{k,j}(u_k, a_k) \right).
+        \label{mba:eq:lagrangian-bellman}
+    \end{equation}
+    \item Each step clears only the $K + R$ active goods (independent of $|\mathcal{U}_k|$), and when the constraint matrix is totally unimodular (e.g.\ bipartite matching of entities to unit-capacity docks or servers), extreme-point allocations are automatically $0$--$1$ integral (with capacity-feasible randomized rounding during transient learning).
+\end{enumerate}
+\label{mba:prop:lagrangian-rl}
+\end{proposition}
+
+\begin{proof}
+At non-binding equilibrium ($\lambda_\agent = 1$), KKT dual feasibility of \eqref{mba:eq:qleg} requires $p_{(k, u_k)} + \sum_j p_j d_{k,j}(u_k, a_k) \ge Q_{k, a_k}(u_k)$ for all $a_k$, with equality on active actions; rearranging yields \eqref{mba:eq:lagrangian-bellman}, which is the Lagrangian-decomposed Bellman recursion of weakly coupled MDPs \citep{hawkinsLagrangianDecomposition2003}. Because each entity occupies one local state $u_{k,t}$, only $K + R$ goods have positive supply at step $t$.
+\end{proof}
+
+Proposition~\ref{mba:prop:lagrangian-rl} also identifies the exact boundary of pure spot wide markets: when entities exhibit \emph{non-convex joint complementarities} without additive resource coupling (such as a simultaneous Stag Hunt where unilateral action yields zero), spot prices alone can settle at a suboptimal Nash equilibrium. Mirroring Coase's theory of the firm \citep{coaseNatureFirm1937}, introducing a local \emph{Coasean bundle trader} that purchases multiple entity rights-to-act simultaneously as a Leontief bundle internalizes the complementarity and restores global optimality (\cref{mba:sec:exp-general-rl}).
 \end{draftblock}
 
 \section{Optimality, takeover dynamics, and separation}
@@ -502,13 +526,55 @@ Figure~\ref{mba:fig:pomdp-lemons} validates Definition~\ref{mba:def:pomdp-wide} 
 \end{figure}
 
 Figure~\ref{mba:fig:identities} verifies Theorems~\ref{mba:thm:pagerank} and~\ref{mba:thm:backprop}. On an $8$-node stochastic trade and routing economy ($\gamma=0.85$), wealth, goods flow, and price iterations converge to exact Personalized PageRank with $\ell_1$ errors $6.7\times 10^{-16}$, $8.9\times 10^{-16}$, and $2.3\times 10^{-14}$, and primal--dual welfare gap $4.3\times 10^{-14}$. Across layered differentiable wide markets (widths $(4,6,5,3)$, $(5,8,8,4)$, $(3,5,4,2)$ and $\gamma \in \{0.8, 0.9, 1.0\}$), clearing prices match finite-difference backpropagation adjoints to $\le 4.9 \times 10^{-8}$, and local firm profit gradients match exact global weight gradients to $\le 5.3 \times 10^{-8}$.
+
+\subsection{General RL benchmarks: navigation, contested resources, queueing, and coordination}
+\label{mba:sec:exp-general-rl}
+
+To test wide markets beyond literal commodity economies on general non-economic RL tasks, we evaluate \texttt{DiscreteWideMarket} (Proposition~\ref{mba:prop:lagrangian-rl}) via \texttt{experiments/run\_general\_rl.py} across five discrete RL domains, comparing against deep-sequential, deep-joint, tabular \textbf{Joint Q-Learning}, and \textbf{Independent Q-Learning (IQL)}.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figs/market-rl/general_rl_scaling.pdf}
+    \caption{\textbf{General spatial and planning RL scaling ($8$ seeds, $\gamma=0.9$).} (a) Multi-Robot Gridworld ($4\times 4$ with walls, sparse $+10$ goal rewards, $150$ episodes): at $K=1$ all methods reach $1.000 \pm 0.000$; for $K=2\dots 4$, the wide market ($5K$ local agents) and IQL remain at $1.000 \pm 0.000$ while Joint Q-Learning, deep-joint, and deep-sequential collapse. (b) Multi-Stack Blocks World (Baum's Hayek benchmark scaled to $K=1\dots 4$ parallel stacks, $120$ episodes): the wide market stays at $1.000 \pm 0.000$ while deep-sequential hits its discounting ceiling and Joint Q-Learning degrades. (c) Learning curves at $K=3$ on the $4\times 4$ gridworld.}
+    \label{mba:fig:general-rl-scaling}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figs/market-rl/general_rl_coupling.pdf}
+    \caption{\textbf{Resource-coupled general RL and non-convex coordination.} (a) Contested-Dock Warehouse ($3$ robots, $3$ unit-capacity docks, $3$-step deadline, $10$ seeds): wide-market congestion prices route robots cleanly to Docks $0, 1, 2$ ($0.961 \pm 0.118$), beating uncoordinated IQL ($0.595 \pm 0.097$), Joint Q-Learning ($0.035$), and deep-sequential ($0.000$). (b) Stochastic Multi-Server Queue Scheduling ($4$ stochastic queues, $2$ GPU/CPU servers, $10$ seeds): the wide market learns exact server shadow prices ($p_{\mathrm{GPU}}=8.42, p_{\mathrm{CPU}}=5.78$) and reaches $0.992 \pm 0.020$ of the bipartite-matching oracle, outperforming IQL ($0.871$), Joint Q-Learning ($0.621$), and deep-sequential ($0.490$). (c) Stag-Hunt Corridor ($15$ seeds, identical zero-init): pure spot wide market ($12.0$) and IQL ($12.0$) settle in the safe Hare equilibrium, whereas adding a single Coasean bundle firm immediately reaches the global Stag optimum ($20.0 \pm 0.0$).}
+    \label{mba:fig:general-rl-coupling}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Performance on general non-economic RL benchmarks (normalized discounted return, except Stag-Hunt total reward).}
+\label{mba:tab:general-rl}
+\small
+\begin{tabular}{@{}l cccc@{}}
+\toprule
+\textbf{General RL task} & \textbf{Wide Market} & \textbf{IQL} & \textbf{Joint-Q} & \textbf{Deep-Seq.} \\
+\midrule
+Gridworld ($K=4$, walls)       & $\mathbf{1.000 \pm 0.000}$ & $1.000 \pm 0.000$ & $0.000 \pm 0.000$ & $0.002 \pm 0.003$ \\
+Blocks World ($K=4$ stacks)    & $\mathbf{1.000 \pm 0.000}$ & ---               & $0.000 \pm 0.000$ & $0.235 \pm 0.027$ \\
+Contested-Dock Warehouse       & $\mathbf{0.961 \pm 0.118}$ & $0.595 \pm 0.097$ & $0.035 \pm 0.038$ & $0.000 \pm 0.000$ \\
+Stochastic Queueing (4Q, 2S)   & $\mathbf{0.992 \pm 0.020}$ & $0.871 \pm 0.031$ & $0.621 \pm 0.068$ & $0.490 \pm 0.089$ \\
+Stag-Hunt (Spot / +Coasean)    & $12.00$ / $\mathbf{20.00}$ & $12.00 \pm 0.00$  & $15.73 \pm 3.99$  & ---               \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figures~\ref{mba:fig:general-rl-scaling}--\ref{mba:fig:general-rl-coupling} and Table~\ref{mba:tab:general-rl} establish three distinct regimes:
+(1) \textbf{Decoupled spatial and planning RL:} on $4\times 4$ Multi-Robot Gridworld with walls and Multi-Stack Blocks World ($K=1\dots 4$), the wide market maintains $1.000 \pm 0.000$ with $O(K)$ purely local agents (matching IQL on decoupled grids), whereas Joint Q-Learning, deep-joint, and deep-sequential collapse under exponential joint state--action growth and sequential discounting ceilings.
+(2) \textbf{Resource-coupled RL:} on Contested-Dock Warehouse ($3$ robots competing for $3$ unit-capacity docks) and Stochastic Multi-Server Queue Scheduling ($4$ stochastic queues competing for $1$ GPU and $1$ CPU server), uncoordinated IQL suffers collisions ($0.595$ and $0.871$), whereas wide-market Lagrangian congestion prices coordinate entities without joint state observation ($0.961 \pm 0.118$ and $0.992 \pm 0.020$).
+(3) \textbf{Non-convex coordination boundary and Coasean resolution:} on the Stag-Hunt Corridor (identical zero initialization, $15$ seeds), both pure spot wide market and IQL remain trapped in the safe Hare equilibrium ($12.00 \pm 0.00$), whereas adding a single Coasean bundle trader immediately achieves the global Stag optimum ($20.00 \pm 0.00$).
 \end{draftblock}
 
 \section{Conclusion and outlook}
 \label{mba:sec:conclusion}
 
 \begin{draftblock}
-We have placed market-based RL architectures on a unified mathematical and empirical footing: unifying classical program markets as deep markets, reformulating wide markets cleanly for both factored resource MDPs and pooled-quality POMDPs via Quasilinear Fisher clearing, proving optimality, exponential takeover, monopoly tightness, PageRank duality, and exact backpropagation equivalence, and demonstrating decisive empirical advantages of wide markets over deep markets. In \cref{ch:agency}, we step back from discrete auction and program-market mechanics to ask what a continuous production economy computes at equilibrium, developing the general theory of \emph{price recursion} and entropic mirror ascent.
+We have placed market-based RL architectures on a unified mathematical and empirical footing: unifying classical program markets as deep markets, formulating wide markets for factored resource MDPs, pooled-quality POMDPs, and general resource-coupled multi-entity RL via Quasilinear Fisher clearing (recovering decentralized Lagrangian decomposition), proving optimality, exponential takeover, monopoly tightness, PageRank duality, and exact backpropagation equivalence, and demonstrating decisive empirical advantages of wide markets over deep markets and standard RL baselines across both production economies and general RL tasks. In \cref{ch:agency}, we step back from discrete auction and program-market mechanics to ask what a continuous production economy computes at equilibrium, developing the general theory of \emph{price recursion} and entropic mirror ascent.
 \end{draftblock}
 
 \begin{subappendices}
