@@ -140,7 +140,7 @@ Holland LCS \citep{hollandPropertiesBucketBrigade1985a} & POMDP & First-price$^\
 Definition~\ref{mba:def:deep}, which subsumes existing market-based RL, exploits modularity of \emph{action}, where the state is transformed one step at a time by a single winning agent \citep{hayekEconomicsKnowledge1937, leonardereadPencilMyFamily1958}. There is however a second form of modularity, missed by all existing market-based RL algorithms, which we call modularity of \emph{state}: rather than transacting the whole state of the world as an indivisible unit, the state is decomposed into multiple divisible components called \emph{goods}, owned as private property and transformed in parallel by specialized agents.
 
 \begin{draftblock}
-To formalize wide markets cleanly we must do four things. First, bundles have to be elements of some non-negative resource cone $\Reals_{\ge 0}^d$, so that there is no unbounded short-selling. Second, budgets have to constrain expenditure, $\price \cdot q \le B_\agent$, instead of placing caps on valuations directly. Third, what each agent holds privately has to be kept track of explicitly between steps. Fourth, it must be made clear how partial observability and property rights interact, in a way that does not violate hidden mass conservation.
+A clean formalization of wide markets has four ingredients. Commodities are represented by bundles in some non-negative resource cone $\Reals_{\ge 0}^d$ (this rules out unbounded short-selling). Agents' constraints are specified in terms of budgets, i.e. limits on expenditures $\price \cdot q \le B_\agent$, not in terms of limits on valuations. Agents' private holdings are explicitly kept track of between steps. And when observability is partial, property rights must be carefully specified so as not to allow for hidden violations of mass conservation.
 
 \subsection{Factored resource MDPs and Quasilinear Fisher clearing}
 
@@ -319,11 +319,11 @@ We conclude that $\wealth_t[\agent^*]$ is monotonically non-decreasing. If $t_1 
 \end{proof}
 
 \begin{proposition}[Combinatorial separation: wide vs.\ deep markets]
-Consider a $K$-pipeline, $2$-stage factored resource MDP in which there are $M$ recipes that could be candidates for each stage of a pipeline ($1$ optimal, $M-1$ suboptimal), and let the discount factor be $\gamma \in (0, 1)$.
+Consider a $K$-pipeline, $2$-stage factored resource MDP with $M$ recipes that could be candidates for each stage of the pipeline ($1$ optimal, $M-1$ suboptimal) and discount factor $\gamma \in (0, 1)$.
 \begin{itemize}[leftmargin=*]
- \item A \emph{wide market} needs $2 K M$ local specialist agents (linear in $K$). It completes all $K$ pipelines in $2$ parallel steps and so attains the full discounted return $\gamma \sum_{k=1}^K r^*_k$.
- \item A \emph{deep-sequential} market that uses the same $2 K M$ local agents can execute only one recipe at each step. Even if we assume an oracle that always picks the best policy, its discounted return is bounded above by $\sum_{k=0}^{K-1} \gamma^{2k+1} r^*_{(k)}$ (ratio $\frac{1-\gamma^{2K}}{K(1-\gamma^2)} \to 0$ as $K \to \infty$ for identical $r^*_k$), and it has to cope with a joint state space of size $\Omega((M+1)^K)$.
- \item A \emph{deep-joint} market, which executes $K$-tuples of recipes simultaneously, does not incur the sequential delay. However, it requires $2 M^K$ joint agents (exponential in $K$), which makes sample and search complexity scale as $\Omega(M^K)$.
+ \item A \emph{wide market} requires $2 K M$ local specialist agents (linear in $K$) and completes all $K$ pipelines in $2$ steps that are performed in parallel, so that it gets the discounted return completely, $\gamma \sum_{k=1}^K r^*_k$.
+ \item A \emph{deep-sequential} market using the same $2 K M$ local agents can perform only one recipe at a time. In this case, even if we assume oracle knowledge to always pick the best policy, the discounted return is still upper-bounded by $\sum_{k=0}^{K-1} \gamma^{2k+1} r^*_{(k)}$ (ratio $\frac{1-\gamma^{2K}}{K(1-\gamma^2)} \to 0$ as $K \to \infty$ for identical $r^*_k$), while coping with a joint state space of size $\Omega((M+1)^K)$.
+ \item A \emph{deep-joint} market executes $K$-tuples of recipes at the same time, in order to avoid incurring a sequential delay; however, this approach requires $2 M^K$ joint agents (exponential in $K$), which results in scaling of the sample and search complexities as $\Omega(M^K)$.
 \end{itemize}
 \label{mba:prop:separation}
 \end{proposition}
@@ -390,15 +390,15 @@ In (a), we tag the representation of each layer with its clock index $\ell \in \
 \end{proof}
 
 \begin{theorem}[Equilibrium price backpropagation and local profit = weight gradient]
-Suppose that a wide market is differentiable and layered, with non-negative layer bundles $h^{(0)}, \dots, h^{(L)}$, parameterized production maps $h^{(\ell+1)} = f_\ell(h^{(\ell)}; \theta_\ell)$ that have immediate rewards $r_\ell(h^{(\ell)}; \theta_\ell)$, a per-step discount $\gamma \in (0, 1]$, and a differentiable terminal consumer utility $U(h^{(L)})$. Together these define the global discounted welfare $W = \sum_{\ell=0}^{L-1} \gamma^\ell r_\ell(h^{(\ell)}; \theta_\ell) + \gamma^L U(h^{(L)})$.
+Suppose that the wide market is differentiable and layered, and that the bundles in the layers $h^{(0)}, \dots, h^{(L)}$ are non-negative. Let there be parameterized production maps $h^{(\ell+1)} = f_\ell(h^{(\ell)}; \theta_\ell)$ with immediate rewards $r_\ell(h^{(\ell)}; \theta_\ell)$, per-step discount $\gamma \in (0, 1]$, and differentiable terminal consumer utility $U(h^{(L)})$. We define the global discounted welfare as $W = \sum_{\ell=0}^{L-1} \gamma^\ell r_\ell(h^{(\ell)}; \theta_\ell) + \gamma^L U(h^{(L)})$.
 \begin{enumerate}[leftmargin=*]
- \item[(a)] \emph{Exact vector--Jacobian product:} At an interior competitive equilibrium in which the next-layer price $\price^{(\ell+1)}$ prevails, the marginal valuation of inputs by a layer acting as a price-taker satisfies
+ \item[(a)] \emph{Exact vector--Jacobian product:} At interior competitive equilibrium with prevailing next-layer price $\price^{(\ell+1)}$, for a layer acting as a price-taker, marginal valuation of inputs satisfies
  \begin{equation}
         \price^{(\ell)} = \nabla_{h^{(\ell)}} v_\ell(h^{(\ell)}; \theta_\ell) = \nabla_{h^{(\ell)}} r_\ell + \gamma \, \big(D_{h^{(\ell)}} f_\ell(h^{(\ell)}; \theta_\ell)\big)^\top \price^{(\ell+1)},
         \label{mba:eq:backprop}
     \end{equation}
- with $\price^{(L)} = \nabla U(h^{(L)})$. Hence $\price^{(\ell)} = \partial \big(\gamma^{-\ell} W_{\ge \ell}\big)/\partial h^{(\ell)}$ is exactly the adjoint of reverse-mode backpropagation (this generalizes \citet{wentworthCompetitiveMarketsDistributed2018} to wide markets).
- \item[(b)] \emph{Local profit gradient = global weight gradient:} Hold the equilibrium prices $(\price^{(\ell)}, \price^{(\ell+1)})$ fixed. Then for layer $\ell$ the gradient of the discounted local profit $\Pi_\ell(\theta_\ell) = \gamma^\ell \big(r_\ell(h^{(\ell)}; \theta_\ell) + \gamma\,\price^{(\ell+1)} \cdot f_\ell(h^{(\ell)}; \theta_\ell) - \price^{(\ell)} \cdot h^{(\ell)}\big)$ is the same as the exact parameter gradient of global backpropagation:
+ with $\price^{(L)} = \nabla U(h^{(L)})$. Hence $\price^{(\ell)} = \partial \big(\gamma^{-\ell} W_{\ge \ell}\big)/\partial h^{(\ell)}$ is in fact the adjoint corresponding to exact reverse-mode backpropagation (which generalizes \citet{wentworthCompetitiveMarketsDistributed2018} to wide markets).
+ \item[(b)] \emph{Local profit gradient = global weight gradient:} If the equilibrium prices $(\price^{(\ell)}, \price^{(\ell+1)})$ are held fixed, then the gradient of layer $\ell$'s discounted local profit $\Pi_\ell(\theta_\ell) = \gamma^\ell \big(r_\ell(h^{(\ell)}; \theta_\ell) + \gamma\,\price^{(\ell+1)} \cdot f_\ell(h^{(\ell)}; \theta_\ell) - \price^{(\ell)} \cdot h^{(\ell)}\big)$ is exactly the parameter gradient in the global backpropagation algorithm:
  \begin{equation}
         \nabla_{\theta_\ell} \Pi_\ell(\theta_\ell) = \nabla_{\theta_\ell} W.
         \label{mba:eq:profit-grad}
@@ -443,9 +443,9 @@ The algorithms, reductions, and verification suites are all implemented in the c
     \label{mba:fig:wide-vs-deep}
 \end{figure}
 
-We test Proposition~\ref{mba:prop:separation} on a $K$-pipeline, $2$-stage factored resource MDP ($K \in \{1,\dots,5\}$, $M=3$ recipes/stage, $\gamma=0.9$, $8$ seeds, $80$ episodes). Each pipeline maps $\mathrm{Raw}_k \to \mathrm{Mid}_k \to \text{reward}$ with $1$ optimal and $M-1$ suboptimal decoy recipes. Three markets are compared:
-(i) \textbf{Wide Market} ($2KM$ local specialist \texttt{RecipeTrader}s, which start with $w_0 = 0.5$ and learn about prices on their own, online, using an EMA and no oracle knowledge);
-(ii) \textbf{Deep-Sequential} (the same $2KM$ local agents, acting one after another over a generous horizon $2K$, with exact state keys and bids based on optimistic TD estimates with $w_0 = 5000$ to eliminate wealth lock-in); and
+We evaluate Proposition~\ref{mba:prop:separation} on a $K$-pipeline, $2$-stage factored resource MDP ($K \in \{1,\dots,5\}$, $M=3$ recipes/stage, $\gamma=0.9$, $8$ seeds, $80$ episodes). Each pipeline maps $\mathrm{Raw}_k \to \mathrm{Mid}_k \to \text{reward}$ with $1$ optimal and $M-1$ suboptimal decoy recipes. We compare:
+(i) \textbf{Wide Market} ($2KM$ local specialist \texttt{RecipeTrader}s. They start with $w_0 = 0.5$, and learn about prices on their own, online, using EMA without any oracle knowledge);
+(ii) \textbf{Deep-Sequential} (in which the same $2KM$ local agents act in turn, for a relatively large horizon $2K$, but bids are based on exact state keys and use optimistic temporal-difference estimates with $w_0 = 5000$ to eliminate wealth lock-in effects); and
 (iii) \textbf{Deep-Joint} ($2 M^K$ joint-action agents executing $K$ recipes simultaneously in $2$ steps, also with exact state keys and $w_0 = 5000$).
 
 \begin{table}[t]
@@ -468,7 +468,7 @@ $K$ & \multicolumn{2}{c}{\textbf{Wide Market}} & \multicolumn{2}{c}{\textbf{Deep
 \end{tabular}
 \end{table}
 
-Table~\ref{mba:tab:scaling} and Figure~\ref{mba:fig:wide-vs-deep}(a--b) confirm Proposition~\ref{mba:prop:separation} sharply. At $K=1$, all three methods reach $1.000 \pm 0.000$. For $K \ge 2$ the wide market stays at $1.000 \pm 0.000$ within $\approx 5$ episodes, and it recovers exact shadow prices ($\mathrm{MAE} < 10^{-4}$) with only $6K$ agents. Deep-joint, by contrast, degrades to $\approx 0.40$ because its joint action space explodes ($486$ agents at $K=5$), and deep-sequential decays to $0.267$.
+Proposition~\ref{mba:prop:separation} is confirmed sharply by Table~\ref{mba:tab:scaling} and Figure~\ref{mba:fig:wide-vs-deep}(a--b). All three methods reach $1.000 \pm 0.000$ when $K=1$. When $K \ge 2$, the wide market remains at $1.000 \pm 0.000$ within $\approx 5$ episodes. It also recovers exact shadow prices ($\mathrm{MAE} < 10^{-4}$), and it does so using only $6K$ agents. Deep-joint performs much worse: it degrades to $\approx 0.40$ as its joint action space explodes ($486$ agents at $K=5$). Deep-sequential decays to $0.267$.
 
 Figure~\ref{mba:fig:wide-vs-deep}(c) evaluates a $6$-good, $3$-stage \textbf{Leontief complementary assembly} economy ($\mathrm{Ore}+\mathrm{Coal}\to\mathrm{Steel}$, $\mathrm{Wood}\to\mathrm{Frame}$, $\mathrm{Steel}+\mathrm{Frame}\to\mathrm{Machine}\to 15.0$) in competition with $8$ wasteful and myopic direct-sale decoys. With general convex Quasilinear Fisher clearing, the wide market converges to the optimal steady-state welfare $15.000$ and to the exact Bellman/LP shadow prices ($p_{\text{Machine}} = 15.0$, $p_{\text{Steel}} + p_{\text{Frame}} = 13.5 = \gamma p_{\text{Machine}}$, $p_{\text{Ore}} + p_{\text{Coal}} = 10.35 = \gamma p_{\text{Steel}}$, $p_{\text{Wood}} = 1.8 = \gamma p_{\text{Frame}}$).
 
@@ -493,7 +493,7 @@ Figure~\ref{mba:fig:wealth-monopoly}(a--b) validates Theorem~\ref{mba:thm:wide-o
     \label{mba:fig:pomdp-lemons}
 \end{figure}
 
-Figure~\ref{mba:fig:pomdp-lemons} validates Definition~\ref{mba:def:pomdp-wide} on a $3$-good, $2$-quality \texttt{LemonsAssayingPOMDP} ($\gamma=0.9$). Each step supplies $1$ Pure and $1$ Impure unit of \texttt{RawOre}, which carries no label. A precision forge earns $10$ on Pure and $0$ on Impure (average $5.0$, total $10.0$), whereas a slag recycler earns $4.0$ whichever the quality. When an assaying firm ($w_0=0.2$) that sorts \texttt{RawOre} into observable \texttt{CertifiedPure} and \texttt{CertifiedImpure} is added, steady-state welfare increases by $+40\%$ ($10.0 \to 14.0$) and the observable prices move to the exact arbitrage equilibrium $(6.3, 10.0, 4.0)$. Hidden mass conservation and observation consistency both continue to hold exactly while this happens.
+Definition~\ref{mba:def:pomdp-wide} is validated in Figure~\ref{mba:fig:pomdp-lemons}, on a $3$-good, $2$-quality \texttt{LemonsAssayingPOMDP} ($\gamma=0.9$). Each step supplies $1$ Pure and $1$ Impure unit of \texttt{RawOre}, and the ore is not labelled; a precision forge earns $10$ on Pure and $0$ on Impure (average $5.0$, total $10.0$), while a slag recycler earns $4.0$ on either quality. Adding an assaying firm ($w_0=0.2$) that sorts \texttt{RawOre} into observable \texttt{CertifiedPure} and \texttt{CertifiedImpure} leads to an increase in steady-state welfare of $+40\%$ ($10.0 \to 14.0$), and the observable prices move exactly to their arbitrage equilibrium values $(6.3, 10.0, 4.0)$; the total hidden mass is exactly conserved, and observations stay exactly consistent.
 
 \subsection{Machine-precision verification of PageRank and backprop}
 
@@ -504,7 +504,7 @@ Figure~\ref{mba:fig:pomdp-lemons} validates Definition~\ref{mba:def:pomdp-wide} 
     \label{mba:fig:identities}
 \end{figure}
 
-Figure~\ref{mba:fig:identities} verifies Theorems~\ref{mba:thm:pagerank} and~\ref{mba:thm:backprop}. On a stochastic trade and routing economy with $8$ nodes ($\gamma=0.85$), the wealth, goods flow and price iterations all converge to their exact Personalized PageRank counterparts, with $\ell_1$ errors $6.7\times 10^{-16}$, $8.9\times 10^{-16}$, and $2.3\times 10^{-14}$, and the primal--dual welfare gap is $4.3\times 10^{-14}$. For layered differentiable wide markets (widths $(4,6,5,3)$, $(5,8,8,4)$, $(3,5,4,2)$ and $\gamma \in \{0.8, 0.9, 1.0\}$), the clearing prices match the adjoints from finite-difference backpropagation to $\le 4.9 \times 10^{-8}$, and the gradients of local firm profit match the exact global weight gradients to $\le 5.3 \times 10^{-8}$.
+Figure~\ref{mba:fig:identities} shows numerical validation of Theorems~\ref{mba:thm:pagerank} and~\ref{mba:thm:backprop}. On an $8$-node stochastic trade and routing economy ($\gamma=0.85$), the iterates for wealth, goods flow, and prices converge to the exact Personalized PageRank solution with $\ell_1$ errors $6.7\times 10^{-16}$, $8.9\times 10^{-16}$, and $2.3\times 10^{-14}$, respectively, and primal--dual welfare gap $4.3\times 10^{-14}$. We also find that clearing prices computed in layered differentiable wide markets (with widths $(4,6,5,3)$, $(5,8,8,4)$, $(3,5,4,2)$ and $\gamma \in \{0.8, 0.9, 1.0\}$) agree with adjoints computed using backpropagation with finite differences to precision $\le 4.9 \times 10^{-8}$, and that the gradients of local firm profits agree with the exact gradients of the global objective with respect to the weights to precision $\le 5.3 \times 10^{-8}$.
 \end{draftblock}
 
 \section{Conclusion and outlook}

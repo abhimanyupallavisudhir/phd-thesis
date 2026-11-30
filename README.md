@@ -22,15 +22,15 @@ python3 tools/merge_bibs.py   # writes bib/thesis.bib (deduped by key, first win
 |---|---|
 | `chapters/intro.tex` | y2 report intro, `alignment_summary.org`, `ways_to_think_alignment.org`, marketic-agents intro |
 | Part I: Economic theory of agency | |
-| `chapters/market-rl.tex` | "Market-based architectures in RL and beyond" (y2 report, `chaps/mba.tex`) |
+| `chapters/market-rl.tex` | "Market-based architectures in RL and beyond", in the revised form of the marketic-agents paper and code (deep and wide markets, PageRank duality, backpropagation equivalence, experiments) |
 | `chapters/agency.tex` | marketgrad-theory articles ("Price recursion…", "Bregman divergences…"; incl. the alignment lemma from the research notes) + marketgrad library; plus the note "Why price recursion? A Dutch book for reward" as `agency:sec:dutchbook` (draft-marked; checks in marketgrad-theory `verify/price_recursion_is_coherent.py`) |
 | Part II: Information asymmetry and scalable oversight | |
 | `chapters/infonomy.tex` | "Extrapolating Volition with Recursive Information Markets" (infonomy-paper) |
 | `chapters/solib.tex` | First half: "A Benchmark for Scalable Oversight Mechanisms" (solib-paper). Second half (draft-marked): so-arena `docs/theory.md`, the library, and the working paper `docs/paper/main.tex` on conceptual reasoning (figures in `figs/solib/eic/`). The "Empirical incentive compatibility" framing at the start of that section is the author's own text and is not draft-marked |
 | Part III: Eliciting beliefs on subjective questions | |
-| `chapters/nonvf.tex` | MERGE: succinct AAMAS version (narrative backbone) + long arXiv version (program-market construction, full results, Garrabrant appendix) |
+| `chapters/nonvf.tex` | The revised paper "Scoring agents for what is neither verifiable nor falsifiable" (nonvf-paper-succint), with the Garrabrant appendix of the long arXiv version. The long version's program market is not reproduced: its convergence claim cannot hold for a computable market, which `nonvf:sec:earlier` explains |
 | `chapters/consistency.tex` | "Consistency Checks for Language Model Forecasters" (ICLR 2025), restructured: checks table + arbitrage/frequentist metric theory promoted from appendix into the main narrative |
-| `chapters/arbitrage.tex` | New (unpublished), all draft-marked: marketgrad-theory "Markets are arbitrageurs" + lvpm `notes/latent-meaning.md`, including its sections on natural latents and on why to have a latent at all (numbers reproduced by those repos' scripts) |
+| `chapters/arbitrage.tex` | New (unpublished), all draft-marked: marketgrad-theory "Markets are arbitrageurs" and "Trade is arbitrage" + lvpm `notes/latent-meaning.md`, including its sections on natural latents and on why to have a latent at all (numbers reproduced by those repos' scripts) |
 
 `chapters/part{1,2,3}-intro.tex` are part-opening texts (no chapter heading). Each part then has a literature review, `chapters/litrev-{agency,oversight,subjective}.tex`, merged from the papers' related-work sections; `litrev/<paper>.tex` keeps verbatim copies of those sections for reference (not compiled).
 
@@ -40,7 +40,7 @@ Each chapter opens with a draft-marked "bridge" introduction, followed by the pa
 
 See `CONVENTIONS.md`. Key points:
 
-- **All newly composed "glue" text is marked** with `\draft{...}` or `\begin{draftblock}...\end{draftblock}` — it renders dark red with a `[draft]` margin tag. Set `\draftfinaltrue` in `preamble/thesis.tex` to typeset it as normal text for submission.
+- **All newly composed "glue" text is marked** with `\draft{...}` or `\begin{draftblock}...\end{draftblock}` — with `\draftfinalfalse` in `preamble/thesis.tex` it renders dark red with a `[draft]` margin tag. The submission build has `\draftfinaltrue`: draft text is typeset as normal text and the per-chapter `\chaptersource{}` notes are not printed (the provenance of each chapter is in the Declaration). The markers stay in the source because they define what `tools/humanize.py` treats as AI-written.
 - Text lifted from the papers/reports is *not* marked.
 - Research questions and contributions in the introduction use the `researchquestion` / `contribution` environments (preamble/thesis.tex): RQs are numbered RQ1, RQ2, …; a `contribution` box takes the number of the preceding RQ. Label RQs with `\label{rq:...}` and refer with `\cref`.
 - Citations: always `\citep` (parenthetical) or `\citet` (textual); never bare `\cite`. New references that were previously `\href` links live in `bib/intro.bib`.
@@ -65,9 +65,18 @@ New or edited draft text must go through the same loop: `extract` keeps results 
 - Send one paragraph per request (`HUMANIZE_BATCH_WORDS=1`) when in doubt; it is slower but each rewrite stays within its own paragraph.
 - It leaves many sentences untouched and invents content in others. Every rewrite has to be read against its original; the correction goes in `final`, and `note` records what was wrong.
 
-## Known TODOs (grep for `%% TODO` and `\draft`)
+## Submission (Warwick "Guide to examinations for higher degrees by research")
 
-- Acknowledgements are a placeholder; titlepage date is draft-marked.
-- `\infonomyurl` still points to the anonymized review URL.
+The PDF is built in submission form (November 2026). Checked against the guide:
+
+- title page wording and order; contents, lists of figures and tables, acknowledgements, declaration, abstract, abbreviations, in that order, all listed in the contents;
+- abstract at most 300 words on one page (296); main text about 70,000 words excluding appendices, footnotes, tables and bibliography (limit 80,000; `detex` count per chapter); appendices about 3,000 words (limit 5,000);
+- 1.5 line spacing, A4, 40 mm binding margin, page numbers at least 1.5 cm into the page, all fonts embedded.
+
+After any change, rebuild and look at the log for `Overfull \hbox` larger than about 20pt (text in the margin).
+
+## Known TODOs (grep for `%% TODO`)
+
+- Acknowledgements should be read once more by the author before submission.
 - Part III intro's characterization of Conitzer (2012)'s two-layer construction should be verified against the paper.
-- Pangram check (Oct and Nov 2026): all 266 humanized paragraphs and the reworded paragraphs of the agency chapter score as human when checked one paragraph at a time (scores in `tools/humanize/units.json`, field `pangram_single`). Re-check any paragraph whose wording changes.
+- Pangram check (30 Nov 2026): all 411 humanized paragraphs score as human when checked one paragraph at a time (highest score 0.02; scores in `tools/humanize/units.json`, field `pangram_single`). Re-check any paragraph whose wording changes.

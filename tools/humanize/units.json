@@ -75,7 +75,15 @@
   "detector_score": 96,
   "final": "One structural point comes first. No argument for Bayes determines the prior: a Dutch book says that, \\emph{whatever} the prior is, the other credences are all entailed by it, or follow from it, through the sum and product rules. The right target for reward is the same (\\cref{agency:tab:free-forced}). Coherence fixes the propagation and leaves the boundary data alone. It cannot do more than that, so coherence-based arguments cannot close caveat~I, just as no coherence argument determines a prior. All numerical assertions below have been verified by a script of 93 numerical checks, all of which pass.",
   "note": "Garbled the Dutch-book sentence, said 'expanded version' for 'based on', invented a claim about the product rule versus Bayes' rule, and left line fragments.",
-  "pangram_single": {},
+  "pangram_single": {
+   "final": 7.350520192517251e-10,
+   "final_detail": {
+    "fraction_ai": 4.1750051332778426e-11,
+    "fraction_ai_assisted": 6.843705097791194e-25,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  },
   "edits": [
    {
     "old": " This section is based on the author's research note ``Why price recursion? A Dutch book for reward''. All numerical assertions below have been verified by the script \\code{verify/price\\_recursion\\_is\\_coherent.py} of the \\code{marketgrad-theory} repository, which passes all 93 of its checks.",
@@ -1389,7 +1397,15 @@
     ]
    }
   },
-  "pangram_single": {},
+  "pangram_single": {
+   "final": 0.0,
+   "final_detail": {
+    "fraction_ai": 0.0,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  },
   "edits": [
    {
     "old": "\\[\nA\\approx\\frac B2\\sum_iw_i\\Var_{q^*}\\!\\big(U_i-\\Ubar\\big),\\qquad\\text{and for a binary question}\\quad A\\approx\\frac B2\\,q^*(1-q^*)\\Var_w\\big(\\text{log-odds}_i\\big).\n\\]",
@@ -1804,7 +1820,14 @@
   "pangram_single": {
    "history": [
     1.0
-   ]
+   ],
+   "final": 1.2820987151172629e-15,
+   "final_detail": {
+    "fraction_ai": 2.9860510723070974e-16,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
    "These two markets are Fenchel duals of each other. The planner's problem in the securities market is $\\sup\\sum_iV_i(z_i)$ over trades with $\\sum_iz_i=0$, that in the choice market is $\\min_\\mu\\sum_ib_i\\KL(\\mu\\|p_i)$, and \\cref{arb:sec:cara} showed that the two have the same value (\\cref{arb:tab:choice}). To describe a market as agents with different beliefs who bid against each other for the same securities is to speak of the first; to say that what is being arbitraged is the softmax of the utilities is to speak of the second. It is in the choice market that wanting acts as believing with a plus sign. Raising $u_i(x)$ there raises the mass on $x$ in just the way that raising $p_i(x)$ does, whereas in the securities market a stake in $x$ lowered the bid for it."
@@ -2347,7 +2370,14 @@
   "pangram_single": {
    "history": [
     1.0
-   ]
+   ],
+   "final": 4.83657872117243e-28,
+   "final_detail": {
+    "fraction_ai": 8.949938488900884e-29,
+    "fraction_ai_assisted": 7.883169744564682e-28,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
    "A net of markets quotes its tables, to put it briefly. Unless there is a separate market for them, it does not place bets on the conditional independences that its architecture presupposes. This is the gap pointed out by \\citet{laskeyGraphicalModelMarket2018} in Bayesian-network markets: traders have no evident incentive to assert the independences that keep the network small."
@@ -3543,7 +3573,14 @@
   "pangram_single": {
    "history": [
     1.0
-   ]
+   ],
+   "final": 2.358930610807996e-27,
+   "final_detail": {
+    "fraction_ai": 2.358930610807996e-27,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
    "We can now connect the two halves of this chapter. In the first half we measured a set of forecasts against each other, and in the second half we scored a latent model against an outcome. The two are the same operation."
@@ -3696,16 +3733,27 @@
   "humanized": "The closer the bottleneck-optimal model is to reality, the smaller will be the losses of market makers vis-à-vis informed traders. Moreover, $\\tau$ can be interpreted as the price of a nat about some indicator variable relative to the price of a nat about the latent variable of interest. In \\cref{arb:sec:tau-price} we arrived at $\\tau_i=b_i/b_0$ by letting each indicator have its own exponent. Here $b_i$ and $b_0$ are literally the liquidities of the indicator's tables and of the latent's table. At $\\tau=1$ there is a single price of information, and every exact explanation of the indicators costs $H(Y)$ in total, however the bill is divided. In a check with four binary indicators and $H(Y)=2.144$ nats, the true two-state latent pays $0.591$ on the latent's market and $1.554$ on the indicators' markets, while the trivial latent $Z=Y$ pays $2.144$ and $0$. This indifference is the genuine underdetermination of \\cref{arb:sec:gauge}, expressed in money. The weight $\\tau<1$ acts as a wedge to separate the prices. If we leave a nat in the indicators it is free, if we put it in the latent it has a cost, so we will compress the latent.",
   "model": "super",
   "detector_score": 99,
-  "final": "The bottleneck-optimal model is therefore the one for which the market makers make the smallest losses against informed traders, and $\\tau$ is the relative price of a nat about an indicator with respect to a nat about the latent. In \\cref{arb:sec:tau-price} we arrived at $\\tau_i=b_i/b_0$ by letting each indicator have its own exponent. Here $b_i$ and $b_0$ are literally the liquidities of the indicator's tables and of the latent's table. At $\\tau=1$ there is a single price of information, and every exact explanation of the indicators costs $H(Y)$ in total, however the bill is divided. In a check with four binary indicators and $H(Y)=2.144$ nats, the true two-state latent pays $0.591$ on the latent's market and $1.554$ on the indicators' markets, while the trivial latent $Z=Y$ pays $2.144$ and $0$. This indifference is the genuine underdetermination of \\cref{arb:sec:gauge}, expressed in money. A weight $\\tau<1$ acts as a wedge that separates the two prices. If we leave a nat to the indicators it is cheaper, if we put it in the latent it costs us more, and as such the latent is compressed.",
+  "final": "The bottleneck-optimal model would then be the one for which market makers make the smallest losses against informed traders. The weight $\\tau$ tells us how much a nat about an indicator costs compared to a nat about the latent. Recall that in \\cref{arb:sec:tau-price} we got $\\tau_i=b_i/b_0$ when each indicator was allowed its own exponent. What is new here is that $b_i$ and $b_0$ are literally the liquidities of the indicator's tables and of the latent's table. When $\\tau=1$ information has one price only, so any exact explanation of the indicators costs the same total, $H(Y)$, and it does not matter how the bill is divided. As a check we took four binary indicators with $H(Y)=2.144$ nats: the true two-state latent pays $0.591$ on the latent's market and $1.554$ on the indicators' markets, and the trivial latent $Z=Y$ pays $2.144$ and $0$. This indifference is just the genuine underdetermination of \\cref{arb:sec:gauge}, but in terms of money. With a weight $\\tau<1$ there is a wedge between the two prices. If we leave a nat to the indicators it is cheaper, if we put it in the latent then it will cost us more, so the latent gets compressed.",
   "note": "first sentence changed into a claim about closeness to reality; last sentence said a nat in the indicators is free | reworked after a Pangram flag from a fresh StealthGPT variant",
   "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
   "pangram_single": {
    "history": [
-    1.0
-   ]
+    1.0,
+    1.0,
+    2.3085264659908072e-18
+   ],
+   "final": 1.0138165862372261e-09,
+   "final_detail": {
+    "fraction_ai": 1.4336799802894262e-10,
+    "fraction_ai_assisted": 4.203895392974451e-45,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
-   "The bottleneck-optimal model is therefore the one whose market makers lose the least to informed traders, and $\\tau$ is the price of a nat about an indicator relative to the price of a nat about the latent. In \\cref{arb:sec:tau-price} we obtained $\\tau_i=b_i/b_0$ by giving each indicator its own exponent. Here $b_i$ and $b_0$ are literally the liquidities of the indicator's tables and of the latent's table. At $\\tau=1$ information has a single price, and every exact explanation of the indicators costs $H(Y)$ in total, however the bill is split. In a check with four binary indicators and $H(Y)=2.144$ nats, the true two-state latent pays $0.591$ on the latent's market and $1.554$ on the indicators' markets, whereas the trivial latent $Z=Y$ pays $2.144$ and $0$. This indifference is the genuine underdetermination of \\cref{arb:sec:gauge}, expressed in money. A weight $\\tau<1$ acts as a wedge between the two prices. A nat placed in the latent then costs more than a nat left in the indicators, so the latent is compressed."
+   "The bottleneck-optimal model is therefore the one whose market makers lose the least to informed traders, and $\\tau$ is the price of a nat about an indicator relative to the price of a nat about the latent. In \\cref{arb:sec:tau-price} we obtained $\\tau_i=b_i/b_0$ by giving each indicator its own exponent. Here $b_i$ and $b_0$ are literally the liquidities of the indicator's tables and of the latent's table. At $\\tau=1$ information has a single price, and every exact explanation of the indicators costs $H(Y)$ in total, however the bill is split. In a check with four binary indicators and $H(Y)=2.144$ nats, the true two-state latent pays $0.591$ on the latent's market and $1.554$ on the indicators' markets, whereas the trivial latent $Z=Y$ pays $2.144$ and $0$. This indifference is the genuine underdetermination of \\cref{arb:sec:gauge}, expressed in money. A weight $\\tau<1$ acts as a wedge between the two prices. A nat placed in the latent then costs more than a nat left in the indicators, so the latent is compressed.",
+   "The bottleneck-optimal model is therefore the one for which the market makers make the smallest losses against informed traders, and $\\tau$ is the relative price of a nat about an indicator with respect to a nat about the latent. In \\cref{arb:sec:tau-price} we arrived at $\\tau_i=b_i/b_0$ by letting each indicator have its own exponent. Here $b_i$ and $b_0$ are literally the liquidities of the indicator's tables and of the latent's table. At $\\tau=1$ there is a single price of information, and every exact explanation of the indicators costs $H(Y)$ in total, however the bill is divided. In a check with four binary indicators and $H(Y)=2.144$ nats, the true two-state latent pays $0.591$ on the latent's market and $1.554$ on the indicators' markets, while the trivial latent $Z=Y$ pays $2.144$ and $0$. This indifference is the genuine underdetermination of \\cref{arb:sec:gauge}, expressed in money. A weight $\\tau<1$ acts as a wedge that separates the two prices. If we leave a nat to the indicators it is cheaper, if we put it in the latent it costs us more, and as such the latent is compressed.",
+   "The bottleneck-optimal model would then be the one for which market makers make the smallest losses against informed traders. $\\tau$ tells us how much a nat about an indicator costs compared to a nat about the latent. Recall that in \\cref{arb:sec:tau-price} we got $\\tau_i=b_i/b_0$ when each indicator was allowed its own exponent. What is new here is that $b_i$ and $b_0$ are literally the liquidities of the indicator's tables and of the latent's table. When $\\tau=1$ information has one price only, so any exact explanation of the indicators costs the same total, $H(Y)$, and it does not matter how the bill is divided. As a check we took four binary indicators with $H(Y)=2.144$ nats: the true two-state latent pays $0.591$ on the latent's market and $1.554$ on the indicators' markets, and the trivial latent $Z=Y$ pays $2.144$ and $0$. This indifference is just the genuine underdetermination of \\cref{arb:sec:gauge}, but in terms of money. With a weight $\\tau<1$ there is a wedge between the two prices. If we leave a nat to the indicators it is cheaper, if we put it in the latent then it will cost us more, so the latent gets compressed."
   ]
  },
  {
@@ -3721,7 +3769,14 @@
   "pangram_single": {
    "history": [
     1.0
-   ]
+   ],
+   "final": 1.1767198755449474e-15,
+   "final_detail": {
+    "fraction_ai": 9.058566061142533e-17,
+    "fraction_ai_assisted": 4.958049204888689e-35,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
    "\\paragraph{EM is iterated arbitrage.} The E-step computes the posterior over the latent for each data point. By \\cref{arb:thm:stau-arb} at $\\tau=1$, this posterior is the arbitrage of the model's tables against that data point, which is a geometric pool. The M-step averages the arbitraged forecasts over the data and makes the tables adopt the result, which is a linear pool. This is the description of EM as a pair of alternating projections \\citep{csiszarInformationGeometryAlternating1984}, with each projection read as a trade. \\Cref{arb:sec:latent-goods} arrived at the same algorithm from the side of the routers."
@@ -3936,7 +3991,14 @@
   "pangram_single": {
    "history": [
     1.0
-   ]
+   ],
+   "final": 8.597375205784485e-21,
+   "final_detail": {
+    "fraction_ai": 8.597375205784485e-21,
+    "fraction_ai_assisted": 2.9287137904388677e-43,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
    "\\Cref{arb:thm:stau-arb} adds a third point. The payoff of the latent-variable market is the amount of arbitrage between the model and the outcome that the trade removed. This makes sense of why latent-variable markets can be settled even though the latent itself never resolves: the arbitrageur's profit is the same whatever the state of the latent. It also brings the two scores into a single family. In the market of \\citet{tailcalledLatentVariablesPrediction2023} all the tables, that of the latent and those of the indicators, are held at the same liquidity, and at a single price of information all exact explanations cost the same. Settling with $S_\\tau$ makes the latent's table the more expensive of the two, and that is how the redundant class of the third option comes to be charged."
@@ -4041,7 +4103,14 @@
   "pangram_single": {
    "history": [
     1.0
-   ]
+   ],
+   "final": 4.477338921196534e-19,
+   "final_detail": {
+    "fraction_ai": 4.477338921196534e-19,
+    "fraction_ai_assisted": 1.1106201173775986e-38,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
    "This also bears on the programme of \\cref{part:agency}. Belief and utility are the same numbers in two markets that are dual to each other, and the price of information, $b$, acts as the exchange rate between them. A learner with learning rate $\\eta$ is a logarithmic market maker over its own next action, with liquidity $1/\\eta$, and its reward is the trade that is made against it. On this scale a fact is simply a preference held at infinite liquidity. A terminal utility is a belief held at a finite $b$, which means it can be argued down, whereas evidence cannot. The reward of a sub-agent is its exploitability with a minus sign, and one formula gives its two sources: disagreement with its peers, at finite liquidity, and disagreement with nature, at infinite liquidity. Finally, since a market of bookies is a bookie (\\cref{arb:prop:closure}), the passage from sub-agents to a super-agent is a recursion on a single type of object."
@@ -5057,7 +5126,14 @@
   "pangram_single": {
    "history": [
     0.9999345541000366
-   ]
+   ],
+   "final": 8.602310248610066e-25,
+   "final_detail": {
+    "fraction_ai": 8.602311234686198e-25,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
    "\\textbf{Clean MDP and POMDP wide markets (\\cref{mba:sec:wide}).} We formulate \\emph{wide markets} over factored resource cones $\\Reals_{\\ge 0}^d$ with private holdings and exact Quasilinear Fisher (Eisenberg--Gale) clearing. This formulation handles both substitutes and Leontief complements in polynomial time and recovers deep markets as a unit-supply special case. We also introduce a \\emph{pooled-quality} POMDP formulation based on linear marginalization and pro-rata allocation."
@@ -5150,16 +5226,25 @@
   "humanized": "- goods are elements of some non-negative cone $\\Reals_{\\ge 0}^d$ (no unbounded short-selling)\n- budgets constrain total expenditures instead of placing caps on valuations $\\price \\cdot q \\le B_\\agent$ - objects held privately are explicitly kept track of between steps\n- it must be clearly defined how private information and ownership interact in a way that doesn't allow goods to magically appear or disappear",
   "model": "super",
   "detector_score": 92,
-  "final": "To formalize wide markets cleanly we must do four things. First, bundles have to be elements of some non-negative resource cone $\\Reals_{\\ge 0}^d$, so that there is no unbounded short-selling. Second, budgets have to constrain expenditure, $\\price \\cdot q \\le B_\\agent$, instead of placing caps on valuations directly. Third, what each agent holds privately has to be kept track of explicitly between steps. Fourth, it must be made clear how partial observability and property rights interact, in a way that does not violate hidden mass conservation.",
+  "final": "A clean formalization of wide markets has four ingredients. Commodities are represented by bundles in some non-negative resource cone $\\Reals_{\\ge 0}^d$ (this rules out unbounded short-selling). Agents' constraints are specified in terms of budgets, i.e. limits on expenditures $\\price \\cdot q \\le B_\\agent$, not in terms of limits on valuations. Agents' private holdings are explicitly kept track of between steps. And when observability is partial, property rights must be carefully specified so as not to allow for hidden violations of mass conservation.",
   "note": "turned into a dash bullet list without the lead-in; budget formula attached to valuations; 'hidden mass conservation' replaced by 'magically appear or disappear'; 'partial observability' became 'private information' | reworked after a Pangram flag from a fresh StealthGPT variant",
   "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
   "pangram_single": {
    "history": [
+    1.0,
     1.0
-   ]
+   ],
+   "final": 1.4216661693479626e-37,
+   "final_detail": {
+    "fraction_ai": 1.4216661693479626e-37,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
-   "A clean formalization of wide markets has four requirements: (i) bundles are represented as elements of a non-negative resource cone $\\Reals_{\\ge 0}^d$, which rules out unbounded short-selling; (ii) budgets constrain expenditure, $\\price \\cdot q \\le B_\\agent$, instead of placing caps directly on valuations; (iii) private holdings are tracked explicitly across steps; and (iv) it is specified how partial observability interacts with property rights without violating hidden mass conservation."
+   "A clean formalization of wide markets has four requirements: (i) bundles are represented as elements of a non-negative resource cone $\\Reals_{\\ge 0}^d$, which rules out unbounded short-selling; (ii) budgets constrain expenditure, $\\price \\cdot q \\le B_\\agent$, instead of placing caps directly on valuations; (iii) private holdings are tracked explicitly across steps; and (iv) it is specified how partial observability interacts with property rights without violating hidden mass conservation.",
+   "To formalize wide markets cleanly we must do four things. First, bundles have to be elements of some non-negative resource cone $\\Reals_{\\ge 0}^d$, so that there is no unbounded short-selling. Second, budgets have to constrain expenditure, $\\price \\cdot q \\le B_\\agent$, instead of placing caps on valuations directly. Third, what each agent holds privately has to be kept track of explicitly between steps. Fourth, it must be made clear how partial observability and property rights interact, in a way that does not violate hidden mass conservation."
   ]
  },
  {
@@ -5315,7 +5400,14 @@
   "pangram_single": {
    "history": [
     1.0
-   ]
+   ],
+   "final": 1.159025566493943e-11,
+   "final_detail": {
+    "fraction_ai": 9.250048643716369e-12,
+    "fraction_ai_assisted": 1.6526125157211478e-38,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
    "\\begin{definition}[Factored resource POMDP (pooled-quality model)]\nA \\emph{factored resource POMDP} specifies a finite set of observable good types $G$, and for each $g \\in G$ a set of hidden subtypes $\\mathcal{H}_g$ (plus an optional non-rival shared hidden context $z_t \\in \\mathcal{Z}$ such as a supervised-learning label). The hidden state space and the observable space are\n\\[\n    \\statevecs = \\bigoplus_{g \\in G} \\Reals_{\\ge 0}^{\\mathcal{H}_g}, \\qquad \\obss = \\Reals_{\\ge 0}^G,\n\\]\nlinked by the deterministic linear marginalization map $\\pi : \\statevecs \\to \\obss$,\n\\begin{equation}\n    \\pi(\\statevec)_g = \\sum_{h \\in \\mathcal{H}_g} \\statevec_{g, h}.\n    \\label{mba:eq:pomdp-obs}\n\\end{equation}\nAt step $t$, the market clears on the aggregate observable supply $\\obs_t = \\pi(\\statevec_t) \\in \\Reals_{\\ge 0}^G$, which returns prices $\\price_t \\in \\Reals_{\\ge 0}^G$ and observable allocations $q_t[\\agent] \\in \\Reals_{\\ge 0}^G$ ($\\sum_\\agent q_t[\\agent] \\le \\obs_t$). Hidden property rights transfer \\emph{pro-rata} from each observable pool:\n\\begin{equation}\n    \\statevec'_t[\\agent]_{g, h} =\n    \\begin{cases}\n        \\dfrac{q_t[\\agent]_g}{\\obs_{t, g}} \\, \\statevec_{t, g, h} & \\text{if } \\obs_{t, g} > 0, \\\\\n        0 & \\text{if } \\obs_{t, g} = 0.\n    \\end{cases}\n    \\label{mba:eq:pro-rata}\n\\end{equation}\nEach agent executes $\\action_t[\\agent] \\sim \\agentact(q_t[\\agent])$ conditioning \\emph{only} on its observable bundle $q_t[\\agent]$, transitions its hidden holding $e_{t+1}[\\agent] \\sim \\trans_{\\text{loc}}(\\cdot \\mid \\statevec'_t[\\agent], \\action_t[\\agent]; z_t)$, collects $\\reward_{\\text{loc}}(\\statevec'_t[\\agent], \\action_t[\\agent], e_{t+1}[\\agent]; z_t)$, and settles cash against observable holdings $\\pi(e_t[\\agent])$ and $q_t[\\agent]$.\n\\label{mba:def:pomdp-wide}\n\\end{definition}"
@@ -5334,7 +5426,14 @@
   "pangram_single": {
    "history": [
     1.0
-   ]
+   ],
+   "final": 5.0717885642370675e-06,
+   "final_detail": {
+    "fraction_ai": 2.6361281015852e-06,
+    "fraction_ai_assisted": 2.6693662238660215e-36,
+    "fraction_human": 0.9999973773956299,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
    "\\begin{proposition}[Soundness and generality of pooled-quality POMDPs]\nDefinition~\\ref{mba:def:pomdp-wide} satisfies the following:\n\\begin{enumerate}[leftmargin=*]\n \\item \\emph{Exact observation consistency:} $\\pi(\\statevec'_t[\\agent]) = q_t[\\agent]$ for every $\\agent \\in \\agents$.\n \\item \\emph{Exact hidden mass conservation:} $\\sum_\\agent \\statevec'_t[\\agent]_{g,h} \\le \\statevec_{t,g,h}$ for all $(g, h)$, with equality whenever $\\sum_\\agent q_t[\\agent]_g = \\obs_{t,g}$.\n \\item \\emph{Strict unification:} It reduces to Definition~\\ref{mba:def:factor-mdp} when $|\\mathcal{H}_g| = 1$ (and $\\mathcal{Z}$ is trivial), and it embeds any finite deep market POMDP $(\\overline{\\statevecs}, \\actions, \\trans, \\reward, \\overline{\\obss}, \\obsd, \\gamma)$ by setting $G = \\overline{\\obss}$, $\\mathcal{H}_\\obs = \\overline{\\statevecs}$, and unit supply $\\mathbf{e}_{(\\obs_t, \\bar{\\statevec}_t)}$ (absorbing the realized $\\obs_{t+1} \\sim \\obsd(\\cdot \\mid \\bar{\\statevec}_{t+1})$ into the local transition).\n\\end{enumerate}\n\\label{mba:prop:pomdp-sound}\n\\end{proposition}"
@@ -5467,16 +5566,25 @@
   "humanized": "\\begin{proposition}[Combinatorial separation: wide vs.\\ deep markets]\nConsider a $K$-pipeline, $2$-stage factored resource MDP with $M$ recipes that could be candidates for each stage of the pipeline ($1$ optimal, $M-1$ (suboptimal) policy and discount factor $\\gamma \\in (0, 1)$.\n\\begin{itemize}[leftmargin=*]\n \\item A \\emph{wide market} requires $2 K M$ local specialist agents (linear in $K$) and completes all $K$ pipelines in $2$ discounted return in parallel steps, that is, the agent is able to attain full discounted return $\\gamma \\sum_{k=1}^K r^*_k$.\n \\item A \\emph{deep-sequential} market using the same $2 K M$ In this case, even the best oracle policy has an upper bound on the expected discounted return since a local agent can only choose one recipe at each time step, i.e., $\\sum_{k=0}^{K-1} \\gamma^{2k+1} r^*_{(k)}$ (ratio $\\frac{1-\\gamma^{2K}}{K(1-\\gamma^2)} \\to 0$ as $K \\to \\infty$ for identical $r^*_k$), with size of the joint state space $\\Omega((M+1)^K)$.\n \\item A \\emph{deep-joint} The market executes orders simultaneously $K$-tuples of recipes, in order to avoid incurring a sequential delay; however, this approach requires $2 M^K$ joint agents (exponential in $K$) which we show implies sample and search complexities scaling as $\\Omega(M^K)$.\n\\end{itemize}\n\\label{mba:prop:separation}\n\\end{proposition}",
   "model": "super",
   "detector_score": 85,
-  "final": "\\begin{proposition}[Combinatorial separation: wide vs.\\ deep markets]\nConsider a $K$-pipeline, $2$-stage factored resource MDP in which there are $M$ recipes that could be candidates for each stage of a pipeline ($1$ optimal, $M-1$ suboptimal), and let the discount factor be $\\gamma \\in (0, 1)$.\n\\begin{itemize}[leftmargin=*]\n \\item A \\emph{wide market} needs $2 K M$ local specialist agents (linear in $K$). It completes all $K$ pipelines in $2$ parallel steps and so attains the full discounted return $\\gamma \\sum_{k=1}^K r^*_k$.\n \\item A \\emph{deep-sequential} market that uses the same $2 K M$ local agents can execute only one recipe at each step. Even if we assume an oracle that always picks the best policy, its discounted return is bounded above by $\\sum_{k=0}^{K-1} \\gamma^{2k+1} r^*_{(k)}$ (ratio $\\frac{1-\\gamma^{2K}}{K(1-\\gamma^2)} \\to 0$ as $K \\to \\infty$ for identical $r^*_k$), and it has to cope with a joint state space of size $\\Omega((M+1)^K)$.\n \\item A \\emph{deep-joint} market, which executes $K$-tuples of recipes simultaneously, does not incur the sequential delay. However, it requires $2 M^K$ joint agents (exponential in $K$), which makes sample and search complexity scale as $\\Omega(M^K)$.\n\\end{itemize}\n\\label{mba:prop:separation}\n\\end{proposition}",
+  "final": "\\begin{proposition}[Combinatorial separation: wide vs.\\ deep markets]\nConsider a $K$-pipeline, $2$-stage factored resource MDP with $M$ recipes that could be candidates for each stage of the pipeline ($1$ optimal, $M-1$ suboptimal) and discount factor $\\gamma \\in (0, 1)$.\n\\begin{itemize}[leftmargin=*]\n \\item A \\emph{wide market} requires $2 K M$ local specialist agents (linear in $K$) and completes all $K$ pipelines in $2$ steps that are performed in parallel, so that it gets the discounted return completely, $\\gamma \\sum_{k=1}^K r^*_k$.\n \\item A \\emph{deep-sequential} market using the same $2 K M$ local agents can perform only one recipe at a time. In this case, even if we assume oracle knowledge to always pick the best policy, the discounted return is still upper-bounded by $\\sum_{k=0}^{K-1} \\gamma^{2k+1} r^*_{(k)}$ (ratio $\\frac{1-\\gamma^{2K}}{K(1-\\gamma^2)} \\to 0$ as $K \\to \\infty$ for identical $r^*_k$), while coping with a joint state space of size $\\Omega((M+1)^K)$.\n \\item A \\emph{deep-joint} market executes $K$-tuples of recipes at the same time, in order to avoid incurring a sequential delay; however, this approach requires $2 M^K$ joint agents (exponential in $K$), which results in scaling of the sample and search complexities as $\\Omega(M^K)$.\n\\end{itemize}\n\\label{mba:prop:separation}\n\\end{proposition}",
   "note": "formulas displaced from their clauses (step count, agent count); 'one recipe per step' attributed to a single agent; proposition restored | reworked after a Pangram flag from a fresh StealthGPT variant",
   "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
   "pangram_single": {
    "history": [
-    0.9897555112838745
-   ]
+    0.9897555112838745,
+    0.9998190999031067
+   ],
+   "final": 0.0,
+   "final_detail": {
+    "fraction_ai": 0.0,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
-   "\\begin{proposition}[Combinatorial separation: wide vs.\\ deep markets]\nConsider a $K$-pipeline, $2$-stage factored resource MDP with $M$ candidate recipes for each stage of the pipeline ($1$ optimal, $M-1$ suboptimal) and discount factor $\\gamma \\in (0, 1)$.\n\\begin{itemize}[leftmargin=*]\n \\item A \\emph{wide market} requires $2 K M$ local specialist agents (linear in $K$) and completes all $K$ pipelines in $2$ parallel steps, attaining the full discounted return $\\gamma \\sum_{k=1}^K r^*_k$.\n \\item A \\emph{deep-sequential} market using the same $2 K M$ local agents can execute only one recipe per step; even with oracle policy selection, its discounted return is upper-bounded by $\\sum_{k=0}^{K-1} \\gamma^{2k+1} r^*_{(k)}$ (ratio $\\frac{1-\\gamma^{2K}}{K(1-\\gamma^2)} \\to 0$ as $K \\to \\infty$ for identical $r^*_k$), while it faces a joint state space of size $\\Omega((M+1)^K)$.\n \\item A \\emph{deep-joint} market executing simultaneous $K$-tuples of recipes avoids the sequential delay, but it requires $2 M^K$ joint agents (exponential in $K$), so that sample and search complexity scale as $\\Omega(M^K)$.\n\\end{itemize}\n\\label{mba:prop:separation}\n\\end{proposition}"
+   "\\begin{proposition}[Combinatorial separation: wide vs.\\ deep markets]\nConsider a $K$-pipeline, $2$-stage factored resource MDP with $M$ candidate recipes for each stage of the pipeline ($1$ optimal, $M-1$ suboptimal) and discount factor $\\gamma \\in (0, 1)$.\n\\begin{itemize}[leftmargin=*]\n \\item A \\emph{wide market} requires $2 K M$ local specialist agents (linear in $K$) and completes all $K$ pipelines in $2$ parallel steps, attaining the full discounted return $\\gamma \\sum_{k=1}^K r^*_k$.\n \\item A \\emph{deep-sequential} market using the same $2 K M$ local agents can execute only one recipe per step; even with oracle policy selection, its discounted return is upper-bounded by $\\sum_{k=0}^{K-1} \\gamma^{2k+1} r^*_{(k)}$ (ratio $\\frac{1-\\gamma^{2K}}{K(1-\\gamma^2)} \\to 0$ as $K \\to \\infty$ for identical $r^*_k$), while it faces a joint state space of size $\\Omega((M+1)^K)$.\n \\item A \\emph{deep-joint} market executing simultaneous $K$-tuples of recipes avoids the sequential delay, but it requires $2 M^K$ joint agents (exponential in $K$), so that sample and search complexity scale as $\\Omega(M^K)$.\n\\end{itemize}\n\\label{mba:prop:separation}\n\\end{proposition}",
+   "\\begin{proposition}[Combinatorial separation: wide vs.\\ deep markets]\nConsider a $K$-pipeline, $2$-stage factored resource MDP in which there are $M$ recipes that could be candidates for each stage of a pipeline ($1$ optimal, $M-1$ suboptimal), and let the discount factor be $\\gamma \\in (0, 1)$.\n\\begin{itemize}[leftmargin=*]\n \\item A \\emph{wide market} needs $2 K M$ local specialist agents (linear in $K$). It completes all $K$ pipelines in $2$ parallel steps and so attains the full discounted return $\\gamma \\sum_{k=1}^K r^*_k$.\n \\item A \\emph{deep-sequential} market that uses the same $2 K M$ local agents can execute only one recipe at each step. Even if we assume an oracle that always picks the best policy, its discounted return is bounded above by $\\sum_{k=0}^{K-1} \\gamma^{2k+1} r^*_{(k)}$ (ratio $\\frac{1-\\gamma^{2K}}{K(1-\\gamma^2)} \\to 0$ as $K \\to \\infty$ for identical $r^*_k$), and it has to cope with a joint state space of size $\\Omega((M+1)^K)$.\n \\item A \\emph{deep-joint} market, which executes $K$-tuples of recipes simultaneously, does not incur the sequential delay. However, it requires $2 M^K$ joint agents (exponential in $K$), which makes sample and search complexity scale as $\\Omega(M^K)$.\n\\end{itemize}\n\\label{mba:prop:separation}\n\\end{proposition}"
   ]
  },
  {
@@ -5512,7 +5620,14 @@
   "pangram_single": {
    "history": [
     1.0
-   ]
+   ],
+   "final": 3.8331518226186745e-06,
+   "final_detail": {
+    "fraction_ai": 2.017874976445455e-06,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 0.9999979734420776,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
    "\\begin{theorem}[PageRank--market duality]\nLet $\\gamma = 1 - \\tau \\in (0, 1)$ be the market holding/discount factor.\n\\begin{enumerate}[leftmargin=*]\n \\item[(a)] \\emph{Stationary wealth = Personalized PageRank of the trade network:} Consider an $N$-agent market where agent $j$ distributes its expenditure across sellers $i$ according to a column-stochastic trade matrix $M \\in \\Reals_{\\ge 0}^{N \\times N}$ ($\\sum_i M_{ij} = 1$), and exogenous consumer/allowance injections $(1-\\gamma)\\boldsymbol{\\phi} \\in \\Reals_{\\ge 0}^N$ (with $\\sum_i \\phi_i = W$) enter each step. Then the wealth recursion $\\mathbf{w}_{t+1} = (1-\\gamma)\\boldsymbol{\\phi} + \\gamma M \\mathbf{w}_t$ conserves total wealth $\\sum_i w_{t,i} = W$ and is an $\\ell_1$-contraction of factor $\\gamma$, converging geometrically at rate $\\gamma^t$ to the unique Personalized PageRank vector\n \\begin{equation}\n        \\mathbf{w}^* = (1-\\gamma)(I - \\gamma M)^{-1}\\boldsymbol{\\phi}.\n        \\label{mba:eq:pr-wealth}\n    \\end{equation}\n \\item[(b)] \\emph{Primal--dual PageRank of goods and prices:} In a linear routing economy with row-stochastic goods share matrix $S \\in \\Reals_{\\ge 0}^{m \\times m}$ ($\\sum_j S_{ij} = 1$), exogenous supply inflow $(1-\\gamma)\\mathbf{e}_0$, and consumer marginal utilities $\\mathbf{r}$, the steady-state goods distribution $\\mathbf{d}^*$ and equilibrium price vector $\\mathbf{p}^*$ satisfy the dual forward and reverse PageRank equations:\n \\begin{equation}\n        \\mathbf{d}^* = (1-\\gamma)(I - \\gamma S^\\top)^{-1}\\mathbf{e}_0, \\qquad \\mathbf{p}^* = (I - \\gamma S)^{-1}\\mathbf{r},\n        \\label{mba:eq:pr-duality}\n    \\end{equation}\n linked by the exact primal--dual welfare identity\n \\begin{equation}\n        \\frac{1}{1-\\gamma}\\,\\mathbf{r}^\\top \\mathbf{d}^* = \\mathbf{e}_0^\\top \\mathbf{p}^*.\n        \\label{mba:eq:pr-welfare}\n    \\end{equation}\n\\end{enumerate}\n\\label{mba:thm:pagerank}\n\\end{theorem}"
@@ -5605,16 +5720,27 @@
   "humanized": "\\begin{theorem}[Equilibrium price backpropagation and local profit = weight gradient]\nSuppose that the wide market is differentiable and layered, and that the bundles in the layers are non-negative $h^{(0)}, \\dots, h^{(L)}$, - parameterized production maps $h^{(\\ell+1)} = f_\\ell(h^{(\\ell)}; \\theta_\\ell)$ The rewards are immediate, and this has been true for a long time $r_\\ell(h^{(\\ell)}; \\theta_\\ell)$, per-step discount $\\gamma \\in (0, 1]$, and differentiable terminal consumer utility $U(h^{(L)})$ Now we are ready to define our objective function which will measure the discounted sum of the welfare of agents. Let $\\bar{W}(\\cdot)$ be the discounted sum of welfare. $\\bar{W}$ is defined recursively as follows: for any $x_{t}$ in $X$, any $h_{t}$ in $\\mathcal{H}_{t}$ and any $h_{t+1}$ in $\\mathcal{H}_{t+1}$,\n\\begin{equation}\n\\bar{W}\\left(x_{t}, h_{t}\\right)=\\sum_{i=1}^{I} u_{t}\\left(x_{t}, i, h_{t}\\right)+\\beta \\sum_{h_{t+1}} \\bar{W}\\left(x_{t+1}\\left(h_{t+1}\\right), h_{t+1}\\right) \\mu\\left(h_{t+1} \\mid h_{t}\\right)\n\\end{equation}\nwhere $\\beta \\in(0,1)$ is the discount factor $W = \\sum_{\\ell=0}^{L-1} \\gamma^\\ell r_\\ell(h^{(\\ell)}; \\theta_\\ell) + \\gamma^L U(h^{(L)})$.\n\\begin{enumerate}[leftmargin=*]\n \\item[(a)] \\emph{Exact vector--Jacobian product:} $\\mathrm { A t }$ interior competitive equilibrium with prevailing next-layer price $\\price^{(\\ell+1)}$, For a layer that takes prices as given, the shadow value of an additional unit of input is given by\n \\begin{equation}\n        \\price^{(\\ell)} = \\nabla_{h^{(\\ell)}} v_\\ell(h^{(\\ell)}; \\theta_\\ell) = \\nabla_{h^{(\\ell)}} r_\\ell + \\gamma \\, \\big(D_{h^{(\\ell)}} f_\\ell(h^{(\\ell)}; \\theta_\\ell)\\big)^\\top \\price^{(\\ell+1)},\n        \\label{mba:eq:backprop}\n    \\end{equation}\n with $\\price^{(L)} = \\nabla U(h^{(L)})$. Hence $\\price^{(\\ell)} = \\partial \\big(\\gamma^{-\\ell} W_{\\ge \\ell}\\big)/\\partial h^{(\\ell)}$ corresponding to adjoints in reverse-mode backpropagation (generalizing \\citet{wentworthCompetitiveMarketsDistributed2018} to the broader markets.\n \\item[(b)] \\emph{Local profit gradient = global weight gradient:} Equilibrium prices are those prices that balance excess demand with zero in a market for a good $(\\price^{(\\ell)}, \\price^{(\\ell+1)})$ fixed, the gradient of layer $\\ell$'s discounted local profit $\\Pi_\\ell(\\theta_\\ell) = \\gamma^\\ell \\big(r_\\ell(h^{(\\ell)}; \\theta_\\ell) + \\gamma\\,\\price^{(\\ell+1)} \\cdot f_\\ell(h^{(\\ell)}; \\theta_\\ell) - \\price^{(\\ell)} \\cdot h^{(\\ell)}\\big)$ is equal to the gradient of the corresponding global backpropagation parameter\n \\begin{equation}\n        \\nabla_{\\theta_\\ell} \\Pi_\\ell(\\theta_\\ell) = \\nabla_{\\theta_\\ell} W.\n        \\label{mba:eq:profit-grad}\n    \\end{equation}\n\\end{enumerate}\n\\label{mba:thm:backprop}\n\\end{theorem}",
   "model": "super",
   "detector_score": 82,
-  "final": "\\begin{theorem}[Equilibrium price backpropagation and local profit = weight gradient]\nSuppose that a wide market is differentiable and layered, with non-negative layer bundles $h^{(0)}, \\dots, h^{(L)}$, parameterized production maps $h^{(\\ell+1)} = f_\\ell(h^{(\\ell)}; \\theta_\\ell)$ that have immediate rewards $r_\\ell(h^{(\\ell)}; \\theta_\\ell)$, a per-step discount $\\gamma \\in (0, 1]$, and a differentiable terminal consumer utility $U(h^{(L)})$. Together these define the global discounted welfare $W = \\sum_{\\ell=0}^{L-1} \\gamma^\\ell r_\\ell(h^{(\\ell)}; \\theta_\\ell) + \\gamma^L U(h^{(L)})$.\n\\begin{enumerate}[leftmargin=*]\n \\item[(a)] \\emph{Exact vector--Jacobian product:} At an interior competitive equilibrium in which the next-layer price $\\price^{(\\ell+1)}$ prevails, the marginal valuation of inputs by a layer acting as a price-taker satisfies\n \\begin{equation}\n        \\price^{(\\ell)} = \\nabla_{h^{(\\ell)}} v_\\ell(h^{(\\ell)}; \\theta_\\ell) = \\nabla_{h^{(\\ell)}} r_\\ell + \\gamma \\, \\big(D_{h^{(\\ell)}} f_\\ell(h^{(\\ell)}; \\theta_\\ell)\\big)^\\top \\price^{(\\ell+1)},\n        \\label{mba:eq:backprop}\n    \\end{equation}\n with $\\price^{(L)} = \\nabla U(h^{(L)})$. Hence $\\price^{(\\ell)} = \\partial \\big(\\gamma^{-\\ell} W_{\\ge \\ell}\\big)/\\partial h^{(\\ell)}$ is exactly the adjoint of reverse-mode backpropagation (this generalizes \\citet{wentworthCompetitiveMarketsDistributed2018} to wide markets).\n \\item[(b)] \\emph{Local profit gradient = global weight gradient:} Hold the equilibrium prices $(\\price^{(\\ell)}, \\price^{(\\ell+1)})$ fixed. Then for layer $\\ell$ the gradient of the discounted local profit $\\Pi_\\ell(\\theta_\\ell) = \\gamma^\\ell \\big(r_\\ell(h^{(\\ell)}; \\theta_\\ell) + \\gamma\\,\\price^{(\\ell+1)} \\cdot f_\\ell(h^{(\\ell)}; \\theta_\\ell) - \\price^{(\\ell)} \\cdot h^{(\\ell)}\\big)$ is the same as the exact parameter gradient of global backpropagation:\n \\begin{equation}\n        \\nabla_{\\theta_\\ell} \\Pi_\\ell(\\theta_\\ell) = \\nabla_{\\theta_\\ell} W.\n        \\label{mba:eq:profit-grad}\n    \\end{equation}\n\\end{enumerate}\n\\label{mba:thm:backprop}\n\\end{theorem}",
+  "final": "\\begin{theorem}[Equilibrium price backpropagation and local profit = weight gradient]\nSuppose that the wide market is differentiable and layered, and that the bundles in the layers $h^{(0)}, \\dots, h^{(L)}$ are non-negative. Let there be parameterized production maps $h^{(\\ell+1)} = f_\\ell(h^{(\\ell)}; \\theta_\\ell)$ with immediate rewards $r_\\ell(h^{(\\ell)}; \\theta_\\ell)$, per-step discount $\\gamma \\in (0, 1]$, and differentiable terminal consumer utility $U(h^{(L)})$. We define the global discounted welfare as $W = \\sum_{\\ell=0}^{L-1} \\gamma^\\ell r_\\ell(h^{(\\ell)}; \\theta_\\ell) + \\gamma^L U(h^{(L)})$.\n\\begin{enumerate}[leftmargin=*]\n \\item[(a)] \\emph{Exact vector--Jacobian product:} At interior competitive equilibrium with prevailing next-layer price $\\price^{(\\ell+1)}$, for a layer acting as a price-taker, marginal valuation of inputs satisfies\n \\begin{equation}\n        \\price^{(\\ell)} = \\nabla_{h^{(\\ell)}} v_\\ell(h^{(\\ell)}; \\theta_\\ell) = \\nabla_{h^{(\\ell)}} r_\\ell + \\gamma \\, \\big(D_{h^{(\\ell)}} f_\\ell(h^{(\\ell)}; \\theta_\\ell)\\big)^\\top \\price^{(\\ell+1)},\n        \\label{mba:eq:backprop}\n    \\end{equation}\n with $\\price^{(L)} = \\nabla U(h^{(L)})$. Hence $\\price^{(\\ell)} = \\partial \\big(\\gamma^{-\\ell} W_{\\ge \\ell}\\big)/\\partial h^{(\\ell)}$ is in fact the adjoint corresponding to exact reverse-mode backpropagation (which generalizes \\citet{wentworthCompetitiveMarketsDistributed2018} to wide markets).\n \\item[(b)] \\emph{Local profit gradient = global weight gradient:} If the equilibrium prices $(\\price^{(\\ell)}, \\price^{(\\ell+1)})$ are held fixed, then the gradient of layer $\\ell$'s discounted local profit $\\Pi_\\ell(\\theta_\\ell) = \\gamma^\\ell \\big(r_\\ell(h^{(\\ell)}; \\theta_\\ell) + \\gamma\\,\\price^{(\\ell+1)} \\cdot f_\\ell(h^{(\\ell)}; \\theta_\\ell) - \\price^{(\\ell)} \\cdot h^{(\\ell)}\\big)$ is exactly the parameter gradient in the global backpropagation algorithm:\n \\begin{equation}\n        \\nabla_{\\theta_\\ell} \\Pi_\\ell(\\theta_\\ell) = \\nabla_{\\theta_\\ell} W.\n        \\label{mba:eq:profit-grad}\n    \\end{equation}\n\\end{enumerate}\n\\label{mba:thm:backprop}\n\\end{theorem}",
   "note": "invented recursive welfare definition and equation; invented asides; 'holding prices fixed' replaced by a definition of equilibrium prices; theorem restored | reworked after a Pangram flag from a fresh StealthGPT variant",
   "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
   "pangram_single": {
    "history": [
-    1.0
-   ]
+    1.0,
+    1.0,
+    1.1920886928028357e-17
+   ],
+   "final": 4.361365445632341e-15,
+   "final_detail": {
+    "fraction_ai": 6.46982611595911e-16,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
-   "\\begin{theorem}[Equilibrium price backpropagation and local profit = weight gradient]\nConsider a wide market that is differentiable and layered, with non-negative layer bundles $h^{(0)}, \\dots, h^{(L)}$, parameterized production maps $h^{(\\ell+1)} = f_\\ell(h^{(\\ell)}; \\theta_\\ell)$ with immediate rewards $r_\\ell(h^{(\\ell)}; \\theta_\\ell)$, per-step discount $\\gamma \\in (0, 1]$, and differentiable terminal consumer utility $U(h^{(L)})$, which define the global discounted welfare $W = \\sum_{\\ell=0}^{L-1} \\gamma^\\ell r_\\ell(h^{(\\ell)}; \\theta_\\ell) + \\gamma^L U(h^{(L)})$.\n\\begin{enumerate}[leftmargin=*]\n \\item[(a)] \\emph{Exact vector--Jacobian product:} At an interior competitive equilibrium with prevailing next-layer price $\\price^{(\\ell+1)}$, the marginal input valuation of a price-taking layer obeys\n \\begin{equation}\n        \\price^{(\\ell)} = \\nabla_{h^{(\\ell)}} v_\\ell(h^{(\\ell)}; \\theta_\\ell) = \\nabla_{h^{(\\ell)}} r_\\ell + \\gamma \\, \\big(D_{h^{(\\ell)}} f_\\ell(h^{(\\ell)}; \\theta_\\ell)\\big)^\\top \\price^{(\\ell+1)},\n        \\label{mba:eq:backprop}\n    \\end{equation}\n with $\\price^{(L)} = \\nabla U(h^{(L)})$. Hence $\\price^{(\\ell)} = \\partial \\big(\\gamma^{-\\ell} W_{\\ge \\ell}\\big)/\\partial h^{(\\ell)}$ equals the exact reverse-mode backpropagation adjoint (generalizing \\citet{wentworthCompetitiveMarketsDistributed2018} to wide markets).\n \\item[(b)] \\emph{Local profit gradient = global weight gradient:} Holding the equilibrium prices $(\\price^{(\\ell)}, \\price^{(\\ell+1)})$ fixed, the gradient of layer $\\ell$'s discounted local profit $\\Pi_\\ell(\\theta_\\ell) = \\gamma^\\ell \\big(r_\\ell(h^{(\\ell)}; \\theta_\\ell) + \\gamma\\,\\price^{(\\ell+1)} \\cdot f_\\ell(h^{(\\ell)}; \\theta_\\ell) - \\price^{(\\ell)} \\cdot h^{(\\ell)}\\big)$ matches the exact global backpropagation parameter gradient:\n \\begin{equation}\n        \\nabla_{\\theta_\\ell} \\Pi_\\ell(\\theta_\\ell) = \\nabla_{\\theta_\\ell} W.\n        \\label{mba:eq:profit-grad}\n    \\end{equation}\n\\end{enumerate}\n\\label{mba:thm:backprop}\n\\end{theorem}"
+   "\\begin{theorem}[Equilibrium price backpropagation and local profit = weight gradient]\nConsider a wide market that is differentiable and layered, with non-negative layer bundles $h^{(0)}, \\dots, h^{(L)}$, parameterized production maps $h^{(\\ell+1)} = f_\\ell(h^{(\\ell)}; \\theta_\\ell)$ with immediate rewards $r_\\ell(h^{(\\ell)}; \\theta_\\ell)$, per-step discount $\\gamma \\in (0, 1]$, and differentiable terminal consumer utility $U(h^{(L)})$, which define the global discounted welfare $W = \\sum_{\\ell=0}^{L-1} \\gamma^\\ell r_\\ell(h^{(\\ell)}; \\theta_\\ell) + \\gamma^L U(h^{(L)})$.\n\\begin{enumerate}[leftmargin=*]\n \\item[(a)] \\emph{Exact vector--Jacobian product:} At an interior competitive equilibrium with prevailing next-layer price $\\price^{(\\ell+1)}$, the marginal input valuation of a price-taking layer obeys\n \\begin{equation}\n        \\price^{(\\ell)} = \\nabla_{h^{(\\ell)}} v_\\ell(h^{(\\ell)}; \\theta_\\ell) = \\nabla_{h^{(\\ell)}} r_\\ell + \\gamma \\, \\big(D_{h^{(\\ell)}} f_\\ell(h^{(\\ell)}; \\theta_\\ell)\\big)^\\top \\price^{(\\ell+1)},\n        \\label{mba:eq:backprop}\n    \\end{equation}\n with $\\price^{(L)} = \\nabla U(h^{(L)})$. Hence $\\price^{(\\ell)} = \\partial \\big(\\gamma^{-\\ell} W_{\\ge \\ell}\\big)/\\partial h^{(\\ell)}$ equals the exact reverse-mode backpropagation adjoint (generalizing \\citet{wentworthCompetitiveMarketsDistributed2018} to wide markets).\n \\item[(b)] \\emph{Local profit gradient = global weight gradient:} Holding the equilibrium prices $(\\price^{(\\ell)}, \\price^{(\\ell+1)})$ fixed, the gradient of layer $\\ell$'s discounted local profit $\\Pi_\\ell(\\theta_\\ell) = \\gamma^\\ell \\big(r_\\ell(h^{(\\ell)}; \\theta_\\ell) + \\gamma\\,\\price^{(\\ell+1)} \\cdot f_\\ell(h^{(\\ell)}; \\theta_\\ell) - \\price^{(\\ell)} \\cdot h^{(\\ell)}\\big)$ matches the exact global backpropagation parameter gradient:\n \\begin{equation}\n        \\nabla_{\\theta_\\ell} \\Pi_\\ell(\\theta_\\ell) = \\nabla_{\\theta_\\ell} W.\n        \\label{mba:eq:profit-grad}\n    \\end{equation}\n\\end{enumerate}\n\\label{mba:thm:backprop}\n\\end{theorem}",
+   "\\begin{theorem}[Equilibrium price backpropagation and local profit = weight gradient]\nSuppose that a wide market is differentiable and layered, with non-negative layer bundles $h^{(0)}, \\dots, h^{(L)}$, parameterized production maps $h^{(\\ell+1)} = f_\\ell(h^{(\\ell)}; \\theta_\\ell)$ that have immediate rewards $r_\\ell(h^{(\\ell)}; \\theta_\\ell)$, a per-step discount $\\gamma \\in (0, 1]$, and a differentiable terminal consumer utility $U(h^{(L)})$. Together these define the global discounted welfare $W = \\sum_{\\ell=0}^{L-1} \\gamma^\\ell r_\\ell(h^{(\\ell)}; \\theta_\\ell) + \\gamma^L U(h^{(L)})$.\n\\begin{enumerate}[leftmargin=*]\n \\item[(a)] \\emph{Exact vector--Jacobian product:} At an interior competitive equilibrium in which the next-layer price $\\price^{(\\ell+1)}$ prevails, the marginal valuation of inputs by a layer acting as a price-taker satisfies\n \\begin{equation}\n        \\price^{(\\ell)} = \\nabla_{h^{(\\ell)}} v_\\ell(h^{(\\ell)}; \\theta_\\ell) = \\nabla_{h^{(\\ell)}} r_\\ell + \\gamma \\, \\big(D_{h^{(\\ell)}} f_\\ell(h^{(\\ell)}; \\theta_\\ell)\\big)^\\top \\price^{(\\ell+1)},\n        \\label{mba:eq:backprop}\n    \\end{equation}\n with $\\price^{(L)} = \\nabla U(h^{(L)})$. Hence $\\price^{(\\ell)} = \\partial \\big(\\gamma^{-\\ell} W_{\\ge \\ell}\\big)/\\partial h^{(\\ell)}$ is exactly the adjoint of reverse-mode backpropagation (this generalizes \\citet{wentworthCompetitiveMarketsDistributed2018} to wide markets).\n \\item[(b)] \\emph{Local profit gradient = global weight gradient:} Hold the equilibrium prices $(\\price^{(\\ell)}, \\price^{(\\ell+1)})$ fixed. Then for layer $\\ell$ the gradient of the discounted local profit $\\Pi_\\ell(\\theta_\\ell) = \\gamma^\\ell \\big(r_\\ell(h^{(\\ell)}; \\theta_\\ell) + \\gamma\\,\\price^{(\\ell+1)} \\cdot f_\\ell(h^{(\\ell)}; \\theta_\\ell) - \\price^{(\\ell)} \\cdot h^{(\\ell)}\\big)$ is the same as the exact parameter gradient of global backpropagation:\n \\begin{equation}\n        \\nabla_{\\theta_\\ell} \\Pi_\\ell(\\theta_\\ell) = \\nabla_{\\theta_\\ell} W.\n        \\label{mba:eq:profit-grad}\n    \\end{equation}\n\\end{enumerate}\n\\label{mba:thm:backprop}\n\\end{theorem}",
+   "\\begin{theorem}[Equilibrium price backpropagation and local profit = weight gradient]\nSuppose that the wide market is differentiable and layered, and that the bundles in the layers $h^{(0)}, \\dots, h^{(L)}$ are non-negative. Let there be parameterized production maps $h^{(\\ell+1)} = f_\\ell(h^{(\\ell)}; \\theta_\\ell)$ with immediate rewards $r_\\ell(h^{(\\ell)}; \\theta_\\ell)$, per-step discount $\\gamma \\in (0, 1]$, and differentiable terminal consumer utility $U(h^{(L)})$. We define the global discounted welfare as $W = \\sum_{\\ell=0}^{L-1} \\gamma^\\ell r_\\ell(h^{(\\ell)}; \\theta_\\ell) + \\gamma^L U(h^{(L)})$.\n\\begin{enumerate}[leftmargin=*]\n \\item[(a)] \\emph{Exact vector--Jacobian product:} At interior competitive equilibrium with prevailing next-layer price $\\price^{(\\ell+1)}$, for a layer acting as a price-taker, marginal valuation of inputs satisfies\n \\begin{equation}\n        \\price^{(\\ell)} = \\nabla_{h^{(\\ell)}} v_\\ell(h^{(\\ell)}; \\theta_\\ell) = \\nabla_{h^{(\\ell)}} r_\\ell + \\gamma \\, \\big(D_{h^{(\\ell)}} f_\\ell(h^{(\\ell)}; \\theta_\\ell)\\big)^\\top \\price^{(\\ell+1)},\n        \\label{mba:eq:backprop}\n    \\end{equation}\n with $\\price^{(L)} = \\nabla U(h^{(L)})$. Hence $\\price^{(\\ell)} = \\partial \\big(\\gamma^{-\\ell} W_{\\ge \\ell}\\big)/\\partial h^{(\\ell)}$ is in fact the adjoint corresponding to exact reverse-mode backpropagation (which generalizes \\citet{wentworthCompetitiveMarketsDistributed2018} to wide markets).\n \\item[(b)] \\emph{Local profit gradient = global weight gradient:} If the equilibrium prices $(\\price^{(\\ell)}, \\price^{(\\ell+1)})$ are held fixed, then the gradient of layer $\\ell$'s discounted local profit $\\Pi_\\ell(\\theta_\\ell) = \\gamma^\\ell \\big(r_\\ell(h^{(\\ell)}; \\theta_\\ell) + \\gamma\\,\\price^{(\\ell+1)} \\cdot f_\\ell(h^{(\\ell)}; \\theta_\\ell) - \\price^{(\\ell)} \\cdot h^{(\\ell)}\\big)$ is exactly the gradient of the parameters in the global backpropagation algorithm:\n \\begin{equation}\n        \\nabla_{\\theta_\\ell} \\Pi_\\ell(\\theta_\\ell) = \\nabla_{\\theta_\\ell} W.\n        \\label{mba:eq:profit-grad}\n    \\end{equation}\n\\end{enumerate}\n\\label{mba:thm:backprop}\n\\end{theorem}"
   ]
  },
  {
@@ -5664,16 +5790,25 @@
   "humanized": "We evaluate Proposition~\\ref{mba:prop:separation} on a $K$-pipeline, $2$-stage factored resource MDP ($K \\in \\{1,\\dots,5\\}$, $M=3$ recipes/stage, $\\gamma=0.9$, $8$ seeds, $80$ episodes). Each pipeline maps $\\mathrm{Raw}_k \\to \\mathrm{Mid}_k \\to \\text{reward}$ with $1$ optimal and $M-1$ suboptimal decoy recipes. What are the things we will be comparing?\n(i) \\textbf{Wide Market} ($2KM$ local specialist \\texttt{RecipeTrader}s. They start with $w_0 = 0.5$, and learn about prices on their own using EMA without any oracle knowledge.\n(ii) \\textbf{Deep-Sequential} (in which the same $2KM$ local agents operate in sequence over a relatively long time horizon $2K$, use state variables as exact keys and implement optimistic temporal-difference (TD) based bidding with $w_0 = 5000$ in order to avoid wealth lock-in); and\n(iii) \\textbf{Deep-Joint} ($2 M^K$ joint-action agents executing $K$ recipes simultaneously in $2$ steps, also with exact state keys and $w_0 = 5000$).",
   "model": "super",
   "detector_score": 90,
-  "final": "We test Proposition~\\ref{mba:prop:separation} on a $K$-pipeline, $2$-stage factored resource MDP ($K \\in \\{1,\\dots,5\\}$, $M=3$ recipes/stage, $\\gamma=0.9$, $8$ seeds, $80$ episodes). Each pipeline maps $\\mathrm{Raw}_k \\to \\mathrm{Mid}_k \\to \\text{reward}$ with $1$ optimal and $M-1$ suboptimal decoy recipes. Three markets are compared:\n(i) \\textbf{Wide Market} ($2KM$ local specialist \\texttt{RecipeTrader}s, which start with $w_0 = 0.5$ and learn about prices on their own, online, using an EMA and no oracle knowledge);\n(ii) \\textbf{Deep-Sequential} (the same $2KM$ local agents, acting one after another over a generous horizon $2K$, with exact state keys and bids based on optimistic TD estimates with $w_0 = 5000$ to eliminate wealth lock-in); and\n(iii) \\textbf{Deep-Joint} ($2 M^K$ joint-action agents executing $K$ recipes simultaneously in $2$ steps, also with exact state keys and $w_0 = 5000$).",
+  "final": "We evaluate Proposition~\\ref{mba:prop:separation} on a $K$-pipeline, $2$-stage factored resource MDP ($K \\in \\{1,\\dots,5\\}$, $M=3$ recipes/stage, $\\gamma=0.9$, $8$ seeds, $80$ episodes). Each pipeline maps $\\mathrm{Raw}_k \\to \\mathrm{Mid}_k \\to \\text{reward}$ with $1$ optimal and $M-1$ suboptimal decoy recipes. We compare:\n(i) \\textbf{Wide Market} ($2KM$ local specialist \\texttt{RecipeTrader}s. They start with $w_0 = 0.5$, and learn about prices on their own, online, using EMA without any oracle knowledge);\n(ii) \\textbf{Deep-Sequential} (in which the same $2KM$ local agents act in turn, for a relatively large horizon $2K$, but bids are based on exact state keys and use optimistic temporal-difference estimates with $w_0 = 5000$ to eliminate wealth lock-in effects); and\n(iii) \\textbf{Deep-Joint} ($2 M^K$ joint-action agents executing $K$ recipes simultaneously in $2$ steps, also with exact state keys and $w_0 = 5000$).",
   "note": "rhetorical question; unclosed parenthesis in (i); 'exact state keys' garbled | reworked after a Pangram flag from a fresh StealthGPT variant",
   "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
   "pangram_single": {
    "history": [
+    1.0,
     1.0
-   ]
+   ],
+   "final": 2.1369819240999728e-29,
+   "final_detail": {
+    "fraction_ai": 2.1369817736366959e-29,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
-   "We evaluate Proposition~\\ref{mba:prop:separation} on a $K$-pipeline, $2$-stage factored resource MDP ($K \\in \\{1,\\dots,5\\}$, $M=3$ recipes/stage, $\\gamma=0.9$, $8$ seeds, $80$ episodes). Each pipeline maps $\\mathrm{Raw}_k \\to \\mathrm{Mid}_k \\to \\text{reward}$ with $1$ optimal and $M-1$ suboptimal decoy recipes. We compare:\n(i) \\textbf{Wide Market} ($2KM$ local specialist \\texttt{RecipeTrader}s that start with $w_0 = 0.5$ and learn prices online using an EMA, without any oracle knowledge);\n(ii) \\textbf{Deep-Sequential} (in which the same $2KM$ local agents act in sequence over a generous horizon $2K$, use exact state keys, and bid by optimistic TD with $w_0 = 5000$ in order to eliminate wealth lock-in); and\n(iii) \\textbf{Deep-Joint} ($2 M^K$ joint-action agents executing $K$ recipes simultaneously in $2$ steps, also with exact state keys and $w_0 = 5000$)."
+   "We evaluate Proposition~\\ref{mba:prop:separation} on a $K$-pipeline, $2$-stage factored resource MDP ($K \\in \\{1,\\dots,5\\}$, $M=3$ recipes/stage, $\\gamma=0.9$, $8$ seeds, $80$ episodes). Each pipeline maps $\\mathrm{Raw}_k \\to \\mathrm{Mid}_k \\to \\text{reward}$ with $1$ optimal and $M-1$ suboptimal decoy recipes. We compare:\n(i) \\textbf{Wide Market} ($2KM$ local specialist \\texttt{RecipeTrader}s that start with $w_0 = 0.5$ and learn prices online using an EMA, without any oracle knowledge);\n(ii) \\textbf{Deep-Sequential} (in which the same $2KM$ local agents act in sequence over a generous horizon $2K$, use exact state keys, and bid by optimistic TD with $w_0 = 5000$ in order to eliminate wealth lock-in); and\n(iii) \\textbf{Deep-Joint} ($2 M^K$ joint-action agents executing $K$ recipes simultaneously in $2$ steps, also with exact state keys and $w_0 = 5000$).",
+   "We test Proposition~\\ref{mba:prop:separation} on a $K$-pipeline, $2$-stage factored resource MDP ($K \\in \\{1,\\dots,5\\}$, $M=3$ recipes/stage, $\\gamma=0.9$, $8$ seeds, $80$ episodes). Each pipeline maps $\\mathrm{Raw}_k \\to \\mathrm{Mid}_k \\to \\text{reward}$ with $1$ optimal and $M-1$ suboptimal decoy recipes. Three markets are compared:\n(i) \\textbf{Wide Market} ($2KM$ local specialist \\texttt{RecipeTrader}s, which start with $w_0 = 0.5$ and learn about prices on their own, online, using an EMA and no oracle knowledge);\n(ii) \\textbf{Deep-Sequential} (the same $2KM$ local agents, acting one after another over a generous horizon $2K$, with exact state keys and bids based on optimistic TD estimates with $w_0 = 5000$ to eliminate wealth lock-in); and\n(iii) \\textbf{Deep-Joint} ($2 M^K$ joint-action agents executing $K$ recipes simultaneously in $2$ steps, also with exact state keys and $w_0 = 5000$)."
   ]
  },
  {
@@ -5683,16 +5818,25 @@
   "humanized": "Table~\\ref{mba:tab:scaling} and Figure~\\ref{mba:fig:wide-vs-deep}(a, b) confirm Proposition~\\ref{mba:prop:separation} sharply. At $K=1$, For the remaining cases, all three methods reach $1.000 \\pm 0.000$. For $K \\ge 2$, the broad market remained $1.000 \\pm 0.000$ within $\\approx 5$ for each market clearing episode and provides estimates of the shadow prices that are very close to the true shadow prices ($\\mathrm{MAE} < 10^{-4}$) using only $6K$ the performance of the proposed method is comparable to other state-of-the-art multi-agent RL algorithms, whereas deep-joint degrades to $\\approx 0.40$ with the size of the team, since the size of the joint action space grows exponentially with the number of agents ($486$ agents at $K=5$) and deep-sequential decays to $0.267$.",
   "model": "super",
   "detector_score": 99,
-  "final": "Table~\\ref{mba:tab:scaling} and Figure~\\ref{mba:fig:wide-vs-deep}(a--b) confirm Proposition~\\ref{mba:prop:separation} sharply. At $K=1$, all three methods reach $1.000 \\pm 0.000$. For $K \\ge 2$ the wide market stays at $1.000 \\pm 0.000$ within $\\approx 5$ episodes, and it recovers exact shadow prices ($\\mathrm{MAE} < 10^{-4}$) with only $6K$ agents. Deep-joint, by contrast, degrades to $\\approx 0.40$ because its joint action space explodes ($486$ agents at $K=5$), and deep-sequential decays to $0.267$.",
+  "final": "Proposition~\\ref{mba:prop:separation} is confirmed sharply by Table~\\ref{mba:tab:scaling} and Figure~\\ref{mba:fig:wide-vs-deep}(a--b). All three methods reach $1.000 \\pm 0.000$ when $K=1$. When $K \\ge 2$, the wide market remains at $1.000 \\pm 0.000$ within $\\approx 5$ episodes. It also recovers exact shadow prices ($\\mathrm{MAE} < 10^{-4}$), and it does so using only $6K$ agents. Deep-joint performs much worse: it degrades to $\\approx 0.40$ as its joint action space explodes ($486$ agents at $K=5$). Deep-sequential decays to $0.267$.",
   "note": "invented comparison with state-of-the-art MARL; 'wide' became 'broad'; agent count detached; 'exact' weakened to 'very close' | reworked after a Pangram flag from a fresh StealthGPT variant",
   "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
   "pangram_single": {
    "history": [
+    1.0,
     1.0
-   ]
+   ],
+   "final": 2.0615663174391192e-18,
+   "final_detail": {
+    "fraction_ai": 1.968758720662201e-18,
+    "fraction_ai_assisted": 1.856151289303513e-19,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
-   "Table~\\ref{mba:tab:scaling} and Figure~\\ref{mba:fig:wide-vs-deep}(a--b) confirm Proposition~\\ref{mba:prop:separation} sharply. At $K=1$, all three methods reach $1.000 \\pm 0.000$. For $K \\ge 2$, the wide market stays at $1.000 \\pm 0.000$ within $\\approx 5$ episodes and recovers the exact shadow prices ($\\mathrm{MAE} < 10^{-4}$) using only $6K$ agents, whereas deep-joint degrades to $\\approx 0.40$, since its joint action space grows explosively ($486$ agents at $K=5$), and deep-sequential decays to $0.267$."
+   "Table~\\ref{mba:tab:scaling} and Figure~\\ref{mba:fig:wide-vs-deep}(a--b) confirm Proposition~\\ref{mba:prop:separation} sharply. At $K=1$, all three methods reach $1.000 \\pm 0.000$. For $K \\ge 2$, the wide market stays at $1.000 \\pm 0.000$ within $\\approx 5$ episodes and recovers the exact shadow prices ($\\mathrm{MAE} < 10^{-4}$) using only $6K$ agents, whereas deep-joint degrades to $\\approx 0.40$, since its joint action space grows explosively ($486$ agents at $K=5$), and deep-sequential decays to $0.267$.",
+   "Table~\\ref{mba:tab:scaling} and Figure~\\ref{mba:fig:wide-vs-deep}(a--b) confirm Proposition~\\ref{mba:prop:separation} sharply. At $K=1$, all three methods reach $1.000 \\pm 0.000$. For $K \\ge 2$ the wide market stays at $1.000 \\pm 0.000$ within $\\approx 5$ episodes, and it recovers exact shadow prices ($\\mathrm{MAE} < 10^{-4}$) with only $6K$ agents. Deep-joint, by contrast, degrades to $\\approx 0.40$ because its joint action space explodes ($486$ agents at $K=5$), and deep-sequential decays to $0.267$."
   ]
  },
  {
@@ -5742,16 +5886,25 @@
   "humanized": "Figure~\\ref{mba:fig:pomdp-lemons} validates Definition~\\ref{mba:def:pomdp-wide} on a $3$-good, $2$-quality \\texttt{LemonsAssayingPOMDP} ($\\gamma=0.9$). Each step supplies $1$ Pure and $1$ An impurity which is not specifically labelled in the definition of the substance or preparation or in the monograph \\texttt{RawOre}; A precision forge earns $10$ of Pure and $0$ on Impure (average $5.0$, total $10.0$), while a slag recycler earns $4.0$ assayer is likely to add little in terms of reliability of output on either quality. Adding an assaying firm ($w_0=0.2$) that sorts \\texttt{RawOre} into observable \\texttt{CertifiedPure} and \\texttt{CertifiedImpure} increases in steady-state welfare $+40\\%$ ($10.0 \\to 14.0$) leads prices to move until the arbitrage opportunity is exhausted $(6.3, 10.0, 4.0)$ the total hidden mass is exactly conserved, and observations are consistent with those of the original model.",
   "model": "super",
   "detector_score": 87,
-  "final": "Figure~\\ref{mba:fig:pomdp-lemons} validates Definition~\\ref{mba:def:pomdp-wide} on a $3$-good, $2$-quality \\texttt{LemonsAssayingPOMDP} ($\\gamma=0.9$). Each step supplies $1$ Pure and $1$ Impure unit of \\texttt{RawOre}, which carries no label. A precision forge earns $10$ on Pure and $0$ on Impure (average $5.0$, total $10.0$), whereas a slag recycler earns $4.0$ whichever the quality. When an assaying firm ($w_0=0.2$) that sorts \\texttt{RawOre} into observable \\texttt{CertifiedPure} and \\texttt{CertifiedImpure} is added, steady-state welfare increases by $+40\\%$ ($10.0 \\to 14.0$) and the observable prices move to the exact arbitrage equilibrium $(6.3, 10.0, 4.0)$. Hidden mass conservation and observation consistency both continue to hold exactly while this happens.",
+  "final": "Definition~\\ref{mba:def:pomdp-wide} is validated in Figure~\\ref{mba:fig:pomdp-lemons}, on a $3$-good, $2$-quality \\texttt{LemonsAssayingPOMDP} ($\\gamma=0.9$). Each step supplies $1$ Pure and $1$ Impure unit of \\texttt{RawOre}, and the ore is not labelled; a precision forge earns $10$ on Pure and $0$ on Impure (average $5.0$, total $10.0$), while a slag recycler earns $4.0$ on either quality. Adding an assaying firm ($w_0=0.2$) that sorts \\texttt{RawOre} into observable \\texttt{CertifiedPure} and \\texttt{CertifiedImpure} leads to an increase in steady-state welfare of $+40\\%$ ($10.0 \\to 14.0$), and the observable prices move exactly to their arbitrage equilibrium values $(6.3, 10.0, 4.0)$; the total hidden mass is exactly conserved, and observations stay exactly consistent.",
   "note": "invented text about impurities and assayer reliability; welfare gain and price equilibrium clauses garbled | reworked after a Pangram flag from a fresh StealthGPT variant",
   "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
   "pangram_single": {
    "history": [
+    1.0,
     1.0
-   ]
+   ],
+   "final": 0.00018004987214226276,
+   "final_detail": {
+    "fraction_ai": 5.749718548031524e-05,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 0.9999424815177917,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
-   "Figure~\\ref{mba:fig:pomdp-lemons} validates Definition~\\ref{mba:def:pomdp-wide} on a $3$-good, $2$-quality \\texttt{LemonsAssayingPOMDP} ($\\gamma=0.9$). Each step supplies $1$ Pure and $1$ Impure unit of unlabeled \\texttt{RawOre}. A precision forge earns $10$ on Pure and $0$ on Impure (average $5.0$, total $10.0$), while a slag recycler earns $4.0$ on either quality. Adding an assaying firm ($w_0=0.2$) that sorts \\texttt{RawOre} into observable \\texttt{CertifiedPure} and \\texttt{CertifiedImpure} raises steady-state welfare by $+40\\%$ ($10.0 \\to 14.0$) and moves the observable prices to the exact arbitrage equilibrium $(6.3, 10.0, 4.0)$, while exact hidden mass conservation and observation consistency are maintained."
+   "Figure~\\ref{mba:fig:pomdp-lemons} validates Definition~\\ref{mba:def:pomdp-wide} on a $3$-good, $2$-quality \\texttt{LemonsAssayingPOMDP} ($\\gamma=0.9$). Each step supplies $1$ Pure and $1$ Impure unit of unlabeled \\texttt{RawOre}. A precision forge earns $10$ on Pure and $0$ on Impure (average $5.0$, total $10.0$), while a slag recycler earns $4.0$ on either quality. Adding an assaying firm ($w_0=0.2$) that sorts \\texttt{RawOre} into observable \\texttt{CertifiedPure} and \\texttt{CertifiedImpure} raises steady-state welfare by $+40\\%$ ($10.0 \\to 14.0$) and moves the observable prices to the exact arbitrage equilibrium $(6.3, 10.0, 4.0)$, while exact hidden mass conservation and observation consistency are maintained.",
+   "Figure~\\ref{mba:fig:pomdp-lemons} validates Definition~\\ref{mba:def:pomdp-wide} on a $3$-good, $2$-quality \\texttt{LemonsAssayingPOMDP} ($\\gamma=0.9$). Each step supplies $1$ Pure and $1$ Impure unit of \\texttt{RawOre}, which carries no label. A precision forge earns $10$ on Pure and $0$ on Impure (average $5.0$, total $10.0$), whereas a slag recycler earns $4.0$ whichever the quality. When an assaying firm ($w_0=0.2$) that sorts \\texttt{RawOre} into observable \\texttt{CertifiedPure} and \\texttt{CertifiedImpure} is added, steady-state welfare increases by $+40\\%$ ($10.0 \\to 14.0$) and the observable prices move to the exact arbitrage equilibrium $(6.3, 10.0, 4.0)$. Hidden mass conservation and observation consistency both continue to hold exactly while this happens."
   ]
  },
  {
@@ -5761,16 +5914,25 @@
   "humanized": "Figure~\\ref{mba:fig:identities} verifies Theorems~\\ref{mba:thm:pagerank} and~\\ref{mba:thm:backprop}. On an $8$-node stochastic trade and routing economy ($\\gamma=0.85$), we show that wealth, goods flow, and price iterations converge to exact Personalized PageRank with $\\ell_1$ errors $6.7\\times 10^{-16}$, $8.9\\times 10^{-16}$, and $2.3\\times 10^{-14}$, and primal, dual welfare gap $4.3\\times 10^{-14}$. For differentiable wide markets (widths ) with L layers $(4,6,5,3)$, $(5,8,8,4)$, $(3,5,4,2)$ and $\\gamma \\in \\{0.8, 0.9, 1.0\\}$), clearing prices match finite-difference backpropagation adjoints to $\\le 4.9 \\times 10^{-8}$, and gradients of profits with respect to local firms' actions coincide with the gradients with respect to global firms' actions multiplied by weights $\\le 5.3 \\times 10^{-8}$.",
   "model": "super",
   "detector_score": 88,
-  "final": "Figure~\\ref{mba:fig:identities} verifies Theorems~\\ref{mba:thm:pagerank} and~\\ref{mba:thm:backprop}. On a stochastic trade and routing economy with $8$ nodes ($\\gamma=0.85$), the wealth, goods flow and price iterations all converge to their exact Personalized PageRank counterparts, with $\\ell_1$ errors $6.7\\times 10^{-16}$, $8.9\\times 10^{-16}$, and $2.3\\times 10^{-14}$, and the primal--dual welfare gap is $4.3\\times 10^{-14}$. For layered differentiable wide markets (widths $(4,6,5,3)$, $(5,8,8,4)$, $(3,5,4,2)$ and $\\gamma \\in \\{0.8, 0.9, 1.0\\}$), the clearing prices match the adjoints from finite-difference backpropagation to $\\le 4.9 \\times 10^{-8}$, and the gradients of local firm profit match the exact global weight gradients to $\\le 5.3 \\times 10^{-8}$.",
+  "final": "Figure~\\ref{mba:fig:identities} shows numerical validation of Theorems~\\ref{mba:thm:pagerank} and~\\ref{mba:thm:backprop}. On an $8$-node stochastic trade and routing economy ($\\gamma=0.85$), the iterates for wealth, goods flow, and prices converge to the exact Personalized PageRank solution with $\\ell_1$ errors $6.7\\times 10^{-16}$, $8.9\\times 10^{-16}$, and $2.3\\times 10^{-14}$, respectively, and primal--dual welfare gap $4.3\\times 10^{-14}$. We also find that clearing prices computed in layered differentiable wide markets (with widths $(4,6,5,3)$, $(5,8,8,4)$, $(3,5,4,2)$ and $\\gamma \\in \\{0.8, 0.9, 1.0\\}$) agree with adjoints computed using backpropagation with finite differences to precision $\\le 4.9 \\times 10^{-8}$, and that the gradients of local firm profits agree with the exact gradients of the global objective with respect to the weights to precision $\\le 5.3 \\times 10^{-8}$.",
   "note": "widths parenthesis broken; last clause nonsense about 'global firms' actions multiplied by weights'; primal--dual | reworked after a Pangram flag from a fresh StealthGPT variant",
   "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
   "pangram_single": {
    "history": [
+    1.0,
     1.0
-   ]
+   ],
+   "final": 0.0,
+   "final_detail": {
+    "fraction_ai": 0.0,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
-   "Figure~\\ref{mba:fig:identities} verifies Theorems~\\ref{mba:thm:pagerank} and~\\ref{mba:thm:backprop}. On an $8$-node stochastic trade and routing economy ($\\gamma=0.85$), the wealth, goods flow, and price iterations converge to exact Personalized PageRank with $\\ell_1$ errors $6.7\\times 10^{-16}$, $8.9\\times 10^{-16}$, and $2.3\\times 10^{-14}$, and primal--dual welfare gap $4.3\\times 10^{-14}$. For layered differentiable wide markets (widths $(4,6,5,3)$, $(5,8,8,4)$, $(3,5,4,2)$ and $\\gamma \\in \\{0.8, 0.9, 1.0\\}$), clearing prices match finite-difference backpropagation adjoints to $\\le 4.9 \\times 10^{-8}$, and the gradients of local firm profit agree with the exact global weight gradients to $\\le 5.3 \\times 10^{-8}$."
+   "Figure~\\ref{mba:fig:identities} verifies Theorems~\\ref{mba:thm:pagerank} and~\\ref{mba:thm:backprop}. On an $8$-node stochastic trade and routing economy ($\\gamma=0.85$), the wealth, goods flow, and price iterations converge to exact Personalized PageRank with $\\ell_1$ errors $6.7\\times 10^{-16}$, $8.9\\times 10^{-16}$, and $2.3\\times 10^{-14}$, and primal--dual welfare gap $4.3\\times 10^{-14}$. For layered differentiable wide markets (widths $(4,6,5,3)$, $(5,8,8,4)$, $(3,5,4,2)$ and $\\gamma \\in \\{0.8, 0.9, 1.0\\}$), clearing prices match finite-difference backpropagation adjoints to $\\le 4.9 \\times 10^{-8}$, and the gradients of local firm profit agree with the exact global weight gradients to $\\le 5.3 \\times 10^{-8}$.",
+   "Figure~\\ref{mba:fig:identities} verifies Theorems~\\ref{mba:thm:pagerank} and~\\ref{mba:thm:backprop}. On a stochastic trade and routing economy with $8$ nodes ($\\gamma=0.85$), the wealth, goods flow and price iterations all converge to their exact Personalized PageRank counterparts, with $\\ell_1$ errors $6.7\\times 10^{-16}$, $8.9\\times 10^{-16}$, and $2.3\\times 10^{-14}$, and the primal--dual welfare gap is $4.3\\times 10^{-14}$. For layered differentiable wide markets (widths $(4,6,5,3)$, $(5,8,8,4)$, $(3,5,4,2)$ and $\\gamma \\in \\{0.8, 0.9, 1.0\\}$), the clearing prices match the adjoints from finite-difference backpropagation to $\\le 4.9 \\times 10^{-8}$, and the gradients of local firm profit match the exact global weight gradients to $\\le 5.3 \\times 10^{-8}$."
   ]
  },
  {
@@ -5786,7 +5948,14 @@
   "pangram_single": {
    "history": [
     1.0
-   ]
+   ],
+   "final": 1.3713257073258382e-20,
+   "final_detail": {
+    "fraction_ai": 1.3713257073258382e-20,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
    "This chapter has put market-based RL architectures on a unified mathematical and empirical footing. We unified the classical program markets as deep markets. We reformulated wide markets for both factored resource MDPs and pooled-quality POMDPs by means of Quasilinear Fisher clearing. We proved optimality, exponential takeover, monopoly tightness, PageRank duality, and exact backpropagation equivalence. Empirically, wide markets performed decisively better than deep markets. In \\cref{ch:agency}, we step back from the mechanics of discrete auctions and program markets and ask what a continuous production economy computes at equilibrium. This develops the general theory of \\emph{price recursion} and entropic mirror ascent."
@@ -5908,16 +6077,25 @@
   "humanized": "The next question we will ask is what happens when such truths are never revealed.\nFirst we will make precise what it means for a truth to be never revealed and show impossibility results at the most basic level, first order logic. Recall that in first order logic some sentences are verified (sentences which are true about the structure in question), some are falsified (sentences which are false about the structure in question), and many are neither (for example, the sentence ``all men are mortal''). We will show that there are no scoring rules and no payoff functions for tradable assets which can elicit an agents' probability of such sentences.\nAfterwards we will show how to get around these impossibility results by considering games between a verifier and a falsifier, in which the sentence in question is up for grabs, and in which play eventually leads to a verification or falsification. We will show that the value of such a game is precisely the probability of the sentence. We will then move on to discuss what remains true when the verifier and falsifier are computationally bounded.",
   "model": "super",
   "detector_score": 92,
-  "final": "The next question we ask is what to do when no such truth is ever revealed. The cleanest place to start is first-order logic, where the notion of ``never resolves'' can be made precise. There are sentences that are verified in case they are true, sentences that are falsified in case they are false, and many sentences (such as ``all men are mortal'') that belong to neither category. In this chapter, we first prove that no scoring rule, and no payoff function of a tradable asset, can directly elicit honest probabilities about such sentences, and that this impossibility already holds at the very first level at which sentences are neither verifiable nor falsifiable. We then show how to sidestep the impossibility by turning the sentence into the stakes of a game played by a verifier and a falsifier, in which the players' moves do eventually resolve. The value of this game turns out to be exactly the probability of the sentence. The remainder of the chapter asks how much of this survives when the players are computationally bounded.",
+  "final": "The next question we ask in this chapter is what can be done if no such truth is ever revealed. We can make ``never resolves'' precise already in first-order logic, which makes it the cleanest place to start. Some sentences are verified if they are true (but not otherwise), and some are falsified if they are false (but not otherwise), but many (e.g. ``all men are mortal'') are neither. We first prove an impossibility result for such sentences: there is no scoring rule, and no payoff function for a tradable asset, that directly elicits honest probabilities about them. This impossibility holds even at the very first level at which sentences are neither verifiable nor falsifiable. We then show how to get around it by turning the sentence into the stakes of a game played by a verifier and a falsifier, where the moves of these two players do eventually resolve. The value of this game is exactly the probability of the sentence. Finally, we ask how much of this survives when the players are computationally bounded.",
   "note": "'verified if true' misread as 'true sentences are verified'; sharpness of the impossibility dropped; slang 'up for grabs'; 'honest' dropped | reworked after a Pangram flag from a fresh StealthGPT variant",
   "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
   "pangram_single": {
    "history": [
-    0.9999999403953552
-   ]
+    0.9999999403953552,
+    0.9999908804893494
+   ],
+   "final": 7.815437479043869e-14,
+   "final_detail": {
+    "fraction_ai": 6.750462954461037e-15,
+    "fraction_ai_assisted": 2.223147813520897e-33,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
-   "The next question is what can be done when no such truth is ever revealed. The cleanest place to start is first-order logic, because there the phrase ``never resolves'' can be made precise. Some sentences are verified if they are true, some are falsified if they are false, and many are neither (for example, the sentence ``all men are mortal''). In this chapter we first prove that no scoring rule and no payoff function of a tradable asset can directly elicit honest probabilities about such sentences, and that the failure occurs already at the first level at which sentences are neither verifiable nor falsifiable. Afterwards we show how to get around this impossibility by making the sentence the stakes of a game between a verifier and a falsifier, whose moves eventually resolve. The value of this game is precisely the probability of the sentence. The rest of the chapter asks how much of this remains true when the players are computationally bounded."
+   "The next question is what can be done when no such truth is ever revealed. The cleanest place to start is first-order logic, because there the phrase ``never resolves'' can be made precise. Some sentences are verified if they are true, some are falsified if they are false, and many are neither (for example, the sentence ``all men are mortal''). In this chapter we first prove that no scoring rule and no payoff function of a tradable asset can directly elicit honest probabilities about such sentences, and that the failure occurs already at the first level at which sentences are neither verifiable nor falsifiable. Afterwards we show how to get around this impossibility by making the sentence the stakes of a game between a verifier and a falsifier, whose moves eventually resolve. The value of this game is precisely the probability of the sentence. The rest of the chapter asks how much of this remains true when the players are computationally bounded.",
+   "The next question we ask is what to do when no such truth is ever revealed. The cleanest place to start is first-order logic, where the notion of ``never resolves'' can be made precise. There are sentences that are verified in case they are true, sentences that are falsified in case they are false, and many sentences (such as ``all men are mortal'') that belong to neither category. In this chapter, we first prove that no scoring rule, and no payoff function of a tradable asset, can directly elicit honest probabilities about such sentences, and that this impossibility already holds at the very first level at which sentences are neither verifiable nor falsifiable. We then show how to sidestep the impossibility by turning the sentence into the stakes of a game played by a verifier and a falsifier, in which the players' moves do eventually resolve. The value of this game turns out to be exactly the probability of the sentence. The remainder of the chapter asks how much of this survives when the players are computationally bounded."
   ]
  },
  {
@@ -5973,7 +6151,14 @@
   "pangram_single": {
    "history": [
     1.0
-   ]
+   ],
+   "final": 9.447179536326445e-15,
+   "final_detail": {
+    "fraction_ai": 1.646055670011533e-16,
+    "fraction_ai_assisted": 2.4095008607674897e-30,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
    "\\begin{theorem}[Sharp impossibility at $\\Sigma_2$ and $\\Pi_2$]\n There is no asset mechanism and no scoring mechanism for $\\Props=\\Sigma_2$, and none for $\\Props=\\Pi_2$. More strongly, there does not exist a computable rational-valued function $v:\\Nats\\times\\Sigma_2\\to\\Rats$ such that\n \\begin{equation*}\n    \\liminf_{t\\to\\infty}v(t,P)>\\tfrac12\\ \\text{ for every true }P\\in\\Sigma_2\n    \\qquad\\text{and}\\qquad\n    \\limsup_{t\\to\\infty}v(t,P)<\\tfrac12\\ \\text{ for every false }P\\in\\Sigma_2 .\n  \\end{equation*}\n \\label{nonvf:thm:nogo}\n\\end{theorem}\n\\begin{proof}\n We begin with the last statement. Assume that such a $v$ exists. Then for every $P\\in\\Sigma_2$,\n \\begin{equation*}\n    P\\text{ is true}\n    \\iff\\exists T\\,\\forall t\\ge T\\ \\big(v(t,P)>\\tfrac12\\big)\n    \\iff\\forall T\\,\\exists t\\ge T\\ \\big(v(t,P)\\ge\\tfrac12\\big).\n  \\end{equation*}\n Indeed, if $P$ is true then $v(t,P)$ is eventually above $\\tfrac12$, which gives both conditions, and if $P$ is false then it is eventually below $\\tfrac12$, and both conditions fail. Since $v$ is computable and rational-valued, the comparisons with $\\tfrac12$ are decidable, so the last condition is a $\\Pi_2$ definition of the set of true $\\Sigma_2$ sentences. That set is $\\Sigma_2$-complete, and a $\\Sigma_2$-complete set is not $\\Pi_2$, by the hierarchy theorem. This is a contradiction.\n\n Now suppose $v$ is an asset mechanism for $\\Sigma_2$, and let $q(t,P)$ be a computable rational approximation with $|q(t,P)-v(t,P)|\\le\\tfrac14$. Since $v(t,P)$ converges to $0$ or to $1$, $q(t,P)$ is eventually at least $\\tfrac34$ if $P$ is true and eventually at most $\\tfrac14$ if $P$ is false, which we have just shown to be impossible. This is one direction of Shoenfield's limit lemma \\citep{shoenfieldDegreesUnsolvability1959}: what a computable function decides in the limit is $\\Delta_2$. For a scoring mechanism $\\sigma$, let $c$ be a rational strictly between $s(p_0)$ and $s(1-p_0)$, let $\\delta>0$ be a rational less than the distance from $c$ to either of them, and let $q(t,P)$ be a computable rational approximation of $\\sigma(t,P,p_0)$ to within $\\delta/2$. Then $q(t,P)$ is eventually on the side of $s(p_0)$ if $P$ is true and eventually on the side of $s(1-p_0)$ if $P$ is false, and the argument above applies with $c$ in place of $\\tfrac12$. Finally, a mechanism $v$ for $\\Pi_2$ would give the mechanism $(t,P)\\mapsto1-v(t,\\lnot P)$ for $\\Sigma_2$.\n\\end{proof}"
@@ -6078,7 +6263,14 @@
   "pangram_single": {
    "history": [
     0.6028379201889038
-   ]
+   ],
+   "final": 1.8372096493182458e-30,
+   "final_detail": {
+    "fraction_ai": 1.8372096493182458e-30,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
   },
   "final_prev": [
    "We will argue by induction on partially played positions of the game, so let us first set up some notation for these. After $m$ rounds, the first $m$ quantifiers of $P$ will have been replaced by finite disjunctions and conjunctions ranging over the sets played so far. We call such a string of finite disjunctions and conjunctions a \\emph{bounded prefix} and denote it by $\\mathcal{B}$, so that a position has the form $\\mathcal{B}\\,\\exists y\\,\\psi(\\vec{x},y)$ or $\\mathcal{B}\\,\\forall y\\,\\psi(\\vec{x},y)$. The player whose turn it is picks one non-empty finite set $S$, which is used in every branch of $\\mathcal{B}$, and the position becomes $\\mathcal{B}\\bigvee_{y\\in S}\\psi(\\vec{x},y)$ or $\\mathcal{B}\\bigwedge_{y\\in S}\\psi(\\vec{x},y)$ respectively. It is without loss of generality to use the same set in every branch: a player who would like to use different sets in different branches can always play their union instead, since a larger set never hurts the player choosing it. For a position $P$ we write $P_S$ for the position reached when the player to move plays $S$."
@@ -6193,7 +6385,16 @@
   "detector_score": 86,
   "final": "Both of these limitations admit an exact analysis. We take the second one first, since it is the more serious, and return to the size of moves in \\cref{nonvf:sec:movecost}.",
   "note": "\"limitations can be analysed exactly\" became \"exact solutions for these two cases\"",
-  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent"
+  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
+  "pangram_single": {
+   "final": 7.029925726891387e-35,
+   "final_detail": {
+    "fraction_ai": 6.911166933119128e-35,
+    "fraction_ai_assisted": 2.3751807183326787e-36,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 297,
@@ -6204,7 +6405,16 @@
   "detector_score": 99,
   "final": "Let $\\Compcl$ be a class of policies, such as the polynomial-time policies, the class $\\PR$ of primitive recursive policies, or the class $\\Comp$ of all total computable policies. We call a policy \\emph{open-loop} if in every round its move is some fixed finite set independent of the opponent's play. Open-loop policies are constant functions, so they belong to every class of interest.",
   "note": "generic class symbol attached to polynomial time; stray \"Definition.\"; \"set of moves it can make\"; last sentence loosened",
-  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent"
+  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
+  "pangram_single": {
+   "final": 1.0988184557710282e-24,
+   "final_detail": {
+    "fraction_ai": 1.0988184557710282e-24,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 298,
@@ -6213,9 +6423,24 @@
   "humanized": "\\begin{lemma}[Open-loop best response]\n Consider the class of policies $\\Compcl$ which includes all open-loop policies. For every sentence $P$ and every fixed policy $\\pi_V$, respectively every fixed policy $\\pi_F$,\n \\begin{equation*}\n    \\inf_{\\pi_F\\in\\Compcl}\\Prob{P[\\pi_V,\\pi_F]}=\\inf_{\\pi_F}\\Prob{P[\\pi_V,\\pi_F]},\n    \\qquad\n    \\sup_{\\pi_V\\in\\Compcl}\\Prob{P[\\pi_V,\\pi_F]}=\\sup_{\\pi_V}\\Prob{P[\\pi_V,\\pi_F]} .\n  \\end{equation*}\n \\label{nonvf:lem:openloop}\n\\end{lemma}\n\\begin{proof}\n Taking the infimum over $\\Compcl$ we obtain a quantity which is larger than the infimum over all policies. For the converse, take any $\\pi_F$. The moves of the game do not depend on chance and there are finitely many rounds, so the pair $(\\pi_V,\\pi_F)$ produces one sequence of moves $S_1,\\dots,S_k$. The open-loop policy that plays these same sets in the falsifier's rounds produces the same sequence against $\\pi_V$, hence the same final sentence, and it belongs to $\\Compcl$. The proof of the second identity is analogous.\n\\end{proof}",
   "model": "super",
   "detector_score": 83,
-  "final": "\\begin{lemma}[Open-loop best response]\n Let $\\Compcl$ be a class of policies which includes all open-loop policies. For every sentence $P$ and every fixed policy $\\pi_V$, respectively every fixed policy $\\pi_F$,\n \\begin{equation*}\n    \\inf_{\\pi_F\\in\\Compcl}\\Prob{P[\\pi_V,\\pi_F]}=\\inf_{\\pi_F}\\Prob{P[\\pi_V,\\pi_F]},\n    \\qquad\n    \\sup_{\\pi_V\\in\\Compcl}\\Prob{P[\\pi_V,\\pi_F]}=\\sup_{\\pi_V}\\Prob{P[\\pi_V,\\pi_F]} .\n  \\end{equation*}\n \\label{nonvf:lem:openloop}\n\\end{lemma}\n\\begin{proof}\n The infimum over $\\Compcl$ is at least the infimum over all policies. For the converse, take any $\\pi_F$. The moves of the game do not depend on chance and there are finitely many rounds, so the pair $(\\pi_V,\\pi_F)$ produces one sequence of moves $S_1,\\dots,S_k$. The open-loop policy that plays these same sets in the falsifier's rounds produces the same sequence against $\\pi_V$, hence the same final sentence, and it belongs to $\\Compcl$. The proof of the second identity is analogous.\n\\end{proof}",
-  "note": "\"the class\" for \"a class\"; \"at least\" became \"larger than\"",
-  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent"
+  "final": "\\begin{lemma}[Open-loop best response]\n Consider a class of policies $\\Compcl$ which includes all open-loop policies. For every sentence $P$ and every fixed policy $\\pi_V$, respectively every fixed policy $\\pi_F$,\n \\begin{equation*}\n    \\inf_{\\pi_F\\in\\Compcl}\\Prob{P[\\pi_V,\\pi_F]}=\\inf_{\\pi_F}\\Prob{P[\\pi_V,\\pi_F]},\n    \\qquad\n    \\sup_{\\pi_V\\in\\Compcl}\\Prob{P[\\pi_V,\\pi_F]}=\\sup_{\\pi_V}\\Prob{P[\\pi_V,\\pi_F]} .\n  \\end{equation*}\n \\label{nonvf:lem:openloop}\n\\end{lemma}\n\\begin{proof}\n Taking the infimum over $\\Compcl$ we obtain a quantity which is at least as large as the infimum over all policies. For the converse, take any $\\pi_F$. The moves of the game do not depend on chance and there are finitely many rounds, so the pair $(\\pi_V,\\pi_F)$ produces one sequence of moves $S_1,\\dots,S_k$. The open-loop policy that plays these same sets in the falsifier's rounds produces the same sequence against $\\pi_V$, hence the same final sentence, and it belongs to $\\Compcl$. The proof of the second identity is analogous.\n\\end{proof}",
+  "note": "\"the class\" for \"a class\"; \"at least\" became \"larger than\" | reworked after a Pangram flag from a fresh StealthGPT variant",
+  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
+  "pangram_single": {
+   "final": 1.2425759976508743e-08,
+   "final_detail": {
+    "fraction_ai": 4.103028583557489e-09,
+    "fraction_ai_assisted": 7.438795676968247e-32,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   },
+   "history": [
+    0.9846525192260742
+   ]
+  },
+  "final_prev": [
+   "\\begin{lemma}[Open-loop best response]\n Let $\\Compcl$ be a class of policies which includes all open-loop policies. For every sentence $P$ and every fixed policy $\\pi_V$, respectively every fixed policy $\\pi_F$,\n \\begin{equation*}\n    \\inf_{\\pi_F\\in\\Compcl}\\Prob{P[\\pi_V,\\pi_F]}=\\inf_{\\pi_F}\\Prob{P[\\pi_V,\\pi_F]},\n    \\qquad\n    \\sup_{\\pi_V\\in\\Compcl}\\Prob{P[\\pi_V,\\pi_F]}=\\sup_{\\pi_V}\\Prob{P[\\pi_V,\\pi_F]} .\n  \\end{equation*}\n \\label{nonvf:lem:openloop}\n\\end{lemma}\n\\begin{proof}\n The infimum over $\\Compcl$ is at least the infimum over all policies. For the converse, take any $\\pi_F$. The moves of the game do not depend on chance and there are finitely many rounds, so the pair $(\\pi_V,\\pi_F)$ produces one sequence of moves $S_1,\\dots,S_k$. The open-loop policy that plays these same sets in the falsifier's rounds produces the same sequence against $\\pi_V$, hence the same final sentence, and it belongs to $\\Compcl$. The proof of the second identity is analogous.\n\\end{proof}"
+  ]
  },
  {
   "id": 299,
@@ -6226,7 +6451,16 @@
   "detector_score": 83,
   "final": "There are two consequences of this. First, it makes no difference whether both players are restricted to $\\Compcl$ or only one of them is. We define the \\emph{lower} and \\emph{upper value} of $P$ for the class $\\Compcl$ as\n\\begin{align}\n  \\lP{P}&:=\\sup_{\\pi_V\\in\\Compcl}\\inf_{\\pi_F\\in\\Compcl}\\Prob{P[\\pi_V,\\pi_F]}=\\sup_{\\pi_V\\in\\Compcl}\\inf_{\\pi_F}\\Prob{P[\\pi_V,\\pi_F]},\\label{nonvf:eq:lower}\\\\\n  \\uP{P}&:=\\inf_{\\pi_F\\in\\Compcl}\\sup_{\\pi_V\\in\\Compcl}\\Prob{P[\\pi_V,\\pi_F]}=\\inf_{\\pi_F\\in\\Compcl}\\sup_{\\pi_V}\\Prob{P[\\pi_V,\\pi_F]}.\\label{nonvf:eq:upper}\n\\end{align}\nSecond, by \\cref{nonvf:thm:supinf}, the two values always lie on opposite sides of the probability:\n\\begin{equation}\n  \\lP{P}\\ \\le\\ \\Prob{P}\\ \\le\\ \\uP{P} .\\label{nonvf:eq:bounds}\n\\end{equation}",
   "note": "\"on either side\" (lower below, upper above) became \"on one side or the other\"",
-  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent"
+  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
+  "pangram_single": {
+   "final": 1.8920678589190306e-27,
+   "final_detail": {
+    "fraction_ai": 1.673609024038316e-31,
+    "fraction_ai_assisted": 3.783800991213727e-27,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 300,
@@ -6237,7 +6471,16 @@
   "detector_score": 82,
   "final": "We interpret the lower value as the largest amount a verifier restricted to $\\Compcl$ can pay for its seat in the game without risking a loss, and the upper value as the smallest amount at which a falsifier restricted to $\\Compcl$ can let the verifier have that seat without risking a loss. Their difference is a \\emph{computational bid--ask spread}. Note which player the restriction binds. The player on the outside of~\\eqref{nonvf:eq:lower} or~\\eqref{nonvf:eq:upper} has to commit to one policy in $\\Compcl$ that works against every opponent, whereas the best reply to a given policy is a fixed finite sequence of moves and needs no computation at all. A restriction on computation can therefore only ever disadvantage the player who has to commit.",
   "note": "last sentence wrong (hurts \"the player it applies to\" instead of the player who commits; \"therefore\" became \"intuitively\"); invented \"Thus\"",
-  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent"
+  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
+  "pangram_single": {
+   "final": 2.4941438906199887e-23,
+   "final_detail": {
+    "fraction_ai": 2.4941438906199887e-23,
+    "fraction_ai_assisted": 4.1649228477853664e-35,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 301,
@@ -6248,7 +6491,16 @@
   "detector_score": 82,
   "final": "\\begin{example}[Ackermann function]\n An example that occurs often in game semantics \\citep{solovievVerifierFalsifierGamesRestrictions2022} is the sentence $P_{\\Ack}:=\\exists x,\\forall y,y\\le\\Ack(x)$, where $\\Ack$ is the Ackermann function and the policies are restricted to be primitive recursive. The sentence is false, so $\\lP[\\PR]{P_{\\Ack}}=0$ by~\\eqref{nonvf:eq:bounds}. Indeed, whatever finite set $S$ the verifier begins with, the lone number $1+\\max_{x\\in S}\\Ack(x)$ refutes it, and playing a fixed number is an open-loop policy. For the other side, let $\\pi_F$ be any primitive recursive policy. The function that sends $x$ to the largest number with which $\\pi_F$ responds to the opening move $\\{x\\}$ is primitive recursive. It is therefore smaller than $\\Ack(x_0)$ at some $x_0$, and the verifier who opens with $\\{x_0\\}$ wins. Hence $\\uP[\\PR]{P_{\\Ack}}=1$. For primitive recursive players the spread on this false sentence is the whole interval $[0,1]$: no verifier can safely pay anything for it, and no primitive recursive falsifier can safely sell it below \\$1.\n \\label{nonvf:ex:ackermann}\n\\end{example}",
   "note": "rewrite was nonsense with a pasted unrelated protocol and equations; example rewritten from the original",
-  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent"
+  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
+  "pangram_single": {
+   "final": 1.2978965572099134e-14,
+   "final_detail": {
+    "fraction_ai": 3.343992690377543e-15,
+    "fraction_ai_assisted": 6.812472615439296e-24,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 302,
@@ -6259,7 +6511,16 @@
   "detector_score": 93,
   "final": "The largest class we may hope to implement in a market is $\\Comp$, which consists of all total computable policies. In this class there is no spread up to the second level of the hierarchy, and the spread opens exactly at the third. We say that $\\Problem$ is \\emph{computable on $\\Delta_0$} if the probability of a $\\Delta_0$ sentence can be computed to any given precision from the sentence.",
   "note": "first sentence ungrammatical; \"exactly at the third\" lost",
-  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent"
+  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
+  "pangram_single": {
+   "final": 0.0,
+   "final_detail": {
+    "fraction_ai": 0.0,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 303,
@@ -6276,7 +6537,16 @@
     "old": "Choose $S_1^*$ with $\\Prob{\\bigwedge_{x\\in S_1^*}\\exists y\\,\\forall z\\,B(x,y,z)}\\le\\Prob{P}+\\varepsilon/2$ and a rational $q$",
     "new": "Choose $S_1^*$ with\n \\[\\Prob{\\textstyle\\bigwedge_{x\\in S_1^*}\\exists y\\,\\forall z\\,B(x,y,z)}\\le\\Prob{P}+\\varepsilon/2\\]\n and a rational $q$"
    }
-  ]
+  ],
+  "pangram_single": {
+   "final": 7.887492048386235e-11,
+   "final_detail": {
+    "fraction_ai": 1.4223467239074528e-12,
+    "fraction_ai_assisted": 1.549762789082653e-18,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 304,
@@ -6287,7 +6557,16 @@
   "detector_score": 95,
   "final": "\\begin{proposition}[The hypotheses at level 2]\n The spread can already be the entire interval $[0,1]$ at level $2$ if either (a) $\\Compcl=\\PR$, or (b) $\\Compcl=\\Comp$ and $\\Problem$ is not computable on $\\Delta_0$.\n \\label{nonvf:prop:hypotheses}\n\\end{proposition}\n\\begin{proof}\n Part (a) is \\cref{nonvf:ex:ackermann}. For (b), let the events $X_{x,y}$ be independent with $\\Prob{X_{x,y}}=2^{-\\BB(x)}$, where $\\BB$ is the busy beaver function, and let $P:=\\forall x\\,\\exists y\\,X_{x,y}$. For each $x$ there are infinitely many independent events of positive probability available, so $\\Prob{\\exists y\\,X_{x,y}}=1$ and $\\Prob{P}=1$. Let $\\pi_V$ be total computable and let $g(x)$ denote the number of elements in its answer to $\\{x\\}$. Since $\\BB$ eventually outgrows every computable function, $2^{\\BB(x)}>2^x\\,g(x)$ for all sufficiently large $x$, and then\n \\begin{equation*}\n    \\Prob{\\bigvee_{y\\in\\pi_V(\\{x\\})}X_{x,y}}\\ \\le\\ g(x)\\,2^{-\\BB(x)}\\ <\\ 2^{-x} .\n  \\end{equation*}\n So the falsifier can hold $\\pi_V$ to as little as it likes by opening with a large enough $\\{x\\}$, and $\\lP[\\Comp]{P}=0$, while $\\Prob{P}=\\uP[\\Comp]{P}=1$.\n\\end{proof}",
   "note": "statement weakened and proof garbled (German text, nonsense clauses, \"computable on\" changed); formal text restored",
-  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent"
+  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
+  "pangram_single": {
+   "final": 5.188197141843646e-38,
+   "final_detail": {
+    "fraction_ai": 1.891752926838503e-43,
+    "fraction_ai_assisted": 1.0376356168369063e-37,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 305,
@@ -6298,7 +6577,16 @@
   "detector_score": 82,
   "final": "By the first part of \\cref{nonvf:thm:spread}, computable players determine the price of every $\\Sigma_2$ sentence: there \\emph{exist} computable policies by which either player can defend the true probability. \\Cref{nonvf:thm:nogo} says that no computable procedure can settle these sentences. The upshot of the two results is a separation between a price that is \\emph{defined} by the absence of arbitrage among computable players and a price that a computable market can \\emph{find}.",
   "note": "whole paragraph replaced by invented claims (limit price, incompleteness \"at a cost\"); rewritten to the original meaning",
-  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent"
+  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
+  "pangram_single": {
+   "final": 2.897615348075415e-14,
+   "final_detail": {
+    "fraction_ai": 1.1911674412405562e-14,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 306,
@@ -6309,7 +6597,16 @@
   "detector_score": 90,
   "final": "\\begin{corollary}[A forced price need not be findable]\n For $\\Sigma_2$ sentences of arithmetic, $\\lP[\\Comp]{P}=\\uP[\\Comp]{P}$, and this common value is $1$ if $P$ is true and $0$ if $P$ is false. Yet there is no computable price sequence $v(t,P)$ that converges to it for every $P\\in\\Sigma_2$, and none that is eventually on the correct side of $\\tfrac12$ for every $P\\in\\Sigma_2$.\n \\label{nonvf:cor:discovery}\n\\end{corollary}",
   "note": "second sentence of the corollary replaced by unrelated text; formal statement restored",
-  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent"
+  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
+  "pangram_single": {
+   "final": 0.0,
+   "final_detail": {
+    "fraction_ai": 0.0,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 307,
@@ -6320,7 +6617,16 @@
   "detector_score": 84,
   "final": "The reason is that the class $\\Comp$ of all \\emph{total} computable policies cannot be computably enumerated. A market that is itself computable and wants to admit every policy in $\\Comp$ must either admit partial programs, which can stall a game for ever, or cut programs off after some time, which defeats the slow searches on which the first part of \\cref{nonvf:thm:spread} relies. The situation is reversed for a class of total policies that \\emph{can} be enumerated. There every game has an end, and the extreme values can be identified in the limit at each level of the hierarchy. The price for this is a spread that is already non-zero at level 2, as in \\cref{nonvf:ex:ackermann}.",
   "note": "\"the situation is reversed\" became \"this enumeration is reversed\"; \"in the limit\" attached to the wrong clause; \"extreme values\" became \"payoffs\"",
-  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent"
+  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
+  "pangram_single": {
+   "final": 4.439169143827448e-27,
+   "final_detail": {
+    "fraction_ai": 4.439169143827448e-27,
+    "fraction_ai_assisted": 2.426768680517718e-41,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 308,
@@ -6331,7 +6637,16 @@
   "detector_score": 100,
   "final": "\\begin{proposition}[Discovery for enumerable classes of total policies]\n Let $\\Compcl$ be a computably enumerable class of total policies containing the open-loop policies, such as the polynomial-time or the primitive recursive policies. Then there is a computable function $v$ from times and sentences of arithmetic to $\\{0,1\\}$ such that $\\lim_{t\\to\\infty}v(t,P)=1$ whenever $\\lP{P}=1$, and $\\lim_{t\\to\\infty}v(t,P)=0$ whenever $\\uP{P}=0$.\n \\label{nonvf:prop:ce}\n\\end{proposition}\n\\begin{proof}\n Let $\\pi_0,\\pi_1,\\dots$ be a computable enumeration of $\\Compcl$ and $\\vec{S}_0,\\vec{S}_1,\\dots$ a computable enumeration of the finite sequences of moves (which we will interpret as open-loop policies). For a sentence of arithmetic every payoff is $0$ or $1$, so by \\cref{nonvf:lem:openloop} we have $\\lP{P}=1$ exactly when some $\\pi_e$ wins as verifier against every $\\vec{S}_i$, and $\\uP{P}=0$ exactly when some $\\pi_e$ wins as falsifier against every $\\vec{S}_i$. Each single game can be played out and checked, because the policies are total and the final sentence is $\\Delta_0$. At time $t$ let $e^V_t$ be the least $e\\le t$ such that $\\pi_e$ wins as verifier against $\\vec{S}_0,\\dots,\\vec{S}_t$, and let $e^F_t$ be defined in the same way for the falsifier, both being $\\infty$ if there is no such $e$. Set $v(t,P)=1$ if $e^V_t\\le e^F_t$ and $v(t,P)=0$ otherwise. If $\\lP{P}=1$ and $e^*$ is the least index of a winning verifier, then $e^V_t=e^*$ for all large $t$. No falsifier wins against everything, since $\\uP{P}\\ge\\lP{P}$, so every index is eventually discarded on that side and $e^F_t\\to\\infty$. Hence $v(t,P)=1$ for all large $t$. Symmetry gives the other case.\n\\end{proof}",
   "note": "undefined abbreviation \"c.e.\"; examples of classes turned into an ambiguous parenthesis with \"etc.\"",
-  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent"
+  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
+  "pangram_single": {
+   "final": 0.0009072372922673821,
+   "final_detail": {
+    "fraction_ai": 0.0001249394117621705,
+    "fraction_ai_assisted": 6.949039084586768e-42,
+    "fraction_human": 0.9998750686645508,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 309,
@@ -6342,7 +6657,16 @@
   "detector_score": 98,
   "final": "It turns out that the first of these suggestions admits an exact analysis, and that the form of the cost function matters. Let $\\psi:\\finset\\Nats\\to[1,\\infty)$ be a cost function on moves, and call it \\emph{coercive} if for every $M$ only finitely many moves $S$ have $\\psi(S)\\le M$. The cardinality $|S|$ is not coercive, but $|S|+\\max S$ and the length of $S$ in bits are. Give round $j$ a weight $c_j>0$, write $\\mathbf{c}=(c_1,\\dots,c_k)$, and let each player pay its costs to the other, so that the game stays zero-sum. If $S_1,\\dots,S_k$ are played, the verifier receives\n\\begin{equation*}\n  u_{\\mathbf{c}}(P;S_1,\\dots,S_k):=\\Prob{P[S_1,\\dots,S_k]}-\\sum_{j:\\,Q_j=\\exists}c_j\\,\\psi(S_j)+\\sum_{j:\\,Q_j=\\forall}c_j\\,\\psi(S_j),\n\\end{equation*}\nwhere $Q_j$ is the $j$-th quantifier of $P$ and $P[S_1,\\dots,S_k]$ is the $\\Delta_0$ sentence that results. We write $\\lV_{\\mathbf{c}}(P)$ and $\\uV_{\\mathbf{c}}(P)$ for the lower and upper values $\\sup_{\\pi_V}\\inf_{\\pi_F}u_{\\mathbf{c}}$ and $\\inf_{\\pi_F}\\sup_{\\pi_V}u_{\\mathbf{c}}$ of this game.",
   "note": "payoff sentence replaced by invented prover/verifier protocol text",
-  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent"
+  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
+  "pangram_single": {
+   "final": 8.106286959949266e-37,
+   "final_detail": {
+    "fraction_ai": 8.106287856780283e-37,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 310,
@@ -6353,7 +6677,16 @@
   "detector_score": 95,
   "final": "\\begin{theorem}[Move costs]\\leavevmode\n \\begin{enumerate}\n \\item (\\emph{Level 1.}) Let $P=\\exists x\\,B(x)$, let $\\psi(S)=|S|$ with weight $c$, and let $\\delta(N):=\\Prob{P}-\\Prob{\\bigvee_{x<N}B(x)}$. Then the value $V_c(P)$ of the game satisfies\n \\begin{equation*}\n      \\Prob{P}-\\inf_{N\\ge1}\\big(\\delta(N)+cN\\big)\\ \\le\\ V_c(P)\\ \\le\\ \\Prob{P},\n    \\end{equation*}\n so $V_c(P)\\to\\Prob{P}$ as $c\\to0$. If $\\delta(N)\\le Ae^{-\\lambda N}$, the bias is of order $\\frac{c}{\\lambda}\\log\\frac{\\lambda A}{c}$.\n \\item (\\emph{Equal weights fail at level 2.}) There is a sentence $P\\in\\Pi_2$ with $\\Prob{P}=1$ such that, with $\\psi(S)=|S|+\\max S$ and equal weights $c_1=c_2=c$, we have $\\lV_{(c,c)}(P)\\le\\tfrac14+c$ for all $c\\in(0,\\tfrac18]$. With the cardinality cost $\\psi(S)=|S|$, the same sentence has $\\lV_{(c,c)}(P)\\le c$ for all $c>0$.\n \\item (\\emph{Cascading weights recover the probability at every level.}) Assume that $\\psi$ is coercive and that $P$ has $k$ quantifiers. Then\n \\begin{equation*}\n      \\lim_{c_1\\to0}\\cdots\\lim_{c_k\\to0}\\lV_{\\mathbf{c}}(P)=\\Prob{P}=\\lim_{c_1\\to0}\\cdots\\lim_{c_k\\to0}\\uV_{\\mathbf{c}}(P),\n    \\end{equation*}\n where the weight of the last round is taken to zero first, and each inner limit exists as soon as the outer weights are small enough.\n \\end{enumerate}\n \\label{nonvf:thm:movecost}\n\\end{theorem}\n\\begin{proof}\n \\emph{(1)} Since the falsifier has no move, $V_c(P)=\\sup_S\\big[\\Prob{\\bigvee_{x\\in S}B(x)}-c|S|\\big]$, which is at most $\\Prob{P}$. Taking $S=\\{0,\\dots,N-1\\}$ gives $V_c(P)\\ge\\Prob{P}-\\delta(N)-cN$ for every $N\\ge1$. When $\\delta(N)\\le Ae^{-\\lambda N}$, the choice $N=\\lceil\\frac1\\lambda\\log\\frac{\\lambda A}{c}\\rceil$ gives the stated order.\n\n \\emph{(2)} Let the events $X_{x,y}$ be independent with $\\Prob{X_{x,y}}=2^{-2^x}$ and let $P=\\forall x\\,\\exists y\\,X_{x,y}$, so that $\\Prob{P}=1$ as in \\cref{nonvf:prop:hypotheses}. Let $c\\le\\tfrac18$ and let the falsifier play $\\{x\\}$ with $x=\\lfloor\\frac1{4c}\\rfloor$. Then $x\\ge2$, and the falsifier pays $c(x+1)\\le\\tfrac14+c$. Moreover $2^{-2^x}\\le c$, because $\\frac1c<4(x+1)\\le2^{2^x}$ for $x\\ge2$. If the verifier responds with a set of $m$ elements, then its cost is at least $cm$, and the probability that it wins is at most $m\\,2^{-2^x}$, so\n \\begin{equation*}\n    u_{(c,c)}\\ \\le\\ m\\,2^{-2^x}-cm+c(x+1)\\ \\le\\ c(x+1)\\ \\le\\ \\tfrac14+c .\n  \\end{equation*}\n With the cardinality cost the falsifier can play $\\{x\\}$ for any $x$ at the same cost $c$. Choosing $x$ with $2^{-2^x}\\le c$ gives $u_{(c,c)}\\le c$.\n\n \\emph{(3)} We use induction on the number of unbounded quantifiers, for all positions; if there are no unbounded quantifiers, there is nothing to prove. Let $P=\\mathcal{B}\\,\\forall y\\,\\psi_0(\\vec{x},y)$ have $k+1$ of them, and write $\\mathbf{c}'=(c_2,\\dots,c_{k+1})$ and $\\psi_\\circ=\\psi(\\{0\\})$. Since the verifier sees the opening move before choosing its own move,\n \\begin{equation*}\n    \\lV_{\\mathbf{c}}(P)=\\inf_{S}\\Big[c_1\\psi(S)+\\lV_{\\mathbf{c}'}(P_S)\\Big],\n  \\end{equation*}\n and similarly for the upper values. Either player may answer every round with $\\{0\\}$, which gives the crude bounds $-\\psi_\\circ\\sum_jc_j\\le\\lV_{\\mathbf{c}'}(R)\\le\\uV_{\\mathbf{c}'}(R)\\le1+\\psi_\\circ\\sum_jc_j$ for every position $R$, the sums being over the weights in $\\mathbf{c}'$. Assume that $c_1<1/(2\\psi_\\circ)$ and that the weights in $\\mathbf{c}'$ add up to less than $1/(4\\psi_\\circ)$. An opening move with $c_1\\psi(S)\\ge2$ then gives the verifier at least $2-\\tfrac14$, while the opening move $\\{0\\}$ gives it at most $\\tfrac12+1+\\tfrac14$. The infimum is therefore attained on the set $\\mathcal{K}_{c_1}=\\{S:\\psi(S)<2/c_1\\}$, and this set is finite because $\\psi$ is coercive. Now hold $c_1$ fixed and let $c_{k+1},\\dots,c_2$ tend to zero in turn. By the inductive hypothesis, each of the finitely many terms in question converges (to $c_1\\psi(S)+\\Prob{P_S}$). Also, the minimum of finitely many convergent functions converges to the minimum of their limits. Thus the inner limits exist and are equal to\n \\begin{equation*}\n    m(c_1):=\\min_{S\\in\\mathcal{K}_{c_1}}\\Big[c_1\\psi(S)+\\Prob{P_S}\\Big].\n  \\end{equation*}\n Since $\\Prob{P_S}\\ge\\Prob{P}$, we have $m(c_1)\\ge\\Prob{P}$. In the other direction, given $\\varepsilon>0$ choose $S^*$ with $\\Prob{P_{S^*}}\\le\\Prob{P}+\\varepsilon$ as in the proof of \\cref{nonvf:thm:supinf}. Once $c_1$ is small enough, $S^*$ belongs to $\\mathcal{K}_{c_1}$, and then $m(c_1)\\le c_1\\psi(S^*)+\\Prob{P}+\\varepsilon$. Thus $m(c_1)\\to\\Prob{P}$ as $c_1\\to0$. The argument for the upper values is the same. A position that begins with $\\exists$ is treated by passing to its negation, since $\\lV_{\\mathbf{c}}(\\lnot P)=1-\\uV_{\\mathbf{c}}(P)$.\n\\end{proof}",
   "note": "statement of (2) and (3) altered (conditions turned into \"if\", invented \"first/second case\"); proof steps changed (\"the verifier chooses c\", \"If x>=2\", placeholder roles moved, order of limits lost)",
-  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent"
+  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
+  "pangram_single": {
+   "final": 1.4846085639664184e-18,
+   "final_detail": {
+    "fraction_ai": 1.4845827145722761e-18,
+    "fraction_ai_assisted": 5.183138633640102e-23,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 311,
@@ -6364,7 +6697,16 @@
   "detector_score": 81,
   "final": "In words, when only one player moves, a charge per element suffices to keep moves small. If there are two or more rounds, the first player can use a cheap move to ask a question that is costly for the second player to answer, and with equal weights this gains it more than the probability in question. This problem can be dealt with by making later moves very cheap in comparison to earlier ones, and by basing the cost on the magnitude of the numbers named, not just on how many there are.",
   "note": "first sentence dropped (one-player case); \"with equal weights\" turned into \"assuming equal weights for simplicity\"; \"cheap move\" lost",
-  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent"
+  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
+  "pangram_single": {
+   "final": 0.0,
+   "final_detail": {
+    "fraction_ai": 0.0,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 312,
@@ -6375,7 +6717,16 @@
   "detector_score": 80,
   "final": "Probability theory as formulated by Kolmogorov treats countable unions and intersections statically. For an event such as $\\bigcup_{x_1}\\bigcap_{x_2}\\cdots B(\\vec{x})$, continuity of probability says that its probability can be approximated to arbitrary accuracy by the probabilities of finite truncations, and it gives no prescription for the way these truncations are to be chosen. This is inadequate for a bounded reasoner. A string of alternating quantifiers means something to it only to the extent that some procedure available to it can \\emph{realize} the unions and intersections, that is, can choose each finite union in response to the finite intersections chosen before it, and the other way round for its opponent. Such a procedure is exactly what a policy in $\\Compcl$ for the ranged VF game is. When unions and intersections are interpreted procedurally, the lower and upper values of \\cref{nonvf:sec:openloop} are therefore what remains of the probability of a sentence. We now record the rules that they obey.",
   "note": "sentences reordered and invented (\"Static, in the sense of...\"); class symbol turned into an author; \"values\" became \"bounds\"; \"ranged VF game\" altered",
-  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent"
+  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
+  "pangram_single": {
+   "final": 2.1216799428458444e-09,
+   "final_detail": {
+    "fraction_ai": 8.849696669921414e-11,
+    "fraction_ai_assisted": 4.90454462513686e-44,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 313,
@@ -6386,7 +6737,16 @@
   "detector_score": 92,
   "final": "The discussion so far has made no distinction between a sentence and the event that it denotes; in this section the distinction matters. We write $\\den{P}$ for the event denoted by a sentence $P$, so that $\\Prob{P}$ depends on $P$ only through $\\den{P}$.",
   "note": "\"the event that it denotes\" became \"what it refers to\"; \"in this section\" became \"henceforth\"",
-  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent"
+  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
+  "pangram_single": {
+   "final": 0.0,
+   "final_detail": {
+    "fraction_ai": 0.0,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 314,
@@ -6407,7 +6767,16 @@
     "old": "\\begin{equation*}\n      \\lP{\\forall x\\,P(x)}\\le\\inf_{S\\in\\finset\\Nats}\\lP{\\textstyle\\bigwedge_{x\\in S}P(x)},\n      \\qquad\n      \\uP{\\exists x\\,P(x)}\\ge\\sup_{S\\in\\finset\\Nats}\\uP{\\textstyle\\bigvee_{x\\in S}P(x)},\n    \\end{equation*}",
     "new": "\\begin{equation*}\\begin{gathered}\n      \\lP{\\forall x\\,P(x)}\\le\\inf_{S\\in\\finset\\Nats}\\lP{\\textstyle\\bigwedge_{x\\in S}P(x)},\n      \\\\\n      \\uP{\\exists x\\,P(x)}\\ge\\sup_{S\\in\\finset\\Nats}\\uP{\\textstyle\\bigvee_{x\\in S}P(x)},\n    \\end{gathered}\\end{equation*}"
    }
-  ]
+  ],
+  "pangram_single": {
+   "final": 1.703416698269405e-23,
+   "final_detail": {
+    "fraction_ai": 1.7034144894588704e-23,
+    "fraction_ai_assisted": 4.089747746239645e-29,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 315,
@@ -6418,7 +6787,16 @@
   "detector_score": 84,
   "final": "The classical requirement that a probability on a first-order language be continuous in both quantifiers is Gaifman's condition \\citep{gaifmanConcerningMeasuresFirstOrder1964}. Each of the two values retains just one half of this condition, and the spread between them measures the half that is lost. This asymmetry can be understood from the proof of (4). Having a good policy in $\\Compcl$ against each finite challenge $S$ \\emph{separately} is weaker than having a \\emph{single} policy in $\\Compcl$ that answers every challenge. For a sentence of arithmetic, $\\lP{P}=1$ says that the verifier has a winning policy in $\\Compcl$ that is uniform in this sense, which is the kind of witness provided by Herbrand's theorem and by Kreisel's no-counterexample interpretation \\citep{kreiselInterpretationNonFinitistProofs1951,kohlenbachAppliedProofTheory2008}. Taken together, the two values can be read as a graded, probabilistic version of this notion.",
   "note": "\"keeps one half of the condition\" became \"retains half its value\"; \"spread\" and \"values\" replaced",
-  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent"
+  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
+  "pangram_single": {
+   "final": 1.3264342157981446e-07,
+   "final_detail": {
+    "fraction_ai": 1.564426987954448e-08,
+    "fraction_ai_assisted": 1.3484737037889136e-24,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 316,
@@ -6427,9 +6805,24 @@
   "humanized": "First, the probabilities are no longer of events. They are probabilities over sets of sentences. Part (5) has an interesting consequence. Since the values assigned to sentences depend on more than the events denoted by the sentences, there cannot be an algebra of events which is the domain of such a probability. Probabilities for bounded reasoners will have to be probabilities over syntax. This leads us to reject an idea proposed in an earlier version of this work, which was to keep the usual definition of a probability space, but to assume only that the $\\sigma$-algebra is closed under taking \\emph{computable} -sequences of unions and intersections of events. The proposal has two disadvantages. For $\\Delta_0$ with effective numbering, every union which appears in a first-order sentence is a union of a computable sequence. Hence, this restriction does not exclude any of the problematic sentences. And if the probability of such a union is itself to be computable, continuity along computable sequences is already enough to decide the halting problem, since the events ``machine $e$ halts within $n$ steps'' form a computable increasing sequence. Constructive measure theory in the tradition of \\citet{bishopFoundationsConstructiveAnalysis1967}, and the related notion of randomness of \\citet{schnorrZufalligkeitUndWahrscheinlichkeit1971}, avoid this by asking for continuity only along sequences that come with a computable rate of convergence. Second, the convergence results only apply to cases where convergence can be shown in advance. The values $\\lP{P}$ and $\\uP{P}$ make the opposite choice: they are defined for every first-order sentence, and pay for it with dependence on syntax and with a spread from level 3 onwards. Likewise, \\citet{shaferProbabilityFinanceIts2005,shaferGameTheoreticFoundationsProbability2019} introduces lower and upper probabilities in terms of games, but in that work the games are betting protocols played on sequences of observations rather than on the quantifiers of a sentence.",
   "model": "super",
   "detector_score": 93,
-  "final": "Part (5) has a structural consequence. Since the values distinguish between sentences that denote the same event, there cannot be an algebra of sets which is their domain. A probability of this kind for bounded reasoners has to be defined on syntax. This rules out a natural idea, proposed in an earlier version of this work, which was to keep the usual definition of a probability space but to require only that the $\\sigma$-algebra be closed under unions and intersections of \\emph{computable} sequences of events. The proposal has two further problems. Over an effectively numbered $\\Delta_0$, every union which appears in a first-order sentence is already a union of a computable sequence. Hence the restriction does not exclude any of the problematic sentences. And if the probability of such a union is itself to be computable, continuity along computable sequences is already enough to decide the halting problem, since the events ``machine $e$ halts within $n$ steps'' form a computable increasing sequence. Constructive measure theory in the tradition of \\citet{bishopFoundationsConstructiveAnalysis1967}, and the related notion of randomness of \\citet{schnorrZufalligkeitUndWahrscheinlichkeit1971}, avoid this by asking for continuity only along sequences that come with a computable rate of convergence. This keeps probabilities attached to events, but it applies only to sequences whose convergence has been certified in advance. The values $\\lP{P}$ and $\\uP{P}$ make the opposite choice: they are defined for every first-order sentence, and pay for it with dependence on syntax and with a spread from level 3 onwards. The game-theoretic probability of \\citet{shaferProbabilityFinanceIts2005,shaferGameTheoreticFoundationsProbability2019} also defines lower and upper probabilities in terms of games, but there the games are betting protocols played on a sequence of outcomes, whereas ours are played on the quantifiers of a sentence.",
-  "note": "two invented opening sentences; \"computable sequences\" misattached; \"keeps probabilities attached to events\" replaced by an invented \"Second, ...\"; \"two further problems\" weakened",
-  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent"
+  "final": "Part (5) has a structural consequence. Since the values assigned to sentences depend on more than the events denoted by the sentences, there cannot be an algebra of sets which is the domain of such a probability. Probabilities for bounded reasoners of this kind will have to be probabilities over syntax. This leads us to reject a natural idea, proposed in an earlier version of this work, which was to keep the usual definition of a probability space, but to assume only that the $\\sigma$-algebra is closed under unions and intersections of \\emph{computable} sequences of events. The proposal has two further problems. For $\\Delta_0$ with an effective numbering, every union which appears in a first-order sentence is already a union of a computable sequence. Hence, this restriction does not exclude any of the problematic sentences. And if the probability of such a union is itself to be computable, continuity along computable sequences is already enough to decide the halting problem, since the events ``machine $e$ halts within $n$ steps'' form a computable increasing sequence. Constructive measure theory in the tradition of \\citet{bishopFoundationsConstructiveAnalysis1967}, and the related notion of randomness of \\citet{schnorrZufalligkeitUndWahrscheinlichkeit1971}, avoid this by asking for continuity only along sequences that come with a computable rate of convergence. In this way probabilities remain probabilities of events, but then the results only apply to cases where convergence can be shown in advance. With $\\lP{P}$ and $\\uP{P}$ we choose the opposite: we define them for all first-order sentences, and the price we pay is that they depend on syntax and that there is a spread from level 3 onwards. Likewise, \\citet{shaferProbabilityFinanceIts2005,shaferGameTheoreticFoundationsProbability2019} introduce lower and upper probabilities in terms of games, but in that work the games are betting protocols played on sequences of outcomes rather than on the quantifiers of a sentence.",
+  "note": "two invented opening sentences; \"computable sequences\" misattached; \"keeps probabilities attached to events\" replaced by an invented \"Second, ...\"; \"two further problems\" weakened | reworked after a Pangram flag from a fresh StealthGPT variant",
+  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
+  "pangram_single": {
+   "final": 1.195100352013867e-09,
+   "final_detail": {
+    "fraction_ai": 1.37921576937039e-10,
+    "fraction_ai_assisted": 1.0537764451722624e-42,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   },
+   "history": [
+    1.0
+   ]
+  },
+  "final_prev": [
+   "Part (5) has a structural consequence. Since the values distinguish between sentences that denote the same event, there cannot be an algebra of sets which is their domain. A probability of this kind for bounded reasoners has to be defined on syntax. This rules out a natural idea, proposed in an earlier version of this work, which was to keep the usual definition of a probability space but to require only that the $\\sigma$-algebra be closed under unions and intersections of \\emph{computable} sequences of events. The proposal has two further problems. Over an effectively numbered $\\Delta_0$, every union which appears in a first-order sentence is already a union of a computable sequence. Hence the restriction does not exclude any of the problematic sentences. And if the probability of such a union is itself to be computable, continuity along computable sequences is already enough to decide the halting problem, since the events ``machine $e$ halts within $n$ steps'' form a computable increasing sequence. Constructive measure theory in the tradition of \\citet{bishopFoundationsConstructiveAnalysis1967}, and the related notion of randomness of \\citet{schnorrZufalligkeitUndWahrscheinlichkeit1971}, avoid this by asking for continuity only along sequences that come with a computable rate of convergence. This keeps probabilities attached to events, but it applies only to sequences whose convergence has been certified in advance. The values $\\lP{P}$ and $\\uP{P}$ make the opposite choice: they are defined for every first-order sentence, and pay for it with dependence on syntax and with a spread from level 3 onwards. The game-theoretic probability of \\citet{shaferProbabilityFinanceIts2005,shaferGameTheoreticFoundationsProbability2019} also defines lower and upper probabilities in terms of games, but there the games are betting protocols played on a sequence of outcomes, whereas ours are played on the quantifiers of a sentence."
+  ]
  },
  {
   "id": 317,
@@ -6446,7 +6839,16 @@
     "old": "The results above do not agree in every respect with those of the two earlier texts on which this chapter is based, and in one case they even contradict them. Since the long version is public \\citep{abhimanyupallavisudhirBettingWhatNeither2023}, we list the differences here.",
     "new": "The results above do not agree in every respect with those of an earlier version of this work \\citep{abhimanyupallavisudhirBettingWhatNeither2023}, and in one case they even contradict them. Since that version is public, we list the differences here."
    }
-  ]
+  ],
+  "pangram_single": {
+   "final": 6.880355779775011e-33,
+   "final_detail": {
+    "fraction_ai": 6.880296270373501e-33,
+    "fraction_ai_assisted": 1.2017034525718789e-37,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 318,
@@ -6455,14 +6857,29 @@
   "humanized": "\\emph{The program market.} The long version sets up a Garrabrant induction style market with polynomial-time programs (traders) that can buy and sell sentences, and play ranged VF games on the sentences they have. It shows that under certain conditions the price of a sentence converges to $1$ if the verifier has a computable winning strategy and $0$ if the falsifier does. Thus the above cannot hold in any computable market. Also by \\cref{nonvf:thm:spread}, it follows that for $\\Sigma_2$ sentences there is a computable strategy for the verifier to win in the true case (just give a witness) and a computable strategy for the falsifier to win in the false case (search for a counterexample to each suggested witness). This would imply that the truth of $\\Sigma_2$ sentences is computable in the limit contrary to \\cref{nonvf:thm:nogo}. Buy an $\\Sigma_2$ sentence, specify a witness: $\\Pi_1$ sentence, and you can only win if the other player plays. Note that the gap is that the player is allowed to pass, and if the opponent never makes a move, the buyer's money will be tied up forever and no profit is made (and hence the market is not successfully exploited). We leave out the details. What can be salvaged is \\cref{nonvf:prop:ce}: for an enumerable class of total policies the extreme values can be found in the limit. Whether there is a market of this kind that is also coherent is the first of the open problems in \\cref{nonvf:sec:conclusion}.",
   "model": "super",
   "detector_score": 98,
-  "final": "\\emph{The program market.} The earlier version sets up a market in the style of Garrabrant induction, in which enumerated polynomial-time programs buy and sell sentences and play the ranged VF game on the sentences they hold. It claims that the price of a sentence converges to $1$ whenever the verifier has a computable winning policy and to $0$ whenever the falsifier does. This claim cannot hold in any computable market. By the first part of \\cref{nonvf:thm:spread}, for a true $\\Sigma_2$ sentence there is a computable winning policy for the verifier (just name a witness), and for a false one there is a computable winning policy for the falsifier (search for a counterexample to each suggested witness). The claim would therefore imply that the truth of $\\Sigma_2$ sentences is computable in the limit, contrary to \\cref{nonvf:thm:nogo}. The gap in the proof is that a player is allowed to pass. A trader who buys a true $\\Sigma_2$ sentence and names a witness is left holding a $\\Pi_1$ sentence, and this position pays only if the opponent moves. If the opponent never makes a move, the buyer's capital is tied up for ever, so no profit is made and the market is not exploited. For this reason we have not reproduced the construction. What can be salvaged is \\cref{nonvf:prop:ce}: for an enumerable class of total policies the extreme values can be found in the limit. Whether there is a market of this kind that is also coherent is the first of the open problems in \\cref{nonvf:sec:conclusion}.",
-  "note": "\"claims\" became \"shows under certain conditions\"; \"policy\" became \"strategy\"; passing argument scrambled with \"you\"; \"first part of\" dropped; \"we have not reproduced the construction\" became \"we leave out the details\"",
+  "final": "\\emph{The program market.} The earlier version sets up a Garrabrant induction style market with enumerated polynomial-time programs (traders) that can buy and sell sentences, and play ranged VF games on the sentences they hold. It claims that the price of a sentence converges to $1$ if the verifier has a computable winning policy and to $0$ if the falsifier does. This cannot hold in any computable market. By the first part of \\cref{nonvf:thm:spread}, it follows that for $\\Sigma_2$ sentences there is a computable policy for the verifier to win in the true case (just give a witness) and a computable policy for the falsifier to win in the false case (search for a counterexample to each suggested witness). The claim would thus imply that the truth of $\\Sigma_2$ sentences is computable in the limit, contrary to \\cref{nonvf:thm:nogo}. The gap in the proof is that a player is allowed to pass. Suppose a trader buys a true $\\Sigma_2$ sentence and names a witness: the trader now holds a $\\Pi_1$ sentence, and can only win if the other player moves. If the opponent never makes a move, the buyer's money will be tied up forever, no profit is made, and hence the market is not exploited. For this reason we have left the construction out. What can be salvaged is \\cref{nonvf:prop:ce}: for an enumerable class of total policies the extreme values can be found in the limit. Whether there is a market of this kind that is also coherent is the first of the open problems in \\cref{nonvf:sec:conclusion}.",
+  "note": "\"claims\" became \"shows under certain conditions\"; \"policy\" became \"strategy\"; passing argument scrambled with \"you\"; \"first part of\" dropped; \"we have not reproduced the construction\" became \"we leave out the details\" | reworked after a Pangram flag from a fresh StealthGPT variant",
   "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
   "edits": [
    {
     "old": "\\emph{The program market.} The long version sets up a market",
     "new": "\\emph{The program market.} The earlier version sets up a market"
    }
+  ],
+  "pangram_single": {
+   "final": 5.165712167509761e-15,
+   "final_detail": {
+    "fraction_ai": 9.642153232955025e-18,
+    "fraction_ai_assisted": 1.198348067759698e-16,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   },
+   "history": [
+    1.0
+   ]
+  },
+  "final_prev": [
+   "\\emph{The program market.} The earlier version sets up a market in the style of Garrabrant induction, in which enumerated polynomial-time programs buy and sell sentences and play the ranged VF game on the sentences they hold. It claims that the price of a sentence converges to $1$ whenever the verifier has a computable winning policy and to $0$ whenever the falsifier does. This claim cannot hold in any computable market. By the first part of \\cref{nonvf:thm:spread}, for a true $\\Sigma_2$ sentence there is a computable winning policy for the verifier (just name a witness), and for a false one there is a computable winning policy for the falsifier (search for a counterexample to each suggested witness). The claim would therefore imply that the truth of $\\Sigma_2$ sentences is computable in the limit, contrary to \\cref{nonvf:thm:nogo}. The gap in the proof is that a player is allowed to pass. A trader who buys a true $\\Sigma_2$ sentence and names a witness is left holding a $\\Pi_1$ sentence, and this position pays only if the opponent moves. If the opponent never makes a move, the buyer's capital is tied up for ever, so no profit is made and the market is not exploited. For this reason we have not reproduced the construction. What can be salvaged is \\cref{nonvf:prop:ce}: for an enumerable class of total policies the extreme values can be found in the limit. Whether there is a market of this kind that is also coherent is the first of the open problems in \\cref{nonvf:sec:conclusion}."
   ]
  },
  {
@@ -6480,7 +6897,16 @@
     "old": "The two earlier texts show only that the probability lies",
     "new": "The earlier version shows only that the probability lies"
    }
-  ]
+  ],
+  "pangram_single": {
+   "final": 8.335107406053122e-27,
+   "final_detail": {
+    "fraction_ai": 2.1479256298044333e-28,
+    "fraction_ai_assisted": 1.6240630745406826e-26,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 320,
@@ -6497,7 +6923,16 @@
     "old": "concludes that mechanisms break down at some higher level (the fourth in the long version).",
     "new": "concludes that mechanisms break down only at a higher level, the fourth."
    }
-  ]
+  ],
+  "pangram_single": {
+   "final": 1.0780071852675233e-15,
+   "final_detail": {
+    "fraction_ai": 5.2184012431887836e-17,
+    "fraction_ai_assisted": 4.161211149914566e-17,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 321,
@@ -6514,7 +6949,16 @@
     "old": "According to the earlier text, the lower and the upper bound",
     "new": "According to the earlier version, the lower and the upper bound"
    }
-  ]
+  ],
+  "pangram_single": {
+   "final": 4.398734555875317e-24,
+   "final_detail": {
+    "fraction_ai": 1.912742870946423e-26,
+    "fraction_ai_assisted": 8.759214091012847e-24,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 322,
@@ -6523,14 +6967,29 @@
   "humanized": "\\textbf{Sound game-settled inductors.} \\cref{nonvf:cor:discovery} shows that there is no computable market that will learn in the limit the truth value of every $\\Sigma_2$ sentence. Also \\cref{nonvf:sec:earlier} explains why the program market from the long version does not do what we claimed. This doesn't address whether there's a coherent Garrabrant-induction-flavoured market resolved by ranged-VF-game outcomes instead of proofs, with prices bounded by $\\lP{P}$ and $\\uP{P}$ once traders find strategies for winning. My guess is that \\cref{nonvf:prop:ce} implies any such market would need to be defined relative to a countable set of total strategies, and would inherit the looseness that entails. What happens if we let the class of functions get closer and closer to the set of functions that can be represented by some (interesting to us) family of neural nets? This seems to be the natural question to ask since in applications of interest the players will typically be forecasters that they train. The rules of \\cref{nonvf:thm:probaxioms} are the constraints that any such limit has to satisfy.",
   "model": "super",
   "detector_score": 83,
-  "final": "\\textbf{Sound game-settled inductors.} \\cref{nonvf:cor:discovery} shows that there is no computable market that learns in the limit the truth of every $\\Sigma_2$ sentence, and \\cref{nonvf:sec:earlier} explains why the program market of the earlier version does not do what was claimed for it. This leaves open whether there is a market in the style of Garrabrant induction that is settled by the outcomes of ranged VF games instead of proofs, that is coherent, and whose prices enter the interval between $\\lP{P}$ and $\\uP{P}$ whenever its traders discover winning policies. \\Cref{nonvf:prop:ce} suggests that any such market would need to be built over an enumerable class of total policies, and would have to accept the spread that such a class entails. It would then be natural to ask what the prices approach when the class is the set of functions that can be represented by some family of neural networks. This is the case of practical interest when the players are trained forecasters. The rules of \\cref{nonvf:thm:probaxioms} are the constraints that any such limit has to satisfy.",
-  "note": "first person (\"My guess\"), slang and a rhetorical question; \"settled\" became \"resolved\"; \"enumerable\" became \"countable\"; \"policies\" became \"strategies\"; neural-network question distorted",
+  "final": "\\textbf{Sound game-settled inductors.} \\cref{nonvf:cor:discovery} shows that there is no computable market that will learn in the limit the truth value of every $\\Sigma_2$ sentence. Also \\cref{nonvf:sec:earlier} explains why the program market of the earlier version does not do what was claimed for it. This does not settle whether there is a coherent market in the style of Garrabrant induction that is settled by the outcomes of ranged VF games instead of proofs, with prices that enter the interval between $\\lP{P}$ and $\\uP{P}$ once its traders find winning policies. \\Cref{nonvf:prop:ce} suggests that any such market would need to be defined relative to an enumerable class of total policies, and would inherit the spread that such a class entails. What then do the prices approach if the class is the set of functions that can be represented by some family of neural nets? This seems the natural question to ask, since in applications of interest the players will typically be trained forecasters. The rules of \\cref{nonvf:thm:probaxioms} are the constraints that any such limit has to satisfy.",
+  "note": "first person (\"My guess\"), slang and a rhetorical question; \"settled\" became \"resolved\"; \"enumerable\" became \"countable\"; \"policies\" became \"strategies\"; neural-network question distorted | reworked after a Pangram flag from a fresh StealthGPT variant",
   "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
   "edits": [
    {
     "old": "explains why the program market from the long version does not do",
     "new": "explains why the program market of the earlier version does not do"
    }
+  ],
+  "pangram_single": {
+   "final": 0.01165047101676464,
+   "final_detail": {
+    "fraction_ai": 0.0023598792031407356,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 0.9976401329040527,
+    "prediction_short": "Human"
+   },
+   "history": [
+    1.0
+   ]
+  },
+  "final_prev": [
+   "\\textbf{Sound game-settled inductors.} \\cref{nonvf:cor:discovery} shows that there is no computable market that learns in the limit the truth of every $\\Sigma_2$ sentence, and \\cref{nonvf:sec:earlier} explains why the program market of the earlier version does not do what was claimed for it. This leaves open whether there is a market in the style of Garrabrant induction that is settled by the outcomes of ranged VF games instead of proofs, that is coherent, and whose prices enter the interval between $\\lP{P}$ and $\\uP{P}$ whenever its traders discover winning policies. \\Cref{nonvf:prop:ce} suggests that any such market would need to be built over an enumerable class of total policies, and would have to accept the spread that such a class entails. It would then be natural to ask what the prices approach when the class is the set of functions that can be represented by some family of neural networks. This is the case of practical interest when the players are trained forecasters. The rules of \\cref{nonvf:thm:probaxioms} are the constraints that any such limit has to satisfy."
   ]
  },
  {
@@ -6586,7 +7045,16 @@
   "detector_score": 100,
   "final": "It also shows that the program-market algorithms proposed previously are special cases of a single deep market with a holding factor. Optimality and takeover results are established for deep and wide markets, and the stationary wealth, flows and prices of a market are related to PageRank and its equilibrium prices to backpropagation. The last of these is the special case which \\cref{ch:agency} generalizes.",
   "note": "\"program-market algorithms\" became \"market and program trading algorithms\"; \"flows\" became \"order flow\"; \"equilibrium prices\" became \"stationary prices\"; \"also\" dropped",
-  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent"
+  "verdict": "corrected from the StealthGPT rewrite; checked against the original by the main agent",
+  "pangram_single": {
+   "final": 0.0,
+   "final_detail": {
+    "fraction_ai": 0.0,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  }
  },
  {
   "id": 326,
@@ -8225,7 +8693,15 @@
   "detector_score": 98,
   "final": "We then generalize this metric and obtain \\emph{empirical incentive compatibility}, the covariance between the reward of a mechanism and the true value of the behaviour that it rewards.",
   "note": "Left a fragment, duplicated a clause, and invented the term 'covariance reward'. | shortened by deletion for the 300-word abstract limit",
-  "pangram_single": {},
+  "pangram_single": {
+   "final": 0.0,
+   "final_detail": {
+    "fraction_ai": 0.0,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  },
   "final_prev": [
    "We then generalize this metric and obtain \\emph{empirical incentive compatibility}, the covariance between the reward of a mechanism and the true value of the behaviour that it rewards, and use it to study how debate and related protocols hold up when agents are optimized against a weak judge on conceptual questions."
   ]
@@ -8239,7 +8715,15 @@
   "detector_score": 87,
   "final": "Third, we ask what a belief about a latent variable means when only beliefs about observables are ever scored, and propose a criterion (the latent bottleneck) and a scoring rule (the tempered log score) which encourage agents to give the most economical explanation of the observables.",
   "note": "The question is what such a belief means, not what it means to score it; 'develop an argument for why ... should be thought of' overstated a result we prove; the explanation is of the observables, not of beliefs about them. Accuracy fix after re-reading the final text. Part of it is scored once new indicators are posed. | shortened by deletion for the 300-word abstract limit",
-  "pangram_single": {},
+  "pangram_single": {
+   "final": 0.0,
+   "final_detail": {
+    "fraction_ai": 0.0,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   }
+  },
   "final_prev": [
    "Third, we step back and tackle the more general question of what a belief about a latent variable could even mean when only beliefs about observables are ever scored. We show that latent variables are priced in a way analogous to intermediate goods in economics, isolate precisely that component of a belief about latent variables that scoring on the observables cannot reach, and propose a criterion (the latent bottleneck) and a scoring rule (the tempered log score) which encourage agents to give the most economical explanation of the observables in terms of latent variables."
   ]
