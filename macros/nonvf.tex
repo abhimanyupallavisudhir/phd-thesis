@@ -116,3 +116,15 @@
 \NewDocumentCommand{\Ack}{}{\mathcal{A}}
 \NewDocumentCommand{\Compcl}{}{\mathcal{C}}
 \newcommand{\noop}[1]{}
+
+% --- revised version of the succinct paper (computational values) ---
+% \lP[C]{P}, \uP[C]{P}: lower and upper values of the ranged VF game when
+% the committing player is restricted to the class C (default \Compcl).
+\DeclareDocumentCommand{\lP}{O{\Compcl} m}{\mathbf{P}^{-}_{#1}\left[#2\right]}
+\DeclareDocumentCommand{\uP}{O{\Compcl} m}{\mathbf{P}^{+}_{#1}\left[#2\right]}
+\DeclareDocumentCommand{\Comp}{}{\mathrm{Comp}}
+\DeclareDocumentCommand{\PR}{}{\mathrm{PR}}
+\DeclareDocumentCommand{\BB}{}{\mathrm{BB}}
+\DeclareDocumentCommand{\den}{m}{\lbrack\!\lbrack #1\rbrack\!\rbrack}
+\DeclareDocumentCommand{\lV}{}{\underline{V}}
+\DeclareDocumentCommand{\uV}{}{\overline{V}}

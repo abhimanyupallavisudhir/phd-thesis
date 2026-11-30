@@ -1,12 +1,14 @@
 \chapter[Markets as arbitrageurs, and latent beliefs]{Markets as arbitrageurs, and the meaning of latent beliefs}\label{ch:arbitrage}
 % This chapter is new to the thesis; all of it is composed text and is
 % therefore draft-marked. Sources: the author's research notes
-% "Markets are arbitrageurs" (marketgrad-theory repository; numerical
-% checks in verify/markets_are_arbitrageurs.py) and "What gives a latent
-% belief meaning?" (lvpm repository; numerical checks in experiments/*.py,
-% outputs in notes/*.txt). Every number quoted below is reproduced there.
+% "Markets are arbitrageurs" and its second, independent pass "Trade is
+% arbitrage" (marketgrad-theory repository; numerical checks in
+% verify/markets_are_arbitrageurs.py and verify/trade_is_arbitrage.py) and
+% "What gives a latent belief meaning?" (lvpm repository; numerical checks
+% in experiments/*.py, outputs in notes/*.txt). Every number quoted below
+% is reproduced there.
 
-\chaptersource{This chapter has not been published. It draws on the author's research notes ``Markets are arbitrageurs'' and ``What gives a latent belief meaning?''. Every numerical claim below is reproduced by the scripts accompanying those notes.}
+\chaptersource{This chapter has not been published. It draws on the author's research notes ``Markets are arbitrageurs'', ``Trade is arbitrage'' and ``What gives a latent belief meaning?''. Every numerical claim below is reproduced by the scripts accompanying those notes.}
 
 \begin{draftblock}
 
@@ -17,6 +19,10 @@ The last two chapters approached the same obstacle from two different directions
 This chapter brings that question back to the economics of \cref{part:agency}. There, the market was, in essence, a machine for computing values. Using price recursion, it carried the value of final consumption back through the economy, so that the price of any intermediate good was a measure of its ultimate contribution to final consumption. The arbitrage metric of \cref{ch:consistency} seems to belong to a different category of objects (being, essentially, a static measure of incoherence). In fact, as we will see in the first half of this chapter, it is not different at all. The arbitrage metric is exactly the welfare that a market of consumers gains by trading, and the arbitraged forecasts are the market's equilibrium prices. Finally, the price recursion of \cref{ch:agency} decomposes a single global arbitrageur into a collection of local arbitrageurs. Along the way, beliefs turn out to be aggregated in exactly the same way as preferences: the ``utilitarian welfare'' assumed in \cref{ch:agency} is the arbitrage-free combination of utilities interpreted as beliefs.
 
 The second half of the chapter is about latent variables. Latent variables are those that agents do not directly consume or care about, but are relevant for predicting variables that they do care about (i.e. latent variables matter only through their effect on other variables). In a market over dependent questions, a latent variable is simply an \emph{intermediate good}. We show that the price recursion still makes sense when there are latent variables (a latent variable is priced by everything downstream of it), and the resulting price adjustment procedure is the EM algorithm. What it leaves open is \emph{which} latent structure the market should hold, since many latent models predict the observables equally well. We then discuss what it means for a belief over a latent variable to be meaningful, given that only the non-latent variables can be scored. We show that the meaning of a belief over latent variables is exactly captured by its predictions for the non-latent variables, and that whatever is left over can be divided into two parts: an arbitrary (but harmless) part that amounts to a choice of coordinates for the latent variables, and a substantive part, which can be eliminated by requiring that latent variables parsimoniously explain the non-latent variables. This gives a scoring rule, the \emph{tempered log score}, whose expected value is maximized by the most economical latent explanation. We then apply our characterization to existing proposals for prediction markets with latent variables.
+
+Along the way we discuss two other questions. The first is the relation of this account to the \emph{natural latents} of \citet{wentworthNaturalLatentsLatent2025}, these being the latent variables common to all agents that make equally good predictions about the observables. We show that for any compression weight higher than some threshold, a natural latent, if there is one, always provides the most economical explanation; so, in that case, there is nothing to decide by convention. In general, however, there need not be a natural latent (in particular, not if there are only a small number of noisy indicators), and our criterion still applies in that case. The second question concerns the rationale for introducing latents at all. Given beliefs about indicators, a table specifying those beliefs cannot be outperformed in terms of scores assigned to reports about precisely those indicators, so how could a latent ever be preferable? We point out that a belief about a latent generally also encodes a forecast about indicators that have not been considered so far (and a rule for data not yet seen), and we show that, given beliefs about a set of indicators, the aspects of beliefs about latents that are not pinned down by those indicators precisely capture forecasts about other indicators.
+
+The correspondence between markets and arbitrage is taken further than this cursory summary indicates. A consumer without wealth effects turns out to be a bookie in the sense of \cref{ch:consistency}, with its risk tolerance as its liquidity, and consumers with other attitudes to risk compute other centroids of the same beliefs (\cref{arb:sec:cara}). The same numbers describe a second market, the Fenchel dual of the first, in which outcomes are chosen instead of bet on (\cref{arb:sec:choice}). Once there are factories, the price systems that leave no arbitrage are those that satisfy the price recursion of \cref{ch:agency}, so that the logical relations between questions play the role of technologies (\cref{arb:sec:check}). We also construct a deep market of size polynomial in the number of questions, and state when it computes the arbitrage exactly (\cref{arb:sec:poly}). Finally, the tempered log score of the second half is itself the negative of an arbitrage metric: that of the local markets of a latent model against the resolved indicators (\cref{arb:sec:stau-arb}). This last result unifies the two halves of the chapter. It explains why a market on a variable that never resolves can be settled in the first place, and it motivates a procedure for settling such markets one table at a time.
 
 \begin{notation}
   \notn{$x_1,\dots,x_n$}{forecasting questions}
@@ -33,14 +39,24 @@ The second half of the chapter is about latent variables. Latent variables are t
   \notn{$U_i$}{utility (equivalently, logit) with $p_i\propto e^{U_i}$}
   \notn{$\Phi(U)$}{log-partition function $\log\sum_x e^{U(x)}$}
   \notn{$\Ubar$}{liquidity-weighted average utility $\sum_i w_iU_i$}
+  \notn{$u_i$}{utility in money, $u_i=b_iU_i$, so that $p_i=\operatorname{softmax}(u_i/b_i)$}
   \notn{$V_i$}{certainty equivalent of consumer $i$}
   \notn{$z_i$}{holdings of Arrow securities of consumer $i$}
   \notn{$s$, $a$}{routing shares; prices (marginal values) of goods}
   \notn{$C_i$}{cost function of a market maker}
+  \notn{$e_i$}{stake of consumer $i$: money it receives in each outcome}
+  \notn{$\psi_i$, $\alpha_i$}{utility of wealth of consumer $i$; its welfare weight}
+  \notn{$f_i$, $D_f$}{conjugate $f_i(r)=\sup_z[\psi_i(z)-rz]$; the divergence $D_f(\nu\|p)=\sum_xp(x)f(\nu(x)/p(x))$}
+  \notn{$\pi$}{linear pool $\sum_i\alpha_ip_i$}
+  \notn{$\mathcal K$, $\mathcal K^\circ$}{cone of deliverable net consumption profiles; its polar, the price systems at which no activity is profitable}
+  \notn{$\lambda$}{price system: one price vector $\lambda_i$ per consumer}
+  \notn{$X_1,\dots,X_T$; $s_t(v\mid u)$; $m_t(u)$}{variables of a chain market; routing shares (conditional beliefs); mass at the node ``$X_t=u$''}
   \notn{$Z$; $H$}{a single latent variable; the set of hidden nodes of a latent DAG}
   \notn{$Y=(Y_1,\dots,Y_n)$}{observable indicators}
   \notn{$\mathcal G$, $\pa_v$}{a DAG over $H\cup Y$; the parents of node $v$}
   \notn{$\theta$, $m_\theta$}{latent model (one conditional table per node); its implied distribution of $Y$}
+  \notn{$r$, $c_i$}{for a single latent: its prior $r(z)$ and the link $c_i(y_i\mid z)$ of indicator $i$}
+  \notn{$P_\theta$}{joint distribution of hidden nodes and indicators under the model $\theta$}
   \notn{$\rho(z)$}{profile of latent state $z$: the indicator distributions in that state}
   \notn{$\nu$}{mixing measure: the distribution of profiles implied by a latent model}
   \notn{$D_{\mathcal G}$}{unexplained dependence: distance to the best model with structure $\mathcal G$}
@@ -50,6 +66,10 @@ The second half of the chapter is about latent variables. Latent variables are t
   \notn{$\tau$}{compression weight in $[0,1]$}
   \notn{$\mathcal L_\tau$}{latent bottleneck objective}
   \notn{$S_\tau$}{tempered log score}
+  \notn{$\Lambda$; $\epsilon_{\mathrm{med}}$, $\epsilon_{\mathrm{red}}$}{a candidate natural latent; its mediation and redundancy errors}
+  \notn{$G$}{G\'acs--K\"orner common part of the indicators}
+  \notn{$Y_A$, $Y_B$}{indicators that have resolved; indicators attached later}
+  \notn{$c(y\mid z)$, $g(\rho)$}{link of a new indicator, as a function of the latent state or of its profile}
 \end{notation}
 
 % ============================================================
@@ -92,6 +112,8 @@ A=\KL(q^*\|p_1)+\KL(q^*\|p_2)=-2\log\!\big(2\sqrt{0.24}\big)\approx0.041\ \text{
 which agrees with the closed form for the negation check given in \cref{cfc:sec:arbitrage}.
 \end{example}
 
+In the special case of a single market maker whose prices are determined by a cost function, the corresponding fact is known: arbitrage removal is a Bregman projection onto the set of coherent prices, and \citet{kroerArbitrageFreeCombinatorialMarket2016} build a combinatorial market maker around this projection. \Cref{arb:prop:dual} says the same for the arbitrage metric of \cref{ch:consistency}, where every question has its own market maker and a question that may be voided is weighted by the probability $M_i$ that it is not voided.
+
 % ============================================================
 \section{The arbitraged utility is the welfare}\label{arb:sec:welfare}
 
@@ -112,12 +134,21 @@ $\sum_ib_i\KL(q^*\|p_i)=\sum_x q^*(x)\sum_ib_i\big[\Ubar(x)-U_i(x)\big]+\sum_ib_
 The first sum vanishes because $\sum_ib_iU_i=B\,\Ubar$.
 \end{proof}
 
-So the arbitraged \emph{utility} is $\Ubar=\sum_iw_iU_i$: the utilitarian welfare of \cref{ch:agency}, with welfare weights equal to the liquidities. In other words, averaging beliefs in mirror space and summing utilities are the same operation. This gives the weighted sum of utilities a justification that does not rest on interpersonal comparisons of utility in the usual sense: if we interpret the preferences of each agent as a belief (a bet on ``what we will do''), then maximizing the weighted sum of utilities is the unique arbitrage-free way to combine them. (And the weights in the sum are the amounts that the agents are willing to put on the line.)
+So the arbitraged \emph{utility} is $\Ubar$, and the statement is cleanest in units of money. Every forecast comes with a liquidity $b_i$, and a liquidity has units of money per nat: it is a price of information. Set $u_i:=b_iU_i$, so that $p_i=\operatorname{softmax}(u_i/b_i)$. We can therefore think of a belief as a utility measured in units of money and kept at the temperature $b_i$, and \cref{arb:prop:welfare} becomes
+\begin{equation}\label{arb:eq:add}
+q^*=\operatorname{softmax}\Big(\frac{\sum_iu_i}{\sum_ib_i}\Big),\qquad A=\sum_ib_i\,\Phi\Big(\frac{u_i}{b_i}\Big)-B\,\Phi\Big(\frac{\sum_iu_i}{B}\Big).
+\end{equation}
+Utilities are additive, and so are temperatures.
+
+The weights $w_i$ in $\Ubar=\sum_iw_iU_i$ are there only because the $U_i$ are measured per nat and not in money. Once all utilities are expressed in the common currency, there is nothing left to choose and the weights are gone. All that remains is to add up the utilities: the arbitraged utility is the plain sum $\sum_iu_i$, held at the sum of the temperatures. This is the utilitarian welfare $W=\sum_iU_i$ of \cref{ch:agency}, where all weights were set to one ``without loss of generality''. The second formula in~\eqref{arb:eq:add} says that $A$ is a difference of free energies, namely the free energy cost that the forecasters pay for disagreeing.
+
+In this way, we have a defence of summing utilities which does not rest on interpersonal comparisons of utility in the ordinary sense. If the preference of each agent is interpreted as a belief, then the sum of the utilities, held at the sum of the temperatures, is the unique combination of these beliefs against which no sure profit can be made, and the weight of an agent is the amount that it is willing to risk. One must be careful to specify which market this interpretation refers to, however. In a market for securities, an agent that already \emph{owns} a payoff in some outcome bids less for that outcome, so that a stake looks like disbelief (\cref{arb:sec:cara}). Only in the dual market of \cref{arb:sec:choice}, where the outcome is chosen and not bet on, does a preference act as a belief of the same sign.
 
 The right-hand side of~\eqref{arb:eq:jensen} is the gap in Jensen's inequality for the convex function $\Phi$, a quantity known as the \emph{Bregman information} \citep{banerjeeClusteringBregmanDivergences2005}. The Hessian of $\Phi$ is the covariance matrix of the softmax distribution, so for small disagreements
-\[
-A\approx\frac B2\sum_iw_i\Var_{q^*}\!\big(U_i-\Ubar\big),\qquad\text{and for a binary question}\quad A\approx\frac B2\,q^*(1-q^*)\Var_w\big(\text{log-odds}_i\big).
-\]
+\[\begin{gathered}
+A\approx\frac B2\sum_iw_i\Var_{q^*}\!\big(U_i-\Ubar\big),\\
+\text{and for a binary question}\quad A\approx\frac B2\,q^*(1-q^*)\Var_w\big(\text{log-odds}_i\big).
+\end{gathered}\]
 The arbitrage metric therefore measures the disagreement in log-odds between forecasters: to second order it is a variance of their log-odds, and exactly it is the natural generalization of variance to this geometry.
 
 % ============================================================
@@ -155,7 +186,47 @@ The reason behind the theorem is more general. Call a consumer \emph{quasi-linea
 \]
 Every quasi-linear consumer is a market maker for some proper scoring rule, and the planner's problem for a single-layer market is the arbitrage problem for these rules. For CARA consumers $C_i$ is the logarithmic market scoring rule and we recover \cref{arb:thm:cara}. The fact that CARA traders price at the geometric pool is old: it goes back to \citet{wilsonTheorySyndicates1968} on syndicates, and in prediction-market form to \citet{abernethyInformationAggregationExponential2014}. What is new here is the identification with the arbitrage metric and with the welfare and mirror-ascent picture of \cref{ch:agency}.
 
-There is one important qualification. Consumers with logarithmic (``Kelly'') utility, $\mathbb E_{p_i}\log z_i$, are \emph{not} quasi-linear, and for them the same market instead prices at the wealth-weighted \emph{linear} pool, which minimizes $\sum_iw_i\KL(p_i\|\pi)$. This is the opposite projection (an M-projection), and it is not the arbitrage defined in \cref{ch:consistency}; in our numerical test the difference was $0.08$. So while it is true that ``the market arbitrages beliefs'', the geometry of that arbitrage is determined by consumers' attitudes to risk.
+This can be turned on its head: the same statement tells us that a consumer is a bookie. In the CARA case $C_i(\theta)=b_i\log\sum_xp_i(x)e^{\theta_x/b_i}$ is the cost function of the logarithmic market maker that opened at the prices $p_i$ with liquidity $b_i$, and a consumer who has received the holdings $z_i$ is a bookie who has sold $-z_i$. \Cref{arb:tab:bookie} lists the resulting dictionary between the market of \cref{ch:agency} and the arbitrage metric of \cref{ch:consistency}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{0.43\textwidth}p{0.5\textwidth}@{}}
+\toprule
+market & arbitrage metric \\
+\midrule
+consumer $i$ & forecaster $i$, as a market maker \\
+its price before trade, $\nabla V_i(0)$ & its forecast $p_i$ \\
+its risk tolerance $b_i$ & the liquidity $b_i$ \\
+the convex conjugate of its utility & its scoring rule \\
+the routing shares & the arbitrageur's trades \\
+the law of one price & consistency \\
+the gains from trade & the metric $A$ \\
+\bottomrule
+\end{tabular}
+\caption{A consumer is a bookie.}\label{arb:tab:bookie}
+\end{table}
+
+The theorem says that the gains from trade add up to $A$. It is also possible to say who receives them.
+
+\begin{proposition}[each consumer's share of the arbitrage]\label{arb:prop:shares}
+In the market of \cref{arb:thm:cara}, let the securities be in zero net supply and let all trade take place at the single price vector $q^*$ (a competitive equilibrium). Then consumer $i$ holds
+\[
+z_i=b_i\log\frac{p_i}{q^*}+b_i\,\KL(q^*\|p_i),
+\]
+and its gain from trade is $V_i(z_i)=b_i\,\KL(q^*\|p_i)$.
+\end{proposition}
+
+\begin{proof}
+Write $g_i=b_i\KL(q^*\|p_i)$. The budget of consumer $i$ balances, since $q^*\cdot z_i=-g_i+g_i=0$. The market clears: \cref{arb:prop:welfare} gives $\sum_ib_i\log p_i=B\log q^*-A$, so $\sum_iz_i=-A+\sum_ig_i=0$. The marginal values of consumer $i$ at $z_i$ are $\operatorname{softmax}(\log p_i-z_i/b_i)=q^*$, which are the prices, so $z_i$ is its best choice within its budget. Finally, $V_i(z_i)=-b_i\log\sum_xp_i(x)\,\frac{q^*(x)}{p_i(x)}\,e^{-g_i/b_i}=g_i$.
+\end{proof}
+
+Each consumer's share of the arbitrage is therefore the distance between its own belief and the consensus, weighted by its liquidity, and its final position after trade is its log-disagreement with the consensus. The arbitrageur of \cref{cfc:def:arbitrage} is the intermediary with perfect price discrimination. It trades with each consumer along the demand curve of that particular consumer, and in this manner it appropriates $A=\sum_ib_i\KL(q^*\|p_i)$ entirely.
+
+The sign of a stake deserves a remark. Suppose that consumer $i$ already owns a stake $e_i$, that is, it will receive the money $e_i(x)$ if $x$ takes place. Its marginal values are then $\operatorname{softmax}\big((u_i-e_i-z_i)/b_i\big)$. It behaves exactly like a consumer with utility $u_i-e_i$ and no stake, and the equilibrium price becomes
+\[
+q^*=\operatorname{softmax}\Big(\frac{\sum_iu_i-\sum_ie_i}{B}\Big).
+\]
+Having a stake in $x$ \emph{lowers} the bid for $x$, because the consumer already owns the payoff. Seen from outside, it cannot be told apart from believing in $x$ less. It would therefore be mistaken to say that in a market for securities believing cannot be distinguished from wanting: a want that takes the form of a stake appears with a minus sign.
 
 \Cref{arb:tab:dictionary} summarizes the correspondence. The arbitrage metric only describes the endpoint; the market adds a dynamics that reaches it.
 
@@ -173,6 +244,130 @@ rate of welfare growth $\propto$ variance of prices (\cref{agency:eq:ftwd}) & ar
 \end{tabular}
 \caption{Market dynamics and arbitrage.}\label{arb:tab:dictionary}
 \end{table}
+
+The last row of \cref{arb:tab:dictionary} can be made exact. Start the market from equal shares, which is a riskless allocation, and let the shares follow the replicator flow~\eqref{agency:eq:replicator}. By~\eqref{agency:eq:ftwd} welfare then grows at the rate $K^2\sum_x\Var_{i\sim s(x)}\big(a_i(x)\big)$, and by \cref{arb:thm:cara} it grows by $A$ in total, so
+\[
+\int_0^\infty K^2\sum_x\Var_{i\sim s_t(x)}\big(a_i(x)\big)\,dt=A .
+\]
+In \cref{cfc:sec:arbitrage-paraphrase} we noted that the violation does not seem to correspond to any measure of variance in log-odds space. In this accumulated sense, it does. The arbitrage metric is the variance of the consumers' prices for the same security, integrated along the path on which the market removes it; in a numerical check the two sides agree to $10^{-12}$.
+
+\subsection{A market of bookies is a bookie}
+
+Taken together, the consumers form an object of the same kind as each one of them. For cost functions $C_1,\dots,C_n$ let $(\square_iC_i)(\theta)=\inf\big\{\sum_iC_i(\theta_i):\sum_i\theta_i=\theta\big\}$ be their infimal convolution, the cost at which the market makers can jointly sell the bundle $\theta$ if it is divided among them in the cheapest way.
+
+\begin{proposition}[closure]\label{arb:prop:closure}
+Let $C_i(\theta)=b_i\log\sum_xp_i(x)e^{\theta_x/b_i}$. Then for every distribution $\mu$ and every $\theta$,
+\[
+\sum_ib_i\,\KL(\mu\|p_i)=B\,\KL(\mu\|q^*)+A,\qquad(\square_iC_i)(\theta)=B\log\sum_xq^*(x)e^{\theta_x/B}-A .
+\]
+\end{proposition}
+
+\begin{proof}
+By \cref{arb:prop:welfare}, $\sum_ib_i\log p_i=B\log q^*-A$. Hence $\sum_ib_i\KL(\mu\|p_i)=B\sum_x\mu(x)\log\mu(x)-\sum_x\mu(x)\big[B\log q^*(x)-A\big]$, which is the first identity. For the second, the conjugate of $C_i$ is $b_i\KL(\cdot\|p_i)$ on the simplex, and the conjugate of an infimal convolution is the sum of the conjugates. So $(\square_iC_i)^*=B\,\KL(\cdot\|q^*)+A$, and conjugating once more yields the claim.
+\end{proof}
+
+The aggregate is thus a logarithmic market maker with belief $q^*$ and liquidity $B$ that has already banked the amount $A$. That a syndicate of CARA agents behaves exactly like a single CARA agent whose risk tolerance is the sum of theirs is the result of \citet{wilsonTheorySyndicates1968}, and markets of agents described by risk measures are studied as infimal convolutions by \citet{huMultiperiodTradingPrediction2014} and \citet{frongilloConvergenceAnalysisPrediction2015}. What matters for us is that a super-agent is the same sort of object as its sub-agents, so we can iterate the construction. If the set of forecasters is partitioned into groups, then by the first identity applied within each group, the arbitrage metric for the whole set is the sum of the arbitrage metrics within the groups, plus the arbitrage metric between the consensus forecasts of the groups, with each consensus forecast held at the total liquidity of its group.
+
+\subsection{Other attitudes to risk}\label{arb:sec:risk}
+
+\Cref{arb:thm:cara} is stated for CARA consumers, and the sure profit of \cref{ch:consistency} does need consumers without wealth effects. However, the structure behind the theorem is more general. Let consumer $i$ have the belief $p_i$, a concave utility of wealth $\psi_i$ and a welfare weight $\alpha_i$, and let the planner maximize $\sum_i\alpha_i\,\mathbb E_{p_i}\psi_i(z_i)$ subject to $\sum_iz_i$ being equal to the supply. Assign a price $\lambda(x)$ to every security. The maximization over each holding $z_i(x)$ can then be done separately, $\sup_z\big[\alpha_ip_i(x)\psi_i(z)-\lambda(x)z\big]=\alpha_ip_i(x)\,f_i\big(\lambda(x)/(\alpha_ip_i(x))\big)$ with $f_i(r)=\sup_z[\psi_i(z)-rz]$, and the planner's value is
+\begin{equation}\label{arb:eq:fdual}
+\min_{\lambda}\ \Big[\lambda\cdot\text{supply}+\sum_i\alpha_i\,D_{f_i}\big(\lambda/\alpha_i\,\big\|\,p_i\big)\Big],\qquad D_f(\nu\|p)=\sum_xp(x)\,f\Big(\frac{\nu(x)}{p(x)}\Big).
+\end{equation}
+Here $D_f$ is an $f$-divergence, without normalization, between the prices and a belief. The $\lambda$ that attains the minimum is the equilibrium price. It is a centroid of the beliefs, in a geometry selected by the utility of wealth. \Cref{arb:tab:risk} lists the standard cases. The last column of the table gives the gains from trade, which in the first three rows are the corresponding measure of the dispersion of the beliefs.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{0.19\textwidth}p{0.18\textwidth}p{0.22\textwidth}p{0.3\textwidth}@{}}
+\toprule
+utility of wealth & divergence & price & gains from trade \\
+\midrule
+CARA & $\KL(\mu\|p_i)$ & geometric pool & the arbitrage metric $A$ \\
+mean--variance & squared distance & linear pool & the arbitrage metric for the Brier score \\
+logarithmic (Kelly) & $\KL(p_i\|\pi)$ & linear pool & Jensen--Shannon divergence, $\sum_i\alpha_i\KL(p_i\|\pi)$ \\
+CRRA($\gamma$) & a power divergence & power mean of order $1/\gamma$ & --- \\
+\bottomrule
+\end{tabular}
+\caption{What a single-layer market computes, by the consumers' attitude to risk. The first two rows are quasi-linear; in them the weights are the liquidities, and in the last two the welfare weights $\alpha_i$.}\label{arb:tab:risk}
+\end{table}
+
+Three things can be read off the table. First, every market of expected-utility maximizers computes a centroid of its consumers' beliefs and yields, as its gains from trade, a statistic measuring the dispersion of those beliefs. In this sense, all trade is arbitrage of beliefs. Second, arbitrage in the sense of \cref{ch:consistency}, a sure profit in money, corresponds to the quasi-linear rows only, and the logarithmic score used there is the CARA row. Consumers with logarithmic utility are not quasi-linear. A market of such consumers prices at the linear pool $\pi=\sum_i\alpha_ip_i$, which minimizes $\sum_i\alpha_i\KL(p_i\|\pi)$ and hence projects in the opposite direction to \cref{arb:prop:dual}. The amount by which they benefit from trading is the Jensen--Shannon divergence of their beliefs. Third, the linear pool is itself an arbitraged forecast in the sense of \cref{ch:consistency}, specifically the one for the Brier score (\cref{arb:sec:dual}), and so it is the quantity computed by mean--variance consumers.
+
+That the consumers' utilities select the rule by which a market pools their beliefs was observed by \citet{storkeyMachineLearningMarkets2011}. The Kelly row has one further feature, to which we will have occasion to return. The share of security $x$ that is routed to consumer $i$ is $\alpha_ip_i(x)/\pi(x)$, which is the posterior probability of ``consumer $i$'' given the outcome $x$ under the prior $\alpha$. The identity of the consumer behaves as a latent variable, and the market's routing is Bayesian inference about it, as it will be in \cref{arb:sec:latent-goods}.
+
+% ============================================================
+\section{The dual: a choice market}\label{arb:sec:choice}
+
+There is a second market with the same set of numbers, in which the roles of goods and prices are reversed. One unit of probability mass is routed to the outcomes with shares $\mu$, so that a good now consists of the probability of an outcome. Consumer $i$ wants $u_i$, in the sense that it receives $u_i(x)$ for each unit of mass on $x$, and it values the spread of the mass at $b_i$ per nat:
+\[
+\mathbb E_\mu[u_i]+b_i\,H(\mu)=-b_i\,\KL(\mu\|p_i)+b_i\,\Phi(u_i/b_i).
+\]
+We call this the \emph{choice market}, because here the outcome is chosen and not bet on.
+
+Welfare in the choice market is $\mathbb E_\mu\big[\sum_iu_i\big]+B\,H(\mu)$. By \cref{arb:prop:closure} it equals $-B\,\KL(\mu\|q^*)-A$ up to a constant, and is therefore maximized at $\mu=q^*$. The loss in welfare relative to the situation in which each consumer has its own way, that is, $\mu=p_i$ in its own term, is exactly $A$. The price of an outcome $x$ is the marginal welfare of mass on it, which is $\sum_i\big(u_i(x)-b_i\log\mu(x)\big)$ up to a constant. This in turn equals, up to a constant, $\sum_ib_i\log\big(p_i(x)/\mu(x)\big)$, which is minus the profit of an arbitrageur who has moved every forecast to $\mu$ and then sees $x$ happen. At $\mu=q^*$ all outcomes have the same price.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{0.2\textwidth}p{0.36\textwidth}p{0.36\textwidth}@{}}
+\toprule
+ & securities market (\cref{arb:sec:cara}) & choice market \\
+\midrule
+the good & the payoff in outcome $x$ & the probability of outcome $x$ \\
+its price & a probability & a payoff \\
+a consumer & a believer, with belief $p_i$ & a wanter, with utility $u_i$ \\
+the shares route & securities to consumers & mass to outcomes \\
+$q^*$ appears as & the price & the allocation \\
+\bottomrule
+\end{tabular}
+\caption{The securities market and the choice market.}\label{arb:tab:choice}
+\end{table}
+
+These two markets are in fact Fenchel duals of each other. The planner's problem in the securities market is $\sup\sum_iV_i(z_i)$ over trades with $\sum_iz_i=0$, that in the choice market is $\min_\mu\sum_ib_i\KL(\mu\|p_i)$, and \cref{arb:sec:cara} showed that the two have the same value (\cref{arb:tab:choice}). In the first market agents with different beliefs compete over the same securities. In the second it is the softmax of the utilities that is being arbitraged. It is in this latter market, the choice market, that wanting is believing with a plus sign. Raising $u_i(x)$ there raises the mass on $x$ in just the way that raising $p_i(x)$ does, whereas in the securities market a stake in $x$ lowered the bid for it.
+
+The duality can also be read as that of a zero-sum game. In the max--min form~\eqref{arb:eq:arbitrage} of the metric, the shares $\mu$ are a mixed strategy of nature over the worlds, and the consumers' quotes are the arbitrageur's best response to it. Viewed from this angle, mirror ascent on the shares is the multiplicative-weights algorithm, played by nature against the arbitrageur, and the price recursion is what scores each world against the current quotes. This is the market's side of the correspondence between cost-function market makers and no-regret learning that was found by \citet{chenNewUnderstandingPrediction2010}.
+
+The dynamics of the choice market has a closed-form solution. Since the source holds one unit of mass, revenue and price are identical. Thus the replicator flow~\eqref{agency:eq:replicator} is given by $\frac{d}{dt}\log\mu_t(x)=B\big(\log q^*(x)-\log\mu_t(x)\big)$, up to a term that does not depend on $x$. This is linear in $\log\mu_t$, and so
+\[
+\mu_t\ \propto\ \mu_0^{\,e^{-Bt}}\,(q^*)^{1-e^{-Bt}} .
+\]
+The log-odds relax exponentially towards the log-odds of the consensus, at a rate equal to the total liquidity. This is Newton's law of cooling in mirror coordinates.
+
+It is instructive to compare this with the hyperstitional inference of \cref{agency:sec:hyperstitional}. When the entropy terms are dropped from the consumers' utilities, the same flow becomes $\mu_t\propto\mu_0\,e^{t\sum_iu_i}$, which is Bayesian updating in which the $e^{u_i}$ of each consumer is treated as a stream of likelihood. It maximizes the same $\sum_iu_i$, but it never reaches an equilibrium, and the belief sharpens without limit. Arbitrage is that process with the temperature held at $B$. Bayes adds up the evidence, whereas arbitrage takes its average. More generally, continuous Bayesian inference turns into a relaxation whenever the evidence for an outcome falls as the belief in it rises, as $u_i-b_i\log\mu$ does here.
+
+% ============================================================
+\section{The price recursion is the consistency check}\label{arb:sec:check}
+
+Up to this point the market had just one layer, a source and its consumers. The economies of \cref{ch:agency} also comprise factories, and the forecasts of \cref{ch:consistency} were never several forecasts of just one variable but forecasts of a number of logically related ones. These two extensions are in fact one and the same.
+
+Assume that the consumers have quasi-linear utilities $V_i$ which are increasing and concave, with $V_i(0)=0$, each over its own goods, and as before let $C_i(\theta)=-V_i(-\theta)$, $p_i=\nabla C_i(0)$ and $D_{F_i}(\cdot\|p_i)=C_i^*$. Let $\mathcal K$ denote the set of profiles $z=(z_1,\dots,z_n)$ of net deliveries to the consumers that the technologies and the routing of the economy can produce, net of the money paid for the inputs. We assume convex technologies with constant returns to scale, so that $\mathcal K$ is a convex cone. A price system $\lambda=(\lambda_1,\dots,\lambda_n)$ assigns a price vector to each consumer, and the polar cone $\mathcal K^\circ=\{\lambda:\ \lambda\cdot z\le0\text{ for all }z\in\mathcal K\}$ consists of the price systems at which no feasible activity can be undertaken profitably.
+
+\begin{theorem}[gains from trade and production]\label{arb:thm:check}
+With these definitions,
+\begin{equation}\label{arb:eq:check}
+\sup_{z\in\mathcal K}\ \sum_iV_i(z_i)=\min_{\lambda\in\mathcal K^\circ}\ \sum_iD_{F_i}(\lambda_i\,\|\,p_i).
+\end{equation}
+Put differently, the gains from trade and production are equal to the distance from the consumers' own prices to the nearest price system at which no activity is profitable.
+\end{theorem}
+
+\begin{proof}
+Each $C_i$ is convex and closed, so $V_i(z)=-C_i(-z)=\inf_{\lambda_i}\big[\lambda_i\cdot z+C_i^*(\lambda_i)\big]$, and the left-hand side of~\eqref{arb:eq:check} is $\sup_{z\in\mathcal K}\inf_\lambda\big[\lambda\cdot z+\sum_iC_i^*(\lambda_i)\big]$. The bracket is linear in $z$ and convex in $\lambda$. Since the $V_i$ are increasing and quasi-linear, $C_i^*$ is finite only on probability vectors, which form a compact set, so the supremum and the infimum can be exchanged \citep{sionGeneralMinimaxTheorems1958}. Because $\mathcal K$ is a cone, $\sup_{z\in\mathcal K}\lambda\cdot z$ equals $0$ if $\lambda\in\mathcal K^\circ$ and $+\infty$ otherwise.
+\end{proof}
+
+What does it mean for a price system to lie in $\mathcal K^\circ$? For a shipper, who can ship a good from one buyer to another, it says that the law of one price must hold: the two buyers' prices for the good must be the same. For a factory, it says that the value of the factory's outputs cannot exceed the value of its inputs. Technologies which can be run in both directions impose an equality in place of the inequality: the margin of the factory is zero, and the price of the factory's input is the price of its outputs pulled back through the technology, $a=J^\top b$. This is the price recursion~\eqref{agency:eq:adjoint-a}--\eqref{agency:eq:adjoint-b} for a node without a utility of its own, and it is the zero-margin condition of \cref{agency:thm:posted}.
+
+For reversible technologies, therefore, $\mathcal K$ is a subspace, and $\mathcal K^\circ$ is exactly the set of price systems satisfying the price recursion and the law of one price. For a technology that runs in one direction only, $\mathcal K^\circ$ also contains price systems at which the factory would make a loss. At the optimum, all factories that are in use still satisfy the recursion with equality. The reason is that the optimal activity earns exactly zero profit at the optimal prices.
+
+The two processes of a market thus have different roles. The price recursion says what ``consistent'' means, and so plays the part of the consistency checker of \cref{ch:consistency}. Mirror ascent removes the inconsistency. Two notions of coherence that we encountered in isolation also turn out to coincide. In \cref{agency:sec:dutchbook} the price recursion was derived as the only system of rewards that cannot be hacked (\cref{agency:thm:dutchbook,agency:thm:posted}). In the present context it is the only system of prices that is immune to Dutch booking. A factory that makes a positive margin is a Dutch book.
+
+The logical relations of \cref{ch:consistency} are technologies, and all of them are reversible. When there is no factory at all, $\mathcal K^\circ$ says only that all consumers face the same prices, which is the paraphrase check. An \emph{unbundling} factory converts a claim on $P$ into a claim on $P\wedge Q$ and a claim on $P\wedge\neg Q$, and the two pieces can be reassembled. Its price recursion, $a_P=a_{P\wedge Q}+a_{P\wedge\neg Q}$, is just the sum rule of probability. In general, a relation with set of worlds $\Omega$ may be represented as the technology that converts any bundle of claims paying one dollar in every world of $\Omega$ into a sure dollar, and back. The price systems that it admits are exactly the marginals of the distributions on $\Omega$, and~\eqref{arb:eq:check} becomes \cref{arb:prop:dual}. If a question is voided, the bet is called off and the stake refunded. This is where the weights $M_i$ come from.
+
+\begin{example}[two bookies and a factory]\label{arb:ex:claims}
+Factory 1 splits a sure dollar into a $P$-ticket and a $\neg P$-ticket. In factory 2, a $P$-ticket is divided into a $P\wedge Q$-ticket and a $P\wedge\neg Q$-ticket. Bookie $A$ quotes $P$ at $0.70$, with liquidity $0.8$. Bookie $B$ quotes $P\wedge Q$ at $0.15$, $P\wedge\neg Q$ at $0.25$ and $\neg P$ at $0.60$, with liquidity $1.5$; through factory 2, $B$ is saying that a $P$-ticket is worth $0.40$. Each bookie is coherent on its own. Together with the factory they are not, the reason being that the same good, a $P$-ticket, is worth $0.70$ at $A$ and $0.40$ at $B$.
+
+So one trades. Split dollars, sell the $P$-tickets to $A$ and the $\neg P$-tickets to $B$. Initially this collects $0.70+0.60=1.30$ per dollar. But a bookie's price moves as it trades, and the margin shrinks until both value a $P$-ticket equally, at which point trade stops. Both bookies then price $P$ at $0.508$, the liquidity-weighted average of $0.70$ and $0.40$ in log-odds. $B$'s three prices are $0.190$, $0.317$ and $0.492$, and its opinion about $Q$ given $P$ is untouched at $15:25$, since nobody disagreed with it. The profit collected along the way is $0.100$. This is the arbitrage metric of the two bookies' forecasts, and it is the distance of \cref{arb:thm:check}: among all price systems that obey the sum rule through factory 2, take the one nearest to the opening quotes, in KL divergence weighted by liquidity.
+\end{example}
+
+Depth is awkward in the securities market: to make a claim on a coarse event one needs one claim on each of the finer events it comprises, in fixed proportions. Such technologies have kinks. The choice market is smooth, and its network is the transpose of the securities network, in the sense that what is routing in one becomes copying in the other. That is why in the next section we construct deep markets in the dual.
 
 % ============================================================
 \section{Deep markets: arbitrage across dependent questions}\label{arb:sec:deep}
@@ -204,6 +399,38 @@ In this market:
 In \cref{cfc:def:arbitrage}, the global arbitrageur solves a max--min problem over all worlds at once. The deep market distributes this problem among arbitrageurs, which we call \emph{local}: each one only has access to the prices of its children. Arbitrage at each node is computed recursively, and price recursion makes it add up to the global arbitrage. A complete set of conditional forecasts is a joint forecast, by the chain rule for KL divergence, so the conditional-probability check of \cref{ch:consistency} reduces to a paraphrase check between the implied product $F(P)F(Q\mid P)$ and the direct forecast $F(P\wedge Q)$. In particular, this explains why the conditional-probability check has a closed form.
 
 Markets over dependent questions are not new. Combinatorial prediction markets \citep{hansonCombinatorialInformationMarket2003} and the Bayesian-network market maker that was deployed as SciCast \citep{laskeyGraphicalModelMarket2018} maintain a joint distribution over related events, and trader dynamics in such markets have been analysed by \citet{frongilloConvergenceAnalysisPrediction2015} as coordinate descent on an infimal convolution. What the economic view adds is the identification of welfare with minus the arbitrage metric and of world prices with arbitrage profits, together with a decomposition in which nodes owned by different entities optimize based on local prices only.
+
+\subsection{A market of polynomial size}\label{arb:sec:poly}
+
+The tree constructed above is exact for any set of questions, but it has one leaf per possible world, and there are exponentially many worlds in the number of atomic events. If the questions have some structure, a much smaller market does the same work. We describe it for a chain of variables $X_1\to X_2\to\dots\to X_T$, each with $k$ possible values, where the worlds correspond to the paths through the chain. Any DAG can be treated in the same way.
+\begin{itemize}
+\item There is one node $(t,u)$ for each statement ``$X_t=u$'', so there are $Tk$ nodes where the tree would have $k^T$ leaves. The routing shares of the node are its conditional beliefs $s_t(v\mid u)$ about $X_{t+1}$, and a relation that excludes a pair of adjacent values is a missing edge. The forward pass is marginalization: the mass at the node is $m_t(u)=\mu(X_t=u)$.
+\item A forecast $p$ of $X_t$ with liquidity $b$ is a consumer that owns one cell for each node of layer $t$ and has utility $-b\sum_um_t(u)\log\frac{m_t(u)}{p(u)}$.
+\item A forecast $p$ of ``$X_{t+1}$ given $X_t=u$'' is a consumer at the node $(t,u)$ with utility $-b\,m_t(u)\,\KL\big(s_t(\cdot\mid u)\,\|\,p\big)$. It is weighted by the amount of mass that flows through the node, which is the convention that a voided question has score zero.
+\item A forecast of an event that spans an edge, such as ``$X_t=X_{t+1}$'', is a consumer with two cells. These two cells collect the flows $m_t(u)\,s_t(v\mid u)$ along the edges where the forecasted event holds and where it fails, respectively.
+\end{itemize}
+We call a question \emph{local} to the network if it is of one of these kinds, i.e.\ if its answer, and whether it is voided, depend only on one variable or on two adjacent ones.
+
+\begin{theorem}[a deep market of polynomial size]\label{arb:thm:poly}
+Assume that every question is local to the chain. Then:
+\begin{enumerate}
+\item the maximum of welfare over the routing shares is $-A$, and at the maximum the marginals of the nodes and edges are the arbitraged forecasts;
+\item for any shares, the sum of the consumers' marginal utilities along a path is minus the profit that the arbitrageur makes in that world by moving every price to the market's current marginals;
+\item the price of a node, as given by the price recursion, is minus the arbitrageur's expected profit from that node onwards, given that the node is reached. At the maximum the profit is $A$ in every world that receives mass.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By \cref{arb:prop:dual}, $A$ is the minimum over all distributions $\mu$ on worlds of $\sum_ib_iM_i(\mu)\KL(\mu_i\|p_i)$. For a local question, the corresponding term depends on $\mu$ only through the joint distribution of two adjacent variables. Given any $\mu$, the Markov chain having the same joint distributions of adjacent variables is again a distribution over paths, with the same value of the objective. Therefore the minimum over Markov chains equals the minimum over all distributions. Markov chains are exactly what the routing shares parametrize, and the welfare of the market is the negative of the objective evaluated at the corresponding chain. (2) As in \cref{arb:thm:deep}(1), the derivative of a consumer's utility with respect to the mass in one of its cells is $b\log\frac{p(v)}{\mu_i(v)}$, which is the negative of the arbitrageur's profit on that question when it resolves to $v$. A path traverses precisely the cells of the answers that are realized in its world. (3) The price recursion~\eqref{agency:eq:adjoint-b} adds the marginal utilities at a node to the share-weighted average of the prices downstream, which gives the conditional expectation of the sum in (2) over the rest of the path. The last statement follows as in \cref{arb:thm:deep}(3), because the utilities are homogeneous of degree one.
+\end{proof}
+
+Part (3) is a Bellman equation whose per-step reward is minus the arbitrageur's profit from the questions that get resolved in that step. The market is a Markov decision process, but it differs from standard reinforcement learning: its objective is concave, not linear, in the visitation measure. This is because the reward obtained at a node depends on the current policy through the mass arriving there, as in \cref{agency:sec:hyperstitional}. Mass flows towards the worlds where the arbitrageur earns least. So a sub-agent of this market is rewarded for not being exploitable.
+
+Some caution is in order about what has been shown. While the problem is convex in the edge flows $m_t(u)\,s_t(v\mid u)$, it is not convex in terms of the routing shares. Problems of this type are known to exhibit a form of hidden convexity, so that policy-gradient ascent has no spurious interior stationary points \citep{zhangVariationalPolicyGradient2020}. We have not shown convergence of the share dynamics, have not given any rates and have not analysed worlds that receive zero mass. In a check with $T=6$ and $k=3$ there are $729$ worlds, $26$ questions and $18$ nodes. Each node updated its shares using the prices of its children only, by the rule $s\propto s\,e^{\eta a}$ with the price as fitness (this is the rule recommended in \cref{agency:sec:compose}, not the revenue rule). At the fixed point the market reproduced the arbitrage metric computed by brute force over all the worlds, with the same profit in each of the $729$.
+
+The local arbitrageurs supplant the global one only for local questions. By the chain rule for KL divergence (cf.\ \citealt{hansonLogarithmicMarketScoring2002}), a single logarithmic market on the joint distribution is equivalent to a collection of conditional markets with shared liquidity, one for each table in the chain, but only insofar as the questions are local. Where a question cuts across the network, such as ``$X_1=X_T$'', the two systems come out differently. In a check with four ternary variables, the value of the arbitrage metric was $0.061$ for the net of local markets and $0.825$ for the joint market. The net of local markets can incorporate the outside forecast by adopting a non-Markov distribution that changes each of its tables very little, and the joint market cannot do this.
+
+In short, a net of markets quotes its tables. Apart from separate markets set up for the purpose, it does not place bets on the conditional independences that its structure presumes. Bayesian-network markets have the same gap, which \citet{laskeyGraphicalModelMarket2018} point out: traders are not rewarded for asserting independences, so there is no obvious incentive for them to keep the network small by asserting them.
 
 % ============================================================
 \section{Latent variables are intermediate goods}\label{arb:sec:latent-goods}
@@ -361,6 +588,230 @@ Scoring pins down a latent model exactly to the extent that $m_\theta$ determine
 
 When the latent distribution is left free, $\tau<1$ removes the indeterminacy, but only by compressing the latent. For three IRT indicators with a Gaussian latent and fixed link functions, the probability $P(Z>1)$ ranges over $[0.035,0.317]$ among all latent distributions that are optimal at $\tau=1$, over $[0,0.024]$ at $\tau=0.95$ and over $[0,0.002]$ at $\tau=0.8$. The price is that the profiles of the compressed latent shrink towards uninformative ones and its forecasts of the indicators deteriorate (by 0.07 in total variation at $\tau=0.8$). There are thus three ways to pin down a free-form latent. One can pin it down by assumption, through a parametric family, which keeps forecasts honest. One can pin it down by data, adding more indicators, which works but slowly. Or one can compress, taking $\tau<1$ and accepting some cost in forecast accuracy. A score can only distinguish what the observables, or an explicitly stated convention, distinguish.
 
+\subsection{Natural latents}\label{arb:sec:natural}
+
+A closely related question is studied by \citet{wentworthNaturalLatentsLatent2025}. Suppose two agents predict the observables equally well, but each uses latent variables of its own. When is the latent of one agent guaranteed to be a function of the latent of the other? Their answer involves two conditions on a latent $\Lambda$. It is a \emph{mediator} if the indicators are independent given $\Lambda$; the error is $\epsilon_{\mathrm{med}}=\TC(Y\mid\Lambda)$, which is our unexplained dependence. It is a \emph{redund} if every indicator on its own determines it, i.e.\ $\Lambda=f_i(Y_i)$ for each $i$; the error is $\epsilon_{\mathrm{red}}=\max_iH(\Lambda\mid Y_i)$. A latent that is both is called \emph{natural}. Their main theorem says that any mediator determines any redund. It follows that a natural latent is a function of every mediator and is unique up to relabelling, and they show that it is the only kind of latent for which translation between the two agents is guaranteed.
+
+Exact natural latents exist only in a special case, which is best described by two classical quantities. The \emph{G\'acs--K\"orner common part} $G$ is the largest variable that can be computed from each indicator separately \citep{gacsCommonInformationFar1973}. Wyner's common information is the smallest value of $I(Z;Y)$ over all mediators $Z$, which is the $\tau\to1$ limit of the latent bottleneck.
+
+\begin{proposition}[existence of natural latents]\label{arb:prop:natural-exist}
+An exact natural latent exists if and only if $G$ is a mediator, and this holds if and only if $H(G)$ equals Wyner's common information. In that case $G$ is, up to relabelling, the natural latent.
+\end{proposition}
+
+\begin{proof}
+A natural latent $\Lambda$ is computable from each indicator, so it is a function of $G$. Conversely, $\Lambda$ makes the indicators independent of each other, and $G$ is a function of $Y_1$ and also a function of $Y_2$. A variable that is a function of each of two independent variables is constant, so $G$ is a function of $\Lambda$. It follows that $\Lambda$ and $G$ are just relabellings of each other, and $G$ is a mediator. For the second equivalence, $G$ is a redund and thus a function of any mediator $Z$, which gives $I(Z;Y)=H(G)+I(Z;Y\mid G)\ge H(G)$. If equality holds for some mediator $Z$, then $Z$ is independent of $Y$ given $G$, so $P(y_i\mid z)=P(y_i\mid g)$ and $P(y\mid g)=\sum_zP(z\mid g)\prod_iP(y_i\mid z)=\prod_iP(y_i\mid g)$, which says that $G$ is a mediator.
+\end{proof}
+
+The entropy of $G$ is bounded above by Wyner's common information, and vanishes if all outcome combinations have non-zero probabilities. Exact natural latents are therefore rare, and the cases of interest are approximate ones. The next result says where natural latents sit inside the latent bottleneck.
+
+\begin{theorem}[a natural latent is bottleneck-optimal for every $\tau$]\label{arb:thm:natural}
+Let $\Lambda$ be a latent with errors $\epsilon_{\mathrm{med}}$ and $\epsilon_{\mathrm{red}}$ over $n$ indicators. For every $\tau\in[1/n,1)$ and every latent $Z$,
+\[
+\mathcal L_\tau(Z)\ \ge\ (1-n\tau)H(\Lambda)-\epsilon_{\mathrm{med}}-\epsilon_{\mathrm{red}},
+\qquad
+\mathcal L_\tau(\Lambda)\ \le\ (1-n\tau)H(\Lambda)+n\tau\,\epsilon_{\mathrm{red}}.
+\]
+Consequently $\mathcal L_\tau(\Lambda)-\min_Z\mathcal L_\tau(Z)\le\epsilon_{\mathrm{med}}+(1+n\tau)\,\epsilon_{\mathrm{red}}$, and reporting the latent model given by $\Lambda$ loses at most this much expected tempered score. If $\Lambda$ is exactly natural, then it is optimal for every $\tau\in(1/n,1)$, and every other optimum has the same mixing measure.
+\end{theorem}
+
+\begin{proof}
+The upper bound can be derived from $I(\Lambda;Y)\le H(\Lambda)$ and $I(\Lambda;Y_i)\ge H(\Lambda)-\epsilon_{\mathrm{red}}$. For the lower bound, we will couple $Z$ and $\Lambda$ through $Y$. Then
+\[
+I(Z;Y)\ge I(Z;\Lambda)+I(Z;Y\mid\Lambda)-H(\Lambda\mid Y),\qquad I(Z;Y_i)\le I(Z;\Lambda)+I(Z;Y_i\mid\Lambda),
+\]
+and the chain rule gives $I(Z;Y\mid\Lambda)\ge\sum_iI(Z;Y_i\mid\Lambda)-\TC(Y\mid\Lambda)$. Putting these together,
+\[
+\mathcal L_\tau(Z)\ge(1-n\tau)\,I(Z;\Lambda)+(1-\tau)\sum_iI(Z;Y_i\mid\Lambda)-\epsilon_{\mathrm{med}}-H(\Lambda\mid Y).
+\]
+For $\tau\ge1/n$ the first term is bounded below by $(1-n\tau)H(\Lambda)$, the second term is non-negative and $H(\Lambda\mid Y)\le\epsilon_{\mathrm{red}}$. In the exact case, equality requires $I(Z;\Lambda)=H(\Lambda)$ and $I(Z;Y_i\mid\Lambda)=0$ for all $i$. So $Z$ determines $\Lambda$ and tells us nothing more about $Y$, which means that it has the same profiles with the same weights. From \cref{arb:thm:stau}, we know that the model read off from a coupling scores at least as well as the coupling does in the bottleneck; this immediately implies the claim regarding the score.
+\end{proof}
+
+When there is a natural latent, however, parsimony is no longer a matter of convention. The tempered log score allows the optimal latent under the latent bottleneck criterion to be elicited at no cost in predictive performance. Moreover, for every $\tau$ greater than $1/n$ this latent is the same one, and it is also the latent with the fewest states as well as the one using the fewest bits. This proves, under their condition, the conjecture made at the end of the previous subsection. We checked the theorem numerically. When there are three four-valued indicators and the natural latent has $0.971$ bits, the optimal value we found with four latent states agrees with $(1-3\tau)H(\Lambda)$ to five decimal places for $\tau$ from $0.4$ to $0.999$. The optimal latent determines $\Lambda$, and has zero forecast regret. For $\tau$ below $1/3$ the optimum is the trivial latent. In all the cases that we have explored with the two conditions perturbed, the gap is smaller than our upper bound (e.g., $0.0045$ bits against the upper bound of $0.199$ when $\epsilon_{\mathrm{red}}=0.080$ and $\tau=0.5$), hence the bound is correct but not tight.
+
+The two theories complement each other, and neither replaces the other. The notion of natural latents answers certain questions, namely which latents must be the same latent for all agents, and what can be concluded about such latents. However, it doesn't provide an answer to our motivating question of how to pay for a report, and it says nothing when its conditions are not satisfied. The redundancy condition is also quite strong, in that each indicator alone has to pin down the latent. Consider a simple example with a two-state latent variable and three binary noisy indicators of that latent. In this case $\epsilon_{\mathrm{red}}$ is $0.69$ of the $0.97$ bits of entropy of the latent variable and $H(G)=0$. Therefore there is no natural latent in this example, not even an approximate one. That is the typical situation for the questions of a prediction market, and there the latent bottleneck still ranks latents, at the price of a convention. Redundancy is recovered when each observable is a large batch of indicators of the same kind. With two batches of $m$ replicates of a noisy binary indicator, $\epsilon_{\mathrm{red}}$ falls from $0.65$ bits at $m=1$ to $0.065$ at $m=8$ and to $5\times10^{-5}$ at $m=32$.
+
+% ============================================================
+\section{Why have a latent at all?}\label{arb:sec:why}
+
+The latent bottleneck compares one latent explanation with another. It does not tell us why the dependence among the indicators should be explained by a latent in the first place, and no score computed on those indicators can tell us either.
+
+\begin{proposition}[the score never asks for a latent]\label{arb:prop:never}
+Let the indicators be discrete. For any latent DAG model $\theta$ and any $\tau\in[0,1]$,
+\[
+\mathbb E_{y\sim p}\,S_\tau(\theta;y)\ \le\ -\tau H(Y),
+\]
+and if hidden nodes have only hidden parents, then
+\[
+\max_\theta\ \mathbb E\,S_\tau(\theta;y)=-\tau H(Y)-\min_q\big[(1-\tau)\,I(H;Y)+D_H+\tau D_Y\big].
+\]
+A model with no hidden nodes, in which the indicators form a complete DAG, attains the bound.
+\end{proposition}
+
+\begin{proof}
+As in the proof of \cref{arb:thm:stau}, $-\mathbb E\,S_\tau(\theta;y)$ is the minimum over encoders $q$ of a quantity which, by Gibbs' inequality, is at least $\sum_{v\in H}H(v\mid\pa_v)+\tau\sum_{v\in Y}H(v\mid\pa_v)-H(H\mid Y)$. Split this as
+\[
+(1-\tau)\Big[\sum_{v\in H}H(v\mid\pa_v)-H(H\mid Y)\Big]+\tau\Big[\sum_{v}H(v\mid\pa_v)-H(H\mid Y)\Big].
+\]
+The second bracket is at least $H(H,Y)-H(H\mid Y)=H(Y)$. For the first, order the nodes topologically. Then $H(v\mid\pa_v)$ is at least the entropy of $v$ given all earlier nodes, which is at least its entropy given $Y$ and the earlier hidden nodes, and the latter terms add up to $H(H\mid Y)$. So the first bracket is non-negative. When hidden nodes have only hidden parents, $\sum_{v\in H}H(v\mid\pa_v)=H(H)+D_H$ and $\sum_{v\in Y}H(v\mid\pa_v)=H(Y\mid H)+D_Y$, and the identity follows. Finally, with no hidden nodes $S_\tau(\theta;y)=\tau\log p_\theta(y)$, whose expectation is $-\tau H(Y)$ when $p_\theta=p$.
+\end{proof}
+
+Hence, for $\tau<1$, any structure of the second kind whose hidden nodes carry information scores strictly less than a plain table of the indicators, and the shortfall is at least $(1-\tau)I(H;Y)$. On three binary indicators at $\tau=0.9$, for example, the best latent models with two states, with eight states and with two levels of latents all score $-2.441$ bits, while the table scores $-2.384$, which is $-\tau H(Y)$. At $\tau=1$ all exact fits tie. The explanation is that $\tau$ charges a latent for the bits it carries, whereas a direct edge between two indicators carries dependence free of charge. Far from being a criterion for judging whether there should be latent factors or not, the tempered log score is a criterion for comparing hypotheses that postulate latent factors; it takes for granted that the dependence is to be explained by them. Nothing is lacking in the table for the indicators considered. What the latent model has (and a table does not) is a rule for indicators and units \emph{outside} those reported.
+
+\subsection{A latent model is a rule for new indicators}\label{arb:sec:new-indicators}
+
+Say that a new indicator $Y_{\mathrm{new}}$ is \emph{attached} to a latent model, with \emph{link} $c(y\mid z)$, if it is independent of the other indicators given the latent. Let $Y_A$ denote the indicators that have resolved.
+
+\begin{proposition}[the posterior is sufficient]\label{arb:prop:sufficient}
+For every attached indicator,
+\[
+P(y_{\mathrm{new}}\mid y_A)=\sum_zq_\theta(z\mid y_A)\,c(y_{\mathrm{new}}\mid z),
+\]
+where $q_\theta(z\mid y_A)$ is the posterior over the latent given the resolved indicators.
+\end{proposition}
+
+This follows immediately from conditional independence, and it has three important consequences. First, the posterior over the latent given any number of resolved indicators is a sufficient statistic of those resolved indicators for predicting the attached indicators. Second, a new indicator costs only its link, which is $k(d-1)$ numbers for $k$ latent states and $d$ outcomes; in a table it costs a conditional distribution for every history, which is $(d-1)\prod_{i\in A}d_i$ numbers. Third, unlike the table, the posterior imposes some structure on the forecasts: viewed as functions of the history, the forecasts of all the attached indicators must be linear combinations of the $k$ coordinates of the posterior distribution. There is no analogous restriction if the forecasts are kept in a table. In a check with three states, five resolved binary indicators and ten new ones, each new indicator needed $3$ numbers instead of $32$, and the matrix of forecasts had rank $2=k-1$ after centring.
+
+Similarly, this proposition explains why the \emph{prices} of the indicators cannot replace the latent as the public state of a market. Take two latent states of equal weight, and a specialist who knows that its own indicator has link $(0.1,0.9)$. Another indicator has price $0.5$ if its link is $(0.2,0.8)$ and also if its link is $(0.5,0.5)$. Once that indicator resolves to $1$, the specialist's correct forecast is $0.74$ in the first case and $0.50$ in the second. The price does not distinguish the two cases, but the posted link does. This is the precise sense in which a latent is an intermediate good (\cref{arb:sec:latent-goods}): each trader supplies the link that it knows, and the posterior carries everybody else's evidence to it.
+
+\subsection{Latent beliefs are forecasts of indicators not yet posed}\label{arb:sec:not-yet-posed}
+
+In \cref{arb:sec:gauge} we separated gauge freedom from genuine underdetermination by means of the mixing measure $\nu$. Further indicators turn this distinction into something operational. A link that makes no reference to coordinates is a function $g$ from profiles to distributions: in a state with profile $\rho$, the new indicator has distribution $g(\rho)$. The simplest case is a \emph{replicate} of indicator $i$, i.e.\ another indicator of the same kind, for which $g(\rho)=\rho_i$.
+
+\begin{proposition}[what new indicators reveal]\label{arb:prop:new}
+\begin{enumerate}
+\item Any two models with the same mixing measure will assign the same joint distribution to the indicators together with any such new indicator.
+\item Two models with different mixing measures $\nu\ne\nu'$ and the same $P(Y)$ disagree on some new indicator: there is a continuous $g$ with $\int g\,d\nu\ne\int g\,d\nu'$.
+\item If there are $m_i$ copies of binary indicator $i$ (the original and $m_i-1$ replicates), then the observable distribution determines exactly the moments $\mathbb E_\nu\big[\prod_i\rho_i^{e_i}\big]$ with $e_i\le m_i$. As $m_i\to\infty$ these determine $\nu$, and a $\nu$ with $k$ atoms on one coordinate is already determined by $2k$ copies.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The joint distribution is $\int\prod_i\rho_i(y_i)\,g(\rho)(y_{\mathrm{new}})\,d\nu(\rho)$, which only depends on the model through $\nu$. (2) By (1), $P(Y_{\mathrm{new}}=1)=\int g\,d\nu$. Since continuous functions separate measures on compact spaces, Borel probability measures on profiles are separated by continuous functions. (3) The distribution of the copies is given by precisely these moments, and the polynomials are dense in the continuous functions. For the last claim, let $r$ be the polynomial of degree $k$ which vanishes at the atoms. Then $\int r^2\,d\nu=0$ involves only moments of order up to $2k$, so any measure with the same moments is supported on the same atoms, and its weights are then fixed by the first $k$ moments.
+\end{proof}
+
+Gauge freedom, then, concerns what no indicator could ever detect. Genuine underdetermination concerns things that are so far undetected, but detectable by indicators not yet posed. The two worlds of \cref{arb:sec:gauge}, which agree that $P(Y_1=1)=0.5$, disagree as soon as there is a replicate: the probability that it comes out $1$ given $Y_1=1$ is $0.50$ if the indicator is a coin flip and $0.82$ if the world is in a decisive state. \Cref{arb:tab:replicates} shows how the answer to the question ``how often is indicator 1 likely?'' gets pinned down as copies are added. Latent beliefs that go beyond the observables say something about the answers to questions not yet posed. Such beliefs are not empty; they are conditional bets, which will turn out to be right or wrong when indicators are added. In the interim such beliefs are unpriced, and the conventions of the previous section are a way of filling them in.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+copies $m$ & coin flip (truth $0$) & decisive state (truth $0.5$) \\
+\midrule
+1 & $[0,\,0.62]$ & $[0,\,0.62]$ \\
+2 & $[0,\,0]$ & $[0.05,\,0.61]$ \\
+3 & $[0,\,0]$ & $[0.20,\,0.52]$ \\
+4 & $[0,\,0]$ & $[0.50,\,0.50]$ \\
+\bottomrule
+\end{tabular}
+\caption{Range of $\nu(\rho_1>0.8)$ over all mixing measures consistent with the distribution of $m$ copies of one binary indicator with $P(Y_1=1)=0.5$.}\label{arb:tab:replicates}
+\end{table}
+
+\subsection{Scoring outside the report}\label{arb:sec:heldout}
+
+But as we have seen, a latent cannot possibly score better on the indicators in the report, so if latents are to be rewarded, the reward must come from some other indicators. What could they be? Suppose $\theta$ is reported on indicators $A$, and indicators $B$ are attached later. The obvious payment is
+\[
+\log P_\theta(y_B\mid y_A)=S_1(\theta;y_A,y_B)-S_1(\theta;y_A).
+\]
+
+\begin{proposition}[held-out value]\label{arb:prop:heldout}
+Let $T$ be any summary of $y_A$, and suppose that $Y_B$ is forecast as well as $T$ allows. Then the expected gain over pricing $B$ at its marginal is $I(T;Y_B)\le I(Y_A;Y_B)$, and equality is achieved iff $T$ is sufficient for $Y_B$. If a latent mediates between $A$ and $B$, its posterior is sufficient. If the summary is allowed to contain at most $R$ bits of information about $y_A$, the optimal summary is the solution to $\max I(T;Y_B)$ under the constraint $I(T;Y_A)\le R$.
+\end{proposition}
+
+\begin{proof}
+The best forecast given $T$ has expected log score $-H(Y_B\mid T)$, and the marginal has $-H(Y_B)$, so the gain is $I(T;Y_B)$. The inequality, together with the condition for equality, is the data-processing inequality. Sufficiency of the posterior is \cref{arb:prop:sufficient} applied to the indicators in $B$, and the last statement restates the constraint.
+\end{proof}
+
+The last problem is the information bottleneck with $Y_A$ as the source and $Y_B$ as the target, which we saw is the latent bottleneck with the encoder restricted to one side, here the resolved indicators. The two objectives have different roles. The latent bottleneck rates the latent as an \emph{explanation} of indicators which are all available. Its one-sided restriction rates the latent as a \emph{forecast} of the indicators which are not yet available. Suppose there are two binary indicators that are unresolved and four that have been resolved, and there are three states. Then the true latent gains $0.0823$ bits, which is $I(Y_A;Y_B)$. A summary that keeps only the most probable state gains $0.0551$, and a table over $A$, which has no entry for $B$, gains nothing.
+
+But note that scoring on held-out indicators doesn't, in and of itself, favour a latent over direct edges. A table extended with $P(Y_B\mid y_A)$ for every history earns $I(Y_A;Y_B)$ too. The only differences are who would be able to figure out the entries, how many entries there would be (\cref{arb:prop:sufficient}), and how expensive each entry would be. It is when we have to estimate the parameters that the costs show up. If the parameters of a model are estimated from $N$ resolved units (further patients, elections or draws of $Y$) rather than known, then each free parameter costs about $1/(2N)$ nats of expected log score on the next unit, and $\tfrac12\log N$ nats in total over the first $N$ units \citep{rissanenStochasticComplexityModeling1986,clarkeInformationtheoreticAsymptoticsBayes1990}. A latent model with $d_L$ parameters whose best fit is $\delta$ nats away from the truth therefore beats a table with $d_T$ parameters as long as $N<(d_T-d_L)/(2\delta)$. With six binary indicators the table has $63$ parameters and a two-state latent model has $13$. In simulations with a two-state latent truth, the expected held-out loss times $2N$ settles close to $61$ for the table and $13$ for the latent model. When the truth had an additional direct edge, with $\delta=0.0041$, the table overtook the latent model between $N=3{,}000$ and $N=10{,}000$, where the formula gives $6{,}200$. This is standard asymptotics for regular models. Latent-class models are singular in the case of redundant latent classes, and there the constant differs \citep{watanabeAlgebraicGeometryStatistical2009}.
+
+Finally, one could go a step further and stipulate ahead of time the link of any indicator one might ask about, which removes the remaining freedom altogether. A latent belief is then just a distribution $w$ over latent states. There is no gauge left, and the belief is scored by $\log\sum_zw(z)\prod_iL_i(y_i\mid z)$, where the $L_i$ are the agreed links. This score is proper for $w$. It is strictly proper iff the vectors $z\mapsto\prod_iL_i(y_i\mid z)$ (one for each outcome pattern $y$) span $\mathbb R^k$. For generic links we already have this if at least $k$ patterns are present. Take six states with randomly generated links, the links being binary. In each of 200 random draws the ranks were $2$, $4$, $6$ and $6$ when the number of indicators was one, two, three and four, respectively. Thus three binary indicators are enough to price all beliefs over six agreed states. Without agreed links, by contrast, three indicators identify only the latent variable with the smallest number of states.
+
+\Cref{arb:tab:costs} puts together the three costs we have encountered. Only the first is settled within the report. A mechanism that is to find out \emph{whether} a latent is worth having must score on indicators or units which the report did not cover.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\toprule
+cost & charged by & compares \\
+\midrule
+bits the latent carries, $I(H;Y)$ & $S_\tau$ with $\tau<1$, on the reported indicators & one latent with another \\
+entries per new indicator & scoring on indicators posed later & a latent with a table \\
+parameters per unit of data & scoring on new units & a small model with a large one \\
+\bottomrule
+\end{tabular}
+\caption{Three costs of a model of dependent indicators, and where each is charged.}\label{arb:tab:costs}
+\end{table}
+
+\subsection{The compression weight as a price}\label{arb:sec:tau-price}
+
+Nothing in the proof of \cref{arb:thm:stau} requires the exponent to be the same for every indicator. The derivation doesn't change if each indicator has its own exponent $\tau_i$, and
+\[
+\max_\theta\ \mathbb E\,S_\tau(\theta;y)=-\min_q\Big[I(Z;Y)-\sum_i\tau_i\,I(Z;Y_i)\Big]-\sum_i\tau_iH(Y_i).
+\]
+Read as an economy, the latent pays one unit for every bit that it carries about the observables, and it earns $\tau_i$ for every bit that it carries about indicator $i$. So $\tau_i$ is the price of information about indicator $i$, relative to the price of the latent's own capacity. If indicator $i$ is traded in a logarithmic market with subsidy $b_i$, which is the price of a nat of information about it, then $\tau_i=b_i/b_0$, where $b_0$ is the cost of a nat of latent capacity. Take a check with three binary indicators. The optimal latent at $\tau=(0.95,0.6,0.3)$ captures $0.672$ bits of information about the first indicator and $0.127$ and $0.106$ about the other two. With equal weights, in contrast, the figures are $0.294$, $0.272$ and $0.259$. Latent variables form where there is subsidy. This doesn't pin down prices. It identifies the goods which the prices are prices of, which is exactly what a recursive determination of prices from downstream value would need.
+
+% ============================================================
+\section{The tempered log score is an arbitrage metric}\label{arb:sec:stau-arb}
+
+At last we can glue the two halves of this chapter together. The first half was about measuring a set of forecasts against each other, and the second half about scoring a latent model against an outcome. It turns out that these are one and the same operation.
+
+We consider evidence first. A question that has already resolved can be seen as a forecast: it assigns probability one to the answer that actually occurred and is held at infinite liquidity, because no amount of trading can change this probability. Take a forecast $p$ of some variable and arbitrage it against the resolution of a coarser question, ``the variable lies in $E$''. This eliminates all worlds not in $E$. By \cref{arb:prop:dual} the arbitraged forecast is $p(\cdot\mid E)$, which is Bayes' rule, and the metric is the surprisal $-\log p(E)$. If the coarser question is instead forecast at a finite liquidity, the arbitraged forecast is the one given by Jeffrey's rule \citep{diaconisUpdatingSubjectiveProbability1982}: $E$ changes its probability to the pooled one, while the probabilities conditional on $E$ and on its complement are left untouched. So scoring a forecaster against reality and checking it against itself are one operation, carried out at different liquidities.
+
+Suppose now that $\theta$ is a model with only one latent $Z$, with prior $r$ and links $c_i(y_i\mid z)$. It can be read as a net of local markets in the sense of \cref{arb:sec:poly}. There is one market for the table of the latent, at liquidity $1$. For each indicator $i$ and each latent state $z$ there is a market for ``$Y_i$ given $Z=z$'', at liquidity $\tau$, which is voided unless $Z=z$. The indicators resolve to $y$, whereas the latent never resolves. The latent states are the worlds that remain possible.
+
+\begin{theorem}[the tempered log score is an arbitrage metric]\label{arb:thm:stau-arb}
+The arbitrage metric of these markets against the resolution $y$ is
+\[
+A=-S_\tau(\theta;y)=-\log\sum_zr(z)\prod_ic_i(y_i\mid z)^\tau .
+\]
+The arbitraged forecast of the latent is the tempered posterior $q(z)\propto r(z)\prod_ic_i(y_i\mid z)^\tau$, and the arbitrageur makes the same profit in each latent state. This is true for any latent tree, that is, for any latent DAG in which every node has at most one parent, with the tables of the hidden nodes at liquidity $1$ and the tables of the indicators at liquidity $\tau$. For a general latent DAG whose hidden nodes have only hidden parents, $A\le-S_\tau(\theta;y)$, where equality holds if and only if the tempered posterior over the hidden nodes factorizes along the hidden part of the DAG.
+\end{theorem}
+
+\begin{proof}
+Let $q$ be a distribution over the latent states. The market for ``$Y_i$ given $Z=z$'' is not voided with probability $q(z)$, and the divergence of a point mass at $y_i$ from $c_i(\cdot\mid z)$ is $-\log c_i(y_i\mid z)$. So by \cref{arb:prop:dual}
+\[
+A=\min_q\Big[\KL(q\|r)-\tau\sum_i\sum_zq(z)\log c_i(y_i\mid z)\Big].
+\]
+The bracket is $\sum_zq(z)\big[\log q(z)-\log a(z)\big]$ with $a(z)=r(z)\prod_ic_i(y_i\mid z)^\tau$. As in Step 3 of the proof of \cref{arb:thm:stau}, it is minimized by $q\propto a$, and its minimum is $-\log\sum_za(z)$. That the profit is the same in every latent state is \cref{arb:thm:deep}(3).
+
+For a latent DAG, $q$ is a distribution over the assignments $h$ of the hidden nodes, and the markets of the hidden tables contribute $\sum_{v\in H}\mathbb E_q\KL\big(q(v\mid\pa_v)\,\|\,p_\theta(v\mid\pa_v)\big)$ as a replacement for $\KL(q\|r)$. By the same computation, $-S_\tau$ is the minimum of the expression in which this term is replaced by $\KL\big(q\,\|\,\prod_{v\in H}p_\theta(v\mid\pa_v)\big)$. The second term exceeds the first by $\KL\big(q\,\|\,\prod_{v\in H}q(v\mid\pa_v)\big)\ge0$, and this vanishes exactly when $q$ factorizes along the hidden DAG, which gives the inequality. Let $q^*$ be the tempered posterior, the minimizer of the second problem. If $A=-S_\tau$, the difference must vanish at $q^*$. Conversely, if $q^*$ factorizes, the difference is minimal at $q^*$, so $q^*$ is a stationary point of the first problem as well; since that problem is convex, $q^*$ minimizes it. In a tree, every $q$ can be replaced by the factorizing distribution that has the same joint distribution for each node and its parent, and doing so does not change the first expression. Therefore the two minima are the same.
+\end{proof}
+
+The inequality can be strict. If two independent hidden causes share an indicator, the evidence makes the causes dependent on each other (``explaining away''), and in a numerical check the metric was $1.574$ where $-S_\tau$ was $1.667$. The local markets do not charge the arbitrageur for dependence among hidden nodes that has no table in the structure of the model.
+
+\paragraph{Why a market on a latent can be settled.} An arbitrage profit is, by construction, the same in all worlds that are still possible. Hence it does not depend on the variable that never resolves, and can be paid out as soon as the indicators have resolved. The latent-variable market of \citet{tailcalledLatentVariablesPrediction2023} works in exactly this way. Its payoff for moving the market state from $\phi$ to $\theta$ is $S_1(\theta;y)-S_1(\phi;y)$, the amount by which the trade reduced the arbitrage metric of the model against the outcome. The trader is rewarded for the informed arbitrage that it removed. Understood this way, the principle of \cref{arb:sec:gauge}, that the meaning of a latent belief consists in what it does to predictions about observables, is just the statement that only positions hedged against the latent can be settled.
+
+\paragraph{The latent bottleneck is an information bill.} We take the expectation over $y\sim p$ and assume that the model is self-consistent, meaning that its tables are those of the coupling $p(y)\,q(z\mid y)$ in which $q$ is the model's own tempered posterior (a fixed point of tempered EM). Then
+\begin{equation}\label{arb:eq:bill}
+\mathbb E_y\big[-S_\tau(\theta;y)\big]=\underbrace{I(Z;Y)}_{\text{lost on the latent's market}}+\ \tau\underbrace{\sum_iH(Y_i\mid Z)}_{\text{lost on the indicators' markets}} .
+\end{equation}
+This is Step 1 of the proof of \cref{arb:thm:stau}, now read as the losses that the model's market makers expect to make to an informed trader. The market of the latent loses $\mathbb E_y\KL\big(q(\cdot\mid y)\,\|\,r\big)=I(Z;Y)$, and the markets of indicator $i$ lose $H(Y_i\mid Z)$, counted at their liquidity $\tau$.
+
+The bottleneck-optimal model would then be the one for which market makers make the smallest losses against informed traders. The weight $\tau$ tells us how much a nat about an indicator costs compared to a nat about the latent. Recall that in \cref{arb:sec:tau-price} we got $\tau_i=b_i/b_0$ when each indicator was allowed its own exponent. What is new here is that $b_i$ and $b_0$ are literally the liquidities of the indicator's tables and of the latent's table. When $\tau=1$ information has one price only, so any exact explanation of the indicators costs the same total, $H(Y)$, and it does not matter how the bill is divided. As a check we took four binary indicators with $H(Y)=2.144$ nats: the true two-state latent pays $0.591$ on the latent's market and $1.554$ on the indicators' markets, and the trivial latent $Z=Y$ pays $2.144$ and $0$. This indifference is just the genuine underdetermination of \cref{arb:sec:gauge}, but in terms of money. With a weight $\tau<1$ there is a wedge between the two prices. If we leave a nat to the indicators it is cheaper, if we put it in the latent then it will cost us more, so the latent gets compressed.
+
+\paragraph{EM is iterated arbitrage.} In the E-step, we compute the posterior over the latent for each data point. By \cref{arb:thm:stau-arb} at $\tau=1$, computing it amounts to arbitraging the model's tables against this data point, and the result is a geometric pool. In the M-step, the tables are updated to the arbitraged forecasts averaged over the data, and this average is a linear pool. This is the description of EM as a pair of alternating projections \citep{csiszarInformationGeometryAlternating1984}, with each projection read as a trade. \Cref{arb:sec:latent-goods} arrived at the same algorithm from the side of the routers.
+
+\paragraph{Settling one table at a time.} There is just one market state in the latent-variable market, namely the whole model, and every trader has to reason about all of it. The following identity shows how the payoff can be decomposed among the tables.
+
+\begin{proposition}[local settlement]\label{arb:prop:local}
+Suppose $\phi$ and $\theta$ are two models on the same latent DAG and $y$ is a resolution of the indicators. Then
+\begin{equation}\label{arb:eq:local}
+\log\frac{P_\theta(y)}{P_\phi(y)}=\sum_v\mathbb E_{h\sim P_\phi(\cdot\mid y)}\log\frac{p_\theta(v\mid\pa_v)}{p_\phi(v\mid\pa_v)}+\KL\big(P_\phi(h\mid y)\,\big\|\,P_\theta(h\mid y)\big),
+\end{equation}
+where the sum is over all the nodes, hidden and observed, and the observed nodes take their resolved values.
+\end{proposition}
+
+\begin{proof}
+For every $h$ we have $\log P_\theta(y)=\log P_\theta(h,y)-\log P_\theta(h\mid y)$, and likewise for $\phi$. Subtract the two, take the expectation over $h\sim P_\phi(\cdot\mid y)$, and use $\log P_\theta(h,y)=\sum_v\log p_\theta(v\mid\pa_v)$.
+\end{proof}
+
+The left-hand side of~\eqref{arb:eq:local} is the payoff of the latent-variable market for the trade from $\phi$ to $\theta$. The first term on the right-hand side is the sum of the payoffs of separate logarithmic markets, one per table. The table of an indicator is settled according to the resolved value of that indicator, while the table of a hidden node has no resolution at which it could be settled. Whatever is hidden in either kind of table is instead averaged over the posterior $P_\phi(h\mid y)$ of the model as it stood \emph{before} the trade, and this posterior is what the price recursion delivers to the node (\cref{arb:sec:latent-goods}). We call this a \emph{soft resolution} of the table.
+
+This in turn suggests the following design for prediction markets with several layers: each table gets its own logarithmic market, and each of these markets is settled locally. A trader then only needs to know the tables that it trades on. The sum of the local payoffs equals the payoff of the latent-variable market, except for a non-negative term that is of second order in the size of the trade.
+
+Two features make this safer than it might appear. First, the left-hand side pins the total amount paid out to the observables, so traders who control the model cannot set their own payout in aggregate, which is the danger when a market is resolved against its own posterior. Second, the posterior at which a trade is settled is the model's posterior before the trade, which a trader making a single trade cannot control. So far, however, this is only an accounting identity and not yet a mechanism. We have not said who pays for the second-order term, and we have not analysed traders who plan a sequence of trades.
+
 % ============================================================
 \section{Latent-variable prediction markets revisited}\label{arb:sec:lvpm}
 
@@ -378,15 +829,31 @@ A fourth caveat applies to any such market: if the indicators are not actually c
 
 The criticism one might first make of this proposal, that the choice of latent is a gauge freedom that lets traders bet however they like, is therefore only half right. Pure gauge freedom is harmless, because payouts are gauge-invariant and no trader profits from relabelling. Another way to say this is that \emph{genuine} underdetermination, which leaves some latent beliefs unpriced, only happens in the free-form and user-proposed designs.
 
+The results of \cref{arb:sec:why} add two things to this assessment. First, by \cref{arb:prop:new} the beliefs that such a market leaves unpriced, far from being empty, express expectations concerning indicators not yet included among the market's indicators. If you attach a new indicator just by posting its link, and settle previous trades on it too, then those beliefs become priced at that point and we don't need any convention for them. Second, according to \cref{arb:prop:never} the scoring rule cannot tell a market creator whether the indicators should share a latent at all, since a table of the indicators will never be outscored on the indicators themselves. So the case for the latent rests on the indicators that we add later.
+
+\Cref{arb:thm:stau-arb} contributes a third point. For any trade, the payoff of the latent-variable market is the amount of arbitrage between the model and the outcome that the trade eliminated. This makes sense of why the market can be settled despite the latent itself never being resolved: the profit of the arbitrageur does not depend on the state of the latent. It also unifies the two scores into a single family. In the market of \citet{tailcalledLatentVariablesPrediction2023} all the tables (that of the latent and those of the indicators) are equally liquid, and at a single price of information all exact explanations cost the same. Settling with $S_\tau$ makes the latent's table the more expensive of the two, and that is how the redundant class of the third option comes to be charged.
+
 \paragraph{Bayesian-network markets.} The combinatorial markets of \citet{sunProbabilityAssetUpdating2012} and \citet{laskeyGraphicalModelMarket2018} allow traders to edit both the parameters and the structure of a Bayesian network, including adding variables. A latent node can be represented as well. Each trade can be thought of as a payment made in the form of an edit to the joint distribution of the set of variables it involves, which will be settled once those variables are resolved. Assume that a trader raises $P(Z)$, but $P(Y\mid Z)$ does not change. In each state, the trader will gain $b\log\frac{q(Z)}{p(Z)}$, which will depend on $Z$. When the observables are revealed, the market will update its beliefs about $Z$, but the contract on $Z$ is never settled. A trader can still make money before settlement, by selling after the evidence has moved the price; but if $Z$ never resolves, nothing pays the trader for what it contributed to the observable predictions. The latent-variable market gets around this problem by pricing the change in the \emph{observable} marginal, with $Z$ integrated out. And indeed, the deep market of \cref{arb:sec:latent-goods} prices it this way too: the latent node is an intermediate good, and its price is determined by the downstream consumers.
+
+\Cref{arb:prop:local} shows what could compensate such a trader. Suppose that there is a logarithmic market for each table of the network. A trade on the table of $Z$ can then be settled, once the observables resolve, at the posterior over $Z$ that the model held before the trade. Up to a second-order term, the trader is rewarded exactly according to its contribution to the log-likelihood of the observables, and the contributions of all the tables sum to the payoff of the latent-variable market. Thus a Bayesian-network market with latent nodes could still let traders make one edit at a time while settling on observable variables only. It remains an open question whether this gives the proper incentives to traders who think more than one trade ahead.
 
 % ============================================================
 \section{Discussion}\label{arb:sec:discussion}
 
 This chapter closes a circle, connecting the last part of the thesis to the first. The arbitrage metric used to evaluate forecasters in \cref{ch:consistency} is the welfare gained by a market of quasi-linear consumers, its arbitraged forecasts are that market's equilibrium prices, and the dynamics of \cref{ch:agency} compute them, with price recursion breaking global arbitrage into local arbitrage. The same aggregation rule that makes beliefs consistent also aggregates preferences into a social objective, so the utilitarian social welfare function of \cref{ch:agency} is not an assumption but a consequence.
 
+The correspondence consists of different views of the same duality. A consumer without wealth effects is a bookie, and trading among such consumers amounts to arbitraging their beliefs. When there are factories, the no-arbitrage price systems are exactly those that satisfy the price recursion, so the recursion is the consistency check and mirror ascent is what removes the inconsistency. What never resolves is arbitraged too: the tempered log score of a latent model is the negative of the arbitrage metric of its local markets against the resolved indicators (\cref{arb:thm:stau-arb}).
+
+This also bears on the programme of \cref{part:agency}. Belief and utility are the same numbers in two markets that are dual to each other, and the price of information $b$ acts as the exchange rate between them. A learner with learning rate $\eta$ can be viewed as a logarithmic market maker over its own next action, with liquidity $1/\eta$, and its reward is the trade placed against it. On this scale facts are just preferences held at infinite liquidity. A terminal utility is a belief held at a finite $b$, which can be argued down, whereas evidence cannot be. A sub-agent's reward is its negative exploitability, and a single formula draws it from two sources: disagreement amongst sub-agents, at finite liquidity, and disagreement with nature, at infinite liquidity. Lastly, a market of bookies is a bookie (\cref{arb:prop:closure}), so going from sub-agents to a super-agent is all recursion on one kind of object.
+
 For latent beliefs, the economic picture says that latent variables are intermediate goods, priced according to their downstream value, and that markets of routers with proportional response dynamics learn them using EM. From an information-theoretic perspective, a latent variable means exactly what it does to predictions about observable variables, gauge freedom is harmless, and the genuine underdetermination that remains can be resolved by the structure chosen, by more indicator variables, or by parsimony (asking for the cheapest explanation). The cheapest explanation can be elicited from a single outcome using the tempered log score.
 
-Two gaps remain, and they are the natural next steps. First, the compression weight $\tau$, similar to the subsidy of a logarithmic market, is determined by the designer. The conjecture of \cref{intro:sec:subjective} is that both should be set by price recursion, by the downstream value of the information a latent provides relative to the cost of producing it; the results here make the question precise but do not answer it. The second gap is that the hypotheses humans and AIs actually entertain are not latent-class models but natural-language theories and concepts. Treating an essay or a concept as a latent variable, scored through the predictions a fixed reader makes with it on questions its author has not seen, is a direct application of the tempered log score, and initial experiments in this direction look promising. Whether optimizing for such a score leads to improved conceptual reasoning, rather than just improved appearances of reasoning, is the question that connects this chapter back to scalable oversight.
+Two further results put limits on this picture. A natural latent, in the sense of \citet{wentworthNaturalLatentsLatent2025}, is exactly the case in which parsimony requires no convention: it is the bottleneck optimum for every compression weight above $1/n$, and it is elicited by the tempered log score without any loss of forecast accuracy (\cref{arb:thm:natural}). And the question of whether to posit a latent in the first place is not one that a score on the reported indicators can answer, because a table of those indicators is never beaten on them (\cref{arb:prop:never}). A latent earns its place on indicators and data outside the report. There it acts as a sufficient statistic for what has already resolved, describes each new indicator succinctly, and involves a relatively small number of parameters to be learned.
+
+There are two ways in which further work is called for. The first concerns prices. The designer chooses the compression weight $\tau$, as she would the subsidy of a logarithmic market. We have seen that it is the price of information about an indicator relative to the price of the latent's capacity (\cref{arb:sec:tau-price}), and hence is the same kind of object as a subsidy. The conjecture of \cref{intro:sec:subjective} is that both should be set by price recursion, by the downstream value of the information that a latent provides relative to the cost of producing it. The results here make that question precise but do not answer it. The second concerns structure. Whether a latent is worth having, and which indicators it should connect, can only be settled by scoring on indicators and units that a report did not cover, and we have not constructed a market mechanism that does this, i.e.\ one that opens markets for new latent variables as they become useful. The models considered here, factor models and latent-class models, are also relatively small. Further work could investigate larger structures and, ultimately, ones that capture the theories and concepts according to which people (and AIs) reason.
+
+Several limitations of the results of this chapter should also be borne in mind. The identity between the gains from trade and the arbitrage metric, as a sure profit in money, requires quasi-linear consumers; with wealth effects one obtains the other rows of \cref{arb:tab:risk}. \Cref{arb:thm:check} holds for convex technologies with constant returns to scale, and so leaves out increasing returns and problems of coordination. \Cref{arb:thm:poly} is exact only for questions that are local to the network, and the convergence of the share dynamics to the optimum has been observed but not proved. In \cref{arb:thm:stau-arb} the ratio of liquidities $\tau$ is chosen by the designer, as it was in \cref{arb:sec:meaning}, and for hidden structures other than trees the theorem gives an inequality. In \cref{arb:prop:local} the local settlement is an accounting identity, and we have not studied its incentive properties.
+
+As for novelty, several ingredients are already known and are cited where they are used: the aggregation of CARA traders, the correspondence between utilities of wealth and pooling rules, the link between market makers and no-regret learning, and the reading of EM and of Jeffrey's rule as projections. To our knowledge, what is new is the identification of these with the arbitrage metric of \cref{ch:consistency} and with the two processes of a market, together with \cref{arb:thm:stau-arb} and its consequences. We have not made a systematic survey of the literature beyond the works that we cite.
 
 \end{draftblock}

@@ -572,7 +572,7 @@ so the equilibrium choice $x^1_*$ is an inextensible $x^1$ with maximal ex-post 
 \State\LeftComment{Post to sellers and get \InfoOffers{} from them}
 \State $\infooffers\gets \{\beta(Q)\text{ for }\beta\in\Sellers\}$
 \State\LeftComment{Create Recursive BuyerContext to help decide $Q$}
-\State $Q' \gets \BuyerContext(\infooffers, \LLM(\prompt=\text{``You need to buy an $\infogood$ from $\infooffers$ to help decide $Q$''}))$
+\State $Q' \gets \BuyerContext(\infooffers, \LLM(\prompt=$\newline\hspace*{3em}$\text{``You need to buy an $\infogood$ from $\infooffers$ to help decide $Q$''}))$
 \State \LeftComment{Get \InfoOffers{} chosen in $Q'$}
 \State $I^*\gets\RIP(Q')$
 \State\LeftComment{Decide based on all collected information from recursive steps}
