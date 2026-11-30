@@ -117,6 +117,7 @@ The detailed construction for each algorithm is given in \cref{mba:app:special}.
 \caption{Existing program-market algorithms as specializations of the deep market (Definition~\ref{mba:def:deep}, \cref{mba:app:special}).}
 \label{mba:tab:reductions}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lllll@{}}
 \toprule
 \textbf{Algorithm} & \textbf{Setting} & \textbf{Auction} & \textbf{$\gamma$ / Tax} & \textbf{Distinguishing feature} \\
@@ -128,7 +129,7 @@ Hayek Machine \citep{baumModelIntelligenceEconomy1999} & MDP & First-price & $1-
 BRIA \citep{oesterheldTheoryBoundedInductive2023} & 1-step & First-price & Episodic & Countable $\agents$, $\sum w_0 < \infty$ \\
 Holland LCS \citep{hollandPropertiesBucketBrigade1985a} & POMDP & First-price$^\dagger$ & $1-\tau$ & Wealth-scaled bid $c \cdot \mathrm{spec} \cdot w$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \vspace{2pt}
 \parbox{\textwidth}{\footnotesize $^\dagger$Single-winner LCS; multi-winner top-$k$ LCS is a discrete multi-slot wide market.}
 \end{table}

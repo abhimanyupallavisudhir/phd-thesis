@@ -145,9 +145,10 @@ The weights $w_i$ in $\Ubar=\sum_iw_iU_i$ are there only because the $U_i$ are m
 In this way, we have a defence of summing utilities which does not rest on interpersonal comparisons of utility in the ordinary sense. If the preference of each agent is interpreted as a belief, then the sum of the utilities, held at the sum of the temperatures, is the unique combination of these beliefs against which no sure profit can be made, and the weight of an agent is the amount that it is willing to risk. One must be careful to specify which market this interpretation refers to, however. In a market for securities, an agent that already \emph{owns} a payoff in some outcome bids less for that outcome, so that a stake looks like disbelief (\cref{arb:sec:cara}). Only in the dual market of \cref{arb:sec:choice}, where the outcome is chosen and not bet on, does a preference act as a belief of the same sign.
 
 The right-hand side of~\eqref{arb:eq:jensen} is the gap in Jensen's inequality for the convex function $\Phi$, a quantity known as the \emph{Bregman information} \citep{banerjeeClusteringBregmanDivergences2005}. The Hessian of $\Phi$ is the covariance matrix of the softmax distribution, so for small disagreements
-\[
-A\approx\frac B2\sum_iw_i\Var_{q^*}\!\big(U_i-\Ubar\big),\qquad\text{and for a binary question}\quad A\approx\frac B2\,q^*(1-q^*)\Var_w\big(\text{log-odds}_i\big).
-\]
+\[\begin{gathered}
+A\approx\frac B2\sum_iw_i\Var_{q^*}\!\big(U_i-\Ubar\big),\\
+\text{and for a binary question}\quad A\approx\frac B2\,q^*(1-q^*)\Var_w\big(\text{log-odds}_i\big).
+\end{gathered}\]
 The arbitrage metric therefore measures the disagreement in log-odds between forecasters: to second order it is a variance of their log-odds, and exactly it is the natural generalization of variance to this geometry.
 
 % ============================================================

@@ -72,6 +72,7 @@ There are three questions here which must not be confused, since they have diffe
 
 \begin{table}[ht]
 \centering\small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llll@{}}
 \toprule
 level & settled by a computable rule & forced by computable players & found in the limit \\
@@ -81,7 +82,7 @@ $\Sigma_2$, $\Pi_2$ & on one side only & yes & no \\
 $\Sigma_3$, $\Pi_3$ & no & on one side only & no \\
 $\Sigma_n$, $\Pi_n$ for $n\ge4$ & no & on neither side & no \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{Settlement (\cref{nonvf:thm:nogo,nonvf:prop:onesided}), forcing by computable players when the probabilities of $\Delta_0$ sentences are computable (\cref{nonvf:thm:spread}), and discovery in the limit (\cref{nonvf:cor:discovery}), by level of the arithmetical hierarchy.}\label{nonvf:tab:summary}
 \end{table}
 \end{draftblock}
@@ -148,11 +149,11 @@ Theorem~\ref{nonvf:thm:nogo} shows there is no general mechanism to give a prope
 
 \begin{theorem}[Sharp impossibility at $\Sigma_2$ and $\Pi_2$]
  There is no asset mechanism and no scoring mechanism for $\Props=\Sigma_2$, and none for $\Props=\Pi_2$. Even more, there does not exist a computable function $v:\Nats\times\Sigma_2\to\Rats$, valued in the rationals, such that
- \begin{equation*}
+ \begin{equation*}\begin{gathered}
     \liminf_{t\to\infty}v(t,P)>\tfrac12\ \text{ for every true }P\in\Sigma_2
-    \qquad\text{and}\qquad
+    \\ \text{and}\qquad
     \limsup_{t\to\infty}v(t,P)<\tfrac12\ \text{ for every false }P\in\Sigma_2 .
-  \end{equation*}
+  \end{gathered}\end{equation*}
  \label{nonvf:thm:nogo}
 \end{theorem}
 \begin{proof}
@@ -346,7 +347,9 @@ The largest class we may hope to implement in a market is $\Comp$, which consist
 
  \emph{(1)} Level $0$ is trivial and level $1$ is a special case of level $2$. Exchanging the roles of the players gives $\lP[\Comp]{\lnot P}=1-\uP[\Comp]{P}$, hence it suffices to consider $P=\forall x\,\exists y\,B(x,y)$ in $\Pi_2$. For the upper value, fix $\varepsilon>0$ and, as in the proof of \cref{nonvf:thm:supinf}, a set $S_1^*$ with $\Prob{\bigwedge_{x\in S_1^*}\exists y\,B(x,y)}\le\Prob{P}+\varepsilon$. The falsifier that always plays $S_1^*$ is computable and holds every verifier to at most $\Prob{P}+\varepsilon$. For the lower value we may assume $\Prob{P}>0$. Fix a rational $q$ with $\Prob{P}-\varepsilon<q<\Prob{P}$. Whatever $S_1$ the falsifier plays, $\Prob{\bigwedge_{x\in S_1}\exists y\,B(x,y)}\ge\Prob{P}>q$, so by \cref{nonvf:lem:commute} and continuity of probability there is an $N$ with $\Prob{\bigwedge_{x\in S_1}\bigvee_{y\le N}B(x,y)}>q$. The verifier searches through $N=0,1,2,\dots$, computing these probabilities to increasing precision, until it has certified that one of them exceeds $q$, and then plays $\{0,\dots,N\}$. The search always ends, so this policy is total and computable, and it guarantees more than $q$.
 
- \emph{(2)} Let $P=\forall x\,\exists y\,\forall z\,B(x,y,z)$ and fix $\varepsilon>0$. Choose $S_1^*$ with $\Prob{\bigwedge_{x\in S_1^*}\exists y\,\forall z\,B(x,y,z)}\le\Prob{P}+\varepsilon/2$ and a rational $q$ strictly between $\Prob{P}+\varepsilon/2$ and $\Prob{P}+\varepsilon$. The falsifier opens with $S_1^*$. Whatever $S_2$ the verifier answers, the probability of $\bigwedge_{x\in S_1^*}\bigvee_{y\in S_2}\forall z\,B(x,y,z)$ is below $q$, so by \cref{nonvf:lem:commute} the falsifier can search for an $N$ for which it has certified that $\Prob{\bigwedge_{x\in S_1^*}\bigvee_{y\in S_2}\bigwedge_{z\le N}B(x,y,z)}<q$, and play $\{0,\dots,N\}$. This policy is total and computable and keeps the verifier below $\Prob{P}+\varepsilon$. The statement for $\Sigma_3$ follows by exchanging roles.
+ \emph{(2)} Let $P=\forall x\,\exists y\,\forall z\,B(x,y,z)$ and fix $\varepsilon>0$. Choose $S_1^*$ with
+ \[\Prob{\textstyle\bigwedge_{x\in S_1^*}\exists y\,\forall z\,B(x,y,z)}\le\Prob{P}+\varepsilon/2\]
+ and a rational $q$ strictly between $\Prob{P}+\varepsilon/2$ and $\Prob{P}+\varepsilon$. The falsifier opens with $S_1^*$. Whatever $S_2$ the verifier answers, the probability of $\bigwedge_{x\in S_1^*}\bigvee_{y\in S_2}\forall z\,B(x,y,z)$ is below $q$, so by \cref{nonvf:lem:commute} the falsifier can search for an $N$ for which it has certified that $\Prob{\bigwedge_{x\in S_1^*}\bigvee_{y\in S_2}\bigwedge_{z\le N}B(x,y,z)}<q$, and play $\{0,\dots,N\}$. This policy is total and computable and keeps the verifier below $\Prob{P}+\varepsilon$. The statement for $\Sigma_3$ follows by exchanging roles.
 
  For the gap, let $H(x,y,z)$ be the $\Delta_0$ sentence ``it is not the case that $z>y$ and Turing machine $x$ halts at exactly step $z$'', and let
  \begin{equation*}
@@ -471,17 +474,17 @@ The discussion so far has made no distinction between a sentence and the event t
  \item (\emph{Calibration on base events.}) $\lP{B}=\uP{B}=\Prob{B}$ for $B\in\Delta_0$.
  \item (\emph{Duality and soundness.}) $\uP{\lnot P}=1-\lP{P}$, and $\lP{P}\le\Prob{P}\le\uP{P}$.
  \item (\emph{Continuity on one side.})
- \begin{equation*}
+ \begin{equation*}\begin{gathered}
       \lP{\exists x\,P(x)}=\sup_{S\in\finset\Nats}\lP{\textstyle\bigvee_{x\in S}P(x)},
-      \qquad
+      \\
       \uP{\forall x\,P(x)}=\inf_{S\in\finset\Nats}\uP{\textstyle\bigwedge_{x\in S}P(x)} .
-    \end{equation*}
+    \end{gathered}\end{equation*}
  \item (\emph{Semi-continuity on the other side.})
- \begin{equation*}
+ \begin{equation*}\begin{gathered}
       \lP{\forall x\,P(x)}\le\inf_{S\in\finset\Nats}\lP{\textstyle\bigwedge_{x\in S}P(x)},
-      \qquad
+      \\
       \uP{\exists x\,P(x)}\ge\sup_{S\in\finset\Nats}\uP{\textstyle\bigvee_{x\in S}P(x)},
-    \end{equation*}
+    \end{gathered}\end{equation*}
  and both inequalities can be strict: the first is $0<1$ for $P_{\mathrm{halt}}$ with $\Compcl=\Comp$, and the second is $1>0$ for $\lnot P_{\mathrm{halt}}$ with $\Compcl=\Comp$ and for $P_{\Ack}$ with $\Compcl=\PR$.
  \item (\emph{Intensionality.}) Neither value is a function of the event $\den{P}$: we have $\den{P_{\mathrm{halt}}}=\den{\top}$, but $\lP[\Comp]{P_{\mathrm{halt}}}=0$ and $\lP[\Comp]{\top}=1$.
  \item (\emph{Classical limit.}) If $\Compcl$ contains all policies, the inequalities in (4) become equalities and $\lP{P}=\uP{P}=\Prob{P}$.
