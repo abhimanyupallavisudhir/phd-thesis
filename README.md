@@ -59,6 +59,8 @@ python3 tools/humanize.py pangram final  # AI-detection check, one request per c
 python3 tools/humanize.py pangram-single # the same, one paragraph per request; this is the check every paragraph must pass
 ```
 
+To change a paragraph that has already been applied (a typo, a wide equation, removing a phrase), use `tools/humanize_edit.py`, which edits the `.tex` file and `units.json` together; it also has the loop for reworking paragraphs that Pangram flags. An edit made only in the `.tex` file makes the paragraph look new, and `extract` renumbers unit ids on every run.
+
 New or edited draft text must go through the same loop: `extract` keeps results for unchanged paragraphs, including those whose humanized text has already been applied. Two things to know about StealthGPT:
 
 - Sent in a batch, it sometimes blends the content of neighbouring paragraphs. If a rewrite looks garbled, clear that unit's `humanized` field and send again with `HUMANIZE_BATCH_WORDS=1`, which sends one paragraph per request.
