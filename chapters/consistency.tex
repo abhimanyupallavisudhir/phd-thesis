@@ -99,7 +99,7 @@ In Section~\ref{cfc:sec:cfcaster}, we show that \CFCaster{} improves consistency
 We create a long-horizon benchmark of 3,000 consistency checks for forecasts resolving in 2028. Our benchmark spans questions on various topics for which we will have no ground truth for more than three years, and thus serves as a nice testing ground for advanced LLM forecasters.
 
 
-We release the full code \footnote{\url{https://github.com/dpaleka/consistency-forecasting}} and the datasets \footnote{\url{https://huggingface.co/datasets/dpaleka/ccflmf}} used in the paper.
+We release the full code \footnote{\url{https://github.com/dpaleka/consistency-forecasting}} and the datasets \footnote{\url{https://huggingface.co/datasets/dpaleka/ccflmf}} used in this chapter.
 
 \begin{notation}
   \notn{LLM}{large language model}
@@ -136,7 +136,7 @@ We release the full code \footnote{\url{https://github.com/dpaleka/consistency-f
 \begin{notation*}
     Let $\ForecastingQuestions$ denote the set of forecasting questions we are interested in, $\Resolutions$ denote the set of possible outcomes/resolutions for an individual questions.
     \rebuttal{
-    In this paper, we focus on $\ForecastingQuestions$ as a set of binary forecasting questions, so $\Resolutions=\bools$.
+    In this chapter, we focus on $\ForecastingQuestions$ as a set of binary forecasting questions, so $\Resolutions=\bools$.
     }
     A \emph{Forecaster} is then a map $\Forecaster:\ForecastingQuestions\to\probs$.
     One special forecaster is the ground truth resolutions $\Resolution:\ForecastingQuestions\to\Resolutions$, \rebuttal{returning $1$ and $0$ probability for $\bools$, respectively.}
@@ -1035,7 +1035,7 @@ We generate question titles, deduplicate them using \textembedsmall{} embeddings
 \paragraph{Verification and improvement from human feedback.}
 In all of the above steps, we filter generated questions in using \gptfouro{} to check for properties such as the coherence between the body and title, the clarity and precision of the resolution criteria, and whether the question is about actual world events.
 Questions failing this step are discarded.
-To develop this step, we used a feedback form for human reviewers (authors of this paper) to suggest modifications to generated questions. These suggestions inform refinements to prompts and few-shot examples in our pipeline.
+To develop this step, we used a feedback form for human reviewers (the authors of the paper on which this chapter is based) to suggest modifications to generated questions. These suggestions inform refinements to prompts and few-shot examples in our pipeline.
 
 \subsection{Instantiating tuples of questions for consistency checks}
 \label{cfc:sec:instantiation}
@@ -1146,7 +1146,7 @@ We note that the selection of forecasters we test is quite limited,
 so we cannot guarantee the trends here are representative of future LLM forecasters.
 \rebuttal{Part of the correlation can be attributed to better models being both more consistent and better forecasters. For comparison, the correlations of the Brier score of our forecasters and the MMLU \citep{mmlu} (college split) error rate on the best approximation of the tested forecasters are 0.38 and 0.55 on the NewsAPI and scraped datasets, respectively.}
 
-We include all data (questions, tuples, forecasts, and scores) in the supplementary material.
+All data (questions, tuples, forecasts, and scores) are included in the supplementary material of the published paper \citep{palekaConsistencyChecksLanguage2024}.
 
 \begin{table*}[hbp]
     \centering
@@ -1371,7 +1371,7 @@ Future work should compare $\CFC[[\ExpectedEvidenceChecker{}]]{\Forecaster}$ aga
 
 Consistency violation and ground truth results for each of the \CFCaster{} configurations we experimented with are reported in Tables~\ref{cfc:tab:cf-nx},~\ref{cfc:tab:cf-px},~\ref{cfc:tab:cf-npx}~and~\ref{cfc:tab:cf-ee}. The results included are for the NewsAPI dataset and the arbitrage metric.
 Results for the scraped and 2028 synthetic datasets, as well as for the
-frequentist metric, look very similar; they are available in the supplementary data of this paper.
+frequentist metric, look very similar; they are available in the supplementary data of the published paper \citep{palekaConsistencyChecksLanguage2024}.
 
 Our key takeaways from these preliminary runs look hopeful:
 

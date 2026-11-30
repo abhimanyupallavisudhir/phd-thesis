@@ -535,8 +535,7 @@ describing real markets, Knightian uncertainty etc.)
 \section{Chain markets are MLPs}\label{agency:sec:mlp}
 % Source: main article, Section 3.
 
-\draft{The ``alignment lemma'' invoked in the source article comes from the research notes
-accompanying the \texttt{marketgrad} library; we reproduce it here. Give each node $i$ the
+\draft{The equivalence rests on an ``alignment lemma'', which we state first. Give each node $i$ the
 objective (``utility-inclusive profit at posted prices $p$''):}
 \[J_i \;=\; \underbrace{\sum_j p_j \cdot (s_{ij} \odot y_i)}_{\text{revenue}}
       \;-\; \underbrace{\sum_k \pi_i \cdot q_{k \to i}}_{\text{input bill}}
@@ -596,7 +595,7 @@ networks'' intuition that earlier work had sought (\cref{intro:sec:agency}). Not
 thought of as ``transposed static attention'': in markets, the goods are scarce while in
 transformers, the receiver-side attention budget is scarce).
 
-\draft{A version of \cref{agency:thm:chainmlp} with a discount between layers and a reward at each layer was already proved directly in \cref{mba:thm:backprop}, for the wide markets of \cref{ch:market-rl}, where the prices are set by an auction among agents with limited budgets.}
+\draft{A variant of \cref{agency:thm:chainmlp}, with a reward at every layer and a discount between layers, was already proved directly in \cref{mba:thm:backprop} for the wide markets of \cref{ch:market-rl}, in which agents with limited budgets determine the prices through an auction.}
 
 
 % ============================================================
@@ -751,7 +750,7 @@ In Section~\ref{agency:sec:hyperstition}
 Markets (equations \eqref{agency:eq:vbar}--\eqref{agency:eq:bellman}) tell us how to
 determine it.
 
-\draft{The main article's appendix of caveats and open questions is reproduced in
+\draft{Caveats and open questions are collected in
 Appendix~\ref{agency:sec:caveats}.}
 
 % ============================================================
@@ -784,7 +783,7 @@ tractability & exact inference factorizes into local messages & one backward swe
 price recursion as the rational theory of reward.}\label{agency:tab:dutchbook-overview}
 \end{table}
 
-One structural point comes first. No argument for Bayes determines the prior: a Dutch book says that, \emph{whatever} the prior is, the other credences are all entailed by it, or follow from it, through the sum and product rules. The right target for reward is the same (\cref{agency:tab:free-forced}). Coherence fixes the propagation and leaves the boundary data alone. It cannot do more than that, so coherence-based arguments cannot close caveat~I, just as no coherence argument determines a prior. This section is based on the author's research note ``Why price recursion? A Dutch book for reward''. All numerical assertions below have been verified by the script \code{verify/price\_recursion\_is\_coherent.py} of the \code{marketgrad-theory} repository, which passes all 93 of its checks.
+One structural point comes first. No argument for Bayes determines the prior: a Dutch book says that, \emph{whatever} the prior is, the other credences are all entailed by it, or follow from it, through the sum and product rules. The right target for reward is the same (\cref{agency:tab:free-forced}). Coherence fixes the propagation and leaves the boundary data alone. It cannot do more than that, so coherence-based arguments cannot close caveat~I, just as no coherence argument determines a prior. All numerical assertions below have been verified by a script of 93 numerical checks, all of which pass.
 
 \begin{table}[ht]\centering\small
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}

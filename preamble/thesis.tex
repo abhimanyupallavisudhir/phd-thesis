@@ -7,9 +7,13 @@
 
 % --- layout (University of Warwick guidelines: A4, >=40mm binding
 % --- margin, 1.5 line spacing for the main text) ---
-\usepackage[a4paper, left=40mm, right=25mm, top=25mm, bottom=25mm]{geometry}
+% footskip: the Warwick guide asks for page numbers at least 1.5 cm into the page;
+% with bottom=25mm and footskip=8mm the foot of the number is 17 mm from the edge.
+\usepackage[a4paper, left=40mm, right=25mm, top=25mm, bottom=25mm, footskip=8mm]{geometry}
 \usepackage{setspace}
 \onehalfspacing
+% let TeX stretch a line instead of letting long inline maths or \texttt run into the margin
+\emergencystretch=3em
 \usepackage{emptypage}
 
 % --- fonts / typography ---
@@ -71,6 +75,14 @@
 % --- citations ---
 \usepackage{natbib}
 
+% --- table of contents: room for two-digit section numbers (11.10, 11.10.1) ---
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{2.8em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{4.3em}{3.7em}}
+\renewcommand*\l@figure{\@dottedtocline{1}{1.5em}{2.8em}}
+\let\l@table\l@figure
+\makeatother
+
 % --- appendices within chapters ---
 \usepackage{appendix}
 
@@ -96,7 +108,7 @@
 % ============================================================
 \colorlet{draftcolor}{BrickRed}
 \newif\ifdraftfinal
-\draftfinalfalse   % \draftfinaltrue -> draft text typesets normally
+\draftfinaltrue   % submission: draft text typesets normally (\draftfinalfalse shows it in red)
 \NewDocumentCommand{\draftmark}{}{%
   \ifdraftfinal\else\marginpar{\scriptsize\color{draftcolor}[draft]}\fi}
 \NewDocumentCommand{\draft}{+m}{%
@@ -110,10 +122,13 @@
   \begin{quote}\itshape #1\end{quote}\medskip}
 
 % \chaptersource{...}: note attributing a chapter to its source paper.
+% In the submission (\draftfinaltrue) these notes are not printed: the
+% provenance of each chapter is stated once, in the Declaration.
 \NewDocumentCommand{\chaptersource}{+m}{%
+  \ifdraftfinal\else
   \begin{mdframed}[backgroundcolor=black!5, linewidth=0pt]
   \small #1
-  \end{mdframed}\medskip}
+  \end{mdframed}\medskip\fi}
 
 % Per-chapter notation table, placed at the end of the chapter's
 % introduction:
@@ -265,6 +280,17 @@
 % misc text helpers
 \newcommand{\nicett}[1]{{\texttt{#1}}}
 
-% Running heads: "4. TITLE" instead of book's "CHAPTER 4. TITLE", so long
-% chapter titles do not collide with the page number.
-\renewcommand{\chaptermark}[1]{\markright{\MakeUppercase{\ifnum\value{chapter}>0 \thechapter.\ \fi#1}}}
+% Running heads: "4. Title" in slanted mixed case instead of book's
+% "CHAPTER 4. TITLE": the longest chapter titles, set in capitals, ran into
+% the page number. \nouppercasemarks is used around the contents lists and
+% the bibliography in main.tex so that their heads match the chapters.
+\makeatletter
+\newcommand{\nouppercasemarks}{\let\MakeUppercase\@firstofone}
+\renewcommand*{\ps@headings}{%
+  \let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\@oddhead{{\slshape\rightmark}\hfil\thepage}%
+  \let\@evenhead\@oddhead
+  \let\@mkboth\markboth
+  \def\chaptermark##1{\markright{\ifnum\c@chapter>0 \thechapter.\ \fi##1}}}
+\makeatother
+\pagestyle{headings}

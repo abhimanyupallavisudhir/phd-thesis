@@ -30,7 +30,7 @@
 \begin{draftblock}
 Everything in \cref{part:oversight} depended in the end on access to a ground truth. Recursive information markets priced information based on how much it updates a buyer's beliefs about something that will eventually be checked, and our oversight benchmark scored protocols on questions whose answers were known. The tools economics provides for eliciting beliefs make the same assumption: a proper scoring rule pays out for a prediction once the truth is revealed, and a prediction market pays out contracts conditional on the occurrence or non-occurrence of an event.
 
-What can be done when no such truth is ever revealed? The cleanest place to start is first-order logic, where ``never resolves'' can be made precise. Some sentences are verified if true, some are falsified if false, and many, like ``all men are mortal'', are neither. In this chapter, we first prove that no scoring rule and no payoff function of a tradable asset can directly elicit honest probabilities about such sentences, and that this fails at the very first level at which sentences are neither verifiable nor falsifiable. We then show how to evade this impossibility by making the sentence the stakes of a game between a verifier and a falsifier, whose moves eventually resolve. The value of this game is exactly the probability of the sentence. The rest of the chapter asks how much of this survives when the players are computationally bounded.
+The next question we ask is what to do when no such truth is ever revealed. The cleanest place to start is first-order logic, where the notion of ``never resolves'' can be made precise. There are sentences that are verified in case they are true, sentences that are falsified in case they are false, and many sentences (such as ``all men are mortal'') that belong to neither category. In this chapter, we first prove that no scoring rule, and no payoff function of a tradable asset, can directly elicit honest probabilities about such sentences, and that this impossibility already holds at the very first level at which sentences are neither verifiable nor falsifiable. We then show how to sidestep the impossibility by turning the sentence into the stakes of a game played by a verifier and a falsifier, in which the players' moves do eventually resolve. The value of this game turns out to be exactly the probability of the sentence. The remainder of the chapter asks how much of this survives when the players are computationally bounded.
 \end{draftblock}
 
 
@@ -49,7 +49,7 @@ Although falsifiability occupies a central role in the imagination of philosophe
 In all of these cases, there is no source of ground truth that lets us resolve the question with certainty: verifying ``all men are mortal'' would need checking an infinite number of men who will ever be born; falsifying it would require finding an immortal man, but proving him to be immortal will take infinite time. Yet these are all very common sentences, which we may find it useful to have a probability estimate on.
 
 % (L) the following sentence and Fig are from the long version's introduction.
-In this paper we will be concerned with designing prediction markets for sentences in \emph{first-order logic} (FOL), though our results may also be straightforwardly generalized to a hyperarithmetical logic up to any computable ordinal (see e.g. \citet{pohlersComputabilityTheoryHyperarithmetical1999, ashComputableStructuresHyperarithmetical2000, moschovakisDescriptiveSetTheory2009, kechrisClassicalDescriptiveSet1995} for standard introductions); Fig~\ref{nonvf:fig:fol} shows the ``arithmetical hierarchy'' of First-Order Logic sentences.
+In this chapter we will be concerned with designing prediction markets for sentences in \emph{first-order logic} (FOL), though our results may also be straightforwardly generalized to a hyperarithmetical logic up to any computable ordinal (see e.g. \citet{pohlersComputabilityTheoryHyperarithmetical1999, ashComputableStructuresHyperarithmetical2000, moschovakisDescriptiveSetTheory2009, kechrisClassicalDescriptiveSet1995} for standard introductions); Fig~\ref{nonvf:fig:fol} shows the ``arithmetical hierarchy'' of First-Order Logic sentences.
 
 \begin{figure}
     \centering
@@ -68,7 +68,7 @@ The pitfalls of the first method are explained in Section~\ref{nonvf:sec:impossi
 We propose a new framework for eliciting probabilities on non-VF sentences: we allow agents to bid for the opportunity of playing the \emph{verification-falsification game} for that sentence, and take the value of the bid to be their implied probability for that sentence. {There are limitations to our mechanism, such as when one side of the game is much easier to play than the other, and we outline some ideas on how these may be overcome.}
 
 \begin{draftblock}
-Three questions have to be kept apart in what follows, because they have different answers. The first is \emph{settlement}: can a computable rule settle bets on a sentence $P$ in the limit? The second is \emph{forcing}: does the game, when it is played by computationally bounded players, pin down the probability of $P$ as the only price at which neither side can be exploited? The third is \emph{discovery}: can a computable market actually find that price in the limit? \Cref{nonvf:tab:summary} summarizes the answers for players that are restricted to computable policies. The second row is the one to note. For $\Sigma_2$ and $\Pi_2$ sentences computable players do force the correct price, and yet no computable market can find it.
+There are three questions here which must not be confused, since they have different answers. The first is \emph{settlement}: can a computable rule settle bets on a sentence $P$ in the limit? The second is \emph{forcing}: does the game, when it is played by computationally bounded players, pin down the probability of $P$ as the only price at which neither side can be exploited? The third is \emph{discovery}: is a computable market actually able to find that price in the limit? \Cref{nonvf:tab:summary} summarizes the answers for players which are limited to computable policies. The second row is the one to note. For $\Sigma_2$ and $\Pi_2$ sentences, although computable players do force the correct price, there is no computable market that can find it.
 
 \begin{table}[ht]
 \centering\small
@@ -142,48 +142,48 @@ Theorem~\ref{nonvf:thm:nogo} shows there is no general mechanism to give a prope
 
 \begin{draftblock}
 \begin{definition}[Asset and scoring mechanisms]
-  Let $\Props$ be a class of arithmetical sentences. An \emph{asset mechanism} for $\Props$ is a computable real-valued function $v:\Nats\times\Props\to\Reals$ such that, for every $P\in\Props$, $\lim_{t\to\infty}v(t,P)$ is $1$ if $P$ is true and $0$ if $P$ is false. Let $s:(0,1)\to\Reals$ be a strictly proper scoring rule, e.g.\ $s(p)=\log(p)$, and let $p_0\in(0,1)$ be a rational number with $s(p_0)\ne s(1-p_0)$. A \emph{scoring mechanism} for $s$ and $\Props$ is a computable real-valued function $\sigma:\Nats\times\Props\times\left((0,1)\cap\Rats\right)\to\Reals$ such that $\lim_{t\to\infty}\sigma(t,P,p)$ is $s(p)$ if $P$ is true and $s(1-p)$ if $P$ is false.
-  \label{nonvf:def:mechanisms}
+ Let $\Props$ be a class of arithmetical sentences. An \emph{asset mechanism} for $\Props$ is a computable real-valued function $v:\Nats\times\Props\to\Reals$ such that, for all $P\in\Props$, $\lim_{t\to\infty}v(t,P)$ is $1$ if $P$ is true and $0$ if $P$ is false. Let $s:(0,1)\to\Reals$ be a strictly proper scoring rule, e.g.\ $s(p)=\log(p)$, and let $p_0\in(0,1)$ be a rational number with $s(p_0)\ne s(1-p_0)$. A \emph{scoring mechanism} for $s$ and $\Props$ is a computable real-valued function $\sigma:\Nats\times\Props\times\left((0,1)\cap\Rats\right)\to\Reals$ such that $\lim_{t\to\infty}\sigma(t,P,p)$ is $s(p)$ if $P$ is true and $s(1-p)$ if $P$ is false.
+ \label{nonvf:def:mechanisms}
 \end{definition}
 
 \begin{theorem}[Sharp impossibility at $\Sigma_2$ and $\Pi_2$]
-  There is no asset mechanism and no scoring mechanism for $\Props=\Sigma_2$, and none for $\Props=\Pi_2$. More strongly, there is no computable rational-valued function $v:\Nats\times\Sigma_2\to\Rats$ such that
-  \begin{equation*}
+ There is no asset mechanism and no scoring mechanism for $\Props=\Sigma_2$, and none for $\Props=\Pi_2$. Even more, there does not exist a computable function $v:\Nats\times\Sigma_2\to\Rats$, valued in the rationals, such that
+ \begin{equation*}
     \liminf_{t\to\infty}v(t,P)>\tfrac12\ \text{ for every true }P\in\Sigma_2
     \qquad\text{and}\qquad
     \limsup_{t\to\infty}v(t,P)<\tfrac12\ \text{ for every false }P\in\Sigma_2 .
   \end{equation*}
-  \label{nonvf:thm:nogo}
+ \label{nonvf:thm:nogo}
 \end{theorem}
 \begin{proof}
-  We begin with the last statement. Suppose that such a $v$ existed. Then for every $P\in\Sigma_2$,
-  \begin{equation*}
+ We begin by proving the last statement. Assume that such a $v$ does exist. Then for every $P\in\Sigma_2$,
+ \begin{equation*}
     P\text{ is true}
     \iff\exists T\,\forall t\ge T\ \big(v(t,P)>\tfrac12\big)
     \iff\forall T\,\exists t\ge T\ \big(v(t,P)\ge\tfrac12\big).
   \end{equation*}
-  Indeed, if $P$ is true then $v(t,P)$ is eventually above $\tfrac12$, which gives both conditions, and if $P$ is false then it is eventually below $\tfrac12$, and both conditions fail. Since $v$ is computable and rational-valued, the comparisons with $\tfrac12$ are decidable, so the last condition is a $\Pi_2$ definition of the set of true $\Sigma_2$ sentences. That set is $\Sigma_2$-complete, and a $\Sigma_2$-complete set is not $\Pi_2$, by the hierarchy theorem. This is a contradiction.
+ To see this, note that if $P$ is true then $v(t,P)$ is eventually above $\tfrac12$, which gives both conditions, whereas if $P$ is false then it is eventually below $\tfrac12$, and both conditions fail. But $v$ is computable and takes only rational values, so comparison with $\tfrac12$ is decidable, whence the last condition is a $\Pi_2$ definition of the set of $\Sigma_2$ sentences which are true. That set is $\Sigma_2$-complete, and a $\Sigma_2$-complete set is not $\Pi_2$, by the hierarchy theorem. So we have a contradiction.
 
-  Now let $v$ be an asset mechanism for $\Sigma_2$, and let $q(t,P)$ be a computable rational approximation with $|q(t,P)-v(t,P)|\le\tfrac14$. Since $v(t,P)$ converges to $0$ or to $1$, $q(t,P)$ is eventually at least $\tfrac34$ if $P$ is true and eventually at most $\tfrac14$ if $P$ is false, which we have just shown to be impossible. This is one direction of Shoenfield's limit lemma \citep{shoenfieldDegreesUnsolvability1959}: what a computable function decides in the limit is $\Delta_2$. For a scoring mechanism $\sigma$, fix a rational $c$ strictly between $s(p_0)$ and $s(1-p_0)$ and a rational $\delta>0$ smaller than the distance from $c$ to either of them, and let $q(t,P)$ be a computable rational approximation of $\sigma(t,P,p_0)$ to within $\delta/2$. Then $q(t,P)$ is eventually on the side of $s(p_0)$ if $P$ is true and eventually on the side of $s(1-p_0)$ if $P$ is false, and the argument above applies with $c$ in place of $\tfrac12$. Finally, a mechanism $v$ for $\Pi_2$ would give the mechanism $(t,P)\mapsto1-v(t,\lnot P)$ for $\Sigma_2$.
+ Next suppose $v$ is an asset mechanism for $\Sigma_2$, and let $q(t,P)$ be a computable rational approximation with $|q(t,P)-v(t,P)|\le\tfrac14$. Since $v(t,P)$ converges to $0$ or to $1$, $q(t,P)$ is eventually at least $\tfrac34$ if $P$ is true and eventually at most $\tfrac14$ if $P$ is false, which we have just shown to be impossible. This is one direction of Shoenfield's limit lemma \citep{shoenfieldDegreesUnsolvability1959}: what a computable function decides in the limit is $\Delta_2$. For a scoring mechanism $\sigma$, fix a rational $c$ strictly between $s(p_0)$ and $s(1-p_0)$ and a rational $\delta>0$ smaller than the distance from $c$ to either of them, and let $q(t,P)$ be a computable rational approximation of $\sigma(t,P,p_0)$ to within $\delta/2$. Then $q(t,P)$ is eventually on the side of $s(p_0)$ if $P$ is true and eventually on the side of $s(1-p_0)$ if $P$ is false, and the argument above applies with $c$ in place of $\tfrac12$. Finally, a mechanism $v$ for $\Pi_2$ would imply the mechanism $(t,P)\mapsto1-v(t,\lnot P)$ for $\Sigma_2$.
 \end{proof}
 
-The theorem is sharp. One level down there is an asset mechanism: for $P=\exists x\,B(x)$ in $\Sigma_1$ let $v(t,P)$ be $1$ if $B(x)$ holds for some $x\le t$ and $0$ otherwise, and for $P\in\Pi_1$ use $1-v(t,\lnot P)$. So settlement in the limit breaks down exactly at the level where sentences stop being verifiable or falsifiable, and not somewhere higher up. What survives at the second level is settlement on one side only, which is the notion of learning in the limit studied by \citet{goldLimitingRecursion1965}, \citet{putnamTrialAndErrorPredicates1965} and \citet{kellyLogicReliableInquiry1996}.
+The theorem is sharp. One level down there is an asset mechanism: for $P=\exists x\,B(x)$ in $\Sigma_1$ let $v(t,P)$ be $1$ if $B(x)$ holds for some $x\le t$ and $0$ otherwise, and for $P\in\Pi_1$ use $1-v(t,\lnot P)$. Settlement in the limit therefore fails precisely at the level at which sentences cease to be verifiable or falsifiable, and not at some higher level. At the second level we are left with one-sided settlement, namely the notion of learning in the limit considered by \citet{goldLimitingRecursion1965}, \citet{putnamTrialAndErrorPredicates1965} and \citet{kellyLogicReliableInquiry1996}.
 
 \begin{proposition}[One-sided settlement for $\Sigma_2$]
-  There is a computable function $v:\Nats\times\Sigma_2\to\{0,1\}$ such that, for every $P\in\Sigma_2$, $\lim_{t\to\infty}v(t,P)=1$ if and only if $P$ is true. If $P$ is false, then $v(t,P)=0$ for infinitely many $t$.
-  \label{nonvf:prop:onesided}
+ There is a computable function $v:\Nats\times\Sigma_2\to\{0,1\}$ such that, for each $P\in\Sigma_2$, $\lim_{t\to\infty}v(t,P)=1$ if and only if $P$ is true. If $P$ is false, then $v(t,P)=0$ for infinitely many $t$.
+ \label{nonvf:prop:onesided}
 \end{proposition}
 \begin{proof}
-  Let $P=\exists x\,\forall y\,B(x,y)$ with $B\in\Delta_0$. Let $x_t$ be the least $x\le t$ such that $B(x,y)$ holds for all $y\le t$, or $\bot$ if there is none, and set $v(t,P)=1$ if $x_t\ne\bot$ and $x_t=x_{t-1}$, and $v(t,P)=0$ otherwise. If $P$ is true and $x^*$ is its least witness, then every $x<x^*$ is refuted by some $y_x$, so $x_t=x^*$ as soon as $t$ exceeds $x^*$ and all the $y_x$, and from then on $v(t,P)=1$. If $P$ is false, every candidate is eventually refuted. A candidate that is refuted is replaced by a larger one or by $\bot$, so $x_t$ never settles, and $v(t,P)=0$ infinitely often.
+ Let $P=\exists x\,\forall y\,B(x,y)$ with $B\in\Delta_0$. Let $x_t$ be the least $x\le t$ such that $B(x,y)$ holds for all $y\le t$, or $\bot$ if there is none, and set $v(t,P)=1$ if $x_t\ne\bot$ and $x_t=x_{t-1}$, and $v(t,P)=0$ otherwise. If $P$ is true and $x^*$ is its least witness, then every $x<x^*$ is refuted by some $y_x$, so $x_t=x^*$ the moment $t$ exceeds $x^*$ and all the $y_x$, and from then on $v(t,P)=1$. If $P$ is false, every candidate will be refuted eventually. A refuted candidate is replaced by a larger candidate or by $\bot$, so $x_t$ never settles, and $v(t,P)=0$ infinitely often.
 \end{proof}
 
-A bet on a $\Sigma_2$ sentence can therefore be settled in such a way that a true sentence pays from some time onwards. What cannot be arranged is that a false sentence stops paying from some time onwards as well, and a price needs both.
+For bets on $\Sigma_2$ sentences it is therefore possible to arrange settlement so that a true sentence will pay out from some time onwards. What cannot be arranged in addition is that a false sentence ceases to pay from some time onwards, and a price requires both.
 \end{draftblock}
 
 \section{Ranged VF games}
 \label{nonvf:sec:framework}
 
-In this paper, we propose a game-theoretic solution motivated by the following intuition. If you believe that ``all men are mortal'', then you should agree to the following bet: I can choose the name of any man, and you must be able to give the year by which he will be dead. If you succeed, you win the bet; if you don't, I win. This is formally analogous to the classic Verification-Falsification (VF) game from \citet{hintikkaGameTheoreticSemantics1997}, described in Def~\ref{nonvf:def:vfgame}.
+In this chapter, we propose a game-theoretic solution motivated by the following intuition. If you believe that ``all men are mortal'', then you should agree to the following bet: I can choose the name of any man, and you must be able to give the year by which he will be dead. If you succeed, you win the bet; if you don't, I win. This is formally analogous to the classic Verification-Falsification (VF) game from \citet{hintikkaGameTheoreticSemantics1997}, described in Def~\ref{nonvf:def:vfgame}.
 
 \begin{definition}[Verification-Falsification game]
   To each FOL sentence $P$ we associate a sequential game between two players, the ``Verifier'' ($V$) and the ``Falsifier'' ($F$). If $P$ is $\Delta_0$, then $V$ or $F$ win \$1 if $P$ is true or false respectively. Else if $P$ is $\Sigma_n$, then $V$ goes first and if $P$ is $\Pi_n$, then $F$ goes first. The first player chooses $x\in\Nats$ as their move, and the game proceeds as the VF game for $P[x]$ (i.e. the leading bound variable substituted with $x$). Some variations:
@@ -207,53 +207,53 @@ We will continue to freely write $\bigcup_{i}X_i$ and $\bigcap_{i}X_i$ in the lo
 
 \begin{draftblock}
 \begin{theorem}[Exact determinacy of the ranged VF game]
-  Assume a FOL algebra with a countably additive probability distribution $\Problem$ defined on the $\sigma$-algebra generated by $\Delta_0$, and let $P$ be a sentence in this FOL algebra. Then the ranged VF game for $P$ has a value, and this value is the probability of $P$:
-  \begin{equation*}
+ Consider a FOL algebra equipped with a countably additive probability distribution $\Problem$ defined on the $\sigma$-algebra generated by $\Delta_0$, and let $P$ be a sentence in this FOL algebra. Then the ranged VF game for $P$ has a value, and this value is the probability of $P$:
+ \begin{equation*}
     \sup_{\pi_V}\inf_{\pi_F}\Prob{P[\pi_V,\pi_F]} =
     \Prob{P} =
     \inf_{\pi_F}\sup_{\pi_V}\Prob{P[\pi_V,\pi_F]}
   \end{equation*}
-  (where the $\sup$ and $\inf$ are taken over all policies $\Props\to\finset\Nats$). We will denote the left-hand and right-hand sides as $\Prob[-]{P}$ and $\Prob[+]{P}$ respectively.
-  \label{nonvf:thm:supinf}
+ (where the $\sup$ and $\inf$ are taken over all policies $\Props\to\finset\Nats$). We will refer to the left-hand and right-hand sides as $\Prob[-]{P}$ and $\Prob[+]{P}$ respectively.
+ \label{nonvf:thm:supinf}
 \end{theorem}
 
-The proof goes by induction over positions of the game that have been partly played, so we first fix some conventions for them. After $m$ rounds, the first $m$ quantifiers of $P$ have been replaced by finite disjunctions and conjunctions over the sets that were played. We call such a string of finite disjunctions and conjunctions a \emph{bounded prefix} and denote it by $\mathcal{B}$, so that a position has the form $\mathcal{B}\,\exists y\,\psi(\vec{x},y)$ or $\mathcal{B}\,\forall y\,\psi(\vec{x},y)$. The player whose turn it is picks one non-empty finite set $S$, which is used in every branch of $\mathcal{B}$, and the position becomes $\mathcal{B}\bigvee_{y\in S}\psi(\vec{x},y)$ or $\mathcal{B}\bigwedge_{y\in S}\psi(\vec{x},y)$ respectively. Nothing is lost by sharing the set between branches. A player who would prefer a different set in each branch can play the union of these sets, because a larger set never hurts the player who picks it. For a position $P$ we write $P_S$ for the position reached when the player to move plays $S$.
+We will argue by induction on partially played positions of the game, so we need some notation for those. At the end of $m$ rounds, the first $m$ quantifiers of $P$ will have been replaced by finite disjunctions and conjunctions ranging over the sets played so far. We call such a string of finite disjunctions and conjunctions a \emph{bounded prefix} and denote it by $\mathcal{B}$, so that a position has the form $\mathcal{B}\,\exists y\,\psi(\vec{x},y)$ or $\mathcal{B}\,\forall y\,\psi(\vec{x},y)$. The player whose turn it is picks one non-empty finite set $S$, which is used in every branch of $\mathcal{B}$, and the position becomes $\mathcal{B}\bigvee_{y\in S}\psi(\vec{x},y)$ or $\mathcal{B}\bigwedge_{y\in S}\psi(\vec{x},y)$ respectively. It is without loss of generality to assume that the same set is used in all branches: if a player wanted to use different sets in different branches, that player could just play their union, since it never hurts the player who chooses a set to have a larger one. For a position $P$ we write $P_S$ for the position reached when the player to move plays $S$.
 
 \begin{lemma}[Bounded prefixes commute with monotone limits]
-  For any bounded prefix $\mathcal{B}$ and any family of events $E(\vec{x},y)$,
-  \begin{equation*}
+ For any bounded prefix $\mathcal{B}$ and any family of events $E(\vec{x},y)$,
+ \begin{equation*}
     \mathcal{B}\bigcup_{y\in\Nats}E(\vec{x},y)=\bigcup_{N\in\Nats}\mathcal{B}\bigcup_{y\le N}E(\vec{x},y),
     \qquad
     \mathcal{B}\bigcap_{y\in\Nats}E(\vec{x},y)=\bigcap_{N\in\Nats}\mathcal{B}\bigcap_{y\le N}E(\vec{x},y),
   \end{equation*}
-  where the union on the right is increasing in $N$ and the intersection on the right is decreasing in $N$.
-  \label{nonvf:lem:commute}
+ where the union on the right is increasing in $N$ and the intersection on the right is decreasing in $N$.
+ \label{nonvf:lem:commute}
 \end{lemma}
 \begin{proof}
-  For the first identity we use induction on the length of $\mathcal{B}$, the case of the empty prefix being trivial. A finite union commutes with any union. For a finite intersection over $i\in S$ of increasing families $A_{i,0}\subseteq A_{i,1}\subseteq\dots$, a point that lies in $\bigcup_NA_{i,N}$ for each $i$ lies in $A_{i,N_i}$ for some $N_i$, and hence in every $A_{i,N}$ with $N=\max_{i\in S}N_i$, which is finite because $S$ is. The other inclusion is immediate. The second identity follows from the first by taking complements.
+ For the first identity we argue by induction on the length of $\mathcal{B}$. The empty prefix case is trivial. A finite union commutes with any union. For a finite intersection over $i\in S$ of increasing families $A_{i,0}\subseteq A_{i,1}\subseteq\dots$, a point that lies in $\bigcup_NA_{i,N}$ for each $i$ lies in $A_{i,N_i}$ for some $N_i$, and hence in every $A_{i,N}$ with $N=\max_{i\in S}N_i$, which is finite because $S$ is. The other inclusion is immediate. Taking complements in the first identity yields the second.
 \end{proof}
 
 \begin{proof}[Proof of \cref{nonvf:thm:supinf}]
-  We prove the statement for all positions, by induction on the number $k$ of quantifiers that are still unbounded. If $k=0$ there are no moves and all three quantities are $\Prob{P}$. Suppose the statement holds for $k$, let $P=\mathcal{B}\,\forall y\,\psi(\vec{x},y)$ have $k+1$ unbounded quantifiers, and fix $\varepsilon>0$.
+ We prove the statement for all positions, by induction on the number $k$ of quantifiers that are still unbounded. If $k=0$ there are no moves and all three quantities are $\Prob{P}$. Let us assume that the statement holds for $k$, let $P=\mathcal{B}\,\forall y\,\psi(\vec{x},y)$ have $k+1$ unbounded quantifiers, and fix $\varepsilon>0$.
 
-  \emph{Lower bound.} For every move $S$ of $F$, the position $P_S=\mathcal{B}\bigwedge_{y\in S}\psi(\vec{x},y)$ has $k$ unbounded quantifiers, and it contains $P$ as an event, so $\Prob{P_S}\ge\Prob{P}$. By the inductive hypothesis $V$ has a policy for $P_S$ that guarantees at least $\Prob{P_S}-\varepsilon$. Since $V$ sees $S$ before it moves, it can follow this policy after each $S$, and this guarantees at least $\Prob{P}-\varepsilon$ in the game for $P$. Hence $\Prob[-]{P}\ge\Prob{P}$.
+ \emph{Lower bound.} For every move $S$ of $F$, the position $P_S=\mathcal{B}\bigwedge_{y\in S}\psi(\vec{x},y)$ has $k$ unbounded quantifiers, and it contains $P$ as an event, so $\Prob{P_S}\ge\Prob{P}$. By the inductive hypothesis $V$ has a policy for $P_S$ that guarantees at least $\Prob{P_S}-\varepsilon$. Since $V$ sees $S$ before it moves, it can follow this policy after each $S$, and this guarantees at least $\Prob{P}-\varepsilon$ in the game for $P$. Hence $\Prob[-]{P}\ge\Prob{P}$.
 
-  \emph{Upper bound.} By \cref{nonvf:lem:commute} the events $P_{\{0,\dots,N\}}$ decrease to $P$ as $N\to\infty$, so by continuity of probability there is a single finite set $S^*$ with $\Prob{P_{S^*}}\le\Prob{P}+\varepsilon/2$. By the inductive hypothesis $F$ has a policy for $P_{S^*}$ that holds $V$ to at most $\Prob{P_{S^*}}+\varepsilon/2$. Playing $S^*$ and then this policy holds $V$ to at most $\Prob{P}+\varepsilon$ in the game for $P$. Hence $\Prob[+]{P}\le\Prob{P}$.
+ \emph{Upper bound.} By \cref{nonvf:lem:commute} the events $P_{\{0,\dots,N\}}$ decrease to $P$ as $N\to\infty$. Thus, by continuity of probability, there exists a single finite set $S^*$ with $\Prob{P_{S^*}}\le\Prob{P}+\varepsilon/2$. By the inductive hypothesis $F$ has a policy for $P_{S^*}$ that holds $V$ to at most $\Prob{P_{S^*}}+\varepsilon/2$. Playing $S^*$ and then following this policy holds $V$ to at most $\Prob{P}+\varepsilon$ in the game for $P$. Hence $\Prob[+]{P}\le\Prob{P}$.
 
-  Since $\Prob[-]{P}\le\Prob[+]{P}$ always holds, the three quantities are equal. If instead $P=\mathcal{B}\,\exists y\,\psi(\vec{x},y)$, we apply the case just proved to $\lnot P$, in whose game the two players exchange roles and the payoff to the verifier is one minus the payoff in the game for $P$.
+ Since $\Prob[-]{P}\le\Prob[+]{P}$ always holds, the three quantities are equal. If instead $P=\mathcal{B}\,\exists y\,\psi(\vec{x},y)$, we apply the case just proved to $\lnot P$, in whose game the roles of the two players are interchanged and the payoff of the verifier is one minus the payoff in the game for $P$.
 \end{proof}
 
-It is essential for this result that the players choose finite sets and not single numbers, which is the reason for our modification of Hintikka's game.
+For this result it is essential that the players choose finite sets of numbers rather than single numbers. This is why we had to modify Hintikka's game.
 
 \begin{proposition}[Ranged moves are necessary]
-  In the VF game in which each move is a single $x\in\Nats$, there is a $\Sigma_1$ sentence $P$ with $\Prob{P}=1$ for which the verifier can guarantee no more than $\tfrac12$.
-  \label{nonvf:prop:ranged}
+ In the VF game where each move is a single $x\in\Nats$, there is a $\Sigma_1$ sentence $P$ with $\Prob{P}=1$ for which the verifier can guarantee no more than $\tfrac12$.
+ \label{nonvf:prop:ranged}
 \end{proposition}
 \begin{proof}
-  Let $X$ be a random variable with $\Prob{X=n}=2^{-(n+1)}$ for $n\in\Nats$, and let $P=\exists n\,(X=n)$. Then $\Prob{P}=1$, but a verifier who must name a single $n$ wins with probability at most $\sup_n\Prob{X=n}=\tfrac12$.
+ Suppose $X$ is a random variable with $\Prob{X=n}=2^{-(n+1)}$ for $n\in\Nats$, and let $P=\exists n\,(X=n)$. Then $\Prob{P}=1$, but if the verifier has to name a single $n$, then it wins with probability at most $\sup_n\Prob{X=n}=\tfrac12$.
 \end{proof}
 
-This is the formal counterpart of the remark above that one may be certain that all men are mortal without knowing the year in which any one of them will die. In the ranged game the verifier of $\exists n\,(X=n)$ plays $\{0,\dots,N\}$ and wins with probability $1-2^{-(N+1)}$, which is as close to $1$ as it likes.
+This is the formal expression of the point made above, that we can be certain that all men are mortal without knowing the date of death of any one of them. In the ranged game the verifier of $\exists n\,(X=n)$ plays $\{0,\dots,N\}$ and wins with probability $1-2^{-(N+1)}$, which is as close to $1$ as it likes.
 \end{draftblock}
 
 Several elicitation mechanisms are now immediate:
@@ -282,41 +282,41 @@ There are two practical limitations of our work:
 \end{enumerate}
 
 \begin{draftblock}
-Both limitations can be analysed exactly. We take the second one first, since it is the more serious, and return to the size of moves in \cref{nonvf:sec:movecost}.
+Both of these limitations admit an exact analysis. We take the second one first, since it is the more serious, and return to the size of moves in \cref{nonvf:sec:movecost}.
 
 \subsection{Lower and upper values}
 \label{nonvf:sec:openloop}
 
-Let $\Compcl$ be a class of policies, for example the polynomial-time policies, the primitive recursive policies $\PR$, or the class $\Comp$ of all total computable policies. Call a policy \emph{open-loop} if its move in every round is a fixed finite set which does not depend on what the opponent has played. Every class of interest contains the open-loop policies, since they are constant functions.
+Let $\Compcl$ be a class of policies, such as the polynomial-time policies, the class $\PR$ of primitive recursive policies, or the class $\Comp$ of all total computable policies. We call a policy \emph{open-loop} if in every round its move is some fixed finite set independent of the opponent's play. Open-loop policies are constant functions, so they belong to every class of interest.
 
 \begin{lemma}[Open-loop best response]
-  Let $\Compcl$ be a class of policies that contains all open-loop policies. For every sentence $P$ and every fixed policy $\pi_V$, respectively every fixed policy $\pi_F$,
-  \begin{equation*}
+ Let $\Compcl$ be a class of policies which includes all open-loop policies. For every sentence $P$ and every fixed policy $\pi_V$, respectively every fixed policy $\pi_F$,
+ \begin{equation*}
     \inf_{\pi_F\in\Compcl}\Prob{P[\pi_V,\pi_F]}=\inf_{\pi_F}\Prob{P[\pi_V,\pi_F]},
     \qquad
     \sup_{\pi_V\in\Compcl}\Prob{P[\pi_V,\pi_F]}=\sup_{\pi_V}\Prob{P[\pi_V,\pi_F]} .
   \end{equation*}
-  \label{nonvf:lem:openloop}
+ \label{nonvf:lem:openloop}
 \end{lemma}
 \begin{proof}
-  The infimum over $\Compcl$ is at least the infimum over all policies. For the converse, take any $\pi_F$. The moves of the game do not depend on chance and there are finitely many rounds, so the pair $(\pi_V,\pi_F)$ produces one sequence of moves $S_1,\dots,S_k$. The open-loop policy that plays these same sets in the falsifier's rounds produces the same sequence against $\pi_V$, hence the same final sentence, and it belongs to $\Compcl$. The second identity is proved in the same way.
+ The infimum over $\Compcl$ is at least the infimum over all policies. For the converse, take any $\pi_F$. The moves of the game do not depend on chance and there are finitely many rounds, so the pair $(\pi_V,\pi_F)$ produces one sequence of moves $S_1,\dots,S_k$. The open-loop policy that plays these same sets in the falsifier's rounds produces the same sequence against $\pi_V$, hence the same final sentence, and it belongs to $\Compcl$. The proof of the second identity is analogous.
 \end{proof}
 
-Two things follow. First, it makes no difference whether both players are restricted to $\Compcl$ or only one of them is. We define the \emph{lower} and \emph{upper value} of $P$ for the class $\Compcl$ as
+There are two consequences of this. First, it makes no difference whether both players are restricted to $\Compcl$ or only one of them is. We define the \emph{lower} and \emph{upper value} of $P$ for the class $\Compcl$ as
 \begin{align}
   \lP{P}&:=\sup_{\pi_V\in\Compcl}\inf_{\pi_F\in\Compcl}\Prob{P[\pi_V,\pi_F]}=\sup_{\pi_V\in\Compcl}\inf_{\pi_F}\Prob{P[\pi_V,\pi_F]},\label{nonvf:eq:lower}\\
   \uP{P}&:=\inf_{\pi_F\in\Compcl}\sup_{\pi_V\in\Compcl}\Prob{P[\pi_V,\pi_F]}=\inf_{\pi_F\in\Compcl}\sup_{\pi_V}\Prob{P[\pi_V,\pi_F]}.\label{nonvf:eq:upper}
 \end{align}
-Second, by \cref{nonvf:thm:supinf} these values always lie on either side of the probability:
+Second, by \cref{nonvf:thm:supinf}, the two values always lie on opposite sides of the probability:
 \begin{equation}
   \lP{P}\ \le\ \Prob{P}\ \le\ \uP{P} .\label{nonvf:eq:bounds}
 \end{equation}
 
-The lower value is the highest price that a verifier restricted to $\Compcl$ can safely pay for its seat in the game, and the upper value is the lowest price at which a falsifier restricted to $\Compcl$ can safely let the verifier have it. Their difference is a \emph{computational bid--ask spread}. Note which player the restriction binds. The player on the outside of \eqref{nonvf:eq:lower} or \eqref{nonvf:eq:upper} has to commit to one policy in $\Compcl$ that works against every opponent, whereas the best reply to a given policy is a fixed finite sequence of moves and needs no computation at all. A computational restriction therefore only ever hurts the player who has to commit.
+We interpret the lower value as the largest amount a verifier restricted to $\Compcl$ can pay for its seat in the game without risking a loss, and the upper value as the smallest amount at which a falsifier restricted to $\Compcl$ can let the verifier have that seat without risking a loss. Their difference is a \emph{computational bid--ask spread}. Note which player the restriction binds. The player on the outside of~\eqref{nonvf:eq:lower} or~\eqref{nonvf:eq:upper} has to commit to one policy in $\Compcl$ that works against every opponent, whereas the best reply to a given policy is a fixed finite sequence of moves and needs no computation at all. A restriction on computation can therefore only ever disadvantage the player who has to commit.
 
 \begin{example}[Ackermann function]
-  A classic example in game semantics \citep{solovievVerifierFalsifierGamesRestrictions2022} is the sentence $P_{\Ack}:=\exists x,\forall y,y\le\Ack(x)$, where $\Ack$ is the Ackermann function, with policies restricted to the primitive recursive ones. The sentence is false, so $\lP[\PR]{P_{\Ack}}=0$ by \eqref{nonvf:eq:bounds}. Indeed, whatever finite set $S$ the verifier opens with, the single number $1+\max_{x\in S}\Ack(x)$ refutes it, and playing a fixed number is an open-loop policy. On the other side, let $\pi_F$ be any primitive recursive policy. The function that sends $x$ to the largest number with which $\pi_F$ answers the opening move $\{x\}$ is primitive recursive, so it is smaller than $\Ack(x_0)$ at some $x_0$, and the verifier who opens with $\{x_0\}$ wins. Hence $\uP[\PR]{P_{\Ack}}=1$. For primitive recursive players the spread on this false sentence is the whole interval $[0,1]$: no verifier can safely pay anything for it, and no primitive recursive falsifier can safely sell it below \$1.
-  \label{nonvf:ex:ackermann}
+ An example that occurs often in game semantics \citep{solovievVerifierFalsifierGamesRestrictions2022} is the sentence $P_{\Ack}:=\exists x,\forall y,y\le\Ack(x)$, where $\Ack$ is the Ackermann function and the policies are restricted to be primitive recursive. The sentence is false, so $\lP[\PR]{P_{\Ack}}=0$ by~\eqref{nonvf:eq:bounds}. Indeed, whatever finite set $S$ the verifier begins with, the lone number $1+\max_{x\in S}\Ack(x)$ refutes it, and playing a fixed number is an open-loop policy. For the other side, let $\pi_F$ be any primitive recursive policy. The function that sends $x$ to the largest number with which $\pi_F$ responds to the opening move $\{x\}$ is primitive recursive. It is therefore smaller than $\Ack(x_0)$ at some $x_0$, and the verifier who opens with $\{x_0\}$ wins. Hence $\uP[\PR]{P_{\Ack}}=1$. For primitive recursive players the spread on this false sentence is the whole interval $[0,1]$: no verifier can safely pay anything for it, and no primitive recursive falsifier can safely sell it below \$1.
+ \label{nonvf:ex:ackermann}
 \end{example}
 \end{draftblock}
 
@@ -330,73 +330,73 @@ Other approaches might be inspired by the Debate literature, for example \citet{
 \subsection{A sharp threshold for computable players}
 \label{nonvf:sec:threshold}
 
-The largest class one might hope to realize in a market is $\Comp$, the class of all total computable policies. For this class the spread is zero up to the second level of the hierarchy and opens exactly at the third. We say that $\Problem$ is \emph{computable on $\Delta_0$} if the probability of a $\Delta_0$ sentence can be computed to any given precision from the sentence.
+The largest class we may hope to implement in a market is $\Comp$, which consists of all total computable policies. In this class there is no spread up to the second level of the hierarchy, and the spread opens exactly at the third. We say that $\Problem$ is \emph{computable on $\Delta_0$} if the probability of a $\Delta_0$ sentence can be computed to any given precision from the sentence.
 
 \begin{theorem}[Sharp threshold at level 3]
-  Assume that $\Problem$ is computable on $\Delta_0$.
-  \begin{enumerate}
-    \item (\emph{Levels 0 to 2: no spread.}) For every $P$ in $\Delta_0$, $\Sigma_1$, $\Pi_1$, $\Sigma_2$ or $\Pi_2$, we have $\lP[\Comp]{P}=\Prob{P}=\uP[\Comp]{P}$.
-    \item (\emph{Level 3: one side is pinned, the other is not.}) For every $P\in\Pi_3$ we have $\uP[\Comp]{P}=\Prob{P}$, and for every $P\in\Sigma_3$ we have $\lP[\Comp]{P}=\Prob{P}$. But there is a true sentence $P_{\mathrm{halt}}\in\Pi_3$ with $\lP[\Comp]{P_{\mathrm{halt}}}=0$, and its negation, a false $\Sigma_3$ sentence, has $\uP[\Comp]{\lnot P_{\mathrm{halt}}}=1$.
-    \item (\emph{Level 4: both sides fail.}) For every computable $\alpha\in(0,1)$ there is a sentence $Q\in\Sigma_4$ with $\Prob{Q}=\alpha$, $\lP[\Comp]{Q}=0$ and $\uP[\Comp]{Q}=1$.
-  \end{enumerate}
-  \label{nonvf:thm:spread}
+ Let $\Problem$ be computable on $\Delta_0$.
+ \begin{enumerate}
+ \item (\emph{Levels 0 to 2: no spread.}) For every $P$ in $\Delta_0$, $\Sigma_1$, $\Pi_1$, $\Sigma_2$ or $\Pi_2$, we have $\lP[\Comp]{P}=\Prob{P}=\uP[\Comp]{P}$.
+ \item (\emph{Level 3: one side is pinned, the other is not.}) For every $P\in\Pi_3$ we have $\uP[\Comp]{P}=\Prob{P}$, and for every $P\in\Sigma_3$ we have $\lP[\Comp]{P}=\Prob{P}$. But there is a true sentence $P_{\mathrm{halt}}\in\Pi_3$ with $\lP[\Comp]{P_{\mathrm{halt}}}=0$, and its negation, a false $\Sigma_3$ sentence, has $\uP[\Comp]{\lnot P_{\mathrm{halt}}}=1$.
+ \item (\emph{Level 4: both sides fail.}) For every computable $\alpha\in(0,1)$ there is a sentence $Q\in\Sigma_4$ with $\Prob{Q}=\alpha$, $\lP[\Comp]{Q}=0$ and $\uP[\Comp]{Q}=1$.
+ \end{enumerate}
+ \label{nonvf:thm:spread}
 \end{theorem}
 \begin{proof}
-  The idea is the same throughout. A computable player can make a nearly optimal \emph{first} move, because that move is a single finite set which can be written into the program. It can make a nearly optimal \emph{last} move, by searching until the probability of a $\Delta_0$ sentence, which it can compute, crosses a threshold written into the program. Only a move in the \emph{middle} can defeat it.
+ The idea behind all three parts is one and the same. A computable player can make a nearly optimal \emph{first} move, because that move is a single finite set which can be written into the program. It can make a nearly optimal \emph{last} move, by searching until the probability of a $\Delta_0$ sentence, which it can compute, crosses a threshold written into the program. Only a move in the \emph{middle} can defeat it.
 
-  \emph{(1)} Level $0$ is trivial and level $1$ is a special case of level $2$. Exchanging the roles of the players gives $\lP[\Comp]{\lnot P}=1-\uP[\Comp]{P}$, so it suffices to consider $P=\forall x\,\exists y\,B(x,y)$ in $\Pi_2$. For the upper value, fix $\varepsilon>0$ and, as in the proof of \cref{nonvf:thm:supinf}, a set $S_1^*$ with $\Prob{\bigwedge_{x\in S_1^*}\exists y\,B(x,y)}\le\Prob{P}+\varepsilon$. The falsifier that always plays $S_1^*$ is computable and holds every verifier to at most $\Prob{P}+\varepsilon$. For the lower value we may assume $\Prob{P}>0$. Fix a rational $q$ with $\Prob{P}-\varepsilon<q<\Prob{P}$. Whatever $S_1$ the falsifier plays, $\Prob{\bigwedge_{x\in S_1}\exists y\,B(x,y)}\ge\Prob{P}>q$, so by \cref{nonvf:lem:commute} and continuity of probability there is an $N$ with $\Prob{\bigwedge_{x\in S_1}\bigvee_{y\le N}B(x,y)}>q$. The verifier searches through $N=0,1,2,\dots$, computing these probabilities to increasing precision, until it has certified that one of them exceeds $q$, and then plays $\{0,\dots,N\}$. The search always ends, so this policy is total and computable, and it guarantees more than $q$.
+ \emph{(1)} Level $0$ is trivial and level $1$ is a special case of level $2$. Exchanging the roles of the players gives $\lP[\Comp]{\lnot P}=1-\uP[\Comp]{P}$, hence it suffices to consider $P=\forall x\,\exists y\,B(x,y)$ in $\Pi_2$. For the upper value, fix $\varepsilon>0$ and, as in the proof of \cref{nonvf:thm:supinf}, a set $S_1^*$ with $\Prob{\bigwedge_{x\in S_1^*}\exists y\,B(x,y)}\le\Prob{P}+\varepsilon$. The falsifier that always plays $S_1^*$ is computable and holds every verifier to at most $\Prob{P}+\varepsilon$. For the lower value we may assume $\Prob{P}>0$. Fix a rational $q$ with $\Prob{P}-\varepsilon<q<\Prob{P}$. Whatever $S_1$ the falsifier plays, $\Prob{\bigwedge_{x\in S_1}\exists y\,B(x,y)}\ge\Prob{P}>q$, so by \cref{nonvf:lem:commute} and continuity of probability there is an $N$ with $\Prob{\bigwedge_{x\in S_1}\bigvee_{y\le N}B(x,y)}>q$. The verifier searches through $N=0,1,2,\dots$, computing these probabilities to increasing precision, until it has certified that one of them exceeds $q$, and then plays $\{0,\dots,N\}$. The search always ends, so this policy is total and computable, and it guarantees more than $q$.
 
-  \emph{(2)} Let $P=\forall x\,\exists y\,\forall z\,B(x,y,z)$ and fix $\varepsilon>0$. Choose $S_1^*$ with $\Prob{\bigwedge_{x\in S_1^*}\exists y\,\forall z\,B(x,y,z)}\le\Prob{P}+\varepsilon/2$ and a rational $q$ strictly between $\Prob{P}+\varepsilon/2$ and $\Prob{P}+\varepsilon$. The falsifier opens with $S_1^*$. Whatever $S_2$ the verifier answers, the probability of $\bigwedge_{x\in S_1^*}\bigvee_{y\in S_2}\forall z\,B(x,y,z)$ is below $q$, so by \cref{nonvf:lem:commute} the falsifier can search for an $N$ for which it has certified that $\Prob{\bigwedge_{x\in S_1^*}\bigvee_{y\in S_2}\bigwedge_{z\le N}B(x,y,z)}<q$, and play $\{0,\dots,N\}$. This policy is total and computable and holds the verifier below $\Prob{P}+\varepsilon$. The statement for $\Sigma_3$ follows by exchanging roles.
+ \emph{(2)} Let $P=\forall x\,\exists y\,\forall z\,B(x,y,z)$ and fix $\varepsilon>0$. Choose $S_1^*$ with $\Prob{\bigwedge_{x\in S_1^*}\exists y\,\forall z\,B(x,y,z)}\le\Prob{P}+\varepsilon/2$ and a rational $q$ strictly between $\Prob{P}+\varepsilon/2$ and $\Prob{P}+\varepsilon$. The falsifier opens with $S_1^*$. Whatever $S_2$ the verifier answers, the probability of $\bigwedge_{x\in S_1^*}\bigvee_{y\in S_2}\forall z\,B(x,y,z)$ is below $q$, so by \cref{nonvf:lem:commute} the falsifier can search for an $N$ for which it has certified that $\Prob{\bigwedge_{x\in S_1^*}\bigvee_{y\in S_2}\bigwedge_{z\le N}B(x,y,z)}<q$, and play $\{0,\dots,N\}$. This policy is total and computable and keeps the verifier below $\Prob{P}+\varepsilon$. The statement for $\Sigma_3$ follows by exchanging roles.
 
-  For the gap, let $H(x,y,z)$ be the $\Delta_0$ sentence ``it is not the case that $z>y$ and Turing machine $x$ halts at exactly step $z$'', and let
-  \begin{equation*}
+ For the gap, let $H(x,y,z)$ be the $\Delta_0$ sentence ``it is not the case that $z>y$ and Turing machine $x$ halts at exactly step $z$'', and let
+ \begin{equation*}
     P_{\mathrm{halt}}:=\forall x\,\exists y\,\forall z\,H(x,y,z).
   \end{equation*}
-  This sentence is true: if machine $x$ halts, take $y$ to be the step at which it halts, and otherwise any $y$ will do. Now let $\pi_V$ be a total computable policy and let $g(x)$ be the largest number with which $\pi_V$ answers the opening move $\{x\}$. Then $g$ is a total computable function. If every machine that halts did so within $g(x)$ steps, the halting problem would be decidable, so there is a machine $x^*$ that halts at a step $z^*>g(x^*)$. The falsifier that plays $\{x^*\}$ and then $\{z^*\}$ wins against $\pi_V$, since every $y$ offered by $\pi_V$ is smaller than $z^*$. Hence $\lP[\Comp]{P_{\mathrm{halt}}}=0$, and exchanging roles gives $\uP[\Comp]{\lnot P_{\mathrm{halt}}}=1$.
+ This sentence is true: if machine $x$ halts, $y$ can be taken to be the step at which it halts, and if it does not halt, any $y$ will do. Now let $\pi_V$ be a total computable policy and let $g(x)$ be the largest number with which $\pi_V$ answers the opening move $\{x\}$. Then $g$ is a total computable function. If every machine that halts did so within $g(x)$ steps, the halting problem would be decidable, so there is a machine $x^*$ that halts at a step $z^*>g(x^*)$. The falsifier that plays $\{x^*\}$ and then $\{z^*\}$ wins against $\pi_V$, as every $y$ offered by $\pi_V$ is less than $z^*$. Hence $\lP[\Comp]{P_{\mathrm{halt}}}=0$, and exchanging roles gives $\uP[\Comp]{\lnot P_{\mathrm{halt}}}=1$.
 
-  \emph{(3)} Let $C$ be a $\Delta_0$ event with $\Prob{C}=\alpha$, and put a copy of $P_{\mathrm{halt}}$ on $C$ and a copy of $\lnot P_{\mathrm{halt}}$ on its complement, pairing adjacent quantifiers:
-  \begin{equation*}
+ \emph{(3)} Let $C$ be a $\Delta_0$ event with $\Prob{C}=\alpha$, and place a copy of $P_{\mathrm{halt}}$ on $C$ and a copy of $\lnot P_{\mathrm{halt}}$ on its complement, in such a way that adjacent quantifiers are paired:
+ \begin{equation*}
     Q:=\exists u\,\forall(x,v)\,\exists(y,w)\,\forall z\ \Big(\big(C\land H(x,y,z)\big)\lor\big(\lnot C\land\lnot H(u,v,w)\big)\Big).
   \end{equation*}
-  On $C$ this is $P_{\mathrm{halt}}$, which is true, and off $C$ it is $\lnot P_{\mathrm{halt}}$, which is false, so $Q$ denotes the event $C$ and $\Prob{Q}=\alpha$.
+ On $C$ this is $P_{\mathrm{halt}}$, which is true, and off $C$ it is $\lnot P_{\mathrm{halt}}$, which is false, so $Q$ denotes the event $C$ and $\Prob{Q}=\alpha$.
 
-  \emph{Lower value.} A total computable $\pi_V$ opens with some finite set $S_u$. Let $v^*$ be larger than the halting time of every machine in $S_u$ that halts. The largest $y$ with which $\pi_V$ answers the move $\{(x,v^*)\}$ is a total computable function of $x$, so as before there is a machine $x^*$ that halts at a step $z^*$ beyond it. The falsifier plays $\{(x^*,v^*)\}$ and then $\{z^*\}$. On $C$ every $H(x^*,y,z^*)$ offered by the verifier is false. Off $C$, no machine in $S_u$ halts at a step after $v^*$, so every $\lnot H(u,v^*,w)$ is false. The verifier gets $0$.
+ \emph{Lower value.} A total computable $\pi_V$ opens with some finite set $S_u$. Let $v^*$ be larger than the halting time of every machine in $S_u$ that halts. The largest $y$ with which $\pi_V$ answers the move $\{(x,v^*)\}$ is a total computable function of $x$, so as before there is a machine $x^*$ that halts at a step $z^*$ beyond it. The falsifier plays $\{(x^*,v^*)\}$ and then $\{z^*\}$. On $C$ every $H(x^*,y,z^*)$ offered by the verifier is false. Off $C$, no machine in $S_u$ halts at a step after $v^*$, so every $\lnot H(u,v^*,w)$ is false. The verifier gets $0$.
 
-  \emph{Upper value.} Let $\pi_F$ be a total computable policy. The largest $v$ in its answer to the opening move $\{u\}$ is a total computable function $h(u)$, so there is a machine $u^*$ that halts at a step $w^*>h(u^*)$. The verifier opens with $\{u^*\}$, sees the answer $S$ of the falsifier, takes $y^*$ larger than the halting time of every machine $x$ occurring in $S$ that halts, and plays $\{(y^*,w^*)\}$. On $C$, $H(x,y^*,z)$ holds for all $x$ occurring in $S$ and all $z$. Off $C$, $\lnot H(u^*,v,w^*)$ holds for all $v$ occurring in $S$, since $v\le h(u^*)<w^*$. The verifier gets $1$ whatever the falsifier plays last.
+ \emph{Upper value.} Let $\pi_F$ be a total computable policy. The largest $v$ in its answer to the opening move $\{u\}$ is a total computable function $h(u)$, so there is a machine $u^*$ that halts at a step $w^*>h(u^*)$. The verifier opens with $\{u^*\}$, sees the response $S$ of the falsifier, picks $y^*$ larger than the halting time of every machine $x$ occurring in $S$ that halts, and plays $\{(y^*,w^*)\}$. On $C$, $H(x,y^*,z)$ holds for all $x$ occurring in $S$ and all $z$. Off $C$, $\lnot H(u^*,v,w^*)$ holds for all $v$ occurring in $S$, since $v\le h(u^*)<w^*$. The verifier gets $1$ no matter what the falsifier plays last.
 \end{proof}
 
 Both hypotheses of the first part are needed, namely that the class allows unbounded search and that the probabilities of $\Delta_0$ sentences can be computed.
 
 \begin{proposition}[The hypotheses at level 2]
-  The spread can already be the whole interval $[0,1]$ at level $2$ if either (a) $\Compcl=\PR$, or (b) $\Compcl=\Comp$ and $\Problem$ is not computable on $\Delta_0$.
-  \label{nonvf:prop:hypotheses}
+ The spread can already be the entire interval $[0,1]$ at level $2$ if either (a) $\Compcl=\PR$, or (b) $\Compcl=\Comp$ and $\Problem$ is not computable on $\Delta_0$.
+ \label{nonvf:prop:hypotheses}
 \end{proposition}
 \begin{proof}
-  Part (a) is \cref{nonvf:ex:ackermann}. For (b), let the events $X_{x,y}$ be independent with $\Prob{X_{x,y}}=2^{-\BB(x)}$, where $\BB$ is the busy beaver function, and let $P:=\forall x\,\exists y\,X_{x,y}$. For each $x$ infinitely many independent events of positive probability are available, so $\Prob{\exists y\,X_{x,y}}=1$ and $\Prob{P}=1$. Let $\pi_V$ be total computable and let $g(x)$ be the number of elements in its answer to $\{x\}$. Since $\BB$ eventually exceeds every computable function, $2^{\BB(x)}>2^x\,g(x)$ for all large $x$, and then
-  \begin{equation*}
+ Part (a) is \cref{nonvf:ex:ackermann}. For (b), let the events $X_{x,y}$ be independent with $\Prob{X_{x,y}}=2^{-\BB(x)}$, where $\BB$ is the busy beaver function, and let $P:=\forall x\,\exists y\,X_{x,y}$. For each $x$ there are infinitely many independent events of positive probability available, so $\Prob{\exists y\,X_{x,y}}=1$ and $\Prob{P}=1$. Let $\pi_V$ be total computable and let $g(x)$ denote the number of elements in its answer to $\{x\}$. Since $\BB$ eventually outgrows every computable function, $2^{\BB(x)}>2^x\,g(x)$ for all sufficiently large $x$, and then
+ \begin{equation*}
     \Prob{\bigvee_{y\in\pi_V(\{x\})}X_{x,y}}\ \le\ g(x)\,2^{-\BB(x)}\ <\ 2^{-x} .
   \end{equation*}
-  So the falsifier can hold $\pi_V$ to as little as it likes by opening with a large enough $\{x\}$, and $\lP[\Comp]{P}=0$, while $\Prob{P}=\uP[\Comp]{P}=1$.
+ So the falsifier can hold $\pi_V$ to as little as it likes by opening with a large enough $\{x\}$, and $\lP[\Comp]{P}=0$, while $\Prob{P}=\uP[\Comp]{P}=1$.
 \end{proof}
 
 \subsection{A price can be forced and yet not found}
 \label{nonvf:sec:findable}
 
-By the first part of \cref{nonvf:thm:spread}, computable players pin down the price of every $\Sigma_2$ sentence: there \emph{exist} computable policies with which either side can defend the true probability. \Cref{nonvf:thm:nogo} says that no computable procedure can settle these sentences. Put together, the two results separate a price that is \emph{defined} by the absence of arbitrage among computable players from a price that a computable market can \emph{find}.
+By the first part of \cref{nonvf:thm:spread}, computable players determine the price of every $\Sigma_2$ sentence: there \emph{exist} computable policies by which either player can defend the true probability. \Cref{nonvf:thm:nogo} says that no computable procedure can settle these sentences. The upshot of the two results is a separation between a price that is \emph{defined} by the absence of arbitrage among computable players and a price that a computable market can \emph{find}.
 
 \begin{corollary}[A forced price need not be findable]
-  For $\Sigma_2$ sentences of arithmetic, $\lP[\Comp]{P}=\uP[\Comp]{P}$, and this common value is $1$ if $P$ is true and $0$ if $P$ is false. Yet there is no computable price sequence $v(t,P)$ that converges to it for every $P\in\Sigma_2$, and none that is eventually on the correct side of $\tfrac12$ for every $P\in\Sigma_2$.
-  \label{nonvf:cor:discovery}
+ For $\Sigma_2$ sentences of arithmetic, $\lP[\Comp]{P}=\uP[\Comp]{P}$, and this common value is $1$ if $P$ is true and $0$ if $P$ is false. Yet there is no computable price sequence $v(t,P)$ that converges to it for every $P\in\Sigma_2$, and none that is eventually on the correct side of $\tfrac12$ for every $P\in\Sigma_2$.
+ \label{nonvf:cor:discovery}
 \end{corollary}
 
-The reason is that the class $\Comp$ of all \emph{total} computable policies cannot be computably enumerated. A market that is itself computable and wants to admit every policy in $\Comp$ must either admit partial programs, which can stall a game for ever, or cut programs off after some time, which defeats the slow searches on which the first part of \cref{nonvf:thm:spread} relies. For a class of total policies that \emph{can} be enumerated the situation is reversed. Every game ends, and the extreme values can be found in the limit at every level of the hierarchy. The price for this is a spread that is already non-zero at level 2, as in \cref{nonvf:ex:ackermann}.
+The reason is that the class $\Comp$ of all \emph{total} computable policies cannot be computably enumerated. A market that is itself computable and wants to admit every policy in $\Comp$ must either admit partial programs, which can stall a game for ever, or cut programs off after some time, which defeats the slow searches on which the first part of \cref{nonvf:thm:spread} relies. The situation is reversed for a class of total policies that \emph{can} be enumerated. There every game has an end, and the extreme values can be identified in the limit at each level of the hierarchy. The price for this is a spread that is already non-zero at level 2, as in \cref{nonvf:ex:ackermann}.
 
 \begin{proposition}[Discovery for enumerable classes of total policies]
-  Let $\Compcl$ be a computably enumerable class of total policies that contains the open-loop policies, such as the polynomial-time or the primitive recursive policies. Then there is a computable function $v$ from times and sentences of arithmetic to $\{0,1\}$ such that $\lim_{t\to\infty}v(t,P)=1$ whenever $\lP{P}=1$, and $\lim_{t\to\infty}v(t,P)=0$ whenever $\uP{P}=0$.
-  \label{nonvf:prop:ce}
+ Let $\Compcl$ be a computably enumerable class of total policies containing the open-loop policies, such as the polynomial-time or the primitive recursive policies. Then there is a computable function $v$ from times and sentences of arithmetic to $\{0,1\}$ such that $\lim_{t\to\infty}v(t,P)=1$ whenever $\lP{P}=1$, and $\lim_{t\to\infty}v(t,P)=0$ whenever $\uP{P}=0$.
+ \label{nonvf:prop:ce}
 \end{proposition}
 \begin{proof}
-  Fix a computable enumeration $\pi_0,\pi_1,\dots$ of $\Compcl$ and a computable enumeration $\vec{S}_0,\vec{S}_1,\dots$ of the finite sequences of moves, which we read as open-loop policies. For a sentence of arithmetic every payoff is $0$ or $1$, so by \cref{nonvf:lem:openloop} we have $\lP{P}=1$ exactly when some $\pi_e$ wins as verifier against every $\vec{S}_i$, and $\uP{P}=0$ exactly when some $\pi_e$ wins as falsifier against every $\vec{S}_i$. Each single game can be played out and checked, because the policies are total and the final sentence is $\Delta_0$. At time $t$ let $e^V_t$ be the least $e\le t$ such that $\pi_e$ wins as verifier against $\vec{S}_0,\dots,\vec{S}_t$, and let $e^F_t$ be defined in the same way for the falsifier, both being $\infty$ if there is no such $e$. Set $v(t,P)=1$ if $e^V_t\le e^F_t$ and $v(t,P)=0$ otherwise. If $\lP{P}=1$ and $e^*$ is the least index of a winning verifier, then $e^V_t=e^*$ for all large $t$. No falsifier wins against everything, since $\uP{P}\ge\lP{P}$, so every index is eventually discarded on that side and $e^F_t\to\infty$. Hence $v(t,P)=1$ for all large $t$. The other case is symmetric.
+ Let $\pi_0,\pi_1,\dots$ be a computable enumeration of $\Compcl$ and $\vec{S}_0,\vec{S}_1,\dots$ a computable enumeration of the finite sequences of moves (which we will interpret as open-loop policies). For a sentence of arithmetic every payoff is $0$ or $1$, so by \cref{nonvf:lem:openloop} we have $\lP{P}=1$ exactly when some $\pi_e$ wins as verifier against every $\vec{S}_i$, and $\uP{P}=0$ exactly when some $\pi_e$ wins as falsifier against every $\vec{S}_i$. Each single game can be played out and checked, because the policies are total and the final sentence is $\Delta_0$. At time $t$ let $e^V_t$ be the least $e\le t$ such that $\pi_e$ wins as verifier against $\vec{S}_0,\dots,\vec{S}_t$, and let $e^F_t$ be defined in the same way for the falsifier, both being $\infty$ if there is no such $e$. Set $v(t,P)=1$ if $e^V_t\le e^F_t$ and $v(t,P)=0$ otherwise. If $\lP{P}=1$ and $e^*$ is the least index of a winning verifier, then $e^V_t=e^*$ for all large $t$. No falsifier wins against everything, since $\uP{P}\ge\lP{P}$, so every index is eventually discarded on that side and $e^F_t\to\infty$. Hence $v(t,P)=1$ for all large $t$. Symmetry gives the other case.
 \end{proof}
 \end{draftblock}
 
@@ -408,49 +408,49 @@ With practical markets, however, special attention must be taken to take into ac
 For the first, we may charge a transaction cost proportional to the cardinality of the chosen move $S$ to incentivize agents to be selective in choosing the members of $S$ -- alternatively we may add a common discounting factor to the reward that would also disincentivize agents from choosing moves that would take a long time for their opponent to respond to. In the market mechanisms, we can also allow the agents to sell their place in the game to another agent at any point in time, so they do not need to wait for ground truth to be revealed to collect their reward.
 
 \begin{draftblock}
-The first of these suggestions can be analysed exactly, and the analysis shows that the form of the cost matters. Let $\psi:\finset\Nats\to[1,\infty)$ be a cost function on moves, and call it \emph{coercive} if for every $M$ only finitely many moves $S$ have $\psi(S)\le M$. The cardinality $|S|$ is not coercive, but $|S|+\max S$ and the length of $S$ in bits are. Give round $j$ a weight $c_j>0$, write $\mathbf{c}=(c_1,\dots,c_k)$, and let each player pay its costs to the other, so that the game stays zero-sum. If $S_1,\dots,S_k$ are played, the verifier receives
+It turns out that the first of these suggestions admits an exact analysis, and that the form of the cost function matters. Let $\psi:\finset\Nats\to[1,\infty)$ be a cost function on moves, and call it \emph{coercive} if for every $M$ only finitely many moves $S$ have $\psi(S)\le M$. The cardinality $|S|$ is not coercive, but $|S|+\max S$ and the length of $S$ in bits are. Give round $j$ a weight $c_j>0$, write $\mathbf{c}=(c_1,\dots,c_k)$, and let each player pay its costs to the other, so that the game stays zero-sum. If $S_1,\dots,S_k$ are played, the verifier receives
 \begin{equation*}
   u_{\mathbf{c}}(P;S_1,\dots,S_k):=\Prob{P[S_1,\dots,S_k]}-\sum_{j:\,Q_j=\exists}c_j\,\psi(S_j)+\sum_{j:\,Q_j=\forall}c_j\,\psi(S_j),
 \end{equation*}
 where $Q_j$ is the $j$-th quantifier of $P$ and $P[S_1,\dots,S_k]$ is the $\Delta_0$ sentence that results. We write $\lV_{\mathbf{c}}(P)$ and $\uV_{\mathbf{c}}(P)$ for the lower and upper values $\sup_{\pi_V}\inf_{\pi_F}u_{\mathbf{c}}$ and $\inf_{\pi_F}\sup_{\pi_V}u_{\mathbf{c}}$ of this game.
 
 \begin{theorem}[Move costs]\leavevmode
-  \begin{enumerate}
-    \item (\emph{Level 1.}) Let $P=\exists x\,B(x)$, let $\psi(S)=|S|$ with weight $c$, and let $\delta(N):=\Prob{P}-\Prob{\bigvee_{x<N}B(x)}$. Then the value $V_c(P)$ of the game satisfies
-    \begin{equation*}
+ \begin{enumerate}
+ \item (\emph{Level 1.}) Let $P=\exists x\,B(x)$, let $\psi(S)=|S|$ with weight $c$, and let $\delta(N):=\Prob{P}-\Prob{\bigvee_{x<N}B(x)}$. Then the value $V_c(P)$ of the game satisfies
+ \begin{equation*}
       \Prob{P}-\inf_{N\ge1}\big(\delta(N)+cN\big)\ \le\ V_c(P)\ \le\ \Prob{P},
     \end{equation*}
-    so $V_c(P)\to\Prob{P}$ as $c\to0$. If $\delta(N)\le Ae^{-\lambda N}$, the bias is of order $\frac{c}{\lambda}\log\frac{\lambda A}{c}$.
-    \item (\emph{Equal weights fail at level 2.}) There is a sentence $P\in\Pi_2$ with $\Prob{P}=1$ such that, with $\psi(S)=|S|+\max S$ and equal weights $c_1=c_2=c$, we have $\lV_{(c,c)}(P)\le\tfrac14+c$ for all $c\in(0,\tfrac18]$. With the cardinality cost $\psi(S)=|S|$, the same sentence has $\lV_{(c,c)}(P)\le c$ for all $c>0$.
-    \item (\emph{Cascading weights recover the probability at every level.}) Let $\psi$ be coercive and let $P$ have $k$ quantifiers. Then
-    \begin{equation*}
+ so $V_c(P)\to\Prob{P}$ as $c\to0$. If $\delta(N)\le Ae^{-\lambda N}$, the bias is of order $\frac{c}{\lambda}\log\frac{\lambda A}{c}$.
+ \item (\emph{Equal weights fail at level 2.}) There is a sentence $P\in\Pi_2$ with $\Prob{P}=1$ such that, with $\psi(S)=|S|+\max S$ and equal weights $c_1=c_2=c$, we have $\lV_{(c,c)}(P)\le\tfrac14+c$ for all $c\in(0,\tfrac18]$. With the cardinality cost $\psi(S)=|S|$, the same sentence has $\lV_{(c,c)}(P)\le c$ for all $c>0$.
+ \item (\emph{Cascading weights recover the probability at every level.}) Assume that $\psi$ is coercive and that $P$ has $k$ quantifiers. Then
+ \begin{equation*}
       \lim_{c_1\to0}\cdots\lim_{c_k\to0}\lV_{\mathbf{c}}(P)=\Prob{P}=\lim_{c_1\to0}\cdots\lim_{c_k\to0}\uV_{\mathbf{c}}(P),
     \end{equation*}
-    where the weight of the last round is taken to zero first, and each inner limit exists as soon as the outer weights are small enough.
-  \end{enumerate}
-  \label{nonvf:thm:movecost}
+ where the weight of the last round is taken to zero first, and each inner limit exists as soon as the outer weights are small enough.
+ \end{enumerate}
+ \label{nonvf:thm:movecost}
 \end{theorem}
 \begin{proof}
-  \emph{(1)} The falsifier has no move, so $V_c(P)=\sup_S\big[\Prob{\bigvee_{x\in S}B(x)}-c|S|\big]$, which is at most $\Prob{P}$. Taking $S=\{0,\dots,N-1\}$ gives $V_c(P)\ge\Prob{P}-\delta(N)-cN$ for every $N\ge1$. When $\delta(N)\le Ae^{-\lambda N}$, the choice $N=\lceil\frac1\lambda\log\frac{\lambda A}{c}\rceil$ gives the stated order.
+ \emph{(1)} Since the falsifier has no move, $V_c(P)=\sup_S\big[\Prob{\bigvee_{x\in S}B(x)}-c|S|\big]$, which is at most $\Prob{P}$. Taking $S=\{0,\dots,N-1\}$ gives $V_c(P)\ge\Prob{P}-\delta(N)-cN$ for every $N\ge1$. When $\delta(N)\le Ae^{-\lambda N}$, the choice $N=\lceil\frac1\lambda\log\frac{\lambda A}{c}\rceil$ gives the stated order.
 
-  \emph{(2)} Let the events $X_{x,y}$ be independent with $\Prob{X_{x,y}}=2^{-2^x}$ and let $P=\forall x\,\exists y\,X_{x,y}$, so that $\Prob{P}=1$ as in \cref{nonvf:prop:hypotheses}. Let $c\le\tfrac18$ and let the falsifier play $\{x\}$ with $x=\lfloor\frac1{4c}\rfloor$. Then $x\ge2$, and the falsifier pays $c(x+1)\le\tfrac14+c$. Moreover $2^{-2^x}\le c$, because $\frac1c<4(x+1)\le2^{2^x}$ for $x\ge2$. If the verifier answers with a set of $m$ elements, its cost is at least $cm$, and its chance of winning is at most $m\,2^{-2^x}$, so
-  \begin{equation*}
+ \emph{(2)} Let the events $X_{x,y}$ be independent with $\Prob{X_{x,y}}=2^{-2^x}$ and let $P=\forall x\,\exists y\,X_{x,y}$, so that $\Prob{P}=1$ as in \cref{nonvf:prop:hypotheses}. Let $c\le\tfrac18$ and let the falsifier play $\{x\}$ with $x=\lfloor\frac1{4c}\rfloor$. Then $x\ge2$, and the falsifier pays $c(x+1)\le\tfrac14+c$. Moreover $2^{-2^x}\le c$, because $\frac1c<4(x+1)\le2^{2^x}$ for $x\ge2$. If the verifier responds with a set of $m$ elements, then its cost is at least $cm$, and the probability that it wins is at most $m\,2^{-2^x}$, so
+ \begin{equation*}
     u_{(c,c)}\ \le\ m\,2^{-2^x}-cm+c(x+1)\ \le\ c(x+1)\ \le\ \tfrac14+c .
   \end{equation*}
-  With the cardinality cost the falsifier can play $\{x\}$ for any $x$ at the same cost $c$. Choosing $x$ with $2^{-2^x}\le c$ gives $u_{(c,c)}\le c$.
+ With the cardinality cost the falsifier can play $\{x\}$ for any $x$ at the same cost $c$. Choosing $x$ with $2^{-2^x}\le c$ gives $u_{(c,c)}\le c$.
 
-  \emph{(3)} We use induction on the number of unbounded quantifiers, for all positions; with none there is nothing to prove. Let $P=\mathcal{B}\,\forall y\,\psi_0(\vec{x},y)$ have $k+1$ of them, and write $\mathbf{c}'=(c_2,\dots,c_{k+1})$ and $\psi_\circ=\psi(\{0\})$. Since the verifier sees the opening move before it plays,
-  \begin{equation*}
+ \emph{(3)} We use induction on the number of unbounded quantifiers, for all positions; if there are no unbounded quantifiers, there is nothing to prove. Let $P=\mathcal{B}\,\forall y\,\psi_0(\vec{x},y)$ have $k+1$ of them, and write $\mathbf{c}'=(c_2,\dots,c_{k+1})$ and $\psi_\circ=\psi(\{0\})$. Since the verifier sees the opening move before choosing its own move,
+ \begin{equation*}
     \lV_{\mathbf{c}}(P)=\inf_{S}\Big[c_1\psi(S)+\lV_{\mathbf{c}'}(P_S)\Big],
   \end{equation*}
-  and the same holds for the upper values. Either player may answer every round with $\{0\}$, which gives the crude bounds $-\psi_\circ\sum_jc_j\le\lV_{\mathbf{c}'}(R)\le\uV_{\mathbf{c}'}(R)\le1+\psi_\circ\sum_jc_j$ for every position $R$, the sums being over the weights in $\mathbf{c}'$. Suppose that $c_1<1/(2\psi_\circ)$ and that the weights in $\mathbf{c}'$ add up to less than $1/(4\psi_\circ)$. An opening move with $c_1\psi(S)\ge2$ then gives the verifier at least $2-\tfrac14$, whereas the opening move $\{0\}$ gives it at most $\tfrac12+1+\tfrac14$. The infimum is therefore attained on the set $\mathcal{K}_{c_1}=\{S:\psi(S)<2/c_1\}$, and this set is finite because $\psi$ is coercive. Now fix $c_1$ and let $c_{k+1},\dots,c_2$ tend to zero in turn. By the inductive hypothesis each of the finitely many terms converges, to $c_1\psi(S)+\Prob{P_S}$, and the minimum of finitely many convergent functions converges to the minimum of their limits. So the inner limits exist and are equal to
-  \begin{equation*}
+ and similarly for the upper values. Either player may answer every round with $\{0\}$, which gives the crude bounds $-\psi_\circ\sum_jc_j\le\lV_{\mathbf{c}'}(R)\le\uV_{\mathbf{c}'}(R)\le1+\psi_\circ\sum_jc_j$ for every position $R$, the sums being over the weights in $\mathbf{c}'$. Assume that $c_1<1/(2\psi_\circ)$ and that the weights in $\mathbf{c}'$ add up to less than $1/(4\psi_\circ)$. An opening move with $c_1\psi(S)\ge2$ then gives the verifier at least $2-\tfrac14$, while the opening move $\{0\}$ gives it at most $\tfrac12+1+\tfrac14$. The infimum is therefore attained on the set $\mathcal{K}_{c_1}=\{S:\psi(S)<2/c_1\}$, and this set is finite because $\psi$ is coercive. Now hold $c_1$ fixed and let $c_{k+1},\dots,c_2$ tend to zero in turn. By the inductive hypothesis, each of the finitely many terms in question converges (to $c_1\psi(S)+\Prob{P_S}$). Also, the minimum of finitely many convergent functions converges to the minimum of their limits. Thus the inner limits exist and are equal to
+ \begin{equation*}
     m(c_1):=\min_{S\in\mathcal{K}_{c_1}}\Big[c_1\psi(S)+\Prob{P_S}\Big].
   \end{equation*}
-  Since $\Prob{P_S}\ge\Prob{P}$, we have $m(c_1)\ge\Prob{P}$. In the other direction, given $\varepsilon>0$ choose $S^*$ with $\Prob{P_{S^*}}\le\Prob{P}+\varepsilon$ as in the proof of \cref{nonvf:thm:supinf}. Once $c_1$ is small enough, $S^*$ belongs to $\mathcal{K}_{c_1}$, and then $m(c_1)\le c_1\psi(S^*)+\Prob{P}+\varepsilon$. Hence $m(c_1)\to\Prob{P}$ as $c_1\to0$. The argument for the upper values is the same. A position that begins with $\exists$ is treated by passing to its negation, since $\lV_{\mathbf{c}}(\lnot P)=1-\uV_{\mathbf{c}}(P)$.
+ Since $\Prob{P_S}\ge\Prob{P}$, we have $m(c_1)\ge\Prob{P}$. In the other direction, given $\varepsilon>0$ choose $S^*$ with $\Prob{P_{S^*}}\le\Prob{P}+\varepsilon$ as in the proof of \cref{nonvf:thm:supinf}. Once $c_1$ is small enough, $S^*$ belongs to $\mathcal{K}_{c_1}$, and then $m(c_1)\le c_1\psi(S^*)+\Prob{P}+\varepsilon$. Thus $m(c_1)\to\Prob{P}$ as $c_1\to0$. The argument for the upper values is the same. A position that begins with $\exists$ is treated by passing to its negation, since $\lV_{\mathbf{c}}(\lnot P)=1-\uV_{\mathbf{c}}(P)$.
 \end{proof}
 
-In words, a charge per element is enough to keep moves small when only one player moves. With two or more rounds, the player who moves first can use a cheap move to pose a question that is expensive to answer, and with equal weights this is worth more to it than the probability at stake. The remedy is to make later moves much cheaper than earlier ones, and to charge for the size of the numbers named and not only for how many there are.
+In words, when only one player moves, a charge per element suffices to keep moves small. If there are two or more rounds, the first player can use a cheap move to ask a question that is costly for the second player to answer, and with equal weights this gains it more than the probability in question. This problem can be dealt with by making later moves very cheap in comparison to earlier ones, and by basing the cost on the magnitude of the numbers named, not just on how many there are.
 \end{draftblock}
 
 % ============================================================
@@ -461,58 +461,58 @@ In words, a charge per element is enough to keep moves small when only one playe
 \label{nonvf:sec:probtheory}
 
 \begin{draftblock}
-Probability theory in the style of Kolmogorov treats countable unions and intersections statically. Given an event such as $\bigcup_{x_1}\bigcap_{x_2}\cdots B(\vec{x})$, continuity of probability says that finite truncations approximate its probability as closely as we like, and it asks for no rule by which the truncations are to be chosen. For a bounded reasoner this is not enough. A string of alternating quantifiers means something to it only to the extent that some procedure available to it can \emph{realize} the unions and intersections, that is, can choose each finite union in response to the finite intersections chosen before it, and the other way round for its opponent. A policy in $\Compcl$ for the ranged VF game is exactly such a procedure. The lower and upper values of \cref{nonvf:sec:openloop} are therefore what is left of the probability of a sentence when unions and intersections are read procedurally, and we now record the rules that they obey.
+Probability theory as formulated by Kolmogorov treats countable unions and intersections statically. For an event such as $\bigcup_{x_1}\bigcap_{x_2}\cdots B(\vec{x})$, continuity of probability says that its probability can be approximated to arbitrary accuracy by the probabilities of finite truncations, and it gives no prescription for the way these truncations are to be chosen. This is inadequate for a bounded reasoner. A string of alternating quantifiers means something to it only to the extent that some procedure available to it can \emph{realize} the unions and intersections, that is, can choose each finite union in response to the finite intersections chosen before it, and the other way round for its opponent. Such a procedure is exactly what a policy in $\Compcl$ for the ranged VF game is. When unions and intersections are interpreted procedurally, the lower and upper values of \cref{nonvf:sec:openloop} are therefore what remains of the probability of a sentence. We now record the rules that they obey.
 
-So far we have not distinguished a sentence from the event that it denotes. In this section the distinction matters. We write $\den{P}$ for the event denoted by a sentence $P$, so that $\Prob{P}$ depends on $P$ only through $\den{P}$.
+The discussion so far has made no distinction between a sentence and the event that it denotes; in this section the distinction matters. We write $\den{P}$ for the event denoted by a sentence $P$, so that $\Prob{P}$ depends on $P$ only through $\den{P}$.
 
 \begin{theorem}[Rules of intensional computational probability]
-  Let $\Compcl$ be a class of policies that contains the open-loop policies and is closed under putting a fixed move in front of a policy and under passing to the rest of a policy after a first move. Then for all sentences in the FOL algebra:
-  \begin{enumerate}
-    \item (\emph{Calibration on base events.}) $\lP{B}=\uP{B}=\Prob{B}$ for $B\in\Delta_0$.
-    \item (\emph{Duality and soundness.}) $\uP{\lnot P}=1-\lP{P}$, and $\lP{P}\le\Prob{P}\le\uP{P}$.
-    \item (\emph{Continuity on one side.})
-    \begin{equation*}
+ Let $\Compcl$ be a class of policies that contains the open-loop policies and is closed under putting a fixed move in front of a policy and under passing to the rest of a policy after a first move. Then for all sentences in the FOL algebra:
+ \begin{enumerate}
+ \item (\emph{Calibration on base events.}) $\lP{B}=\uP{B}=\Prob{B}$ for $B\in\Delta_0$.
+ \item (\emph{Duality and soundness.}) $\uP{\lnot P}=1-\lP{P}$, and $\lP{P}\le\Prob{P}\le\uP{P}$.
+ \item (\emph{Continuity on one side.})
+ \begin{equation*}
       \lP{\exists x\,P(x)}=\sup_{S\in\finset\Nats}\lP{\textstyle\bigvee_{x\in S}P(x)},
       \qquad
       \uP{\forall x\,P(x)}=\inf_{S\in\finset\Nats}\uP{\textstyle\bigwedge_{x\in S}P(x)} .
     \end{equation*}
-    \item (\emph{Semi-continuity on the other side.})
-    \begin{equation*}
+ \item (\emph{Semi-continuity on the other side.})
+ \begin{equation*}
       \lP{\forall x\,P(x)}\le\inf_{S\in\finset\Nats}\lP{\textstyle\bigwedge_{x\in S}P(x)},
       \qquad
       \uP{\exists x\,P(x)}\ge\sup_{S\in\finset\Nats}\uP{\textstyle\bigvee_{x\in S}P(x)},
     \end{equation*}
-    and both inequalities can be strict: the first is $0<1$ for $P_{\mathrm{halt}}$ with $\Compcl=\Comp$, and the second is $1>0$ for $\lnot P_{\mathrm{halt}}$ with $\Compcl=\Comp$ and for $P_{\Ack}$ with $\Compcl=\PR$.
-    \item (\emph{Intensionality.}) Neither value is a function of the event $\den{P}$: we have $\den{P_{\mathrm{halt}}}=\den{\top}$, but $\lP[\Comp]{P_{\mathrm{halt}}}=0$ and $\lP[\Comp]{\top}=1$.
-    \item (\emph{Classical limit.}) If $\Compcl$ contains all policies, the inequalities in (4) are equalities and $\lP{P}=\uP{P}=\Prob{P}$.
-  \end{enumerate}
-  \label{nonvf:thm:probaxioms}
+ and both inequalities can be strict: the first is $0<1$ for $P_{\mathrm{halt}}$ with $\Compcl=\Comp$, and the second is $1>0$ for $\lnot P_{\mathrm{halt}}$ with $\Compcl=\Comp$ and for $P_{\Ack}$ with $\Compcl=\PR$.
+ \item (\emph{Intensionality.}) Neither value is a function of the event $\den{P}$: we have $\den{P_{\mathrm{halt}}}=\den{\top}$, but $\lP[\Comp]{P_{\mathrm{halt}}}=0$ and $\lP[\Comp]{\top}=1$.
+ \item (\emph{Classical limit.}) If $\Compcl$ contains all policies, the inequalities in (4) become equalities and $\lP{P}=\uP{P}=\Prob{P}$.
+ \end{enumerate}
+ \label{nonvf:thm:probaxioms}
 \end{theorem}
 \begin{proof}
-  Parts (1) and (2) follow from the definitions, \cref{nonvf:lem:openloop} and \cref{nonvf:thm:supinf}, the duality being the exchange of roles between the two players. For (3), a policy in $\Compcl$ for the verifier of $\exists x\,P(x)$ consists of an opening set $S$ and a policy in $\Compcl$ for the position $\bigvee_{x\in S}P(x)$, and conversely any such pair is a policy in $\Compcl$, by the closure assumptions. Taking the supremum first over the second component and then over $S$ in \eqref{nonvf:eq:lower} gives the first identity, and the second follows by duality. For (4), a policy $\pi_V\in\Compcl$ for $\forall x\,P(x)$ restricts, after each opening move $S$ of the falsifier, to a policy in $\Compcl$ for $\bigwedge_{x\in S}P(x)$, so what $\pi_V$ guarantees is at most what the best policy for that position guarantees, for every $S$. The second inequality follows by duality. For strictness, take any finite set $S$ of machines. A verifier who plays a single number larger than the halting times of the machines in $S$ that halt wins the position $\bigwedge_{x\in S}\exists y\,\forall z\,H(x,y,z)$, and it is an open-loop policy, so the right-hand side of the first inequality is $1$, while $\lP[\Comp]{P_{\mathrm{halt}}}=0$ by \cref{nonvf:thm:spread}. The case of $P_{\Ack}$ is \cref{nonvf:ex:ackermann}, where a falsifier facing a fixed finite set of openings needs only one number. Part (5) restates \cref{nonvf:thm:spread}, and (6) is \cref{nonvf:thm:supinf}.
+ Parts (1) and (2) are immediate from the definitions, \cref{nonvf:lem:openloop} and \cref{nonvf:thm:supinf}, the duality being the exchange of roles between the two players. For (3), a policy in $\Compcl$ for the verifier of $\exists x\,P(x)$ consists of an opening set $S$ and a policy in $\Compcl$ for the position $\bigvee_{x\in S}P(x)$, and conversely any such pair is a policy in $\Compcl$, by the closure assumptions. Taking the supremum first with respect to the second component and then with respect to $S$ in~\eqref{nonvf:eq:lower} gives the first identity. The second one is obtained by duality. For (4), a policy $\pi_V\in\Compcl$ for $\forall x\,P(x)$ restricts, after each opening move $S$ of the falsifier, to a policy in $\Compcl$ for $\bigwedge_{x\in S}P(x)$, so what $\pi_V$ guarantees is at most what the best policy for that position guarantees, for every $S$. The second inequality follows by duality. For strictness, take $S$ to be an arbitrary finite set of machines. A verifier who plays a single number larger than the halting times of the machines in $S$ that halt wins the position $\bigwedge_{x\in S}\exists y\,\forall z\,H(x,y,z)$, and it is an open-loop policy, so the right-hand side of the first inequality is $1$, while $\lP[\Comp]{P_{\mathrm{halt}}}=0$ by \cref{nonvf:thm:spread}. The case of $P_{\Ack}$ is \cref{nonvf:ex:ackermann}, where a falsifier facing a fixed finite set of openings needs to name just one number. Part (5) is a restatement of \cref{nonvf:thm:spread}, and (6) is \cref{nonvf:thm:supinf}.
 \end{proof}
 
-The classical requirement that a probability on a first-order language be continuous in both quantifiers is Gaifman's condition \citep{gaifmanConcerningMeasuresFirstOrder1964}. Each of the two values keeps exactly one half of it, and the spread between them measures the half that is lost. The reason for the asymmetry is visible in the proof of (4). Having a good policy in $\Compcl$ against each finite challenge $S$ \emph{separately} is weaker than having a \emph{single} policy in $\Compcl$ that answers every challenge. For a sentence of arithmetic, $\lP{P}=1$ says that the verifier has a winning policy in $\Compcl$ that is uniform in this sense, which is the kind of witness provided by Herbrand's theorem and by Kreisel's no-counterexample interpretation \citep{kreiselInterpretationNonFinitistProofs1951,kohlenbachAppliedProofTheory2008}. The pair of values can be read as a graded, probabilistic version of that notion.
+The classical requirement that a probability on a first-order language be continuous in both quantifiers is Gaifman's condition \citep{gaifmanConcerningMeasuresFirstOrder1964}. Each of the two values retains just one half of this condition, and the spread between them measures the half that is lost. This asymmetry can be understood from the proof of (4). Having a good policy in $\Compcl$ against each finite challenge $S$ \emph{separately} is weaker than having a \emph{single} policy in $\Compcl$ that answers every challenge. For a sentence of arithmetic, $\lP{P}=1$ says that the verifier has a winning policy in $\Compcl$ that is uniform in this sense, which is the kind of witness provided by Herbrand's theorem and by Kreisel's no-counterexample interpretation \citep{kreiselInterpretationNonFinitistProofs1951,kohlenbachAppliedProofTheory2008}. Taken together, the two values can be read as a graded, probabilistic version of this notion.
 
-Part (5) has a structural consequence. Because the values distinguish sentences that denote the same event, no algebra of sets can serve as their domain. A probability for bounded reasoners of this kind has to be defined on syntax. This rules out an idea that suggests itself, and which was proposed in an earlier version of this work: to keep the usual definition of a probability space but require the $\sigma$-algebra to be closed only under unions and intersections of \emph{computable} sequences of events. There are two further problems with that idea. Every union that occurs in a first-order sentence over an effectively numbered $\Delta_0$ is already a union of a computable sequence, so the restriction removes none of the sentences that cause the difficulty. And if the probability of such a union is itself to be computable, continuity along computable sequences is already enough to decide the halting problem, since the events ``machine $e$ halts within $n$ steps'' form a computable increasing sequence. Constructive measure theory in the tradition of \citet{bishopFoundationsConstructiveAnalysis1967}, and the related notion of randomness of \citet{schnorrZufalligkeitUndWahrscheinlichkeit1971}, avoid this by asking for continuity only along sequences that come with a computable rate of convergence. That keeps probabilities attached to events, at the cost of applying only to sequences whose convergence has been certified in advance. The values $\lP{P}$ and $\uP{P}$ make the opposite choice: they are defined for every first-order sentence, and pay for it with dependence on syntax and with a spread from level 3 onwards. The game-theoretic probability of \citet{shaferProbabilityFinanceIts2005,shaferGameTheoreticFoundationsProbability2019} also defines lower and upper probabilities through games, but its games are betting protocols over a sequence of outcomes, whereas ours run over the quantifiers of a sentence.
+Part (5) has a structural consequence. Since the values distinguish between sentences that denote the same event, there cannot be an algebra of sets which is their domain. A probability of this kind for bounded reasoners has to be defined on syntax. This rules out a natural idea, proposed in an earlier version of this work, which was to keep the usual definition of a probability space but to require only that the $\sigma$-algebra be closed under unions and intersections of \emph{computable} sequences of events. The proposal has two further problems. Over an effectively numbered $\Delta_0$, every union which appears in a first-order sentence is already a union of a computable sequence. Hence the restriction does not exclude any of the problematic sentences. And if the probability of such a union is itself to be computable, continuity along computable sequences is already enough to decide the halting problem, since the events ``machine $e$ halts within $n$ steps'' form a computable increasing sequence. Constructive measure theory in the tradition of \citet{bishopFoundationsConstructiveAnalysis1967}, and the related notion of randomness of \citet{schnorrZufalligkeitUndWahrscheinlichkeit1971}, avoid this by asking for continuity only along sequences that come with a computable rate of convergence. This keeps probabilities attached to events, but it applies only to sequences whose convergence has been certified in advance. The values $\lP{P}$ and $\uP{P}$ make the opposite choice: they are defined for every first-order sentence, and pay for it with dependence on syntax and with a spread from level 3 onwards. The game-theoretic probability of \citet{shaferProbabilityFinanceIts2005,shaferGameTheoreticFoundationsProbability2019} also defines lower and upper probabilities in terms of games, but there the games are betting protocols played on a sequence of outcomes, whereas ours are played on the quantifiers of a sentence.
 \end{draftblock}
 
 % ============================================================
 % New: what the revised version changes in the two earlier texts.
 % ============================================================
-\section{Corrections to the earlier versions}
+\section{Corrections to the earlier version}
 \label{nonvf:sec:earlier}
 
 \begin{draftblock}
-The results above differ from those of the two earlier texts on which this chapter is based, and in one case they contradict them. Since the long version is public \citep{abhimanyupallavisudhirBettingWhatNeither2023}, we list the differences here.
+The results above do not agree in every respect with those of an earlier version of this work \citep{abhimanyupallavisudhirBettingWhatNeither2023}, and in one case they even contradict them. Since that version is public, we list the differences here.
 
-\emph{The program market.} The long version constructs a market in the style of Garrabrant induction, in which enumerated polynomial-time programs trade sentences and play the ranged VF game for the sentences they hold, and it claims that the price of a sentence converges to $1$ whenever the verifier has a computable winning policy, and to $0$ whenever the falsifier has one. This claim cannot be true of any computable market. By the first part of \cref{nonvf:thm:spread}, a true $\Sigma_2$ sentence has a computable winning policy for the verifier, which simply names a witness, and a false one has a computable winning policy for the falsifier, which searches for a counterexample to each candidate. The claim would therefore make the truth of $\Sigma_2$ sentences computable in the limit, against \cref{nonvf:thm:nogo}. The gap in the proof is that a player may pass. A trader who buys a true $\Sigma_2$ sentence and names a witness is left holding a $\Pi_1$ sentence, and that position pays only when the opponent moves. An opponent who never moves ties up the buyer's capital for ever, so the buyer makes no profit and the market is not exploited. For this reason we have not reproduced the construction. What can be salvaged is \cref{nonvf:prop:ce}: for an enumerable class of total policies the extreme values can be found in the limit. Whether there is a market of this kind that is also coherent is the first of the open problems in \cref{nonvf:sec:conclusion}.
+\emph{The program market.} The earlier version sets up a market in the style of Garrabrant induction, in which enumerated polynomial-time programs buy and sell sentences and play the ranged VF game on the sentences they hold. It claims that the price of a sentence converges to $1$ whenever the verifier has a computable winning policy and to $0$ whenever the falsifier does. This claim cannot hold in any computable market. By the first part of \cref{nonvf:thm:spread}, for a true $\Sigma_2$ sentence there is a computable winning policy for the verifier (just name a witness), and for a false one there is a computable winning policy for the falsifier (search for a counterexample to each suggested witness). The claim would therefore imply that the truth of $\Sigma_2$ sentences is computable in the limit, contrary to \cref{nonvf:thm:nogo}. The gap in the proof is that a player is allowed to pass. A trader who buys a true $\Sigma_2$ sentence and names a witness is left holding a $\Pi_1$ sentence, and this position pays only if the opponent moves. If the opponent never makes a move, the buyer's capital is tied up for ever, so no profit is made and the market is not exploited. For this reason we have not reproduced the construction. What can be salvaged is \cref{nonvf:prop:ce}: for an enumerable class of total policies the extreme values can be found in the limit. Whether there is a market of this kind that is also coherent is the first of the open problems in \cref{nonvf:sec:conclusion}.
 
-\emph{The value of the game.} Both earlier texts prove only that the probability lies between the lower and the upper value of the game, which does not exclude that these are $0$ and $1$. The proof gave away the equality by applying the max--min inequality at a point where the verifier has in fact already seen the falsifier's move. \Cref{nonvf:thm:supinf} gives the equality.
+\emph{The value of the game.} The earlier version shows only that the probability lies between the lower and the upper value of the game, which does not rule out that these are $0$ and $1$. The proof lost the equality by invoking the max--min inequality at a point at which the verifier has in fact already seen the move of the falsifier. \Cref{nonvf:thm:supinf} gives the equality.
 
-\emph{The impossibility theorem.} The earlier argument observes that the statement ``$v(t,P)$ converges to $1$'' is $\Pi_3$, and concludes that mechanisms fail somewhere higher up, at the fourth level in the long version. Because the limit is promised to be $0$ or $1$, the statement is in fact $\Delta_2$, and \cref{nonvf:thm:nogo} places the failure at the second level, which is the first at which sentences are neither verifiable nor falsifiable.
+\emph{The impossibility theorem.} The earlier argument notes that the assertion ``$v(t,P)$ converges to $1$'' is $\Pi_3$, and concludes that mechanisms break down only at a higher level, the fourth. Since the limit is promised to be $0$ or $1$, the statement is in reality $\Delta_2$, and \cref{nonvf:thm:nogo} locates the failure at the second level, the first level at which sentences are neither verifiable nor falsifiable.
 
-\emph{The Ackermann example.} The earlier text states that for primitive recursive players the lower and the upper bound for $P_{\Ack}$ are both $1$. By \cref{nonvf:lem:openloop} the lower value of a false sentence is $0$ for any class that contains the open-loop policies, so the correct values are $0$ and $1$ (\cref{nonvf:ex:ackermann}).
+\emph{The Ackermann example.} According to the earlier version, the lower and the upper bound for $P_{\Ack}$ are both $1$ for primitive recursive players. However, \cref{nonvf:lem:openloop} implies that the lower value of a false sentence is $0$ no matter which class of policies we consider, as long as it includes the open-loop policies, so the correct values are $0$ and $1$ (\cref{nonvf:ex:ackermann}).
 \end{draftblock}
 
 \section{Discussion and future work}
@@ -527,7 +527,7 @@ Our work has a range of applications: the straightforward ones are to the study 
 A comprehensive framework to address bets on such variables -- i.e. a market that decides what variables should exist in the latent space, then provides arbitration for betting on them -- would serve essentially the same function as an intelligent agent.
 
 \begin{draftblock}
-\textbf{Sound game-settled inductors.} \Cref{nonvf:cor:discovery} rules out a computable market that learns the truth of every $\Sigma_2$ sentence in the limit, and \cref{nonvf:sec:earlier} explains why the program market of the long version does not achieve what was claimed for it. This leaves open whether there is a market in the style of Garrabrant induction which is settled by the outcomes of ranged VF games in place of proofs, which is coherent, and whose prices enter the interval between $\lP{P}$ and $\uP{P}$ whenever its traders discover winning policies. \Cref{nonvf:prop:ce} suggests that such a market has to be built over an enumerable class of total policies, and that it has to accept the spread which comes with such a class. It would then be natural to ask what the prices approach when the class is the set of functions that some family of neural networks can represent, which is the case of practical interest when the players are trained forecasters. The rules of \cref{nonvf:thm:probaxioms} are the constraints that any such limit has to satisfy.
+\textbf{Sound game-settled inductors.} \cref{nonvf:cor:discovery} shows that there is no computable market that learns in the limit the truth of every $\Sigma_2$ sentence, and \cref{nonvf:sec:earlier} explains why the program market of the earlier version does not do what was claimed for it. This leaves open whether there is a market in the style of Garrabrant induction that is settled by the outcomes of ranged VF games instead of proofs, that is coherent, and whose prices enter the interval between $\lP{P}$ and $\uP{P}$ whenever its traders discover winning policies. \Cref{nonvf:prop:ce} suggests that any such market would need to be built over an enumerable class of total policies, and would have to accept the spread that such a class entails. It would then be natural to ask what the prices approach when the class is the set of functions that can be represented by some family of neural networks. This is the case of practical interest when the players are trained forecasters. The rules of \cref{nonvf:thm:probaxioms} are the constraints that any such limit has to satisfy.
 \end{draftblock}
 
 % ============================================================
