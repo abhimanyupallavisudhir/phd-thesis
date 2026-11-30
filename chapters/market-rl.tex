@@ -15,7 +15,7 @@
 \begin{draftblock}
 In \cref{ch:intro}, we argued that economies are agents made up of much simpler agents, and that this suggests an economic theory of agency. The most direct way of testing that idea is to build agents that are economies: reinforcement learners who delegate decisions to an internal economy of sub-agents, each paid out of the rewards its decisions eventually bring in. This idea is not new: it shows up in Holland's classifier systems and Baum's Hayek machine, and the idea of evaluating a market as an intelligence goes back further still. These algorithms all auction off the entire world to a single winner at each decision step, however, which is precisely what real markets do not do. Economies have many different goods which are owned and traded separately, and much of their power comes from that separation.
 
-In this chapter, we first unify existing market-based RL algorithms as exact specializations of a corrected \emph{deep market} abstraction with explicit discount/holding factor $\gamma \in (0, 1]$. We then introduce a mathematically sound formulation of \emph{wide markets} over factored resource cones $\Reals_{\ge 0}^d$ cleared via Quasilinear Fisher (Eisenberg--Gale) convex programming, together with a clean \emph{pooled-quality} extension to POMDPs that preserves exact observation consistency and hidden mass conservation. We prove Bellman-optimality and monopoly-tightness results for deep markets, static welfare optimality and a finite-time \emph{exponential takeover} mistake bound for wide markets (showing they escape the wealth-trap lock-in of deep markets and achieve an exponential combinatorial separation in multi-good MDPs), an exact \emph{PageRank--market duality}, and a refined equivalence between layered wide markets, Mixture-of-Experts/feedforward neural networks, and reverse-mode backpropagation. Finally, we empirically verify every theoretical result using the \texttt{marketic-agents} library. \Cref{ch:agency} then develops the continuous price-recursion and mirror-ascent theory on general production graphs.
+In this chapter, we first unify existing market-based RL algorithms as exact specializations of a \emph{deep market} abstraction with explicit discount/holding factor $\gamma \in (0, 1]$. We then introduce \emph{wide markets} over factored resource cones $\Reals_{\ge 0}^d$ cleared via Quasilinear Fisher (Eisenberg--Gale) convex programming, together with a \emph{pooled-quality} extension to POMDPs that preserves exact observation consistency and hidden mass conservation. We prove Bellman-optimality and monopoly-tightness results for deep markets, static welfare optimality and a finite-time \emph{exponential takeover} mistake bound for wide markets (showing they escape the wealth-trap lock-in of deep markets and achieve an exponential combinatorial separation in multi-good MDPs), an exact \emph{PageRank--market duality}, and an exact correspondence between layered wide markets, Mixture-of-Experts/feedforward neural networks, and reverse-mode backpropagation. Finally, we empirically verify every theoretical result using the \texttt{marketic-agents} library. \Cref{ch:agency} then develops the continuous price-recursion and mirror-ascent theory on general production graphs.
 \end{draftblock}
 
 In this chapter, we make the following contributions:
@@ -27,7 +27,7 @@ In this chapter, we make the following contributions:
 
 \textbf{Optimality, exponential takeover, and separation (\cref{mba:sec:optimality}).} We prove Bellman optimality and a tight 3-state Vickrey monopoly counterexample for deep markets, static LP welfare optimality (First Welfare Theorem) and an $O(\delta^{-1}\log(1/w_0))$ mistake bound establishing dynamic exponential takeover even under adversarial overbidders for wide markets, and an exponential combinatorial separation against both sequential and joint-action deep markets.
 
-\textbf{PageRank duality, refined neural-network/backprop equivalence, and empirical verification (\cref{mba:sec:connections,mba:sec:experiments}).} We prove exact PageRank--market duality for stationary wealth, goods flows, and prices; refine the neural-network embedding (fixing layer-indexing ambiguities and clarifying rivalry vs.\ broadcast) and prove exact equilibrium price backpropagation and local-profit weight gradients; and empirically validate all results in \texttt{marketic-agents}.
+\textbf{PageRank duality, neural-network/backprop equivalence, and empirical verification (\cref{mba:sec:connections,mba:sec:experiments}).} We prove exact PageRank--market duality for stationary wealth, goods flows, and prices; formalize forward embeddings of feedforward networks and Mixture-of-Experts into deep and wide markets (clarifying rivalry vs.\ broadcast) and prove exact equilibrium price backpropagation and local-profit weight gradients; and empirically validate all results in \texttt{marketic-agents}.
 \end{draftblock}
 
 \begin{notation}
@@ -139,7 +139,7 @@ Holland LCS \citep{hollandPropertiesBucketBrigade1985a} & POMDP & First-price$^\
 Definition~\ref{mba:def:deep}, which subsumes existing market-based RL, exploits modularity of \emph{action}, where the state is transformed one step at a time by a single winning agent \citep{hayekEconomicsKnowledge1937, leonardereadPencilMyFamily1958}. There is however a second form of modularity, missed by all existing market-based RL algorithms, which we call modularity of \emph{state}: rather than transacting the whole state of the world as an indivisible unit, the state is decomposed into multiple divisible components called \emph{goods}, owned as private property and transformed in parallel by specialized agents.
 
 \begin{draftblock}
-Earlier informal formulations of wide markets suffered from four technical defects: (i) treating $\statevecs$ as an unconstrained vector space rather than a non-negative resource cone (allowing unbounded short-selling), (ii) capping valuation functions via $\min(\agentbid(\statevec), \wealth[\agent])$ rather than enforcing budget constraints $\price \cdot q \le \wealth[\agent]$, (iii) failing to update seller holdings after production, and (iv) attempting to invert pooled POMDP observations via an ill-defined map $\statevec_\action(\obs)$ that cannot conserve hidden mass. We now resolve all four cleanly.
+Formalizing wide markets cleanly requires (i) representing bundles in a non-negative resource cone $\Reals_{\ge 0}^d$ (ruling out unbounded short-selling), (ii) enforcing expenditure budgets $\price \cdot q \le B_\agent$ rather than capping valuations directly, (iii) tracking private holdings explicitly across steps, and (iv) specifying how partial observability interacts with property rights without violating hidden mass conservation.
 
 \subsection{Factored resource MDPs and Quasilinear Fisher clearing}
 
@@ -366,14 +366,14 @@ Let $\gamma = 1 - \tau \in (0, 1)$ be the market holding/discount factor.
 
 When $M = M(\mathbf{w}_t)$ adapts endogenously via Quasilinear Fisher clearing, the market computes a \emph{competitive nonlinear PageRank} in which spending links continuously rewire toward higher-surplus suppliers.
 
-\subsection{Refined neural networks, MoE, and backpropagation}
+\subsection{Neural networks, MoE, and backpropagation}
 \label{mba:sec:nn}
 
-We now correct technical ambiguities in earlier market--MLP constructions (which omitted the input space $\statevecs_0$, left layer index ambiguous at dead-ReLU zero vectors, and omitted the Jacobian transpose and discount factor in price backpropagation) and clarify the exact architectural role of rivalry.
+We now formalize the architectural relationship between deep/wide markets, feedforward neural networks, and Mixture-of-Experts, and show that equilibrium clearing prices and local profit gradients recover exact reverse-mode backpropagation.
 
 \begin{theorem}[Neural networks and MoE as deep and wide markets]
 \begin{enumerate}[leftmargin=*]
-    \item[(a)] \emph{Deep market realization (corrected):} Let $f = f_L \circ \dots \circ f_1 : \nnX \to \nnY$ be any $L$-layer feedforward network with layers $f_\ell : \Reals^{m_{\ell-1}} \to \Reals^{m_\ell}$ ($\Reals^{m_0} = \nnX, \Reals^{m_L} = \nnY$) and arbitrary activations, evaluated with loss $\ell_{\mathrm{loss}}(\hat{y}, y)$. Define the tagged disjoint-union state space
+    \item[(a)] \emph{Deep market realization:} Let $f = f_L \circ \dots \circ f_1 : \nnX \to \nnY$ be any $L$-layer feedforward network with layers $f_\ell : \Reals^{m_{\ell-1}} \to \Reals^{m_\ell}$ ($\Reals^{m_0} = \nnX, \Reals^{m_L} = \nnY$) and arbitrary activations, evaluated with loss $\ell_{\mathrm{loss}}(\hat{y}, y)$. Define the tagged disjoint-union state space
     \[
         \statevecs := \left(\bigsqcup_{\ell=0}^L \big(\{\ell\} \times \Reals^{m_\ell}\big)\right) \times \nnY,
     \]
