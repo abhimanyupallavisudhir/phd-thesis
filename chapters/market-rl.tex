@@ -568,6 +568,32 @@ Figures~\ref{mba:fig:general-rl-scaling}--\ref{mba:fig:general-rl-coupling} and 
 (1) \textbf{Decoupled spatial and planning RL:} on $4\times 4$ Multi-Robot Gridworld with walls and Multi-Stack Blocks World ($K=1\dots 4$), the wide market maintains $1.000 \pm 0.000$ with $O(K)$ purely local agents (matching IQL on decoupled grids), whereas Joint Q-Learning, deep-joint, and deep-sequential collapse under exponential joint state--action growth and sequential discounting ceilings.
 (2) \textbf{Resource-coupled RL:} on Contested-Dock Warehouse ($3$ robots competing for $3$ unit-capacity docks) and Stochastic Multi-Server Queue Scheduling ($4$ stochastic queues competing for $1$ GPU and $1$ CPU server), uncoordinated IQL suffers collisions ($0.595$ and $0.871$), whereas wide-market Lagrangian congestion prices coordinate entities without joint state observation ($0.961 \pm 0.118$ and $0.992 \pm 0.020$).
 (3) \textbf{Non-convex coordination boundary and Coasean resolution:} on the Stag-Hunt Corridor (identical zero initialization, $15$ seeds), both pure spot wide market and IQL remain trapped in the safe Hare equilibrium ($12.00 \pm 0.00$), whereas adding a single Coasean bundle trader immediately achieves the global Stag optimum ($20.00 \pm 0.00$).
+
+\subsection{Controlled CTDE and binding-budget ablations}
+\label{mba:sec:exp-ablations}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figs/market-rl/general_rl_ablations.pdf}
+    \caption{\textbf{Controlled CTDE and hard-budget ablations.} (a) Contested-Dock Warehouse ($10$ seeds, $200$ episodes): holding entity factorization, local rewards, and capacity constraints identical, the wide market ($0.956 \pm 0.095$) beats Constrained-IQL ($0.617 \pm 0.132$, no congestion-price backpropagation) by $+33.9$ pp and Constrained-VDN ($0.448 \pm 0.112$) by $+50.8$ pp, while hard binding budgets ($w_0=5$, zero floor) suffer premature exploration bankruptcy ($0.298$). (b) Stochastic Queue Scheduling ($6$ seeds): the wide market ($0.987 \pm 0.016$) beats Constrained-VDN ($0.865$) and Constrained-IQL ($0.844$); under true hard budgets ($w_0=2$, zero floor, Kelly $\beta=0.25$, $50$ episodes), the wide market reaches $0.819 \pm 0.168$. (c) Hard-budget learning curve and specialist cash compounding ($w_0 = 2.0 \to 102.1$) on dense-reward queueing.}
+    \label{mba:fig:general-rl-ablations}
+\end{figure}
+
+To separate the effect of \emph{Lagrangian price backpropagation} from structural prior knowledge of shared capacities, we compare against tabular \emph{Value Decomposition Networks} (VDN \citep{sunehagValueDecompositionNetworks2018}), \textbf{Constrained-VDN} (given the exact same capacity constraints $(C_j, d_{k,j})$ during both bootstrapping and execution), and \textbf{Constrained-IQL} (given identical entity factorization, per-entity local rewards $r_k$, and capacity-constrained execution, differing \emph{only} in bootstrapping with unpriced $\max_{a'} Q_k(u'_k, a')$ rather than price-adjusted resale $p_{\mathrm{ent}}[k]$). On Contested-Dock Warehouse (Figure~\ref{mba:fig:general-rl-ablations}a), the wide market achieves $0.956 \pm 0.095$ vs.\ $0.617 \pm 0.132$ for Constrained-IQL ($+33.9$ pp purely from congestion-price backpropagation) and $0.448 \pm 0.112$ for Constrained-VDN; on Stochastic Queueing (Figure~\ref{mba:fig:general-rl-ablations}b), it reaches $0.987 \pm 0.016$ vs.\ $0.865$ for Constrained-VDN and $0.844$ for Constrained-IQL.
+
+Removing any wealth floor and enforcing tiny hard budgets ($w_0 \in \{2, 5\}$) with Kelly fractional staking ($\beta = 0.25$) and exact Fisher lottery-ticket payments ($w_\agent \ge 0$ strictly) reveals an exploration--solvency dichotomy: on dense-reward queueing (Figure~\ref{mba:fig:general-rl-ablations}b--c), winning specialists compound cash $50\times$ ($2.0 \to 102.1$) and reach $0.819 \pm 0.168$ within $50$ episodes; on sparse-reward multi-step Contested-Dock (Figure~\ref{mba:fig:general-rl-ablations}a), optimistic TD overbidding causes premature bankruptcy ($0.298 \pm 0.185$).
+
+\subsection{Scope, assumptions, and limitations}
+\label{mba:sec:limitations}
+
+Our theoretical and empirical findings delineate five explicit boundaries of wide markets:
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Structural prior knowledge.} Casting general RL into a wide market assumes known entity factorization $(u_0, \dots, u_{K-1})$ and shared-resource footprints $(C_j, d_{k,j})$. Although our Constrained-IQL and Constrained-VDN ablations isolate a large gain from price backpropagation \emph{even under identical capacity knowledge}, monolithic non-factored tasks (raw-pixel games, tightly coupled continuous control) remain outside the direct scope of wide markets without learned factored representations.
+    \item \textbf{Wealth-driven selection vs.\ price-driven TD learning.} In our resource-economy benchmarks (\cref{mba:sec:experiments}), tiny binding budgets and wealth compounding drive selection directly, whereas in multi-step sparse-reward discrete RL, non-binding clearing avoids premature bankruptcy during optimistic exploration. Under hard binding budgets, an explicit \emph{exploration--solvency trade-off} arises (Figure~\ref{mba:fig:general-rl-ablations}a vs.\ c).
+    \item \textbf{Temporal alignment of spot markets.} Single-step spot clearing prices resources contested at the same timestep $t$; asynchronous contention over single-use episodic resources requires intertemporal storage or futures goods.
+    \item \textbf{Endogenous coalition (firm) formation.} Pure spot wide markets fail on non-convex supermodular coordination tasks such as Stag-Hunt (Figure~\ref{mba:fig:general-rl-coupling}c). While a Coasean bundle trader resolves the failure, our implementation supplies the bundle manually; endogenous discovery of firms remains open.
+    \item \textbf{Tabular local bidders.} Our discrete RL experiments use tabular local Q-tables $Q_{k, a_k}(u_k)$; scaling to high-dimensional observations requires neural local bidders (compatible with Theorem~\ref{mba:thm:backprop}).
+\end{enumerate}
 \end{draftblock}
 
 \section{Conclusion and outlook}
