@@ -23,10 +23,10 @@ python3 tools/merge_bibs.py   # writes bib/thesis.bib (deduped by key, first win
 | `chapters/intro.tex` | y2 report intro, `alignment_summary.org`, `ways_to_think_alignment.org`, marketic-agents intro |
 | Part I: Economic theory of agency | |
 | `chapters/market-rl.tex` | "Market-based architectures in RL and beyond" (y2 report, `chaps/mba.tex`) |
-| `chapters/agency.tex` | marketgrad-theory articles ("Price recursion…", "Bregman divergences…"; incl. the alignment lemma from the research notes) + marketgrad library |
+| `chapters/agency.tex` | marketgrad-theory articles ("Price recursion…", "Bregman divergences…"; incl. the alignment lemma from the research notes) + marketgrad library; plus the note "Why price recursion? A Dutch book for reward" as `agency:sec:dutchbook` (draft-marked; checks in marketgrad-theory `verify/price_recursion_is_coherent.py`) |
 | Part II: Information asymmetry and scalable oversight | |
 | `chapters/infonomy.tex` | "Extrapolating Volition with Recursive Information Markets" (infonomy-paper) |
-| `chapters/solib.tex` | "A Benchmark for Scalable Oversight Mechanisms" (solib-paper) |
+| `chapters/solib.tex` | First half: "A Benchmark for Scalable Oversight Mechanisms" (solib-paper). Second half (draft-marked): so-arena `docs/theory.md`, the library, and the working paper `docs/paper/main.tex` on conceptual reasoning (figures in `figs/solib/eic/`). The "Empirical incentive compatibility" framing at the start of that section is the author's own text and is not draft-marked |
 | Part III: Eliciting beliefs on subjective questions | |
 | `chapters/nonvf.tex` | MERGE: succinct AAMAS version (narrative backbone) + long arXiv version (program-market construction, full results, Garrabrant appendix) |
 | `chapters/consistency.tex` | "Consistency Checks for Language Model Forecasters" (ICLR 2025), restructured: checks table + arbitrage/frequentist metric theory promoted from appendix into the main narrative |
@@ -54,7 +54,7 @@ AI-written text is exactly the draft-marked text. `tools/humanize.py` rewrites i
 python3 tools/humanize.py extract      # collect draft paragraphs (>= 25 prose words) not yet done
 python3 tools/humanize.py send         # StealthGPT (STEALTHGPT_API_KEY)
 python3 tools/humanize.py review       # side-by-side review.md; correct "final" in units.json
-python3 tools/humanize.py apply        # write finals into the .tex files
+python3 tools/humanize.py apply        # write finals into the .tex files (only units that have a checked "final")
 python3 tools/humanize.py pangram final  # AI-detection check, one request per chapter (PANGRAM_API_KEY_ABHIMANYU, else PANGRAM_API_KEY)
 python3 tools/humanize.py pangram-single # the same, one paragraph per request; this is the check every paragraph must pass
 ```
@@ -62,6 +62,7 @@ python3 tools/humanize.py pangram-single # the same, one paragraph per request; 
 New or edited draft text must go through the same loop: `extract` keeps results for unchanged paragraphs, including those whose humanized text has already been applied. Two things to know about StealthGPT:
 
 - Sent in a batch, it sometimes blends the content of neighbouring paragraphs. If a rewrite looks garbled, clear that unit's `humanized` field and send again with `HUMANIZE_BATCH_WORDS=1`, which sends one paragraph per request.
+- Send one paragraph per request (`HUMANIZE_BATCH_WORDS=1`) when in doubt; it is slower but each rewrite stays within its own paragraph.
 - It leaves many sentences untouched and invents content in others. Every rewrite has to be read against its original; the correction goes in `final`, and `note` records what was wrong.
 
 ## Known TODOs (grep for `%% TODO` and `\draft`)
@@ -69,4 +70,4 @@ New or edited draft text must go through the same loop: `extract` keeps results 
 - Acknowledgements are a placeholder; titlepage date is draft-marked.
 - `\infonomyurl` still points to the anonymized review URL.
 - Part III intro's characterization of Conitzer (2012)'s two-layer construction should be verified against the paper.
-- Pangram check (Oct and Nov 2026): all 142 humanized paragraphs and the reworded paragraphs of the agency chapter score as human when checked one paragraph at a time (scores in `tools/humanize/units.json`, field `pangram_single`). Re-check any paragraph whose wording changes.
+- Pangram check (Oct and Nov 2026): all 266 humanized paragraphs and the reworded paragraphs of the agency chapter score as human when checked one paragraph at a time (scores in `tools/humanize/units.json`, field `pangram_single`). Re-check any paragraph whose wording changes.

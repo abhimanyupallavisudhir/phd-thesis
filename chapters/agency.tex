@@ -4,6 +4,7 @@
 %   marketgrad-theory/Price recursion is the rational theory of reward.md   (backbone)
 %   marketgrad-theory/Bregman divergences, mirror ascent and reward as
 %       hyperstitious information.md                                        (Section \ref{agency:sec:hyperstition})
+%   marketgrad-theory/Why price recursion - a Dutch book for reward.md      (Section \ref{agency:sec:dutchbook}; draft-marked)
 %   marketgrad/README.md, marketgrad/SPEC.md                                (Section \ref{agency:sec:library})
 % ============================================================
 
@@ -38,7 +39,8 @@ library (Section~\ref{agency:sec:library}) developed there.}
 \begin{draftblock}
 The previous chapter built agents out of markets and noticed, almost in passing, that the prices in such markets act like gradients. Two things about that story were left open. The connection to neural networks went through an equilibrium oracle and a contrived construction, so it was unclear how much of it was real. And nothing in the story said that markets are the right way for a rational agent built from parts to carve up credit, as opposed to some other method.
 
-This chapter changes the question: instead of asking how to build an agent out of a market, it asks what a market computes. The first section starts from probabilities instead of prices. It turns out that the natural way to optimize probabilities, mirror ascent, is continuous-time Bayesian updating, so that a reward signal acts on a learner exactly as a stream of (self-fulfilling) evidence would. The following sections define a production economy on a directed graph and derive the equations for its prices. These \emph{price recursion} equations reduce to backpropagation for factories in series, to the Bellman equation for an economy that merely passes goods along, and to Bayesian inference when routing shares are updated by mirror ascent. An agent's reward, then, is not an arbitrary input but the price that the surrounding economy puts on the agent's actions. Price recursion is to reward what Bayes' rule is to evidence. The chapter ends with the \texttt{marketgrad} library, which implements these markets and numerically checks the identities. The two sections are adapted from informal articles, and so retain much of their first-person style.
+This chapter changes the question by studying a market and asking what it computes, instead of asking how to build an agent out of one. The first section starts from probabilities instead of prices. It shows that if probabilities are optimized in the natural way (mirror ascent), then they are updated in exactly the same way as under continuous-time Bayesian updating, so that a reward signal acts on a learner exactly as if it were a stream of (self-fulfilling) evidence. In the sections that follow we define a production economy laid out on a directed graph and derive the equations for its prices. These \emph{price recursion} equations reduce to backpropagation for factories in series, to the Bellman equation for an economy that merely passes goods along, and to Bayesian inference when routing shares are updated by mirror ascent. This means that an agent's reward is not an arbitrary input: it is the price that the surrounding economy puts on the agent's actions. Price recursion plays the same role for reward that Bayes' rule plays for evidence. The chapter ends with the \texttt{marketgrad} library, which implements these markets and numerically checks the identities. We have adapted these two sections from informal articles, and they therefore retain much of their first-person style.
+Afterwards, the chapter discusses the question of whether price recursion is just one method of calculating rewards or the correct method of calculating rewards. In \cref{agency:sec:dutchbook} we get, for reward, versions of the traditional arguments in favour of Bayes. Nodes whose quoted prices don't satisfy the recursion can be led around a closed cycle so as to lose money, much as an incoherent bettor can be Dutch-booked. If a reward is not the gradient of welfare, it can be hacked. Price recursion is the only local reward for which the parts of an economy add up to a Bayesian whole. Finally we note that two requirements, in the spirit of Cox's theorem, force prices to propagate by the chain rule. Bayesian updating tells us how to propagate information given some initial information; likewise, these arguments fix how to propagate value given some initial values. Neither tells us where to get the initial information or values from.
 \end{draftblock}
 
 
@@ -751,6 +753,626 @@ determine it.
 Appendix~\ref{agency:sec:caveats}.}
 
 % ============================================================
+\section{Why price recursion? A Dutch book for reward}\label{agency:sec:dutchbook}
+% Source: marketgrad-theory/Why price recursion - a Dutch book for reward.md
+% Numerical checks: marketgrad-theory/verify/price_recursion_is_coherent.py
+
+\begin{draftblock}
+Caveat~II of Appendix~\ref{agency:sec:caveats} discusses whether price recursion is \emph{the} optimal way to compute rewards, in the same way that Dutch book arguments and Cox's theorem show Bayes to be \emph{the} rational theory of belief \citep{definettiPrevisionSesLois1937,coxProbabilityFrequencyReasonable1946}. It is, in several senses that are independent of each other, each of which is the counterpart of a classical argument for Bayes (\cref{agency:tab:dutchbook-overview}).
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{5.7cm}l@{}}
+\toprule
+ & for belief (Bayes) & for reward (price recursion) & \\
+\midrule
+coherence & Dutch book (de Finetti): incoherent credences lose money for sure & a node whose quotes are not price recursion can be drained around a closed cycle; every coherent system of quotes is price recursion from \emph{some} utilities & \S\ref{agency:sec:coherence} \\
+\addlinespace
+coherence, given the goal & bets must be priced at $\mathbb{E}_P$ & a \emph{reward hack} is a Dutch book against the reward scheme; unhackable rewards are $\kappa\nabla W$ plus baselines, and posted prices must leave zero margin & \S\ref{agency:sec:hack} \\
+\addlinespace
+composition & conditionalization; the chain rule of probability & the whole does Bayes on paths iff each part is paid by on-policy price recursion & \S\ref{agency:sec:compose} \\
+\addlinespace
+Cox & associativity and negation force the product and sum rules & series and parallel composition force the derivative & \S\ref{agency:sec:cox} \\
+\addlinespace
+accuracy & the posterior mean is the best estimate & Rao--Blackwellizing evolution's global payoff gives the price & \S\ref{agency:sec:estimation} \\
+\addlinespace
+tractability & exact inference factorizes into local messages & one backward sweep prices every decision; the price is the smallest message that suffices & \S\ref{agency:sec:estimation} \\
+\bottomrule
+\end{tabular}
+\caption{Arguments for Bayes as the rational theory of belief, and their counterparts for
+price recursion as the rational theory of reward.}\label{agency:tab:dutchbook-overview}
+\end{table}
+
+One structural point comes first. No argument for Bayes determines the prior: a Dutch book says that, \emph{whatever} the prior is, the other credences are all entailed by it, or follow from it, through the sum and product rules. The right target for reward is the same (\cref{agency:tab:free-forced}). Coherence fixes the propagation and leaves the boundary data alone. It cannot do more than that, so coherence-based arguments cannot close caveat~I, just as no coherence argument determines a prior. This section is based on the author's research note ``Why price recursion? A Dutch book for reward''. All numerical assertions below have been verified by the script \code{verify/price\_recursion\_is\_coherent.py} of the \code{marketgrad-theory} repository, which passes all 93 of its checks.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+ & belief & reward \\
+\midrule
+free & the prior & the utilities of final consumers \\
+\addlinespace
+forced & every other probability & every other price, by \eqref{agency:eq:adjoint-a}--\eqref{agency:eq:adjoint-b} \\
+\addlinespace
+direction & forward: mass, $x_j=\sum_i s_{ij}\odot y_i$ & backward: price, $b_i=\sum_j s_{ij}\odot a_j$ \\
+\addlinespace
+incoherence & Dutch book: sure loss & a drained node; a reward hack \\
+\addlinespace
+gauge & $P(\Omega)=1$ & unit of reward $\kappa$; baselines \\
+\bottomrule
+\end{tabular}
+\caption{What coherence leaves free and what it forces, for belief and for reward.}\label{agency:tab:free-forced}
+\end{table}
+
+% ------------------------------------------------------------
+\subsection{Coherence: the Dutch book}\label{agency:sec:coherence}
+
+Consider the economy of \cref{agency:def:economy} and \emph{delete the utilities}. Instead,
+every node $j$ \emph{quotes} a price vector $\tilde a_j$ for deliveries to it, which may be
+any smooth function of the state of the economy (the shares $s$). A quote is two-sided at
+the margin: $j$ pays $\tilde a_j\cdot dx_j$ for a marginal delivery $dx_j$, and gets the
+same back if the delivery is withdrawn. Note that this is the market-maker convention of
+\cref{ch:arbitrage}. A seller $i$ who re-routes its output by $ds_i$ collects
+\begin{equation}
+\langle\rho_i,ds_i\rangle=\sum_j (y_i\odot\tilde a_j)\cdot ds_{ij},\label{agency:eq:routing-reward}
+\end{equation}
+where $\rho_i$ is the reward covector of seller $i$ (not a spectral radius). This is the
+fitness $c_{ij}=y_i\odot a_j$ of \eqref{agency:eq:mwu} with quotes in place of prices, and
+this reward is what the sub-agents learn from. Acting as a buyer, node $j$ observes that its output fetches the
+average price $\tilde b_j=\sum_k s_{jk}\odot\tilde a_k$ downstream. Its \emph{wedge}
+\begin{equation}
+e_j=\tilde a_j-J_{f_j}^\top\tilde b_j\label{agency:eq:wedge}
+\end{equation}
+is what $j$ pays for a marginal input minus what the product of that input fetches: the
+money $j$ adds from its own pocket.
+
+\begin{lemma}[accounting]\label{agency:lem:accounting}
+For any quotes whatsoever, along any change of state,
+\[\sum_i\langle\rho_i,ds_i\rangle=\sum_j e_j\cdot dx_j .\]
+\end{lemma}
+
+\begin{proof}
+$dx_j=\sum_i(ds_{ij}\odot y_i+s_{ij}\odot dy_i)$ and $dy_i=J_{f_i}dx_i$, so
+$\sum_j\tilde a_j\cdot dx_j=\sum_i\langle\rho_i,ds_i\rangle+\sum_i\tilde b_i\cdot J_{f_i}dx_i$.
+Move the last sum to the left.
+\end{proof}
+
+All the reward that routers ever collect is thus paid out of wedges.
+
+\begin{definition}[bookable node]\label{agency:def:bookable}
+Node $j$ is \emph{bookable} if there is a closed cycle of states with
+$\oint e_j\cdot dx_j>0$: the economy returns exactly to where it started, and node $j$ is
+poorer, the money having gone to the routers or to other nodes. (Reversing the cycle flips
+the sign, so any non-zero loop integral is a book.)
+\end{definition}
+
+\begin{theorem}[Dutch book for reward]\label{agency:thm:dutchbook}
+\leavevmode
+\begin{enumerate}
+  \item Node $j$ is not bookable iff its wedge payments are the differential of a function
+  of its own input, $e_j\cdot dx_j=d\tilde U_j(x_j)$. Where $x_j$ can move in every
+  direction, this says $e_j=\nabla\tilde U_j(x_j)$, i.e.
+  \begin{equation}
+  \tilde a_j=\nabla\tilde U_j(x_j)+J_{f_j}^\top\sum_k s_{jk}\odot\tilde a_k .\label{agency:eq:coherent-quote}
+  \end{equation}
+  \item If no node is bookable, then $\sum_i\langle\rho_i,ds_i\rangle=d\tilde W$ with
+  $\tilde W=\sum_j\tilde U_j(x_j)$. So every seller is paid exactly what price recursion
+  \eqref{agency:eq:adjoint-a}--\eqref{agency:eq:share-gradient} from the utilities
+  $\tilde U_j$ would pay it, and the reward collected along any path equals the welfare
+  created, $\Delta\tilde W$. Where every input can move in every direction, the quotes are
+  the prices themselves, $\tilde a_j=\partial\tilde W/\partial x_j$.
+  \item Conversely, price recursion from any utilities $U_j(x_j,y_j)$ is unbookable, with
+  $\tilde U_j(x)=U_j(x,f_j(x))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) No loop pays iff the 1-form $e_j\cdot dx_j$ is exact, say equal to $d\Psi_j$. Now
+$d\Psi_j$ vanishes in every direction that leaves $x_j$ unchanged, so $\Psi_j$ is a function
+of $x_j$ alone. (We shall assume regularity: the states with a given $x_j$ form a connected set,
+and the map from states to $x_j$ has constant rank.)
+(2) Sum (1) over $j$ and apply \cref{agency:lem:accounting}. Price recursion from
+$\tilde U$ has the same reward form $d\tilde W$, and the reward of a seller is its own component
+of that form. If each $e_j=\nabla\tilde U_j$ as a vector, \eqref{agency:eq:coherent-quote}
+is \eqref{agency:eq:adjoint-a}--\eqref{agency:eq:adjoint-b}, which has a unique solution on a
+DAG.
+(3) is \eqref{agency:eq:adjoint-a}--\eqref{agency:eq:share-gradient}.
+\end{proof}
+
+Part~2 needs careful wording, because rewards don't depend on all aspects of quotes. In particular, if a quote will never be paid at the margin (because it's the root's quote, or the input to the relevant node cannot vary), that quote is unconstrained.
+Also, if we add the same vector to the quotes of all the buyers of a particular seller, this doesn't change any reward.
+This is called the baseline. The theorem also applies to choices of technology. If factory $i$
+can change a parameter $w_i$, its reward is the profit gradient
+$\tilde b_i\cdot\partial_{w_i}f_i\,dw_i$ of \cref{agency:lem:alignment};
+\cref{agency:lem:accounting} and parts~1--2 still apply unchanged if we add this reward, and
+part~3 then needs $U_j$ to depend only on the input.
+
+Thus, for each node, there are exactly three possibilities (\cref{agency:tab:wedge-options}).
+Every coherent system of credences is the probability calculus applied to some prior distribution; similarly, every coherent system of quotes is price recursion applied to some utility functions.
+This is the precise form of the observation in \cref{agency:sec:rationalize} that identities and utility functions are the same thing: the identity of a node is its wedge.
+Coherence cannot tell a node what to want; it implies only that the want must be a function of the node's own throughput and that
+everything beyond it must be passed through. By part~2, the total reward routers can ever
+collect is at most $\sup\tilde W-\tilde W(0)$: in a coherent economy with bounded welfare,
+total arbitrage is finite, even given infinite time to exploit it (this is the ``dynamic consistency'' of
+question~IV in Appendix~\ref{agency:sec:caveats}), and an incoherent one is a perpetual motion
+machine for reward.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{10.2cm}@{}}
+\toprule
+wedge $e_j$ & what the node is \\
+\midrule
+zero & a transparent intermediary. It pays exactly what its product fetches: \eqref{agency:eq:adjoint-a} with $U_j=0$, zero marginal profit. \\
+\addlinespace
+a gradient, $\nabla\tilde U_j(x_j)$ & a consumer with utility $\tilde U_j=\int e_j$. The utility is \emph{revealed} by the wedge, as de Finetti reveals a probability by a betting quotient. \\
+\addlinespace
+anything else & incoherent. It can be drained. \\
+\bottomrule
+\end{tabular}
+\caption{The three options for the wedge of a node.}\label{agency:tab:wedge-options}
+\end{table}
+
+Several natural heuristics fail the test (\cref{agency:tab:rules-fail}); each is bookable
+in a generic economy, as the script confirms on a random one. In the smallest example, a
+source splits one unit between $j$ (share $t$) and an outside buyer, and $j$ splits between
+two linear consumers who pay $q_1,q_2$ (share $s$ to the first). Around the rectangle
+$(t_0,s_a)\to(t_1,s_a)\to(t_1,s_b)\to(t_0,s_b)$ a markup $\mu$ pays out
+$(\mu-1)(t_1-t_0)(s_a-s_b)(q_1-q_2)$. The last row of the table is the symmetry half of the
+integrability conditions of consumer theory (Antonelli; Hurwicz and Uzawa, 1971) and the
+path-independence axiom for market makers \citep{abernethyEfficientMarketMaking2013}; for
+two goods the pump is $-2\varepsilon K_{12}$ times the area enclosed by the consumer's
+inventory loop. Coherence does \emph{not} give the other half (this is the concavity): a coherent node
+may have any $\tilde U_j$.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+rule & wedge & why it is not a gradient in $x_j$ \\
+\midrule
+markup, $\tilde a_j=\mu J^\top\tilde b_j$ & $(\mu-1)J^\top\tilde b_j$ & it depends on where $j$ routes, not just on $x_j$ \\
+\addlinespace
+ad hoc discount, $\tilde a_j=u_j+\gamma\tilde b_j$ & $u_j+(\gamma-1)\tilde b_j$ & the same, with $\mu=\gamma$ \\
+\addlinespace
+average-product pricing, $\tilde a_j\propto\tilde b_j\cdot y_j/x_j$ & average minus marginal revenue & the same \\
+\addlinespace
+optimistic quotes, $\tilde a_j=J^\top\max_k\tilde a_k$ & $J^\top(\max_k\tilde a_k-\tilde b_j)$ & it promises the best downstream use but delivers the average \\
+\addlinespace
+a consumer with $\tilde a_j=\nabla U+\varepsilon Kx$, $K$ antisymmetric & the same & the price Jacobian is not symmetric \\
+\bottomrule
+\end{tabular}
+\caption{Quoting rules that are bookable in a generic economy. Here $J=J_{f_j}$, $\mu$ is a
+markup factor and $\gamma$ a discount factor.}\label{agency:tab:rules-fail}
+\end{table}
+
+\begin{remark}[discounting]\label{agency:rem:discounting}
+A discount on prices that is not matched by a physical loss of goods is a markup. This is
+the known fact about the ``discounted'' policy gradient used in practice:
+discounting the critic but not the state distribution leads to a policy gradient which is not the gradient of any function
+\citep{notaPolicyGradientGradient2020}. The coherent discount is a technology,
+$f(x)=\gamma x$: goods depreciate in reality, so their quantities decrease too. That is the
+``matrix-valued discount factor'' $J_f^\top$ of \cref{agency:sec:mdp}.
+\end{remark}
+
+\begin{remark}[on-policy]\label{agency:rem:onpolicy}
+Bellman's optimality equation is the optimistic rule. Its wedge is zero precisely where
+routing is already greedy, and there it is the same as \eqref{agency:eq:adjoint-b}. Coherent prices are
+on-policy, since a quote is a promise of what the buyer will actually do with the good.
+\end{remark}
+
+In probability, money is all that's valued. Let the goods be tickets, a $B$-ticket paying 1 if
+event $B$ happens, and let node $B$ split a $B$-ticket into as many tickets as there are child events, one for each child event
+$C$ of a partition of $B$ (a copying technology, $J=\mathbf 1$). Pass-through pricing then
+reads $p(B)=J^\top\tilde b=\sum_{C}p(C)$, i.e. finite additivity, and the root ticket
+is one unit of money, so $p(\Omega)=1$. \Cref{agency:thm:dutchbook} alone does not force
+the splitter's wedge to be zero, since a constant wedge is a coherent taste for splitting
+tickets. De Finetti adds the premise that the bettor values only money; then
+$\tilde U\equiv0$, and any other quote loses the same amount in each possible world. The two
+theorems are one rule under two assumptions about what the node wants: a quote may exceed
+pass-through only by the amount the node itself is willing to pay.
+\citet{nauArbitrageRationalityEquilibrium1991} make the general point that de Finetti's
+coherence, asset pricing and competitive equilibrium are one no-arbitrage principle.
+
+% ------------------------------------------------------------
+\subsection{Coherence when the welfare is given: a reward hack is a Dutch book}\label{agency:sec:hack}
+
+\Cref{agency:thm:dutchbook} makes no claims about what anyone ought to want. Assume from now on that the
+super-agent has a welfare $W$. Sub-agent $k$ controls $\theta_k$, for example its routing
+shares, a point of a simplex, and $T_k$ is the tangent space of its choice set (for a
+simplex, $T_k=\{d:\mathbf 1\cdot d=0\}$). Agent $k$ is rewarded according to a reward scheme that assigns it a covector
+$\rho_k$, which pays $\langle\rho_k,d_k\rangle$ for a move $d_k\in T_k$ and, on a simplex,
+only matters modulo constants.
+
+\begin{definition}[reward hack]\label{agency:def:hack}
+A \emph{reward hack} is a joint move $d=(d_k)$ that is weakly accepted by all agents involved,
+$\langle\rho_k,d_k\rangle\ge0$, but that lowers welfare: $\langle\nabla W,d\rangle<0$. If
+agents can make side payments, a \emph{coalitional hack} only needs the coalition's
+\emph{total} reward to rise: $\sum_k\langle\rho_k,d_k\rangle\ge0$ while
+$\langle\nabla W,d\rangle<0$.
+\end{definition}
+
+This can be seen as de Finetti's setup where bets are replaced by moves. Every sub-agent accepts a move that pays according to its own rewards, and the super-agent loses welfare.
+
+\begin{theorem}[unhackable rewards are the gradient]\label{agency:thm:hack}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item There is no reward hack iff $\nabla_{\theta_k}W=\lambda_k\rho_k$ with a scalar
+  $\lambda_k\ge0$, for every $k$.
+  \item There is no coalitional hack iff $\nabla W=\lambda\rho$ for a \emph{single} scalar
+  $\lambda\ge0$.
+\end{enumerate}
+If in addition we require that no welfare-improving move is ever rejected ($\lambda>0$), then (b)
+states
+\begin{equation}
+\boxed{\rho_k=\kappa\,\nabla_{\theta_k}W+\beta_k\mathbf 1}\qquad(\kappa=1/\lambda>0,\ \beta_k\text{ arbitrary}),\label{agency:eq:unhackable}
+\end{equation}
+where $\kappa$ is the unit of reward and the constants $\beta_k$ are baselines.
+\end{theorem}
+
+\begin{proof}
+``No hack'' says $\langle\nabla W,d\rangle\ge0$ on the cone $K$ of accepted moves. By
+Farkas, this holds iff $\nabla W$ lies in the dual cone $K^*$. In (a),
+$K=\prod_k\{d_k:\langle\rho_k,d_k\rangle\ge0\}$, so
+$K^*=\prod_k\operatorname{cone}(\rho_k)$. For (b), since $K$ consists of a single half-space,
+$K^*=\operatorname{cone}(\rho)$. The $\beta_k\mathbf 1$ term comes from the fact that covectors on
+$T_k$ are only defined modulo $\mathbf 1$.
+\end{proof}
+
+The theorem rules out every reward that is not the gradient: shares of output, total
+revenue, myopic immediate reward, Shapley values. Specification gaming is a
+sub-agent finding $d$ with $\langle\rho,d\rangle>0$ and $\langle\nabla W,d\rangle<0$, so a
+reward is immune to it iff it is the gradient of the thing one cares about. Searching by
+linear programming, the script finds no hack at $\kappa\nabla W+\beta$, a coalitional hack
+whenever agents operate on different scales $\kappa_k$, and an individual hack for each
+of 50 random perturbations. If the rewards are also coherent in the sense of
+\cref{agency:sec:coherence}, unhackable means $d\tilde W\parallel dW$. Thus locally
+$\tilde W=h(W)$ with $h'>0$, away from critical points of $W$: the sub-agents play an exact
+potential game \citep{mondererPotentialGames1996} whose potential is a regraduation of
+welfare.
+
+\begin{remark}[baseline and common currency]\label{agency:rem:gauge}
+The baseline of reinforcement learning is the gauge constant $\beta_k$, the advantage
+$Q-V$ being the representative with $\mathbb{E}_{s_k}[\rho_k]=0$. Part (a) alone allows
+each agent its own exchange rate $\kappa_k$. Part (b)
+shows that once agents can make payments to each other,
+it's possible to exploit different exchange rates between agents' currencies: the agent with the cheaper currency pays the other agent to make a move that destroys welfare.
+``Reward in a common currency'' is thus a coherence requirement.
+If consumers are themselves sub-agents (with rewards of the form ``utility plus money''), then coalitions of consumers and
+producers force $\kappa=1$, which is the analogue of normalizing the price of the sure bet to 1.
+\end{remark}
+
+\begin{remark}[mechanism design]\label{agency:rem:groves}
+\Cref{agency:thm:hack} is the differential form of \citet{grovesIncentivesTeams1973}
+together with the uniqueness theorems of
+\citet{greenCharacterizationSatisfactoryMechanisms1977} and
+\citet{holmstromGrovesSchemeRestricted1979}. On rich domains, the only transfers that make
+efficient behaviour dominant have the form $\text{reward}_k=W+h_k(\theta_{-k})$.
+Differentiating in $\theta_k$ leads to $\nabla_{\theta_k}W$, with $h_k$ as the baseline. The
+Clarke pivot, or ``difference rewards'' in multi-agent reinforcement learning
+\citep{wolpertIntroductionCollectiveIntelligence1999}, is one example of a choice of $h_k$.
+\end{remark}
+
+\subsubsection*{Posted prices}
+
+\Cref{agency:thm:hack} says \emph{what} the rewards must be, but
+$\nabla W$ is not something that anybody in a market sees: it is through quotes that rewards are paid. Now we give the nodes back their utilities
+$U_i(x_i,y_i)$, and we also add a free-disposal sink that quotes zero. At quotes $\tilde a$, node
+$i$ earns a profit of
+\begin{equation}
+\Pi_i=U_i(x_i,y_i)+\sum_j(s_{ij}\odot y_i)\cdot\tilde a_j-\tilde a_i\cdot x_i .\label{agency:eq:profit}
+\end{equation}
+For \emph{any} quotes there are two properties that hold. The first is budget balance: since the payments made and received by the nodes cancel out, we have
+$\sum_i\Pi_i=W-\sum_i\tilde a_i\cdot r_i$. The second is about the margin. The only thing through which everyone else can influence node $j$ is its input $x_j$,
+and its marginal profit from an extra unit of input is equal to its true marginal utility less its wedge,
+\begin{equation}
+m_j:=\partial\Pi_j/\partial x_j=\nabla_xU_j+J_{f_j}^\top\nabla_yU_j-e_j .\label{agency:eq:margin}
+\end{equation}
+
+\begin{theorem}[posted prices]\label{agency:thm:posted}
+For quotes $\tilde a$ on a DAG economy, (a) $\Leftrightarrow$ (b) $\Rightarrow$ (c)
+$\Rightarrow$ (d):
+\begin{enumerate}[label=(\alph*)]
+  \item $\tilde a$ solves the price recursion
+  \eqref{agency:eq:adjoint-a}--\eqref{agency:eq:adjoint-b}, i.e.\ $\tilde a=a$;
+  \item \emph{zero margin} at every node ($m_j=0$): no node can gain by only forwarding
+  goods along;
+  \item \emph{no externalities}: any agent's move changes no \emph{other} agent's profit to
+  first order;
+  \item \emph{unhackable}: no matter which coalition undertakes which joint move, its profit
+  change equals $\Delta W$.
+\end{enumerate}
+Conversely, if disposal is free, (d) implies $\tilde a_{j,g}=a_{j,g}$ for every node and
+good that receive positive flow.
+\end{theorem}
+
+\begin{proof}
+(a) $\Leftrightarrow$ (b): $m_j=0$ is
+\eqref{agency:eq:adjoint-a}--\eqref{agency:eq:adjoint-b} with $\tilde a$ in place of $a$,
+and backward induction on a DAG will have a unique solution.
+(b) $\Rightarrow$ (c): other agents' moves reach $\Pi_j$ only through $x_j$.
+(c) $\Rightarrow$ (d): by (c), the change in each mover's profit equals the change in total profit,
+which is $\Delta W$ by budget balance.
+Converse: seller $i$'s routing reward for good $g$ is $(y_{i,g}\tilde a_{j,g})_j$, with the
+sink among the destinations. \Cref{agency:thm:hack}(b) with $\kappa=1$ gives
+$y_{i,g}\tilde a_{j,g}=y_{i,g}a_{j,g}+\beta_{i,g}$. The sink forces $\beta_{i,g}=0$.
+\end{proof}
+
+So \cref{agency:thm:posted} is \cref{agency:thm:dutchbook} with the utilities supplied: the
+wedge must be not merely the gradient of \emph{some} utility, but the gradient of the right utility. By (c),
+each agent is the residual claimant of its own marginal contribution, and the economy is a
+Groves mechanism implemented using local message passing. On a 7-node, 3-good network with
+nonlinear technologies, utilities and free disposal, the script finds that at $\tilde a=a$
+the recursion coincides with the gradient of welfare with respect to shares and technologies
+($3\times10^{-11}$), first-order externalities vanish ($4\times10^{-11}$), and
+each mover's marginal profit equals marginal welfare ($5\times10^{-11}$). Mispricing any
+traded (node, good) pair creates an individual hack. Without free disposal, the routing
+rewards are pinned down only up to one constant per (good, connected component of the
+seller--buyer graph), the baselines of \cref{agency:thm:hack}; zero margin is the gauge
+under which each reward can be computed locally.
+
+In asset-pricing terms, condition (b) is \emph{replication}. A marginal unit of input at
+$j$ equals $\nabla_xU_j$ of utility now plus $J_{f_j}$ units of the output of $j$,
+and a unit of $j$'s output is the portfolio ``$s_{jk}$ units delivered to each $k$'' plus
+$\nabla_yU_j$. Pricing a redundant asset at anything other than the cost of its replicating
+portfolio is an arbitrage, namely the hack in \cref{agency:thm:posted}. The price recursion
+is thus the law of one price for redundant claims, iterated down the graph, which is the
+multi-period fundamental theorem of asset pricing
+\citep{harrisonMartingalesArbitrageMultiperiod1979,harrisonMartingalesStochasticIntegrals1981,dalangEquivalentMartingaleMeasures1990}:
+\begin{equation}
+\text{no arbitrage}\iff \text{price}_t=\mathbb{E}^{Q}\!\big[\text{dividend}_{t+1}+D_{t+1}\,\text{price}_{t+1}\big].\label{agency:eq:ftap}
+\end{equation}
+The pricing measure $Q$ corresponds to the routing shares $s$ (the policy), the stochastic
+discount factor $D$ to $J^\top$, and the dividend to $\nabla U$. In finance $Q$ is
+\emph{inferred} from prices and the arbitrage is a statistical one, while here $s$ is a literal
+portfolio and the arbitrage is a sure one.
+
+% ------------------------------------------------------------
+\subsection{Composition: Bayes upstairs iff Bellman downstairs}\label{agency:sec:compose}
+
+Take the MDP reading of \cref{agency:sec:mdp}: follow one unit of one good through identity
+technologies. A path $\tau$ has probability $\mu_s(\tau)=\prod_{(i,j)\in\tau}s_{ij}$ and
+realizes welfare $R(\tau)=\sum_{j\in\tau}u_j$, where $u_j=U_j'(x_j)$ is the marginal
+utility at each node the path visits (rewards attached to edges work analogously). The on-policy price can
+then be written as
+\[a_j=\mathbb{E}_\mu\big[\text{welfare realized from } j \text{ onward}\ \big|\ \text{the unit is at } j\big],\]
+and price recursion is the tower law,
+$\mathbb{E}[R\mid j]=u_j+\sum_k s_{jk}\,\mathbb{E}[R\mid k]$: Bellman's equation is here a
+theorem of probability theory, applied to realized welfare.
+
+By \cref{agency:sec:hyperstitional}, optimizing is Bayesian inference about what one will
+do, with reward as the evidence. For the \emph{whole} economy the hypotheses are paths, and
+the evidence for path $\tau$ is $e^{\eta R(\tau)}$. The path measure doesn't reside with anyone, though.
+Each sub-agent $j$ holds only its own conditional $s_{j\cdot}$.
+
+\begin{theorem}[Bayes upstairs iff Bellman downstairs]\label{agency:thm:compose}
+For one good and identity technologies:
+\begin{enumerate}
+  \item \emph{Finite evidence.} The posterior $\mu'\propto\mu\,e^{\eta R}$ is again a
+  routing policy, with
+  \begin{equation}
+  s'_{jk}=s_{jk}\,e^{\eta u_k}\,\frac{\beta_k}{\beta_j},\qquad\beta_j=\sum_k s_{jk}\,e^{\eta u_k}\beta_k ,\label{agency:eq:htransform}
+  \end{equation}
+  where $\beta_j$ denotes the backward message associated with node $j$ (not a baseline). This is the Doob
+  $h$-transform. Write $\beta_j=e^{\eta V^\eta_j}$. The soft value $V^\eta$ obeys price
+  recursion in exponential coordinates, and $V^\eta_j\to\bar a_j$ as $\eta\to0$.
+  \item \emph{Continuous evidence.} $\dot\mu=\mu\,(R-\bar R)$ on paths, with
+  $\bar R=\mathbb{E}_\mu[R]$, iff every visited node runs
+  $\dot s_{jk}=s_{jk}\,(a_k-\bar a_j)$ with $a$ from on-policy price recursion.
+  \item \emph{Uniqueness.} If local replicators with any fitnesses $\phi_{jk}$, with means
+  $\bar\phi_j=\sum_k s_{jk}\phi_{jk}$, add up to Bayes on paths, then
+  $\phi_{jk}-\bar\phi_j=a_k-\bar a_j$ at every visited node.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) is the backward algorithm.
+(2) $\frac{d}{dt}\log\mu(\tau)=\sum_{(j,k)\in\tau}(a_k-\bar a_j)$. Since
+$a_k=u_k+\bar a_k$, this is a telescoping sum of TD errors, equal to
+$R(\tau)-a_{\text{root}}$, and $a_{\text{root}}=\bar R$.
+(3) Any local advantages are recovered from their path-level sum $F$ as
+$\mathbb{E}[F\mid\text{edge }jk]-\mathbb{E}[F\mid\text{node }j]$. Now apply the above to
+$F=R-\bar R$.
+\end{proof}
+
+The advantage is the Doob martingale increment of realized welfare: the news about $R$ that
+the choice at $j$ reveals. The remark in \cref{agency:sec:hyperstitional} that the
+likelihood function ``can be anything'' is therefore true for the super-agent as a whole, whose
+evidence is its utility, and false for its parts: price recursion is the only way of assigning local rewards
+that composes into Bayes for the whole.
+
+The script checks the theorem in two cases: the first is a layered DAG with rewards associated with nodes, and the second is a 13-state DAG where 8 of the states have more than one parent, rewards are associated with edges and the flows are integrated in
+time. In the second, local flows with fitness $Q-V$ reproduce $\mu_0e^{TR}/Z$ to
+$4\times10^{-15}$ for any baselines, while using only the immediate reward (myopic credit) misses by
+$0.31$, stale values miss by $0.15$ and the revenue-weighted rule
+\eqref{agency:eq:mwu}--\eqref{agency:eq:replicator} misses by $0.19$. The proof requires that rewards are additive over paths.
+The same is also true for mirror ascent on path
+space with non-linear utilities, with $u_j$ the current marginal utility (checked to first order in $\eta$). With
+production, $J_f^\top$ makes the unit branch and the corresponding measure on paths becomes a multi-type branching measure.
+We expect the same result with $J^\top$ as the discount, but have not
+shown it.
+
+\paragraph{Prices, not revenues.}
+The dynamics \eqref{agency:eq:mwu}--\eqref{agency:eq:replicator} of \cref{agency:sec:cbi}
+use the revenue $c=y\odot a$ as fitness, which multiplies node $i$'s speed by its
+throughput $y_i$.
+\Cref{agency:thm:compose} says that the fitness which makes the economy a Bayesian is the price
+$a$. This is because of the chain rule of KL divergence,
+$\KL(\mu'\|\mu)=\sum_i y'_i\,\KL(s'_i\|s_i)$: mirror ascent on path space is mirror ascent
+on $s$ with the visitation-weighted KL, and that weighting cancels the $y_i$ in $c$. This
+is the natural policy gradient \citep{kakade2001}. With it the fundamental theorem
+\eqref{agency:eq:ftwd} becomes
+\begin{equation}
+\dot W=\sum_i y_i\Var_{s_i}(a)=\Var_\mu(R),\label{agency:eq:ftwd-price}
+\end{equation}
+with $y$ instead of $y^2$: Fisher's theorem for the whole is the sum of Fisher's theorems
+for the parts. Both dynamics are aligned with $W$ and have the same rest points at visited
+nodes, but only the price version is exactly Bayes, so
+\eqref{agency:eq:mwu}--\eqref{agency:eq:ftwd} should be switched to it.
+
+\paragraph{Price equation.}
+Assign arbitrary local fitnesses $\phi$ to the nodes, and let $F_\phi(\tau)$
+be the sum of their advantages along $\tau$. Then $\dot W=\operatorname{Cov}_\mu(F_\phi,R)$
+\citep{priceSelectionCovariance1970}, so the welfare gained per unit of selection,
+$\dot W/\operatorname{sd}(F_\phi)$, does not exceed $\operatorname{sd}(R)$, with equality iff
+$\phi$ is the price up to a positive scale and baselines.
+
+\paragraph{Belief propagation.}
+Belief-propagation messages multiply while prices add because $\beta=e^{\eta V^\eta}$:
+in exponential coordinates belief propagation's backward pass becomes price recursion, and
+ordinary price recursion is its small-evidence limit. This matches the latent-variable
+markets of \cref{ch:arbitrage}.
+
+\paragraph{Prior art.}
+Part~1 is the $h$-transform which is the key to linearly solvable MDPs
+\citep{todorovEfficientComputationOptimal2009}, to path-integral control
+\citep{kappenPathIntegralsSymmetry2005} and to control as inference
+\citep{levineReinforcementLearningControl2018}. In the case of one agent, the decision-theoretic
+analogue is \citet{hammondConsequentialistFoundationsExpected1988}: dynamic consistency in
+decision trees implies expected utility maximization and decision-making according to backward induction. What we contribute here is the uniqueness
+statement for \emph{multi-agent} credit assignment, together with the price-versus-revenue refinement.
+
+% ------------------------------------------------------------
+\subsection{A Cox-style argument: refactoring invariance forces the chain rule}\label{agency:sec:cox}
+
+Cox shows that probability (up to a monotone regraduation) is the only way to measure plausibility if you require two things:
+that the plausibility of a conjunction shouldn't depend on how you've decided to break it up into pieces (associativity, which leads to the product rule), and
+that your notion of plausibility is consistent with negation (which leads to the sum rule).
+The reward analogue is a credit-assignment rule $T$ that is independent of the concepts of agents and money.
+It sends a technology $f$ to its exchange rate $Tf(x)$: the value of one marginal unit of
+input, measured in units of value of the output. The \emph{series}
+rule (product rule) says that if you break a factory into two stages in series, or if you glue two stages together, this shouldn't affect the credit:
+\begin{equation}
+T(f\circ g)=(Tf\circ g)\cdot Tg .\label{agency:eq:series}
+\end{equation}
+The \emph{parallel} rule (sum rule) says that if we split a flow into two branches and then connect them again, the credit must add:
+\begin{equation}
+T(f+g)=Tf+Tg .\label{agency:eq:parallel}
+\end{equation}
+
+\begin{theorem}[series and parallel rules force the derivative]\label{agency:thm:cox}
+\leavevmode
+\begin{enumerate}
+  \item On $C^1(\mathbb{R})$, under a mild non-degeneracy condition, the series rule
+  \eqref{agency:eq:series} alone forces $Tf=\frac{H\circ f}{H}\abs{f'}^p$ or
+  $\frac{H\circ f}{H}\abs{f'}^p\operatorname{sgn}f'$, with $p\ge0$ and $H>0$ continuous
+  \citep{artsteinavidanChainRuleFunctional2010}.
+  \item Adding the parallel rule \eqref{agency:eq:parallel} forces $Tf=f'$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of the second part]
+Start with $f=\mathrm{id}+c$. We have $T(c)=0$; the exception $p=0$ without the sign
+factor would need a positive additive $H$, which cannot happen. So $H(x+c)=H(x)$, and $H$
+is constant. Second, $T(2\,\mathrm{id})=2^p=2$, so $p=1$. Third,
+$0=T(\mathrm{id}-\mathrm{id})=1+T(-\mathrm{id})$, so the sign version is the right one.
+\end{proof}
+
+Applying the same theorem on $\mathbb{R}^n$ for $n\ge2$ we get \citep{konigChainRuleFunctional2011}
+\[Tf(x)=\abs{\det f'(x)}^pH(f(x))\,f'(x)\,H(x)^{-1}.\]
+Again by the same two steps we get $H$ constant and $p=0$; this implies $Tf=f'$ and prices are propagated by
+$J^\top$. The only remaining degree of freedom in the series-only solution, $H$, is measuring goods in
+nonlinear units $u=\int H$. This is exactly Cox's regraduation freedom. Cox's solution to this problem was to fix it by convention; here it is fixed physically, because
+quantities add when flows merge.
+
+% ------------------------------------------------------------
+\subsection{Estimation and computation}\label{agency:sec:estimation}
+
+\paragraph{Price is the best local estimate.}
+Evolution pays every decision the entire payoff of the organism $R$. That is a correct reward:
+among the units that reach $j$, those sent to $k$ realize $a_k-\bar a_j$ more than average,
+so in expectation evolution and the market make the same update. Unfortunately, $R$ is a noisy measure. The best
+estimate of it that the decision-maker at $j$ can form based on his or her information is the conditional expectation,
+and
+\[\mathbb{E}[R\mid\text{edge }j\to k]=\underbrace{\mathbb{E}[\text{welfare realized on the way to } j]}_{\text{depends only on } j}+\;a_k .\]
+So the Rao--Blackwellization of evolution's credit assignment is the price plus some baseline. It has the same
+mean and never more variance (verified on 500 random economies). The reduction in variance is
+exactly
+\[\Var(\text{evolution})-\Var(\text{Rao--Blackwellized})=\mathbb{E}\big[\text{score}^2\cdot\Var(R\mid\text{edge})\big],\]
+the variance of everything else that happens to the unit. Suppose that there are $n$ independent stages in an economy.
+Then the price credit's variance does not depend on $n$, while evolution's grows
+with every stage added. Up to a baseline, the price is the \emph{only} reward that is both
+a function of local information and unbiased. This is the accuracy argument for Bayes
+transplanted: the price is a posterior mean, and evolution is just the market without
+Rao--Blackwellization.
+
+One caution, however: unlike in exact flows, where baselines are pure gauge, with \emph{sampled} rewards they
+set the variance, and coherence does not choose them. The Rao--Blackwell baseline above is
+not the advantage's baseline $\bar a_j$, with which the price credit had \emph{more}
+variance than evolution's in 91 out of the 500 economies. Coherence selects the family and statistical considerations select the member of that family:
+the optimal baseline
+\citep{greensmithVarianceReductionTechniques2004} and counterfactual baselines
+\citep{foersterCounterfactualMultiAgentPolicy2017}.
+
+\paragraph{Price is the cheapest sufficient message.}
+The backward pass computes one vector--Jacobian product at each node and provides the coherent
+reward for every decision in the economy.
+Computing a function along with all of its partial derivatives requires at worst a small constant (about 5) times as much computation as computing just the function
+\citep{baurComplexityPartialDerivatives1983}, in contrast to sequentially computing each reward,
+by forward mode or by perturbation, which costs a factor equal to the number of decisions (in the test economy in the script, 14 node visits vs 231). The price is the smallest
+message. Upstream nodes don't (to first order) need anything about the economy downstream of $j$
+except $a_j$, since $dW=a_j\cdot dx_j$. Conversely, any message that upstream nodes can use to route correctly in every economy must determine $a_j$. Consider the case in which there is an outside buyer next to $j$ who is willing to pay a linear price
+$p$: routing is right if and only if the sign of $a_{j,g}-p_g$ is known for all $p$.
+This is Hayek's ``use of knowledge'' point. \citet{mountInformationalSizeMessage1974} and
+Hurwicz (1977) show that the price mechanism has the smallest message space among
+mechanisms achieving efficient allocations, and
+\citet{jordanCompetitiveAllocationProcess1982} proves that in exchange economies it is the
+\emph{unique} informationally decentralized mechanism that reaches Pareto-optimal,
+individually rational allocations with a message space of minimal dimension.
+Our argument is much weaker in that it is first-order and about the message rather than the mechanism, and we do not show the analogue of Jordan's theorem for production networks.
+
+% ------------------------------------------------------------
+\subsection{What coherence does not settle}\label{agency:sec:unsettled}
+
+Caveat~II was that nobody computes prices. But no agent is exactly Bayesian either, and
+price recursion is an idealization of the same kind. At any optimum of $W$, no matter how it was
+reached, the quantities $a_j$ of \eqref{agency:eq:adjoint-a}--\eqref{agency:eq:adjoint-b}
+are equal across each seller's active buyers, so an optimized system behaves as if it had
+prices. Also, the Price equation tells us that welfare will still increase under any approximate reward that is
+positively correlated with the price. Coherence nevertheless leaves the following open.
+
+\paragraph{The terminal utility is the prior.}
+Cox and Dutch book arguments constrain how different valuations are related to each other, but not where they start.
+Bayes doesn't tell you what your prior should be. Similarly, the price recursion leaves free the utilities at the end
+of the tunnel (caveat~I). \Cref{agency:thm:dutchbook} sharpens this: the utilities are
+exactly the bit of freedom that coherence can't get rid of. Also, intermediaries don't have to be transparent.
+An intermediary with an integrable wedge is coherent, and it is an agent with its own wants.
+
+\paragraph{Local, not global.}
+Coherence certifies gradients.
+In a stag hunt, both equilibria have coherent prices, just as a Bayesian agent with a bad prior can be coherent but incorrect. If they receive real evidence about the world, a Bayesian can only remain trapped in this way if their prior distribution gave zero probability to the actual state of affairs, but hyperstitious evidence is a function of the current beliefs, and that is why there are additional ways to get trapped.
+Getting out requires making moves that aren't marginal (such as combinatorial bids or temperature).
+
+\paragraph{Incentive versus attribution.}
+All the arguments pin the \emph{marginal} reward. They do not make rewards add up to
+welfare: the endowments valued at their prices, $\sum_ia_i\cdot r_i$, equal $W$ only if the
+economy has constant returns to scale throughout (the Euler theorem). The gap is profit, that is, the rent generated by
+the technology itself, and its gradient is what trains internal parameters. Shapley and
+Aumann--Shapley values $\int_0^1\nabla W(tx)\,dt$ (in machine learning, Integrated
+Gradients; \citealt{sundararajanAxiomaticAttributionDeep2017}) answer a different question,
+that of fairly sharing $W$, and they coincide with marginal prices in the constant returns case
+\citep{billeraAllocationSharedCosts1982,mirmanDemandCompatibleEquitable1982}. Incentives
+are forced; accounting is not.
+
+\paragraph{Bounded computation.}
+Exact prices need the downstream prices first. Real systems bootstrap, through TD learning
+or price discovery, so they are bookable while they learn, just as real reasoners
+approximate Bayes. For beliefs, the bounded analogue of a Dutch book is logical induction
+\citep{garrabrantLogicalInduction2020}: there is no efficiently computable trader who can exploit the
+prices forever. The analogous open question for reward is whether there is a ``reward
+inductor'', an approximate price recursion that no polynomial-time coalition of sub-agents
+can pump forever. The natural candidate is TD learning, and question~IV of
+Appendix~\ref{agency:sec:caveats} would enter at this point.
+
+\paragraph{Scope.}
+\Cref{agency:thm:compose} and the variance identities given in \cref{agency:sec:estimation} are
+proved for the MDP reading only (one good, identity technologies).
+\Cref{agency:thm:dutchbook,agency:thm:hack,agency:thm:posted,agency:thm:cox} and the
+computational argument hold for the general economy.
+The node-by-node statement of \cref{agency:thm:dutchbook} requires each utility function to be dependent on the flows of its own node.
+With externalities, only the system-wide statement survives (the total wedge form
+$\sum_je_j\cdot dx_j$ is exact), and wedges must depend on other nodes' states (Pigouvian
+taxes).
+\end{draftblock}
+
+% ============================================================
 \section{The \texttt{marketgrad} library}\label{agency:sec:library}
 % Source: marketgrad/README.md and marketgrad/SPEC.md (Sections 1 and 21).
 
@@ -845,7 +1467,7 @@ computed based on price recursion (in fact nothing does perfectly so); rather, h
 used. But maybe this is like how nobody actually follows Bayesian reasoning, but
 Bayes is still the ideal or optimal mechanism in some sense.
 
-This would need a Dutch book type result.
+This would need a Dutch book type result. \draft{\Cref{agency:sec:dutchbook} gives results of this type.}
 
 A third question is not crucial to the ``price recursion rationalizes reward'' philosophy,
 but concerns the continuous Bayesian inference dynamic, which remains important.

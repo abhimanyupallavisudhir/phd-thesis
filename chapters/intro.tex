@@ -83,6 +83,8 @@ However, we would like a result that is stronger than a mere analogy. We would l
 \item The accompanying \texttt{marketgrad} library (\cref{agency:sec:library}) provides an implementation of this theory and numerical verification of the identities therein.
 \end{enumerate}
 }
+
+\draft{Finally, \cref{agency:sec:dutchbook} answers the question in the form in which it is asked for beliefs. Bayesian inference can be justified by Dutch-book, composition and Cox-style arguments, and price recursion can be justified in the same ways. Quotes that don't satisfy the recursion can be drained of money by going around a cycle, rewards that are not the gradient of welfare can be hacked, and price recursion is the only local reward under which the sub-agents together perform Bayesian inference. These arguments force the propagation of value, but they leave the terminal utilities free, exactly as the arguments for Bayes still allow any prior.}
 \end{contribution}
 
 % ============================================================
@@ -136,6 +138,7 @@ What would be a more principled approach to empirically evaluate and compare sca
 
 \begin{contribution}
 Noting that ``judge accuracy'' is the wrong metric from an alignment perspective---and introduce a principled approach to empirically evaluating scalable oversight mechanisms based on the \emph{Agent Score Difference} metric, which measures how much a protocol advantages truth over falsehood. We use this to establish the \emph{Scalable Oversight Mechanism benchmark} and accompanying library, and run demonstrative experiments on Debate, Consultancy and Propaganda protocols (\cref{ch:solib}).
+\draft{We then generalize the metric. The \emph{empirical incentive compatibility} of a mechanism is the covariance between the reward that it pays and the true value of the behaviour that it pays for. This metric captures the first-order effect of training against the mechanism, and the Agent Score Difference is the simplest estimator of it. On questions of conceptual reasoning, we use the \texttt{OversightArena} library to measure it for five protocols, as agents are optimized against a weak judge. We find that debate keeps a positive incentive for honesty under optimization but that consultancy does not. At a self-play equilibrium, simultaneous debate keeps the incentive and sequential debate loses it. We also find that much of the incentive that is measured with stronger judges is just the judge's own prior.}
 \end{contribution}
 
 % ============================================================

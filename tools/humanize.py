@@ -21,8 +21,9 @@ rewrite can be audited against its original):
   python3 tools/humanize.py extract            # -> tools/humanize/units.json
   python3 tools/humanize.py send [--model M]   # StealthGPT; -> units.json
   python3 tools/humanize.py review             # -> tools/humanize/review.md
-  #   ... check each rewrite means what the original meant; edit the
-  #   "final" field in units.json where it does not ...
+  #   ... check each rewrite means what the original meant and write the
+  #   checked text to the "final" field in units.json (corrected where it
+  #   does not); only units with a "final" are applied ...
   python3 tools/humanize.py apply              # write "final" texts into .tex
   python3 tools/humanize.py pangram            # AI-detection check, one request per file
   python3 tools/humanize.py pangram-single     # the same, one paragraph per request
@@ -307,25 +308,38 @@ def review():
 
 
 def apply():
+    """Write reviewed texts into the .tex files. Only units with a "final" are
+    applied: StealthGPT output that nobody has checked against its original
+    must not reach the thesis. (To accept a rewrite unchanged, copy it to
+    "final".) A unit's current text in the file may be its original, or an
+    earlier final/humanized text that is being replaced."""
     units = json.loads(UNITS.read_text())
-    by_file = {}
+    by_file, waiting = {}, 0
     for u in units:
-        new = u.get("final") or u.get("humanized")
-        if new and new != u["original"]:
-            by_file.setdefault(u["file"], []).append((u["original"], new))
-    for fn, reps in by_file.items():
+        if u.get("final"):
+            by_file.setdefault(u["file"], []).append(u)
+        elif u.get("humanized"):
+            waiting += 1
+    for fn, us in by_file.items():
         p = ROOT / fn
         s = p.read_text()
-        for old, new in reps:
-            n = s.count(old)
-            if n == 0 and s.count(new) == 1:
+        done = 0
+        for u in us:
+            new = u["final"]
+            if s.count(new) == 1:
                 continue  # already applied
-            if n != 1:
-                print(f"  ! {fn}: original found {n} times, skipped: {old[:60]}...")
-                continue
-            s = s.replace(old, new)
+            for old in (u["original"], u.get("humanized"), u.get("applied")):
+                if old and s.count(old) == 1:
+                    s = s.replace(old, new)
+                    done += 1
+                    break
+            else:
+                print(f"  ! {fn}: unit {u['id']} not found in the file, skipped: {u['original'][:60]}...")
         p.write_text(s)
-        print(f"{fn}: {len(reps)} units applied")
+        if done:
+            print(f"{fn}: {done} units applied")
+    if waiting:
+        print(f"{waiting} humanized units have no \"final\" yet and were not applied")
 
 
 def plain(text):
@@ -355,17 +369,27 @@ def plain(text):
 
 
 def pangram_call(text):
-    key = os.environ.get("PANGRAM_API_KEY_ABHIMANYU") or os.environ["PANGRAM_API_KEY"]
-    req = urllib.request.Request("https://text.external-api.pangram.com/task",
-                                 data=json.dumps({"text": text}).encode(),
-                                 headers={"x-api-key": key, "Content-Type": "application/json"})
-    tid = json.load(urllib.request.urlopen(req, timeout=120))["task_id"]
-    while True:
-        time.sleep(3)
-        r = json.load(urllib.request.urlopen(urllib.request.Request(
-            f"https://text.external-api.pangram.com/task/{tid}", headers={"x-api-key": key}), timeout=120))
-        if r.get("stage") in ("STAGE_SUCCESS", "STAGE_FAILED"):
-            return r
+    """One Pangram request. Tries PANGRAM_API_KEY_ABHIMANYU, then PANGRAM_API_KEY,
+    moving on when a key is out of credits (HTTP 402)."""
+    import urllib.error
+    keys = [os.environ[k] for k in ("PANGRAM_API_KEY_ABHIMANYU", "PANGRAM_API_KEY") if os.environ.get(k)]
+    for n, key in enumerate(keys):
+        req = urllib.request.Request("https://text.external-api.pangram.com/task",
+                                     data=json.dumps({"text": text}).encode(),
+                                     headers={"x-api-key": key, "Content-Type": "application/json"})
+        try:
+            tid = json.load(urllib.request.urlopen(req, timeout=120))["task_id"]
+        except urllib.error.HTTPError as e:
+            if e.code == 402 and n + 1 < len(keys):
+                continue
+            raise
+        while True:
+            time.sleep(3)
+            r = json.load(urllib.request.urlopen(urllib.request.Request(
+                f"https://text.external-api.pangram.com/task/{tid}", headers={"x-api-key": key}), timeout=120))
+            if r.get("stage") in ("STAGE_SUCCESS", "STAGE_FAILED"):
+                return r
+    raise RuntimeError("no Pangram key available")
 
 
 def pangram(field="final", ids=None):
