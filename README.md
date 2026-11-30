@@ -78,5 +78,4 @@ After any change, rebuild and look at the log for `Overfull \hbox` larger than a
 ## Known TODOs (grep for `%% TODO`)
 
 - Acknowledgements should be read once more by the author before submission.
-- Part III intro's characterization of Conitzer (2012)'s two-layer construction should be verified against the paper.
 - Pangram check (30 Nov 2026): all 411 humanized paragraphs score as human when checked one paragraph at a time (highest score 0.02; scores in `tools/humanize/units.json`, field `pangram_single`). Re-check any paragraph whose wording changes.

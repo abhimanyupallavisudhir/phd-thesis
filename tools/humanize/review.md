@@ -8789,9 +8789,9 @@ A special difficulty arises when we need to elicit beliefs about questions that 
 **Final (meaning-corrected)**
 
 \textbf{First, the questions we care about may never resolve.} Scoring rules and prediction markets presuppose a \emph{verifiable or falsifiable} (VF) event: they assume that there will eventually be a ground truth with which to settle bets. But what about questions that are not VF, such as questions about human values, latent variables or counterfactuals, or ``subjective'' questions? There is nothing to settle the bet against. A classical observation in this direction is due to \citet{conitzerPredictionMarketsMechanism2012}, who studied prediction markets from the point of view of mechanism design and cooperative game theory, and proposed a \emph{two-layer} structure. There is an object-level prediction market which prices claims about some ground truth, as usual; the innovation is a second layer which distributes credit among informants based on their marginal contribution to the object-level market's prediction. This allows agents to be rewarded for \emph{information}, even if their individual contribution is never directly verified, as long as the \emph{bottom} layer is ultimately anchored to ground truth. The question this part pursues is what happens when even that anchor is removed.
-%% TODO(part3-intro): elaborate exactly how the subjective-scoring level connects to
-%% economics (per thesis plan), and verify the characterization of Conitzer (2012)'s
-%% two-layer construction against the paper before submission.
+%% Checked against Conitzer (arXiv:1205.2654), Section 5 and Figure 1 (30 Nov 2026):
+%% information agents report information, probability agents price it with a market
+%% scoring rule, and information agent i is paid the change in score its report causes.
 
 *Note:* Fixed garbled "questions which don't have a VF" and Unicode ellipsis, "accuracy" back to "prediction", "verified" not "verifiable", and restored the dropped closing sentence (what happens when the anchor is removed).
 
