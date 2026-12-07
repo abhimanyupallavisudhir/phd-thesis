@@ -15,19 +15,23 @@
 \begin{draftblock}
 In \cref{ch:intro}, we argued that economies are agents made up of much simpler agents, and that this suggests an economic theory of agency. The most direct way of testing that idea is to build agents that are economies: reinforcement learners who delegate decisions to an internal economy of sub-agents, each paid out of the rewards its decisions eventually bring in. This idea is not new: it shows up in Holland's classifier systems and Baum's Hayek machine, and the idea of evaluating a market as an intelligence goes back further still. These algorithms all auction off the entire world to a single winner at each decision step, however, which is precisely what real markets do not do. Economies have many different goods which are owned and traded separately, and much of their power comes from that separation.
 
-In this chapter, we first unify existing market-based RL algorithms as exact specializations of a \emph{deep market} abstraction with explicit discount/holding factor $\gamma \in (0, 1]$. We then introduce \emph{wide markets} over factored resource cones $\Reals_{\ge 0}^d$ cleared via Quasilinear Fisher (Eisenberg--Gale) convex programming, together with a \emph{pooled-quality} extension to POMDPs that preserves exact observation consistency and hidden mass conservation. We prove Bellman-optimality and monopoly-tightness results for deep markets, static welfare optimality and a finite-time \emph{exponential takeover} mistake bound for wide markets (showing they escape the wealth-trap lock-in of deep markets and achieve an exponential combinatorial separation in multi-good MDPs), an identification of wide-market equilibrium with the fluid Lagrangian relaxation of general entity-factored MDPs and of per-step clearing prices with each entity's marginal contribution, an exact \emph{PageRank--market duality}, and an exact correspondence between layered wide markets, Mixture-of-Experts/feedforward neural networks, and reverse-mode backpropagation. Finally, we empirically verify every theoretical result using the \texttt{marketic-agents} library, and show that on three standard non-economic RL benchmarks (restless bandits, SysAdmin network repair, multi-robot FrozenLake) a model-free wide market with a fixed number of agents attains the optimum or the fluid upper bound at every population size tested, while tabular and neural deep markets degrade as the population grows. \Cref{ch:agency} then develops the continuous price-recursion and mirror-ascent theory on general production graphs.
+In this chapter, we first unify existing market-based RL algorithms as exact special cases of a \emph{deep market} abstraction equipped with an explicit discount/holding factor $\gamma \in (0, 1]$. We then propose \emph{wide markets} over factored resource cones $\Reals_{\ge 0}^d$ that are cleared using Quasilinear Fisher (Eisenberg--Gale) convex programming, along with a \emph{pooled-quality} extension to POMDPs that maintains observation consistency and hidden mass conservation exactly. We prove Bellman-optimality and monopoly-tightness results for deep markets; static welfare optimality and a finite-time \emph{exponential takeover} mistake bound for wide markets (showing that they avoid the wealth-trap lock-in suffered by deep markets and achieve an exponential combinatorial separation in multi-good MDPs); an exact \emph{PageRank--market duality}; and an exact correspondence between layered wide markets, Mixture-of-Experts/feedforward neural networks, and reverse-mode backpropagation. Finally, we verify every theoretical result empirically using the \texttt{marketic-agents} library. \Cref{ch:agency} then develops the theory of continuous price recursion and mirror ascent on general production graphs.
+
+Beyond economies, the same machinery applies to general reinforcement learning whenever the environment consists of many entities that evolve separately and compete for shared resources. For such entity-factored MDPs we identify wide-market equilibrium with the fluid Lagrangian relaxation, and per-step clearing prices with each entity's marginal contribution. On three standard non-economic RL benchmarks (restless bandits, SysAdmin network repair, multi-robot FrozenLake) a model-free wide market with a fixed number of agents attains the optimum or the fluid upper bound at every population size tested, while tabular and neural deep markets degrade as the population grows; against tuned multi-agent RL baselines on small multi-resource problems it is best in one of two tasks.
 \end{draftblock}
 
 In this chapter, we make the following contributions:
 
 \begin{draftblock}
-\textbf{Unified deep markets and exact reductions (\cref{mba:sec:deep}, \cref{mba:app:special}).} We formalize the \emph{deep market} with explicit holding/discount factor $\gamma \in (0,1]$ (simultaneously implementing MDP discounting and a Harberger holding tax eliminating self-sale holdouts) and establish exact reductions of Schmidhuber's bucket brigade, Baum's Hayek Machine, Kwee et al.'s POMDP market, Chang et al.'s Vickrey market, Oesterheld et al.'s BRIA, and Holland's LCS.
+\textbf{Unified deep markets and exact reductions (\cref{mba:sec:deep}, \cref{mba:app:special}).} We formalize the \emph{deep market} with an explicit holding/discount factor $\gamma \in (0,1]$, which implements MDP discounting and, at the same time, a Harberger holding tax that eliminates holdouts on self-sales. We then establish exact reductions of Schmidhuber's bucket brigade, Baum's Hayek Machine, Kwee et al.'s POMDP market, Chang et al.'s Vickrey market, Oesterheld et al.'s BRIA, and Holland's LCS to this mechanism.
 
-\textbf{Clean MDP and POMDP wide markets (\cref{mba:sec:wide}).} We formulate \emph{wide markets} over factored resource cones $\Reals_{\ge 0}^d$ with private holdings and exact Quasilinear Fisher (Eisenberg--Gale) clearing---handling both substitutes and Leontief complements in polynomial time while recovering deep markets as a unit-supply special case---and introduce a \emph{pooled-quality} POMDP formulation via linear marginalization and pro-rata allocation.
+\textbf{Clean MDP and POMDP wide markets (\cref{mba:sec:wide}).} We formulate \emph{wide markets} over factored resource cones $\Reals_{\ge 0}^d$ in which agents have private holdings and the market clears exactly as a Quasilinear Fisher (Eisenberg--Gale) market. Substitutes and Leontief complements can both be handled in polynomial time, and deep markets come out as the special case of unit supply. For POMDPs we introduce a \emph{pooled-quality} formulation, which uses linear marginalization and pro-rata allocation.
 
-\textbf{Optimality, exponential takeover, and separation (\cref{mba:sec:optimality}).} We prove Bellman optimality and a tight 3-state Vickrey monopoly counterexample for deep markets, static LP welfare optimality (First Welfare Theorem) and an $O(\delta^{-1}\log(1/w_0))$ mistake bound establishing dynamic exponential takeover even under adversarial overbidders for wide markets, and an exponential combinatorial separation against both sequential and joint-action deep markets. For general entity-factored MDPs we show that wide-market equilibrium prices are exactly the multipliers of the fluid Lagrangian relaxation, so the market value upper-bounds every policy and price-priority clearing recovers Whittle-index policies.
+\textbf{Optimality, exponential takeover, and separation (\cref{mba:sec:optimality}).} For deep markets, we prove Bellman optimality and give a tight 3-state counterexample for a Vickrey monopoly. For wide markets, we prove static LP welfare optimality (the First Welfare Theorem) and a mistake bound of $O(\delta^{-1}\log(1/w_0))$, which establishes that dynamic exponential takeover happens even in the presence of adversarial overbidders. Finally, we prove an exponential combinatorial separation against both sequential and joint-action deep markets.
 
-\textbf{PageRank duality, neural-network/backprop equivalence, and empirical verification (\cref{mba:sec:connections,mba:sec:experiments}).} We prove exact PageRank--market duality for stationary wealth, goods flows, and prices; formalize forward embeddings of feedforward networks and Mixture-of-Experts into deep and wide markets (clarifying rivalry vs.\ broadcast) and prove exact equilibrium price backpropagation and local-profit weight gradients; and empirically validate all results in \texttt{marketic-agents}, including on general entity-factored RL benchmarks against tabular and neural deep markets.
+\textbf{PageRank duality, neural-network/backprop equivalence, and empirical verification (\cref{mba:sec:connections,mba:sec:experiments}).} We prove the exact PageRank--market duality for stationary wealth, goods flows, and prices. We formalize forward embeddings of feedforward networks and Mixture-of-Experts architectures into deep and wide markets (which clarifies the distinction between rivalry vs.\ broadcast), and we prove exact equilibrium price backpropagation together with local-profit weight gradients. We empirically validate all results in \texttt{marketic-agents}.
+
+\textbf{General RL (\cref{mba:sec:entity,mba:sec:exp-rl,mba:sec:exp-coupled}).} For entity-factored MDPs we show that wide-market equilibrium prices are exactly the multipliers of the fluid Lagrangian relaxation, so the market value upper-bounds every policy and price-priority clearing recovers Whittle-index policies; for few heterogeneous entities, per-step clearing prices are each entity's marginal contribution, which makes the market's TD target a difference reward. We test both on non-economic benchmarks against tabular and neural deep markets and against tuned independent, value-decomposition and joint Q-learners.
 \end{draftblock}
 
 \begin{notation}
@@ -97,9 +101,9 @@ The explicit resale factor $\gamma \in (0, 1]$ in Algorithm~\ref{mba:alg:deep} g
     \Delta \wealth[\agent^*_t] = \reward(\statevec_t, \action_t, \statevec_{t+1}) + \gamma p_{t+1} - p_t.
     \label{mba:eq:deep-profit}
 \end{equation}
-Three exact invariants follow immediately:
+We have three immediate consequences, each an exact invariant.
 (1) \emph{Non-negativity}: since $p_t \le \bids[\agent^*_t] \le \wealth[\agent^*_t]$ and $\reward \ge 0$, $\wealth[\agent] \ge 0$ holds for all $\agent$ and all $t$.
-(2) \emph{Holdout immunity}: if an incumbent wins again ($\agent^*_t = \agent^*_{t-1}$), its net immediate cash flow is $\gamma p_t - p_t = -(1-\gamma)p_t$, imposing an automatic Harberger holding tax \citep{ericaposnerRadicalMarkets2018} of rate $\tau = 1 - \gamma$ that makes arbitrarily large self-sale holdout bids unprofitable whenever $\gamma < 1$.
+(2) \emph{Holdout immunity}: if an incumbent wins again ($\agent^*_t = \agent^*_{t-1}$), its net immediate cash flow is $\gamma p_t - p_t = -(1-\gamma)p_t$. This amounts to an automatic Harberger holding tax \citep{ericaposnerRadicalMarkets2018} with rate $\tau = 1 - \gamma$, which renders arbitrarily large self-sale holdout bids unprofitable whenever $\gamma < 1$.
 (3) \emph{Credit conservation}: for $\gamma = 1$, total cash across all agents plus the initial principal increases by exactly $\reward(\statevec_t, \action_t, \statevec_{t+1})$ per step.
 
 \begin{proposition}[Reduction of existing program-market algorithms]
@@ -108,7 +112,7 @@ Algorithm~\ref{mba:alg:deep} (and its birth--death extension in Algorithm~\ref{m
 \end{proposition}
 
 \begin{proof}[Proof sketch]
-Detailed constructions for each algorithm are given in \cref{mba:app:special}. Briefly: Schmidhuber's bucket brigade sets $\operatorname{Auc}=\textsc{FirstPrice}$ and $\gamma = 1$; Baum's Hayek Machine sets $\obss = \statevecs$, $\operatorname{Auc}=\textsc{FirstPrice}$, $\gamma = 1-\tau$, condition-gated bids ($\agentbid = -\infty$ outside preconditions), and birth/death via $\DAT(t)$ in Algorithm~\ref{mba:alg:deep-ext}; Kwee et al.\ apply this to the memory-augmented POMDP $\statevecs \times \mathcal{M}$; Chang et al.\ set $\operatorname{Auc}=\textsc{Vickrey}$ with adaptive local TD-bidding agents; BRIA sets 1-step episodes with absorbing terminal $s_\perp$ ($p(s_\perp)=0$), countable $\agents$, and summable initial wealths $\sum_i \wealth_0[\agent_i] < \infty$; and single-winner Holland LCS corresponds to strength-proportional bids $\agentbid(\obs, \wealth) = c_{\text{bid}}\operatorname{spec}(\agent)\wealth[\agent]$ (while multi-winner top-$k$ LCS is a discrete multi-slot wide market).
+The detailed construction for each algorithm is given in \cref{mba:app:special}. In brief: Schmidhuber's bucket brigade sets $\operatorname{Auc}=\textsc{FirstPrice}$ and $\gamma = 1$; Baum's Hayek Machine sets $\obss = \statevecs$, $\operatorname{Auc}=\textsc{FirstPrice}$, $\gamma = 1-\tau$, condition-gated bids ($\agentbid = -\infty$ outside preconditions), and birth/death via $\DAT(t)$ in Algorithm~\ref{mba:alg:deep-ext}; Kwee et al.\ apply this to the memory-augmented POMDP $\statevecs \times \mathcal{M}$; Chang et al.\ set $\operatorname{Auc}=\textsc{Vickrey}$ with adaptive local TD-bidding agents; BRIA sets 1-step episodes with absorbing terminal $s_\perp$ ($p(s_\perp)=0$), countable $\agents$, and summable initial wealths $\sum_i \wealth_0[\agent_i] < \infty$; and the single-winner Holland LCS corresponds to strength-proportional bids $\agentbid(\obs, \wealth) = c_{\text{bid}}\operatorname{spec}(\agent)\wealth[\agent]$ (while the multi-winner top-$k$ LCS is a discrete multi-slot wide market).
 \end{proof}
 \end{draftblock}
 
@@ -117,6 +121,7 @@ Detailed constructions for each algorithm are given in \cref{mba:app:special}. B
 \caption{Existing program-market algorithms as specializations of the deep market (Definition~\ref{mba:def:deep}, \cref{mba:app:special}).}
 \label{mba:tab:reductions}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lllll@{}}
 \toprule
 \textbf{Algorithm} & \textbf{Setting} & \textbf{Auction} & \textbf{$\gamma$ / Tax} & \textbf{Distinguishing feature} \\
@@ -128,7 +133,7 @@ Hayek Machine \citep{baumModelIntelligenceEconomy1999} & MDP & First-price & $1-
 BRIA \citep{oesterheldTheoryBoundedInductive2023} & 1-step & First-price & Episodic & Countable $\agents$, $\sum w_0 < \infty$ \\
 Holland LCS \citep{hollandPropertiesBucketBrigade1985a} & POMDP & First-price$^\dagger$ & $1-\tau$ & Wealth-scaled bid $c \cdot \mathrm{spec} \cdot w$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \vspace{2pt}
 \parbox{\textwidth}{\footnotesize $^\dagger$Single-winner LCS; multi-winner top-$k$ LCS is a discrete multi-slot wide market.}
 \end{table}
@@ -139,20 +144,20 @@ Holland LCS \citep{hollandPropertiesBucketBrigade1985a} & POMDP & First-price$^\
 Definition~\ref{mba:def:deep}, which subsumes existing market-based RL, exploits modularity of \emph{action}, where the state is transformed one step at a time by a single winning agent \citep{hayekEconomicsKnowledge1937, leonardereadPencilMyFamily1958}. There is however a second form of modularity, missed by all existing market-based RL algorithms, which we call modularity of \emph{state}: rather than transacting the whole state of the world as an indivisible unit, the state is decomposed into multiple divisible components called \emph{goods}, owned as private property and transformed in parallel by specialized agents.
 
 \begin{draftblock}
-Formalizing wide markets cleanly requires (i) representing bundles in a non-negative resource cone $\Reals_{\ge 0}^d$ (ruling out unbounded short-selling), (ii) enforcing expenditure budgets $\price \cdot q \le B_\agent$ rather than capping valuations directly, (iii) tracking private holdings explicitly across steps, and (iv) specifying how partial observability interacts with property rights without violating hidden mass conservation.
+A clean formalization of wide markets has four ingredients. Commodities are represented by bundles in some non-negative resource cone $\Reals_{\ge 0}^d$ (this rules out unbounded short-selling). Agents' constraints are specified in terms of budgets, i.e. limits on expenditures $\price \cdot q \le B_\agent$, not in terms of limits on valuations. Agents' private holdings are explicitly kept track of between steps. And when observability is partial, property rights must be carefully specified so as not to allow for hidden violations of mass conservation.
 
 \subsection{Factored resource MDPs and Quasilinear Fisher clearing}
 
 \begin{definition}[Factored resource MDP]
-A \emph{factored resource MDP} is a tuple $(G, \actions, \trans_{\text{loc}}, \reward_{\text{loc}}, \gamma)$ with $d = |G|$ divisible good types, state space given by the non-negative resource cone $\statevecs = \Reals_{\ge 0}^d$, and discount factor $\gamma \in (0, 1]$. At step $t$, the global state $\statevec_t \in \Reals_{\ge 0}^d$ is partitioned into private agent holdings $(e_t[\agent])_{\agent \in \agents}$ (plus optional exogenous supply inflow $e^{\text{exog}}_t \in \Reals_{\ge 0}^d$) such that $\statevec_t = e^{\text{exog}}_t + \sum_\agent e_t[\agent]$. Given an allocated bundle $q_t[\agent] \in \Reals_{\ge 0}^d$ and local action $\action_t[\agent] \sim \agentact(q_t[\agent])$, each agent's bundle transitions independently:
+A \emph{factored resource MDP} is a tuple $(G, \actions, \trans_{\text{loc}}, \reward_{\text{loc}}, \gamma)$ with $d = |G|$ divisible good types, a state space given by the non-negative resource cone $\statevecs = \Reals_{\ge 0}^d$, and a discount factor $\gamma \in (0, 1]$. At step $t$, the global state $\statevec_t \in \Reals_{\ge 0}^d$ is partitioned into private agent holdings $(e_t[\agent])_{\agent \in \agents}$ (plus an optional exogenous supply inflow $e^{\text{exog}}_t \in \Reals_{\ge 0}^d$) such that $\statevec_t = e^{\text{exog}}_t + \sum_\agent e_t[\agent]$. Given an allocated bundle $q_t[\agent] \in \Reals_{\ge 0}^d$ and a local action $\action_t[\agent] \sim \agentact(q_t[\agent])$, the bundle of each agent transitions independently:
 \[
     e_{t+1}[\agent] \sim \trans_{\text{loc}}(\cdot \mid q_t[\agent], \action_t[\agent]), \quad r_t[\agent] = \reward_{\text{loc}}(q_t[\agent], \action_t[\agent], e_{t+1}[\agent]),
 \]
-with $\trans_{\text{loc}}(\cdot \mid \zero, \cdot) = \delta_{\zero}$ and $\reward_{\text{loc}}(\zero, \cdot, \zero) = 0$. Global state and reward compose additively: $\statevec_{t+1} = e^{\text{exog}}_{t+1} + \sum_\agent e_{t+1}[\agent]$ and $R_t = \sum_\agent r_t[\agent]$.
+where $\trans_{\text{loc}}(\cdot \mid \zero, \cdot) = \delta_{\zero}$ and $\reward_{\text{loc}}(\zero, \cdot, \zero) = 0$. The global state and reward compose additively: $\statevec_{t+1} = e^{\text{exog}}_{t+1} + \sum_\agent e_{t+1}[\agent]$ and $R_t = \sum_\agent r_t[\agent]$.
 \label{mba:def:factor-mdp}\label{mba:def:goods}
 \end{definition}
 
-For market clearing, each agent $\agent \in \agents$ supplies a concave, continuous, $1$-homogeneous valuation $v_\agent : \Reals_{\ge 0}^d \to \Reals_{\ge 0}$ with $v_\agent(\zero) = 0$---capturing linear substitutes $v_\agent(q) = \mathbf{c}_\agent \cdot q$, Leontief complements $v_\agent(q) = c_\agent \min_{g : a_{\agent,g}>0}(q_g / a_{\agent,g})$, Cobb--Douglas, and CES technologies---and has clearing budget $B_\agent \ge 0$. Rather than postulating an intractable Arrow--Debreu oracle \citep{chenSettlingComplexityArrowDebreu2009, chenSpendingNotEasier2009a}, we clear the market via the \emph{Quasilinear Eisenberg--Gale} convex program \citep{eisenbergConsensusSubjectiveProbabilities1959, chenNoteEquilibriumPricing2007, coleConvexProgramDuality2017}:
+For market clearing, each agent $\agent \in \agents$ supplies a concave, continuous, $1$-homogeneous valuation $v_\agent : \Reals_{\ge 0}^d \to \Reals_{\ge 0}$ with $v_\agent(\zero) = 0$. Such valuations can model linear substitutes $v_\agent(q) = \mathbf{c}_\agent \cdot q$, Leontief complements $v_\agent(q) = c_\agent \min_{g : a_{\agent,g}>0}(q_g / a_{\agent,g})$, Cobb--Douglas and CES technologies. Each agent also has a clearing budget $B_\agent \ge 0$. Instead of assuming access to an intractable Arrow--Debreu oracle \citep{chenSettlingComplexityArrowDebreu2009, chenSpendingNotEasier2009a}, we clear the market by solving the following \emph{Quasilinear Eisenberg--Gale} convex program \citep{eisenbergConsensusSubjectiveProbabilities1959, chenNoteEquilibriumPricing2007, coleConvexProgramDuality2017}:
 \begin{equation}
 \begin{aligned}
     \max_{q_\agent \in \Reals_{\ge 0}^d,\, z_\agent \ge 0} \quad & \sum_{\agent \,:\, B_\agent > 0} \Big( B_\agent \log\!\big(v_\agent(q_\agent) + z_\agent\big) - z_\agent \Big) \\
@@ -160,31 +165,31 @@ For market clearing, each agent $\agent \in \agents$ supplies a concave, continu
 \end{aligned}
 \label{mba:eq:qleg}
 \end{equation}
-where $z_\agent \ge 0$ represents unspent cash retained by agent $\agent$ and $\price_t \in \Reals_{\ge 0}^d$ is the optimal dual multiplier vector of the supply constraints.
+where $z_\agent \ge 0$ denotes the unspent cash retained by agent $\agent$ and $\price_t \in \Reals_{\ge 0}^d$ is the vector of optimal dual multipliers associated with the supply constraints.
 
 \begin{lemma}[Properties of Quasilinear Fisher clearing]
-For any supply $\statevec_t \in \Reals_{\ge 0}^d$, budgets $B_\agent \ge 0$, and concave $1$-homogeneous valuations $v_\agent$ with $v_\agent(\zero) = 0$, the convex program \eqref{mba:eq:qleg} is polynomial-time solvable and any optimal primal--dual solution $(\{q^*_\agent\}, \{z^*_\agent\}, \price_t)$ satisfies:
+For any supply $\statevec_t \in \Reals_{\ge 0}^d$, budgets $B_\agent \ge 0$, and concave $1$-homogeneous valuations $v_\agent$ with $v_\agent(\zero) = 0$, the convex program~\eqref{mba:eq:qleg} can be solved in polynomial time, and any optimal primal--dual solution $(\{q^*_\agent\}, \{z^*_\agent\}, \price_t)$ satisfies:
 \begin{enumerate}[leftmargin=*]
-    \item \emph{Market clearing with free disposal:} $\sum_\agent q^*_{\agent,g} \le \statevec_{t,g}$ and $p_{t,g}(\statevec_{t,g} - \sum_\agent q^*_{\agent,g}) = 0$.
-    \item \emph{Budget feasibility and individual rationality:} $\price_t \cdot q^*_\agent \le B_\agent$ and $\price_t \cdot q^*_\agent \le v_\agent(q^*_\agent)$ for all $\agent$.
-    \item \emph{Exact budget-constrained Walrasian optimality:} For every $\agent$,
-    \[
+ \item \emph{Market clearing with free disposal:} $\sum_\agent q^*_{\agent,g} \le \statevec_{t,g}$ and $p_{t,g}(\statevec_{t,g} - \sum_\agent q^*_{\agent,g}) = 0$.
+ \item \emph{Budget feasibility and individual rationality:} $\price_t \cdot q^*_\agent \le B_\agent$ and $\price_t \cdot q^*_\agent \le v_\agent(q^*_\agent)$ for all $\agent$.
+ \item \emph{Exact budget-constrained Walrasian optimality:} For every $\agent$,
+ \[
         q^*_\agent \in \argmax_{q \in \Reals_{\ge 0}^d \,:\, \price_t \cdot q \le B_\agent} \big(v_\agent(q) - \price_t \cdot q\big).
     \]
 \end{enumerate}
-Moreover, when each agent consumes a single good, \eqref{mba:eq:qleg} decomposes across goods and solves exactly in $O(N \log N)$ closed form; at zero supply ($\statevec_{t,g} = 0$), setting $p_{t,g} = \max_{\agent: B_\agent > 0} v'_{\agent,g}$ yields the exact KKT standing bid quote preserving dual feasibility.
+Furthermore, in the case in which each agent consumes a single good, \eqref{mba:eq:qleg} decomposes across goods and can be solved exactly in $O(N \log N)$ closed form; at zero supply ($\statevec_{t,g} = 0$), setting $p_{t,g} = \max_{\agent: B_\agent > 0} v'_{\agent,g}$ gives the exact KKT standing bid quote, which preserves dual feasibility.
 \label{mba:lem:qlf}
 \end{lemma}
 
 \begin{proof}
-Let $\lambda_\agent := B_\agent / (v_\agent(q^*_\agent) + z^*_\agent)$. First-order KKT conditions of \eqref{mba:eq:qleg} yield $\lambda_\agent \le 1$ (with $\lambda_\agent = 1$ whenever $z^*_\agent > 0$) and a supergradient $g^*_\agent \in \partial v_\agent(q^*_\agent)$ satisfying $\lambda_\agent g^*_\agent \le \price_t$ componentwise, with equality on active coordinates $q^*_{\agent,g} > 0$. By Euler's theorem for $1$-homogeneous concave functions, $g^*_\agent \cdot q^*_\agent = v_\agent(q^*_\agent)$ and $v_\agent(q) \le g^*_\agent \cdot q$ for all $q \in \Reals_{\ge 0}^d$. Hence $\price_t \cdot q^*_\agent = \lambda_\agent v_\agent(q^*_\agent) \le v_\agent(q^*_\agent)$. If $\lambda_\agent < 1$, then $z^*_\agent = 0$, so $\price_t \cdot q^*_\agent = B_\agent$; if $\lambda_\agent = 1$, then $\price_t \cdot q^*_\agent = v_\agent(q^*_\agent) = B_\agent - z^*_\agent \le B_\agent$. Finally, for any budget-feasible $q$ ($\price_t \cdot q \le B_\agent$),
+Let $\lambda_\agent := B_\agent / (v_\agent(q^*_\agent) + z^*_\agent)$. The first-order KKT conditions for~\eqref{mba:eq:qleg} give $\lambda_\agent \le 1$ (with $\lambda_\agent = 1$ whenever $z^*_\agent > 0$) and a supergradient $g^*_\agent \in \partial v_\agent(q^*_\agent)$ satisfying $\lambda_\agent g^*_\agent \le \price_t$ componentwise, with equality on active coordinates $q^*_{\agent,g} > 0$. By Euler's theorem for $1$-homogeneous concave functions, $g^*_\agent \cdot q^*_\agent = v_\agent(q^*_\agent)$ and $v_\agent(q) \le g^*_\agent \cdot q$ for all $q \in \Reals_{\ge 0}^d$, and so $\price_t \cdot q^*_\agent = \lambda_\agent v_\agent(q^*_\agent) \le v_\agent(q^*_\agent)$. If $\lambda_\agent < 1$, then $z^*_\agent = 0$, and hence $\price_t \cdot q^*_\agent = B_\agent$; if $\lambda_\agent = 1$, then $\price_t \cdot q^*_\agent = v_\agent(q^*_\agent) = B_\agent - z^*_\agent \le B_\agent$. Finally, for any budget-feasible $q$ ($\price_t \cdot q \le B_\agent$),
 \[
     v_\agent(q) - \price_t \cdot q \le \Big(\frac{1}{\lambda_\agent} - 1\Big)\price_t \cdot q \le \Big(\frac{1}{\lambda_\agent} - 1\Big) B_\agent = v_\agent(q^*_\agent) - \price_t \cdot q^*_\agent,
 \]
-where the final equality holds both when $\lambda_\agent = 1$ (both sides vanish) and when $\lambda_\agent < 1$ ($\price_t \cdot q^*_\agent = B_\agent$).
+where the last equality holds both when $\lambda_\agent = 1$, since both sides are then zero, and when $\lambda_\agent < 1$ ($\price_t \cdot q^*_\agent = B_\agent$).
 \end{proof}
 
-Algorithm~\ref{mba:alg:goods} states the resulting \emph{wide market} for factored resource MDPs. For multi-stage supply chains, clearing budgets can be set either to cash-in-advance ($B_\agent = \wealth[\agent]$) or to simultaneous Arrow--Debreu settlement ($B_\agent = \wealth[\agent] + \gamma \price_t \cdot e_t[\agent]$, solved via damped fixed-point iteration on $\price_t$); the latter avoids two-period working-capital oscillations while preserving $\wealth_{t+1}[\agent] \ge 0$ (\cref{mba:app:macro}).
+Algorithm~\ref{mba:alg:goods} gives the resulting \emph{wide market} for factored resource MDPs. For multi-stage supply chains, clearing budgets can be set either to cash-in-advance ($B_\agent = \wealth[\agent]$) or to simultaneous Arrow--Debreu settlement ($B_\agent = \wealth[\agent] + \gamma \price_t \cdot e_t[\agent]$, solved by applying a damped fixed-point iteration to $\price_t$); the latter approach avoids two-period oscillations in working capital while still preserving $\wealth_{t+1}[\agent] \ge 0$ (\cref{mba:app:macro}).
 
 \begin{algorithm}[tb]
 \caption{Wide market on a factored resource MDP}
@@ -206,12 +211,12 @@ Algorithm~\ref{mba:alg:goods} states the resulting \emph{wide market} for factor
 \end{algorithm}
 
 \begin{proposition}[Deep market as a special case of wide market]
-Every finite-state deep market MDP $(\overline{\statevecs}, \actions, \trans, \reward, \gamma)$ embeds identically into a factored resource MDP with $G = \overline{\statevecs}$, unit indivisible supply $\statevec_t = \mathbf{e}_{\bar{\statevec}_t} \in \{0, 1\}^{|\overline{\statevecs}|}$, and linear valuations $v_\agent(q) = \agentbid(\bar{\statevec}) q_{\bar{\statevec}}$. Moreover, whenever the highest-valuing bidder has budget $B_{\agent^*} \ge \max_{\agent \ne \agent^*} \agentbid(\bar{\statevec})$, Quasilinear Fisher clearing \eqref{mba:eq:qleg} reduces identically to the wealth-capped first-price auction $p_t = \min(\agentbid^*(\bar{\statevec}), B_{\agent^*})$, $q[\agent^*] = \mathbf{e}_{\bar{\statevec}_t}$.
+Every finite-state deep market MDP $(\overline{\statevecs}, \actions, \trans, \reward, \gamma)$ embeds identically into a factored resource MDP with $G = \overline{\statevecs}$, unit indivisible supply $\statevec_t = \mathbf{e}_{\bar{\statevec}_t} \in \{0, 1\}^{|\overline{\statevecs}|}$, and linear valuations $v_\agent(q) = \agentbid(\bar{\statevec}) q_{\bar{\statevec}}$. In addition, as long as the bidder with the highest valuation has budget $B_{\agent^*} \ge \max_{\agent \ne \agent^*} \agentbid(\bar{\statevec})$, Quasilinear Fisher clearing~\eqref{mba:eq:qleg} reduces identically to the wealth-capped first-price auction $p_t = \min(\agentbid^*(\bar{\statevec}), B_{\agent^*})$, $q[\agent^*] = \mathbf{e}_{\bar{\statevec}_t}$.
 \label{mba:prop:deep-in-wide}
 \end{proposition}
 
 \begin{proof}
-For single-unit supply $s = 1$ and $v_1 > v_2$, the KKT conditions of \eqref{mba:eq:qleg} give $q_1 = 1$, $q_j = 0$ ($j \ge 2$), and $p = v_1$ if $B_1 \ge v_1$ ($\lambda_1 = 1, z_1 = B_1 - v_1 \ge 0$), or $p = B_1$ if $v_2 \le B_1 < v_1$ ($\lambda_1 = B_1 / v_1 < 1, z_1 = 0$). In both cases $p = \min(v_1, B_1)$.
+With a single unit of supply $s = 1$ and $v_1 > v_2$, the KKT conditions of~\eqref{mba:eq:qleg} give $q_1 = 1$, $q_j = 0$ ($j \ge 2$), and $p = v_1$ if $B_1 \ge v_1$ ($\lambda_1 = 1, z_1 = B_1 - v_1 \ge 0$), or $p = B_1$ if $v_2 \le B_1 < v_1$ ($\lambda_1 = B_1 / v_1 < 1, z_1 = 0$). In both cases $p = \min(v_1, B_1)$.
 \end{proof}
 
 \subsection{Clean POMDP wide markets: pooled-quality commodities}
@@ -220,16 +225,16 @@ For single-unit supply $s = 1$ and $v_1 > v_2$, the KKT conditions of \eqref{mba
 Real commodity markets handle partial observability without state inversion: goods are traded by \emph{observable grade}, while each observable grade pools items with unobserved \emph{hidden qualities} \citep{akerlofMarketLemons1970}.
 
 \begin{definition}[Factored resource POMDP (pooled-quality model)]
-A \emph{factored resource POMDP} specifies a finite set of observable good types $G$, and for each $g \in G$ a set of hidden subtypes $\mathcal{H}_g$ (plus an optional non-rival shared hidden context $z_t \in \mathcal{Z}$ such as a supervised-learning label). The hidden state space and observable space are
+A \emph{factored resource POMDP} is given by a finite set of observable good types $G$ together with, for each $g \in G$, a set of hidden subtypes $\mathcal{H}_g$ (and optionally a non-rival shared hidden context $z_t \in \mathcal{Z}$, for example a supervised-learning label). The hidden state space and the observable space are
 \[
     \statevecs = \bigoplus_{g \in G} \Reals_{\ge 0}^{\mathcal{H}_g}, \qquad \obss = \Reals_{\ge 0}^G,
 \]
-linked by the deterministic linear marginalization map $\pi : \statevecs \to \obss$,
+and the two are linked by the deterministic linear marginalization map $\pi : \statevecs \to \obss$,
 \begin{equation}
     \pi(\statevec)_g = \sum_{h \in \mathcal{H}_g} \statevec_{g, h}.
     \label{mba:eq:pomdp-obs}
 \end{equation}
-At step $t$, the market clears on aggregate observable supply $\obs_t = \pi(\statevec_t) \in \Reals_{\ge 0}^G$, returning prices $\price_t \in \Reals_{\ge 0}^G$ and observable allocations $q_t[\agent] \in \Reals_{\ge 0}^G$ ($\sum_\agent q_t[\agent] \le \obs_t$). Hidden property rights transfer \emph{pro-rata} from each observable pool:
+In step $t$ the market is cleared on the aggregate observable supply $\obs_t = \pi(\statevec_t) \in \Reals_{\ge 0}^G$, which yields prices $\price_t \in \Reals_{\ge 0}^G$ and observable allocations $q_t[\agent] \in \Reals_{\ge 0}^G$ ($\sum_\agent q_t[\agent] \le \obs_t$). Hidden property rights are then transferred \emph{pro-rata} out of each observable pool:
 \begin{equation}
     \statevec'_t[\agent]_{g, h} =
     \begin{cases}
@@ -238,25 +243,25 @@ At step $t$, the market clears on aggregate observable supply $\obs_t = \pi(\sta
     \end{cases}
     \label{mba:eq:pro-rata}
 \end{equation}
-Each agent executes $\action_t[\agent] \sim \agentact(q_t[\agent])$ conditioning \emph{only} on its observable bundle $q_t[\agent]$, transitions its hidden holding $e_{t+1}[\agent] \sim \trans_{\text{loc}}(\cdot \mid \statevec'_t[\agent], \action_t[\agent]; z_t)$, collects $\reward_{\text{loc}}(\statevec'_t[\agent], \action_t[\agent], e_{t+1}[\agent]; z_t)$, and settles cash against observable holdings $\pi(e_t[\agent])$ and $q_t[\agent]$.
+Each agent executes $\action_t[\agent] \sim \agentact(q_t[\agent])$, where it conditions \emph{only} on its observable bundle $q_t[\agent]$. Its hidden holding then transitions as $e_{t+1}[\agent] \sim \trans_{\text{loc}}(\cdot \mid \statevec'_t[\agent], \action_t[\agent]; z_t)$, it collects $\reward_{\text{loc}}(\statevec'_t[\agent], \action_t[\agent], e_{t+1}[\agent]; z_t)$, and cash is settled against the observable holdings $\pi(e_t[\agent])$ and $q_t[\agent]$.
 \label{mba:def:pomdp-wide}
 \end{definition}
 
 \begin{proposition}[Soundness and generality of pooled-quality POMDPs]
-Definition~\ref{mba:def:pomdp-wide} satisfies:
+Definition~\ref{mba:def:pomdp-wide} has the following three properties.
 \begin{enumerate}[leftmargin=*]
-    \item \emph{Exact observation consistency:} $\pi(\statevec'_t[\agent]) = q_t[\agent]$ for every $\agent \in \agents$.
-    \item \emph{Exact hidden mass conservation:} $\sum_\agent \statevec'_t[\agent]_{g,h} \le \statevec_{t,g,h}$ for all $(g, h)$, with equality whenever $\sum_\agent q_t[\agent]_g = \obs_{t,g}$.
-    \item \emph{Strict unification:} It reduces to Definition~\ref{mba:def:factor-mdp} when $|\mathcal{H}_g| = 1$ (and trivial $\mathcal{Z}$), and embeds any finite deep market POMDP $(\overline{\statevecs}, \actions, \trans, \reward, \overline{\obss}, \obsd, \gamma)$ by taking $G = \overline{\obss}$, $\mathcal{H}_\obs = \overline{\statevecs}$, and unit supply $\mathbf{e}_{(\obs_t, \bar{\statevec}_t)}$ (folding realized $\obs_{t+1} \sim \obsd(\cdot \mid \bar{\statevec}_{t+1})$ into the local transition).
+ \item \emph{Exact observation consistency:} $\pi(\statevec'_t[\agent]) = q_t[\agent]$ holds for every $\agent \in \agents$.
+ \item \emph{Exact hidden mass conservation:} $\sum_\agent \statevec'_t[\agent]_{g,h} \le \statevec_{t,g,h}$ for all $(g, h)$, and equality holds whenever $\sum_\agent q_t[\agent]_g = \obs_{t,g}$.
+ \item \emph{Strict unification:} It reduces to Definition~\ref{mba:def:factor-mdp} in the case $|\mathcal{H}_g| = 1$ (with $\mathcal{Z}$ trivial). Any finite deep market POMDP $(\overline{\statevecs}, \actions, \trans, \reward, \overline{\obss}, \obsd, \gamma)$ is embedded in it by setting $G = \overline{\obss}$, $\mathcal{H}_\obs = \overline{\statevecs}$ and the unit supply $\mathbf{e}_{(\obs_t, \bar{\statevec}_t)}$, where the realized $\obs_{t+1} \sim \obsd(\cdot \mid \bar{\statevec}_{t+1})$ is absorbed into the local transition.
 \end{enumerate}
 \label{mba:prop:pomdp-sound}
 \end{proposition}
 
 \begin{proof}
-Items (1) and (2) follow immediately by summing \eqref{mba:eq:pro-rata} over $h \in \mathcal{H}_g$ and over $\agent \in \agents$, respectively. For (3), when $\statevec_t = \mathbf{e}_{(\obs_t, \bar{\statevec}_t)}$, $\pi(\statevec_t) = \mathbf{e}_{\obs_t}$, so the winning agent receives fraction $1$ of pool $\obs_t$---the exact hidden state $\bar{\statevec}_t$---while observing only $\obs_t$.
+Items (1) and (2) are immediate upon summing~\eqref{mba:eq:pro-rata} over $h \in \mathcal{H}_g$ and over $\agent \in \agents$, respectively. For (3), when $\statevec_t = \mathbf{e}_{(\obs_t, \bar{\statevec}_t)}$, $\pi(\statevec_t) = \mathbf{e}_{\obs_t}$, so the winning agent receives fraction $1$ of pool $\obs_t$, that is, the exact hidden state $\bar{\statevec}_t$, while observing only $\obs_t$.
 \end{proof}
 
-In Definition~\ref{mba:def:pomdp-wide}, buyers of an unlabeled good $g$ receive a representative draw from the hidden quality mix (discrete-lot markets replace \eqref{mba:eq:pro-rata} by multivariate hypergeometric sampling; seller-reputation markets index observable goods by $(g, \text{seller})$). Crucially, an \emph{assaying or certification firm} can purchase pooled good $g$, inspect its hidden quality via a local transition mapping $(g, h) \mapsto (g_h, h)$ into labeled observable goods $g_h$, and sell certified lots at a premium, as verified empirically in \cref{mba:sec:exp-lemons}.
+In Definition~\ref{mba:def:pomdp-wide}, buyers of an unlabeled good $g$ receive a representative draw from the hidden quality mix (in discrete-lot markets~\eqref{mba:eq:pro-rata} is replaced by multivariate hypergeometric sampling; in seller-reputation markets the observable goods are indexed by $(g, \text{seller})$). Importantly, an \emph{assaying or certification firm} can buy the pooled good $g$, inspect its hidden quality using a local transition mapping $(g, h) \mapsto (g_h, h)$ into labeled observable goods $g_h$, and resell the certified lots at a premium, which is verified empirically in \cref{mba:sec:exp-lemons}.
 \end{draftblock}
 
 \section{Optimality, takeover dynamics, and separation}
@@ -266,18 +271,18 @@ In Definition~\ref{mba:def:pomdp-wide}, buyers of an unlabeled good $g$ receive 
 \subsection{Deep market optimality and monopoly distortion}
 
 \begin{theorem}[Deep market equilibrium = Bellman optimality; tightness of clones]
-Let $(\statevecs, \actions, \trans, \reward, \gamma)$ be a finite discounted MDP with $\gamma \in (0, 1)$, and suppose $\agents$ covers $\actions$ at every state.
+Let $(\statevecs, \actions, \trans, \reward, \gamma)$ be a finite discounted MDP with $\gamma \in (0, 1)$, and suppose $\agents$ covers $\actions$ at each state.
 \begin{enumerate}[leftmargin=*]
-    \item[(a)] \emph{Competitive price equilibrium:} A price function $p : \statevecs \to \Reals$ and active policy $\pi$ satisfy no-arbitrage ($\forall \statevec, \action: \Expect[\reward(\statevec,\action,\statevec') + \gamma p(\statevec')] \le p(\statevec)$) and zero profit on active actions ($\forall \statevec: \Expect[\reward(\statevec,\pi(\statevec),\statevec') + \gamma p(\statevec')] = p(\statevec)$) if and only if $p = V^*$ and $\pi$ is Bellman optimal.
-    \item[(b)] \emph{Vickrey monopoly counterexample vs.\ 2-clone competition:} Under a Vickrey (second-price) auction, without competitive redundancy the unique truth-telling Nash equilibrium can be arbitrarily suboptimal: for any $M > r_R > 0$, there exists a 3-state MDP where the Vickrey market obtains return $\gamma r_R$ while optimal return is $\gamma M$. Conversely, if at least two agents realize an optimal action at every state (2-clone competition), truth-telling $b_\agent(\statevec) = Q^*(\statevec, \agentact(\statevec))$ yields clearing prices $p^*(\statevec) = V^*(\statevec)$ and implements a globally optimal policy.
+ \item[(a)] \emph{Competitive price equilibrium:} A price function $p : \statevecs \to \Reals$ and active policy $\pi$ satisfy no-arbitrage ($\forall \statevec, \action: \Expect[\reward(\statevec,\action,\statevec') + \gamma p(\statevec')] \le p(\statevec)$) and zero profit on active actions ($\forall \statevec: \Expect[\reward(\statevec,\pi(\statevec),\statevec') + \gamma p(\statevec')] = p(\statevec)$) if and only if $p = V^*$ and $\pi$ is Bellman optimal.
+ \item[(b)] \emph{Vickrey monopoly counterexample vs.\ 2-clone competition:} Under a Vickrey (second-price) auction, when there is no competitive redundancy the unique truth-telling Nash equilibrium can be arbitrarily suboptimal: for any $M > r_R > 0$, there exists a 3-state MDP where the Vickrey market obtains return $\gamma r_R$ while the optimal return is $\gamma M$. Conversely, under 2-clone competition (that is, if at least two agents realize an optimal action at every state), truth-telling $b_\agent(\statevec) = Q^*(\statevec, \agentact(\statevec))$ yields clearing prices $p^*(\statevec) = V^*(\statevec)$ and implements a globally optimal policy.
 \end{enumerate}
 \label{mba:thm:deep-opt}
 \end{theorem}
 
 \begin{proof}
-(a) No-arbitrage and zero-profit together state $p(\statevec) = \max_{\action \in \actions} \Expect[\reward(\statevec,\action,\statevec') + \gamma p(\statevec')] = (\mathcal{T}^* p)(\statevec)$. Since the Bellman optimality operator $\mathcal{T}^*$ is a $\gamma$-contraction in $\|\cdot\|_\infty$, $p = V^*$ uniquely and $\pi(\statevec) \in \argmax_\action Q^*(\statevec, \action)$.
+(a) Together, no-arbitrage and zero-profit state that $p(\statevec) = \max_{\action \in \actions} \Expect[\reward(\statevec,\action,\statevec') + \gamma p(\statevec')] = (\mathcal{T}^* p)(\statevec)$. Since the Bellman optimality operator $\mathcal{T}^*$ is a $\gamma$-contraction in $\|\cdot\|_\infty$, $p = V^*$ uniquely and $\pi(\statevec) \in \argmax_\action Q^*(\statevec, \action)$.
 
-(b) Consider states $\{\statevec_0, \statevec_1, \statevec_2, \statevec_\perp\}$. From $\statevec_0$, action $L$ transitions to $\statevec_1$ ($r=0$) and action $R$ transitions to $\statevec_2$ ($r=0$). At $\statevec_1$, a unique monopolist $\agent_A$ achieves terminal reward $M$ while a sole competitor $\agent_B$ achieves $0$. At $\statevec_2$, two cloned agents $\agent_{C_1}, \agent_{C_2}$ each achieve terminal reward $r_R$. Under truth-telling in the Vickrey auction, the clearing price at $\statevec_1$ is the second-highest bid $p(\statevec_1) = 0$ (the monopolist $\agent_A$ captures rent $M$), whereas at $\statevec_2$ competition sets $p(\statevec_2) = r_R$. Upstream at $\statevec_0$, the $L$-agent's resale value is $\gamma \cdot 0 = 0 < \gamma r_R$, so $R$ wins with suboptimality ratio $M / r_R \to \infty$. With two clones of every optimal action, $b_{(2)}(\statevec) = b_{(1)}(\statevec) = V^*(\statevec)$, restoring part (a).
+(b) Consider states $\{\statevec_0, \statevec_1, \statevec_2, \statevec_\perp\}$. From $\statevec_0$, action $L$ transitions to $\statevec_1$ ($r=0$) and action $R$ transitions to $\statevec_2$ ($r=0$). At $\statevec_1$, a unique monopolist $\agent_A$ obtains terminal reward $M$ while a sole competitor $\agent_B$ achieves $0$. At $\statevec_2$, two cloned agents $\agent_{C_1}, \agent_{C_2}$ each obtain terminal reward $r_R$. When agents bid their true values in the Vickrey auction, the clearing price at $\statevec_1$ is the second-highest bid $p(\statevec_1) = 0$ (the monopolist $\agent_A$ captures rent $M$), whereas at $\statevec_2$ competition sets $p(\statevec_2) = r_R$. Upstream at $\statevec_0$, the $L$-agent's resale value is $\gamma \cdot 0 = 0 < \gamma r_R$, so $R$ wins, with suboptimality ratio $M / r_R \to \infty$. If every optimal action has two clones, $b_{(2)}(\statevec) = b_{(1)}(\statevec) = V^*(\statevec)$, and part (a) is restored.
 \end{proof}
 
 \subsection{Wide market welfare optimality and exponential takeover}
@@ -285,44 +290,44 @@ Let $(\statevecs, \actions, \trans, \reward, \gamma)$ be a finite discounted MDP
 Consider a factored resource MDP with constant-returns Leontief/linear agents: each agent $\agent \in \agents$ has input vector $\mathbf{a}_\agent \in \Reals_{\ge 0}^d \setminus \{\zero\}$, output vector $\mathbf{y}_\agent \in \Reals_{\ge 0}^d$, immediate reward $r_\agent \ge 0$, and valuation $v_\agent(q) = c_\agent \min_{g : a_{\agent,g}>0}(q_g / a_{\agent,g})$.
 
 \begin{theorem}[Wide market welfare optimality and dynamic exponential takeover]
-Under Quasilinear Fisher clearing \eqref{mba:eq:qleg}:
+Under Quasilinear Fisher clearing~\eqref{mba:eq:qleg}:
 \begin{enumerate}[leftmargin=*]
-    \item[(a)] \emph{Static First Welfare Theorem:} At any step $t$ with supply $\statevec_t$, if the clearing equilibrium $(\{q^*_\agent\}, \{z^*_\agent\}, \price_t)$ has non-binding budgets ($z^*_\agent > 0$) for all active agents, then the resulting batch scales $y^*_\agent$ solve the social planner's linear program
-    \[
+ \item[(a)] \emph{Static First Welfare Theorem:} At any step $t$ with supply $\statevec_t$, if the clearing equilibrium $(\{q^*_\agent\}, \{z^*_\agent\}, \price_t)$ has non-binding budgets ($z^*_\agent > 0$) for all active agents, then the resulting batch scales $y^*_\agent$ solve the social planner's linear program
+ \[
         \max_{y \ge 0} \sum_{\agent \in \agents} c_\agent y_\agent \qquad \text{s.t.} \qquad \sum_{\agent \in \agents} a_{\agent, g} y_\agent \le \statevec_{t, g} \quad \forall g \in G,
     \]
-    and $\price_t$ is an optimal dual shadow-price vector. In a stationary multi-period economy with $c_\agent = r_\agent + \gamma \price^* \cdot \mathbf{y}_\agent$, $\price^*$ satisfies the multi-good Bellman inequality $\price^* \cdot \mathbf{a}_\agent \ge r_\agent + \gamma \price^* \cdot \mathbf{y}_\agent$ with equality on active technologies.
+ and $\price_t$ is an optimal dual shadow-price vector. In a stationary multi-period economy with $c_\agent = r_\agent + \gamma \price^* \cdot \mathbf{y}_\agent$, $\price^*$ satisfies the multi-good Bellman inequality $\price^* \cdot \mathbf{a}_\agent \ge r_\agent + \gamma \price^* \cdot \mathbf{y}_\agent$, with equality for active technologies.
 
-    \item[(b)] \emph{No wealth-trap and finite-time mistake bound:} Suppose constant exogenous supply $\statevec_0 \in \Reals_{>0}^d$ arrives each period and an agent $\agent^* \in \agents$ is \emph{truthful} (bidding its true realized per-batch return $c_{\agent^*} > 0$) with arbitrary initial wealth $\wealth_0[\agent^*] > 0$. Let $\bar{y}_{\agent^*} := \min_{g : a_{\agent^*,g}>0}(\statevec_{0,g} / a_{\agent^*,g})$ be its maximum feasible batch scale. Then for every $\delta \in (0, 1)$, the total number of steps $T_\delta$ across all $t \in \Nats$ on which the market underprices $\agent^*$'s inputs by at least $\delta$ (i.e.\ $\price_t \cdot \mathbf{a}_{\agent^*} \le (1-\delta) c_{\agent^*}$) satisfies
-    \begin{equation}
+ \item[(b)] \emph{No wealth-trap and finite-time mistake bound:} Assume that a constant exogenous supply $\statevec_0 \in \Reals_{>0}^d$ arrives each period and that an agent $\agent^* \in \agents$ is \emph{truthful} (bidding its true realized per-batch return $c_{\agent^*} > 0$) with arbitrary initial wealth $\wealth_0[\agent^*] > 0$. Let $\bar{y}_{\agent^*} := \min_{g : a_{\agent^*,g}>0}(\statevec_{0,g} / a_{\agent^*,g})$ be its maximum feasible batch scale. Then for every $\delta \in (0, 1)$, the total number of steps $T_\delta$ across all $t \in \Nats$ on which the market underprices $\agent^*$'s inputs by at least $\delta$ (i.e.\ $\price_t \cdot \mathbf{a}_{\agent^*} \le (1-\delta) c_{\agent^*}$) satisfies
+ \begin{equation}
         T_\delta \le \left\lfloor \frac{\log\!\big(c_{\agent^*} \bar{y}_{\agent^*} / \wealth_0[\agent^*]\big)}{\log\!\big(1/(1-\delta)\big)} \right\rfloor = O\!\left(\frac{1}{\delta} \log \frac{1}{\wealth_0[\agent^*]}\right).
         \label{mba:eq:mistake-bound}
     \end{equation}
-    Consequently, $\liminf_{t \to \infty} \price_t \cdot \mathbf{a}_\agent \ge c_\agent$ for every truthful $\agent \in \agents$ with $\wealth_0[\agent] > 0$.
+ Consequently, $\liminf_{t \to \infty} \price_t \cdot \mathbf{a}_\agent \ge c_\agent$ for every truthful $\agent \in \agents$ with $\wealth_0[\agent] > 0$.
 
-    \item[(c)] \emph{Robustness to adversarial overbidders:} Any set $\agents_{\text{bad}}$ of overbidding agents ($\tilde{c}_\agent > c_\agent$) with finite total initial wealth $W_{\text{bad}} = \sum_{\agent \in \agents_{\text{bad}}} \wealth_0[\agent] < \infty$ can incur total excess loss $\sum_{t=0}^\infty \sum_{\agent \in \agents_{\text{bad}}} (\price_t \cdot \mathbf{a}_\agent - c_\agent)_+ y_t[\agent] \le W_{\text{bad}}$; hence overbidders can misallocate at most $W_{\text{bad}}/\delta$ total volume at loss margin $\ge \delta$ before going exponentially bankrupt.
+ \item[(c)] \emph{Robustness to adversarial overbidders:} Any set $\agents_{\text{bad}}$ of overbidding agents ($\tilde{c}_\agent > c_\agent$) with finite total initial wealth $W_{\text{bad}} = \sum_{\agent \in \agents_{\text{bad}}} \wealth_0[\agent] < \infty$ can incur total excess loss $\sum_{t=0}^\infty \sum_{\agent \in \agents_{\text{bad}}} (\price_t \cdot \mathbf{a}_\agent - c_\agent)_+ y_t[\agent] \le W_{\text{bad}}$; hence overbidders can misallocate at most $W_{\text{bad}}/\delta$ total volume at loss margin $\ge \delta$ before going exponentially bankrupt.
 \end{enumerate}
 \label{mba:thm:wide-opt}
 \end{theorem}
 
 \begin{proof}
-(a) When $z^*_\agent > 0$, KKT of \eqref{mba:eq:qleg} gives $\lambda_\agent = 1$, hence $\price_t \cdot \mathbf{a}_\agent \ge c_\agent$ for all $\agent$ with equality whenever $y^*_\agent > 0$, together with primal feasibility $\sum_\agent a_{\agent,g} y^*_\agent \le \statevec_{t,g}$ and complementary slackness $p_{t,g}(\statevec_{t,g} - \sum_\agent a_{\agent,g} y^*_\agent) = 0$. These are precisely the primal--dual KKT optimality conditions of the planner's LP.
+(a) When $z^*_\agent > 0$, KKT of~\eqref{mba:eq:qleg} gives $\lambda_\agent = 1$, hence $\price_t \cdot \mathbf{a}_\agent \ge c_\agent$ for all $\agent$ with equality whenever $y^*_\agent > 0$, together with primal feasibility $\sum_\agent a_{\agent,g} y^*_\agent \le \statevec_{t,g}$ and complementary slackness $p_{t,g}(\statevec_{t,g} - \sum_\agent a_{\agent,g} y^*_\agent) = 0$. The above conditions are exactly the primal--dual KKT optimality conditions for the planner's LP.
 
 (b) At any step $t$, by Lemma~\ref{mba:lem:qlf}: if $\price_t \cdot \mathbf{a}_{\agent^*} \ge c_{\agent^*}$, agent $\agent^*$ either buys $y_t[\agent^*] = 0$ or breaks even, so $\wealth_{t+1}[\agent^*] = \wealth_t[\agent^*]$. If $\price_t \cdot \mathbf{a}_{\agent^*} < c_{\agent^*}$, then $\lambda_{\agent^*} = (\price_t \cdot \mathbf{a}_{\agent^*}) / c_{\agent^*} < 1$, forcing $z_t[\agent^*] = 0$ and full-budget spending $(\price_t \cdot \mathbf{a}_{\agent^*}) y_t[\agent^*] = \wealth_t[\agent^*]$. Resource feasibility $y_t[\agent^*] \le \bar{y}_{\agent^*}$ therefore implies $\wealth_t[\agent^*] \le (\price_t \cdot \mathbf{a}_{\agent^*}) \bar{y}_{\agent^*}$, while realized wealth compounds multiplicatively:
 \[
     \wealth_{t+1}[\agent^*] = \wealth_t[\agent^*] - (\price_t \cdot \mathbf{a}_{\agent^*}) y_t[\agent^*] + c_{\agent^*} y_t[\agent^*] = \frac{c_{\agent^*}}{\price_t \cdot \mathbf{a}_{\agent^*}} \, \wealth_t[\agent^*].
 \]
-Hence $\wealth_t[\agent^*]$ is monotonically non-decreasing. If $t_1 < \dots < t_K$ are $K$ steps with $\price_{t_k} \cdot \mathbf{a}_{\agent^*} \le (1-\delta) c_{\agent^*}$, then at step $t_K$ we have both $\wealth_{t_K}[\agent^*] \ge (1-\delta)^{-(K-1)} \wealth_0[\agent^*]$ and $\wealth_{t_K}[\agent^*] \le (1-\delta) c_{\agent^*} \bar{y}_{\agent^*}$. Rearranging gives $(1-\delta)^{-K} \le c_{\agent^*} \bar{y}_{\agent^*} / \wealth_0[\agent^*]$, yielding \eqref{mba:eq:mistake-bound}.
+We conclude that $\wealth_t[\agent^*]$ is monotonically non-decreasing. If $t_1 < \dots < t_K$ are $K$ steps with $\price_{t_k} \cdot \mathbf{a}_{\agent^*} \le (1-\delta) c_{\agent^*}$, then at step $t_K$ we have both $\wealth_{t_K}[\agent^*] \ge (1-\delta)^{-(K-1)} \wealth_0[\agent^*]$ and $\wealth_{t_K}[\agent^*] \le (1-\delta) c_{\agent^*} \bar{y}_{\agent^*}$. Rearranging gives $(1-\delta)^{-K} \le c_{\agent^*} \bar{y}_{\agent^*} / \wealth_0[\agent^*]$, which yields~\eqref{mba:eq:mistake-bound}.
 
 (c) Since wealth stays non-negative and each overbidder loses $(\price_t \cdot \mathbf{a}_\agent - c_\agent) y_t[\agent]$ whenever $\price_t \cdot \mathbf{a}_\agent > c_\agent$, summing the wealth identity over $t \ge 0$ bounds cumulative overpayment by $W_{\text{bad}}$.
 \end{proof}
 
 \begin{proposition}[Combinatorial separation: wide vs.\ deep markets]
-Consider a $K$-pipeline, $2$-stage factored resource MDP with $M$ candidate recipes per pipeline stage ($1$ optimal, $M-1$ suboptimal) and discount factor $\gamma \in (0, 1)$.
+Consider a $K$-pipeline, $2$-stage factored resource MDP with $M$ recipes that could be candidates for each stage of the pipeline ($1$ optimal, $M-1$ suboptimal) and discount factor $\gamma \in (0, 1)$.
 \begin{itemize}[leftmargin=*]
-    \item A \emph{wide market} requires $2 K M$ local specialist agents (linear in $K$) and completes all $K$ pipelines in $2$ parallel steps, attaining full discounted return $\gamma \sum_{k=1}^K r^*_k$.
-    \item A \emph{deep-sequential} market using the same $2 K M$ local agents can execute only one recipe per step; even with oracle policy selection, its discounted return is upper-bounded by $\sum_{k=0}^{K-1} \gamma^{2k+1} r^*_{(k)}$ (ratio $\frac{1-\gamma^{2K}}{K(1-\gamma^2)} \to 0$ as $K \to \infty$ for identical $r^*_k$), while facing a joint state space of size $\Omega((M+1)^K)$.
-    \item A \emph{deep-joint} market executing simultaneous $K$-tuples of recipes avoids the sequential delay but requires $2 M^K$ joint agents (exponential in $K$), causing sample and search complexity to scale as $\Omega(M^K)$.
+ \item A \emph{wide market} requires $2 K M$ local specialist agents (linear in $K$) and completes all $K$ pipelines in $2$ steps that are performed in parallel, so that it gets the discounted return completely, $\gamma \sum_{k=1}^K r^*_k$.
+ \item A \emph{deep-sequential} market using the same $2 K M$ local agents can perform only one recipe at a time. In this case, even if we assume oracle knowledge to always pick the best policy, the discounted return is still upper-bounded by $\sum_{k=0}^{K-1} \gamma^{2k+1} r^*_{(k)}$ (ratio $\frac{1-\gamma^{2K}}{K(1-\gamma^2)} \to 0$ as $K \to \infty$ for identical $r^*_k$), while coping with a joint state space of size $\Omega((M+1)^K)$.
+ \item A \emph{deep-joint} market executes $K$-tuples of recipes at the same time, in order to avoid incurring a sequential delay; however, this approach requires $2 M^K$ joint agents (exponential in $K$), which results in scaling of the sample and search complexities as $\Omega(M^K)$.
 \end{itemize}
 \label{mba:prop:separation}
 \end{proposition}
@@ -330,7 +335,7 @@ Consider a $K$-pipeline, $2$-stage factored resource MDP with $M$ candidate reci
 \subsection{Entity-factored MDPs: market equilibrium as Lagrangian relaxation}
 \label{mba:sec:entity}
 
-The results above concern production economies. The class of \emph{general} RL problems for which wide markets are the natural architecture is the class of \emph{entity-factored} (weakly coupled) MDPs \cite{meuleauSolvingVeryLarge1998, hawkinsLagrangianDecomposition2003, adelmanRelaxationsWeaklyCoupled2008}: a population of entities (arms, machines, robots, jobs, packages) evolving locally, coupled only through shared per-step resources. Restless bandits \cite{whittleRestlessBandits1988}, network maintenance \cite{guestrinEfficientSolutionAlgorithms2003}, multi-robot control and scheduling are all of this form.
+The results above concern production economies. The class of \emph{general} RL problems for which wide markets are the natural architecture is the class of \emph{entity-factored} (weakly coupled) MDPs \citep{meuleauSolvingVeryLarge1998, hawkinsLagrangianDecomposition2003, adelmanRelaxationsWeaklyCoupled2008}: a population of entities (arms, machines, robots, jobs, packages) evolving locally, coupled only through shared per-step resources. Restless bandits \citep{whittleRestlessBandits1988}, network maintenance \citep{guestrinEfficientSolutionAlgorithms2003}, multi-robot control and scheduling are all of this form.
 
 \begin{definition}[Entity-Factored MDP]
 An \emph{entity-factored MDP} has $N$ entities with local types $\theta_{i,t} \in \Theta$ ($|\Theta| < \infty$), local actions $u \in U$ with resource requirements $c(u) \in \Reals_{\ge 0}^m$, a per-step resource endowment $B \in \Reals_{\ge 0}^m$, a local kernel $\trans(\theta' \mid \theta, u)$ and local reward $r(\theta, u) \ge 0$.\footnote{Non-negativity is without loss of generality: with a fixed population, adding a constant to every local reward shifts every policy's return by the same amount.} A joint action $(u_i)_{i \le N}$ is feasible iff $\sum_i c(u_i) \le B$; entities then transition independently, $\theta_{i,t+1} \sim \trans(\cdot \mid \theta_{i,t}, u_{i,t})$, and the reward is $\sum_i r(\theta_{i,t}, u_{i,t})$.
@@ -339,7 +344,7 @@ An \emph{entity-factored MDP} has $N$ entities with local types $\theta_{i,t} \i
 
 \noindent\textbf{As a wide market.} Goods are entity types and resources, $G = \Theta \sqcup [m]$; the state is the goods vector $\statevec_t = (n_t, B)$ with $n_t(\theta) = |\{i : \theta_{i,t} = \theta\}|$. Agent $\agent = (\theta, u)$ is a Leontief firm that buys one entity of type $\theta$ plus $c(u)$ resources, applies $u$, earns $r(\theta, u)$ and owns (and resells) the resulting entity. A wide market therefore needs $|\Theta||U|$ agents, each valuing one \emph{local} state, whereas a deep market must price \emph{joint} states---$|\Theta|^N$ of them, or $\binom{N + |\Theta| - 1}{|\Theta| - 1}$ under exchangeability---and needs one agent per feasible joint action, which grows as $\binom{|\Theta||U| + B}{B}$ for a single resource. This is the precise sense in which wide markets allow \emph{simpler agents}.
 
-\noindent\textbf{Representation.} In any wide market the market value of the economy, $\price_t \cdot \statevec_t = \sum_i p_t(\theta_{i,t}) + \lambda_t \cdot B$, is \emph{linear in the goods vector}: a wide market is an approximate linear-programming value-function approximator whose basis functions are the goods \cite{defariasLinearProgrammingApproach2003}, while a deep market (one indivisible good per joint state) is tabular. The next theorem identifies exactly what the linear architecture computes.
+\noindent\textbf{Representation.} In any wide market the market value of the economy, $\price_t \cdot \statevec_t = \sum_i p_t(\theta_{i,t}) + \lambda_t \cdot B$, is \emph{linear in the goods vector}: a wide market is an approximate linear-programming value-function approximator whose basis functions are the goods \citep{defariasLinearProgrammingApproach2003}, while a deep market (one indivisible good per joint state) is tabular. The next theorem identifies exactly what the linear architecture computes.
 
 \begin{theorem}[wide-market Equilibrium = Fluid Lagrangian Relaxation]
 Fix an entity-factored MDP, horizon $H \le \infty$, $\gamma \in (0,1)$, and initial counts $n_0$. Call $(y_t, p_t, \lambda_t)_{t < H}$, with masses $y_t(\theta, u) \ge 0$ traded to agent $(\theta, u)$, good prices $p_t \in \Reals^\Theta$, resource prices $\lambda_t \in \Reals^m_{\ge 0}$ and $p_H \equiv 0$, a \emph{fluid wide-market equilibrium} if
@@ -351,8 +356,8 @@ Fix an entity-factored MDP, horizon $H \le \infty$, $\gamma \in (0,1)$, and init
 Then:
 \begin{enumerate}[leftmargin=*]
     \item[(a)] $(y_t, p_t, \lambda_t)$ is a fluid equilibrium if and only if $(y_t)$ solves the \emph{fluid linear program} $F(n_0) := \max \sum_{t<H} \gamma^t \sum_{\theta,u} r(\theta,u)\, y_t(\theta,u)$ subject to (i), and $(p_t, \lambda_t)$ solves its dual. The market value then equals the fluid optimum: $\sum_\theta p_0(\theta)\, n_0(\theta) + \sum_{t<H} \gamma^t \lambda_t \cdot B = F(n_0)$.
-    \item[(b)] \emph{Upper bound.} For every (history-dependent, randomized) policy $\pi$ of the stochastic $N$-entity MDP, $V^\pi(\statevec_0) \le F(n_0) \le \sum_\theta p_0(\theta)\, n_0(\theta) + \sum_{t<H} \gamma^t \lambda_t \cdot B$ for \emph{every} price path satisfying (ii); the right-hand side is the Lagrangian relaxation bound of \cite{hawkinsLagrangianDecomposition2003, adelmanRelaxationsWeaklyCoupled2008}, with $\lambda_t$ the Lagrange multiplier of the linking constraint at time $t$.
-    \item[(c)] \emph{Stationary equilibrium.} With stationary prices $(p, \lambda)$, a stationary mass, and non-binding cash budgets, (ii)--(iii) reduce to the local Bellman equation with priced resources, $p(\theta) = \max_u \{ r(\theta,u) - \lambda \cdot c(u) + \gamma \sum_{\theta'} \trans(\theta' \mid \theta, u)\, p(\theta') \}$, and (i) to $\sum_{\theta,u} c(u)\, y(\theta,u) \le B$ with complementary slackness: a stationary (mean-field) equilibrium of price-taking firms \cite{hopenhaynEntryExitFirm1992}. For binary actions, a single resource and indexable entities, firms activate exactly the entities whose Whittle index \cite{whittleRestlessBandits1988} exceeds $\lambda$.
+    \item[(b)] \emph{Upper bound.} For every (history-dependent, randomized) policy $\pi$ of the stochastic $N$-entity MDP, $V^\pi(\statevec_0) \le F(n_0) \le \sum_\theta p_0(\theta)\, n_0(\theta) + \sum_{t<H} \gamma^t \lambda_t \cdot B$ for \emph{every} price path satisfying (ii); the right-hand side is the Lagrangian relaxation bound of \citet{hawkinsLagrangianDecomposition2003, adelmanRelaxationsWeaklyCoupled2008}, with $\lambda_t$ the Lagrange multiplier of the linking constraint at time $t$.
+    \item[(c)] \emph{Stationary equilibrium.} With stationary prices $(p, \lambda)$, a stationary mass, and non-binding cash budgets, (ii)--(iii) reduce to the local Bellman equation with priced resources, $p(\theta) = \max_u \{ r(\theta,u) - \lambda \cdot c(u) + \gamma \sum_{\theta'} \trans(\theta' \mid \theta, u)\, p(\theta') \}$, and (i) to $\sum_{\theta,u} c(u)\, y(\theta,u) \le B$ with complementary slackness: a stationary (mean-field) equilibrium of price-taking firms \citep{hopenhaynEntryExitFirm1992}. For binary actions, a single resource and indexable entities, firms activate exactly the entities whose Whittle index \citep{whittleRestlessBandits1988} exceeds $\lambda$.
 \end{enumerate}
 \label{mba:thm:fluid}
 \end{theorem}
@@ -365,7 +370,7 @@ Then:
 (c) Substituting stationary values into (ii)--(iii) gives the Bellman equation. In the binary case the advantage $Q_\lambda(\theta, 1) - Q_\lambda(\theta, 0)$ is positive iff $\lambda$ is below the activation price that makes $\theta$ indifferent, which is the definition of the Whittle index (for indexable arms).
 \end{proof}
 
-\noindent\textbf{Consequences.} Theorem~\ref{mba:thm:fluid} says what a wide market \emph{computes}: its equilibrium prices are the optimal Lagrange multipliers of the entity-factored problem---entity-type prices are the decomposed value function, resource prices are the shadow prices of the coupling constraints---and its market value is the tightest bound of the Lagrangian/fluid family. Index and LP-priority policies built from these fluid prices are asymptotically optimal as $N \to \infty$ with $B/N$ fixed: for indexable restless bandits with a global attractor \cite{weberIndexPolicyRestless1990}, for finite horizons with an $O(\sqrt{N})$ optimality gap without indexability \cite{zayascabanAsymptoticallyOptimalHeuristic2019, brownIndexPoliciesPerformance2020}, and under the conditions of \cite{gastLinearProgramBased2023}. The wide market's loss is therefore a finite-$N$ integrality effect that vanishes per entity, while the deep market's cost is an exponential blow-up of both its state space and its agent population. Conversely, Theorem~\ref{mba:thm:fluid} marks the limit of wide markets: when entities interact \emph{outside} the priced resources (e.g.\ a crashed machine degrading its neighbor), the interaction is an unpriced externality and the linear market value can be strictly worse than the optimum; Section~\ref{mba:sec:exp-rl} tests this on SysAdmin.
+\noindent\textbf{Consequences.} Theorem~\ref{mba:thm:fluid} says what a wide market \emph{computes}: its equilibrium prices are the optimal Lagrange multipliers of the entity-factored problem---entity-type prices are the decomposed value function, resource prices are the shadow prices of the coupling constraints---and its market value is the tightest bound of the Lagrangian/fluid family. Index and LP-priority policies built from these fluid prices are asymptotically optimal as $N \to \infty$ with $B/N$ fixed: for indexable restless bandits with a global attractor \citep{weberIndexPolicyRestless1990}, for finite horizons with an $O(\sqrt{N})$ optimality gap without indexability \citep{zayascabanAsymptoticallyOptimalHeuristic2019, brownIndexPoliciesPerformance2020}, and under the conditions of \citet{gastLinearProgramBased2023}. The wide market's loss is therefore a finite-$N$ integrality effect that vanishes per entity, while the deep market's cost is an exponential blow-up of both its state space and its agent population. Conversely, Theorem~\ref{mba:thm:fluid} marks the limit of wide markets: when entities interact \emph{outside} the priced resources (e.g.\ a crashed machine degrading its neighbor), the interaction is an unpriced externality and the linear market value can be strictly worse than the optimum; Section~\ref{mba:sec:exp-rl} tests this on SysAdmin.
 
 \noindent\textbf{Model-free learning.} Algorithm~\ref{mba:alg:goods} turns into a model-free RL algorithm when agent $(\theta, u)$ learns its bid $Q(\theta, u)$ from its own realized profit: having bought an entity at $t$, it resells the successor at the next clearing price and updates $Q(\theta, u) \gets Q(\theta, u) + \eta\,[\, r + \gamma\, p_{t+1}(\theta') - Q(\theta, u) \,]$. With a single resource and unit requirements, Quasilinear Fisher clearing with non-binding budgets (Lemma~\ref{mba:lem:qlf}) is a uniform-price auction: entities are ranked by the advantage bids $Q(\theta, u_{\text{costly}}) - Q(\theta, u_{\text{free}})$, the $B$ highest win the resource, $\lambda_t$ is the highest losing advantage (or $0$), and $p_t(\theta) = \max_u [Q(\theta, u) - \lambda_t c(u)]$. In the large-$N$ limit, where $\lambda_t$ concentrates, the fixed points of these TD dynamics are exactly the stationary equilibria of Theorem~\ref{mba:thm:fluid}(c).
 
@@ -376,12 +381,12 @@ Let bids be non-negative, let every local action use at most one unit of one res
 \[
     p_k(s) = W(s) - W^{-k}(s) \qquad \text{for every entity } k,
 \]
-where $W^{-k}(s)$ is the welfare of the clearing problem with entity $k$ removed. The wide-market TD target $r_k + \gamma\, p_k(s')$ is therefore a difference-reward target \cite{wolpertOptimalPayoffFunctions2001}: entity $k$ is credited with what it adds to everyone's continuation value, net of the congestion it causes.
+where $W^{-k}(s)$ is the welfare of the clearing problem with entity $k$ removed. The wide-market TD target $r_k + \gamma\, p_k(s')$ is therefore a difference-reward target \citep{wolpertOptimalPayoffFunctions2001}: entity $k$ is credited with what it adds to everyone's continuation value, net of the congestion it causes.
 \label{mba:prop:pivot}
 \end{proposition}
 
 \begin{proof}
-The constraint matrix has one entry in an entity row and at most one in a resource row per column, so it is the incidence matrix of a bipartite graph and is totally unimodular. Splitting each resource into $C_j$ unit copies gives an assignment game \cite{shapleyAssignmentGame1971} between entities and resource units in which entity $k$ values a unit of resource $j$ at $\max_{a : d_k(a) = e_j} Q_k(a) - v^0_k$, where $v^0_k$ is its best resource-free bid. Its LP dual prices are $p_k = v^0_k + \pi_k$, with $\pi_k$ the buyer surplus of the assignment game. Minimal resource prices are the buyer-optimal core point, at which each buyer's surplus equals its marginal contribution to the assignment value \cite{leonardElicitationHonestPreferences1983, demangeMultiItemAuctions1986}, so $\pi_k = M - M^{-k}$. Since $W = \sum_i v^0_i + M$ and $W^{-k} = \sum_{i \ne k} v^0_i + M^{-k}$, we get $p_k = W - W^{-k}$.
+The constraint matrix has one entry in an entity row and at most one in a resource row per column, so it is the incidence matrix of a bipartite graph and is totally unimodular. Splitting each resource into $C_j$ unit copies gives an assignment game \citep{shapleyAssignmentGame1971} between entities and resource units in which entity $k$ values a unit of resource $j$ at $\max_{a : d_k(a) = e_j} Q_k(a) - v^0_k$, where $v^0_k$ is its best resource-free bid. Its LP dual prices are $p_k = v^0_k + \pi_k$, with $\pi_k$ the buyer surplus of the assignment game. Minimal resource prices are the buyer-optimal core point, at which each buyer's surplus equals its marginal contribution to the assignment value \citep{leonardElicitationHonestPreferences1983, demangeMultiItemAuctions1986}, so $\pi_k = M - M^{-k}$. Since $W = \sum_i v^0_i + M$ and $W^{-k} = \sum_{i \ne k} v^0_i + M^{-k}$, we get $p_k = W - W^{-k}$.
 \end{proof}
 
 \noindent Proposition~\ref{mba:prop:pivot} is the per-step counterpart of Theorem~\ref{mba:thm:fluid}: the same Leontief market, but with prices read as Clarke pivots rather than as stationary Lagrange multipliers. It predicts where pricing should help most: when two entities want the same resource, the losing entity's price drops to its fallback value and the winner's drops by the loser's foregone value, so both learn the congestion cost of the joint state that produced the contest. Independent learners, which bootstrap on their own $\max_a Q_k$, never see it.
@@ -394,23 +399,23 @@ The constraint matrix has one entry in an entity row and at most one in a resour
 \subsection{PageRank--market duality}
 \label{mba:sec:pagerank}
 
-Just as Personalized PageRank \citep{pagePageRankCitationRanking1999} recursively assigns authority to pages based on incoming links anchored at a teleportation distribution, a discounted market recursively assigns wealth (decision authority) and prices to agents based on incoming economic payments anchored at end-consumers.
+Similarly to how in Personalized PageRank \citep{pagePageRankCitationRanking1999} pages recursively receive authority on the basis of incoming links, anchored at a teleportation distribution, in a discounted market agents recursively receive wealth (decision authority) and prices on the basis of incoming economic payments, anchored at end-consumers.
 
 \begin{theorem}[PageRank--market duality]
-Let $\gamma = 1 - \tau \in (0, 1)$ be the market holding/discount factor.
+Write $\gamma = 1 - \tau \in (0, 1)$ for the holding/discount factor of the market.
 \begin{enumerate}[leftmargin=*]
-    \item[(a)] \emph{Stationary wealth = Personalized PageRank of the trade network:} Consider an $N$-agent market where agent $j$ distributes its expenditure across sellers $i$ according to a column-stochastic trade matrix $M \in \Reals_{\ge 0}^{N \times N}$ ($\sum_i M_{ij} = 1$), and exogenous consumer/allowance injections $(1-\gamma)\boldsymbol{\phi} \in \Reals_{\ge 0}^N$ (with $\sum_i \phi_i = W$) enter each step. Then the wealth recursion $\mathbf{w}_{t+1} = (1-\gamma)\boldsymbol{\phi} + \gamma M \mathbf{w}_t$ conserves total wealth $\sum_i w_{t,i} = W$ and is an $\ell_1$-contraction of factor $\gamma$, converging geometrically at rate $\gamma^t$ to the unique Personalized PageRank vector
-    \begin{equation}
+ \item[(a)] \emph{Stationary wealth = Personalized PageRank of the trade network:} Take a market of $N$ agents in which agent $j$ spreads its expenditure over sellers $i$ according to a column-stochastic trade matrix $M \in \Reals_{\ge 0}^{N \times N}$ ($\sum_i M_{ij} = 1$), and suppose that exogenous consumer/allowance injections $(1-\gamma)\boldsymbol{\phi} \in \Reals_{\ge 0}^N$ (with $\sum_i \phi_i = W$) enter at each step. Then the wealth recursion $\mathbf{w}_{t+1} = (1-\gamma)\boldsymbol{\phi} + \gamma M \mathbf{w}_t$ conserves total wealth $\sum_i w_{t,i} = W$. It is an $\ell_1$-contraction of factor $\gamma$, and so it converges geometrically at rate $\gamma^t$ to the unique Personalized PageRank vector
+ \begin{equation}
         \mathbf{w}^* = (1-\gamma)(I - \gamma M)^{-1}\boldsymbol{\phi}.
         \label{mba:eq:pr-wealth}
     \end{equation}
-    \item[(b)] \emph{Primal--dual PageRank of goods and prices:} In a linear routing economy with row-stochastic goods share matrix $S \in \Reals_{\ge 0}^{m \times m}$ ($\sum_j S_{ij} = 1$), exogenous supply inflow $(1-\gamma)\mathbf{e}_0$, and consumer marginal utilities $\mathbf{r}$, the steady-state goods distribution $\mathbf{d}^*$ and equilibrium price vector $\mathbf{p}^*$ satisfy the dual forward and reverse PageRank equations:
-    \begin{equation}
+ \item[(b)] \emph{Primal--dual PageRank of goods and prices:} Take a linear routing economy with row-stochastic goods share matrix $S \in \Reals_{\ge 0}^{m \times m}$ ($\sum_j S_{ij} = 1$), exogenous supply inflow $(1-\gamma)\mathbf{e}_0$ and consumer marginal utilities $\mathbf{r}$. Its steady-state goods distribution $\mathbf{d}^*$ and its equilibrium price vector $\mathbf{p}^*$ satisfy the dual forward and reverse PageRank equations:
+ \begin{equation}
         \mathbf{d}^* = (1-\gamma)(I - \gamma S^\top)^{-1}\mathbf{e}_0, \qquad \mathbf{p}^* = (I - \gamma S)^{-1}\mathbf{r},
         \label{mba:eq:pr-duality}
     \end{equation}
-    linked by the exact primal--dual welfare identity
-    \begin{equation}
+ and the two are linked by the exact primal--dual welfare identity
+ \begin{equation}
         \frac{1}{1-\gamma}\,\mathbf{r}^\top \mathbf{d}^* = \mathbf{e}_0^\top \mathbf{p}^*.
         \label{mba:eq:pr-welfare}
     \end{equation}
@@ -419,8 +424,8 @@ Let $\gamma = 1 - \tau \in (0, 1)$ be the market holding/discount factor.
 \end{theorem}
 
 \begin{proof}
-(a) Since $M$ is column-stochastic, $\mathbf{1}^\top \mathbf{w}_{t+1} = (1-\gamma)\mathbf{1}^\top \boldsymbol{\phi} + \gamma \mathbf{1}^\top \mathbf{w}_t = W$, and $\|T(\mathbf{w}) - T(\mathbf{w}')\|_1 = \gamma \|M(\mathbf{w} - \mathbf{w}')\|_1 \le \gamma \|\mathbf{w} - \mathbf{w}'\|_1$. By the Banach fixed-point theorem, $\mathbf{w}_t \to \mathbf{w}^* = (1-\gamma)(I - \gamma M)^{-1}\boldsymbol{\phi}$ at rate $\gamma^t$.
-(b) Steady-state goods balance $\mathbf{d}^* = (1-\gamma)\mathbf{e}_0 + \gamma S^\top \mathbf{d}^*$ and price balance $\mathbf{p}^* = \mathbf{r} + \gamma S \mathbf{p}^*$ are well-posed since $\rho(\gamma S) = \gamma < 1$, yielding \eqref{mba:eq:pr-duality}, and $\frac{1}{1-\gamma}\mathbf{r}^\top \mathbf{d}^* = \mathbf{r}^\top (I - \gamma S^\top)^{-1}\mathbf{e}_0 = ((I-\gamma S)^{-1}\mathbf{r})^\top \mathbf{e}_0 = \mathbf{e}_0^\top \mathbf{p}^*$.
+(a) $M$ is column-stochastic, which ensures that $\mathbf{1}^\top \mathbf{w}_{t+1} = (1-\gamma)\mathbf{1}^\top \boldsymbol{\phi} + \gamma \mathbf{1}^\top \mathbf{w}_t = W$, and $\|T(\mathbf{w}) - T(\mathbf{w}')\|_1 = \gamma \|M(\mathbf{w} - \mathbf{w}')\|_1 \le \gamma \|\mathbf{w} - \mathbf{w}'\|_1$. The Banach fixed-point theorem then implies that $\mathbf{w}_t \to \mathbf{w}^* = (1-\gamma)(I - \gamma M)^{-1}\boldsymbol{\phi}$ at rate $\gamma^t$.
+(b) The steady-state balance equations $\mathbf{d}^* = (1-\gamma)\mathbf{e}_0 + \gamma S^\top \mathbf{d}^*$ for goods and $\mathbf{p}^* = \mathbf{r} + \gamma S \mathbf{p}^*$ for prices are well-posed because $\rho(\gamma S) = \gamma < 1$, which gives~\eqref{mba:eq:pr-duality}, and $\frac{1}{1-\gamma}\mathbf{r}^\top \mathbf{d}^* = \mathbf{r}^\top (I - \gamma S^\top)^{-1}\mathbf{e}_0 = ((I-\gamma S)^{-1}\mathbf{r})^\top \mathbf{e}_0 = \mathbf{e}_0^\top \mathbf{p}^*$.
 \end{proof}
 
 When $M = M(\mathbf{w}_t)$ adapts endogenously via Quasilinear Fisher clearing, the market computes a \emph{competitive nonlinear PageRank} in which spending links continuously rewire toward higher-surplus suppliers.
@@ -428,36 +433,36 @@ When $M = M(\mathbf{w}_t)$ adapts endogenously via Quasilinear Fisher clearing, 
 \subsection{Neural networks, MoE, and backpropagation}
 \label{mba:sec:nn}
 
-We now formalize the architectural relationship between deep/wide markets, feedforward neural networks, and Mixture-of-Experts, and show that equilibrium clearing prices and local profit gradients recover exact reverse-mode backpropagation.
+We now formalize the architectural relationship between deep/wide markets, feedforward neural networks, and Mixture-of-Experts. We then show that both the equilibrium clearing prices and the gradients of local profit recover reverse-mode backpropagation exactly.
 
 \begin{theorem}[Neural networks and MoE as deep and wide markets]
 \begin{enumerate}[leftmargin=*]
-    \item[(a)] \emph{Deep market realization:} Let $f = f_L \circ \dots \circ f_1 : \nnX \to \nnY$ be any $L$-layer feedforward network with layers $f_\ell : \Reals^{m_{\ell-1}} \to \Reals^{m_\ell}$ ($\Reals^{m_0} = \nnX, \Reals^{m_L} = \nnY$) and arbitrary activations, evaluated with loss $\ell_{\mathrm{loss}}(\hat{y}, y)$. Define the tagged disjoint-union state space
-    \[
+ \item[(a)] \emph{Deep market realization:} Let $f = f_L \circ \dots \circ f_1 : \nnX \to \nnY$ be any $L$-layer feedforward network with layers $f_\ell : \Reals^{m_{\ell-1}} \to \Reals^{m_\ell}$ ($\Reals^{m_0} = \nnX, \Reals^{m_L} = \nnY$) and arbitrary activations, evaluated with loss $\ell_{\mathrm{loss}}(\hat{y}, y)$. We define the tagged disjoint-union state space
+ \[
         \statevecs := \left(\bigsqcup_{\ell=0}^L \big(\{\ell\} \times \Reals^{m_\ell}\big)\right) \times \nnY,
     \]
-    where observation $\obs((\ell, h), y) = (\ell, h)$ hides the true label $y$. Let layer-$\ell$ agents act on $(\ell-1, h) \mapsto (\ell, f_\ell(h))$ with bid $\agentbid(\ell', h) = 1$ if $\ell' = \ell - 1$ and $-\infty$ otherwise, terminal reward $\reward = -\ell_{\mathrm{loss}}(h_L, y)$ at $\ell = L$ (shifted to be non-negative), and positive wealth only on the $L$ target layer agents. Then the $L$-step deep market forward pass computes $f(x)$ identically (without ambiguity at $h = \zero$).
+ where observation $\obs((\ell, h), y) = (\ell, h)$ hides the true label $y$. Let layer-$\ell$ agents act on $(\ell-1, h) \mapsto (\ell, f_\ell(h))$ with bid $\agentbid(\ell', h) = 1$ if $\ell' = \ell - 1$ and $-\infty$ otherwise, terminal reward $\reward = -\ell_{\mathrm{loss}}(h_L, y)$ at $\ell = L$ (shifted to be non-negative), and positive wealth only on the $L$ target layer agents. Then the $L$-step deep market forward pass computes $f(x)$ identically (without ambiguity at $h = \zero$).
 
-    \item[(b)] \emph{Wide market realization and rivalry:} In a wide market, physical goods are \emph{rivalrous} ($\sum_\agent q_\agent \le \statevec$), so wide markets directly realize \emph{mass-conserving / routing neural architectures}---including sparsely-gated Mixture-of-Experts \citep{shazeerOutrageouslyLargeNeural2017} and parallel multi-branch networks operating on partitioned feature subspaces $\Reals_{\ge 0}^{d_1} \oplus \dots \oplus \Reals_{\ge 0}^{d_K}$. Realizing a dense neuron-level MLP inside a wide market additionally requires explicit \emph{broadcast/duplicator} agents $u \mapsto (u, \dots, u)$ representing non-rival information copying.
+ \item[(b)] \emph{Wide market realization and rivalry:} In a wide market, physical goods are \emph{rivalrous} ($\sum_\agent q_\agent \le \statevec$), so wide markets directly realize \emph{mass-conserving / routing neural architectures}, including sparsely-gated Mixture-of-Experts \citep{shazeerOutrageouslyLargeNeural2017} and parallel multi-branch networks that operate on partitioned feature subspaces $\Reals_{\ge 0}^{d_1} \oplus \dots \oplus \Reals_{\ge 0}^{d_K}$. Realizing a dense neuron-level MLP inside a wide market additionally requires explicit \emph{broadcast/duplicator} agents $u \mapsto (u, \dots, u)$ representing non-rival information copying.
 \end{enumerate}
 \label{mba:thm:nn}
 \end{theorem}
 
 \begin{proof}
-In (a), tagging each layer's representation with its clock index $\ell \in \{0, \dots, L\}$ ensures that even dead-ReLU zero vectors $(\ell, \zero)$ belong unambiguously to layer $\ell$, and includes the input layer $\ell = 0$. At step $t = \ell - 1$, only the layer-$\ell$ agent submits a finite bid, wins, and maps $(\ell-1, h_{\ell-1}) \mapsto (\ell, f_\ell(h_{\ell-1}))$. Part (b) follows directly from conservation of rivalrous bundles in Definition~\ref{mba:def:factor-mdp}.
+In (a), we tag the representation of each layer with its clock index $\ell \in \{0, \dots, L\}$ to guarantee that even vectors with all ReLUs dead (i.e. zero vectors) $(\ell, \zero)$ belong unambiguously to layer $\ell$; the tagging also covers the input layer $\ell = 0$. At step $t = \ell - 1$, only the layer-$\ell$ agent submits a finite bid, so it wins and maps $(\ell-1, h_{\ell-1}) \mapsto (\ell, f_\ell(h_{\ell-1}))$. Part (b) follows directly from the conservation of rivalrous bundles in Definition~\ref{mba:def:factor-mdp}.
 \end{proof}
 
 \begin{theorem}[Equilibrium price backpropagation and local profit = weight gradient]
-Consider a layered differentiable wide market with non-negative layer bundles $h^{(0)}, \dots, h^{(L)}$, parameterized production maps $h^{(\ell+1)} = f_\ell(h^{(\ell)}; \theta_\ell)$ with immediate rewards $r_\ell(h^{(\ell)}; \theta_\ell)$, per-step discount $\gamma \in (0, 1]$, and differentiable terminal consumer utility $U(h^{(L)})$ defining global discounted welfare $W = \sum_{\ell=0}^{L-1} \gamma^\ell r_\ell(h^{(\ell)}; \theta_\ell) + \gamma^L U(h^{(L)})$.
+Suppose that the wide market is differentiable and layered, and that the bundles in the layers $h^{(0)}, \dots, h^{(L)}$ are non-negative. Let there be parameterized production maps $h^{(\ell+1)} = f_\ell(h^{(\ell)}; \theta_\ell)$ with immediate rewards $r_\ell(h^{(\ell)}; \theta_\ell)$, per-step discount $\gamma \in (0, 1]$, and differentiable terminal consumer utility $U(h^{(L)})$. We define the global discounted welfare as $W = \sum_{\ell=0}^{L-1} \gamma^\ell r_\ell(h^{(\ell)}; \theta_\ell) + \gamma^L U(h^{(L)})$.
 \begin{enumerate}[leftmargin=*]
-    \item[(a)] \emph{Exact vector--Jacobian product:} At interior competitive equilibrium with prevailing next-layer price $\price^{(\ell+1)}$, a price-taking layer's marginal input valuation obeys
-    \begin{equation}
+ \item[(a)] \emph{Exact vector--Jacobian product:} At interior competitive equilibrium with prevailing next-layer price $\price^{(\ell+1)}$, for a layer acting as a price-taker, marginal valuation of inputs satisfies
+ \begin{equation}
         \price^{(\ell)} = \nabla_{h^{(\ell)}} v_\ell(h^{(\ell)}; \theta_\ell) = \nabla_{h^{(\ell)}} r_\ell + \gamma \, \big(D_{h^{(\ell)}} f_\ell(h^{(\ell)}; \theta_\ell)\big)^\top \price^{(\ell+1)},
         \label{mba:eq:backprop}
     \end{equation}
-    with $\price^{(L)} = \nabla U(h^{(L)})$. Hence $\price^{(\ell)} = \partial \big(\gamma^{-\ell} W_{\ge \ell}\big)/\partial h^{(\ell)}$ equals the exact reverse-mode backpropagation adjoint (generalizing \citet{wentworthCompetitiveMarketsDistributed2018} to wide markets).
-    \item[(b)] \emph{Local profit gradient = global weight gradient:} Holding equilibrium prices $(\price^{(\ell)}, \price^{(\ell+1)})$ fixed, the gradient of layer $\ell$'s discounted local profit $\Pi_\ell(\theta_\ell) = \gamma^\ell \big(r_\ell(h^{(\ell)}; \theta_\ell) + \gamma\,\price^{(\ell+1)} \cdot f_\ell(h^{(\ell)}; \theta_\ell) - \price^{(\ell)} \cdot h^{(\ell)}\big)$ matches the exact global backpropagation parameter gradient:
-    \begin{equation}
+ with $\price^{(L)} = \nabla U(h^{(L)})$. Hence $\price^{(\ell)} = \partial \big(\gamma^{-\ell} W_{\ge \ell}\big)/\partial h^{(\ell)}$ is in fact the adjoint corresponding to exact reverse-mode backpropagation (which generalizes \citet{wentworthCompetitiveMarketsDistributed2018} to wide markets).
+ \item[(b)] \emph{Local profit gradient = global weight gradient:} If the equilibrium prices $(\price^{(\ell)}, \price^{(\ell+1)})$ are held fixed, then the gradient of layer $\ell$'s discounted local profit $\Pi_\ell(\theta_\ell) = \gamma^\ell \big(r_\ell(h^{(\ell)}; \theta_\ell) + \gamma\,\price^{(\ell+1)} \cdot f_\ell(h^{(\ell)}; \theta_\ell) - \price^{(\ell)} \cdot h^{(\ell)}\big)$ is exactly the parameter gradient in the global backpropagation algorithm:
+ \begin{equation}
         \nabla_{\theta_\ell} \Pi_\ell(\theta_\ell) = \nabla_{\theta_\ell} W.
         \label{mba:eq:profit-grad}
     \end{equation}
@@ -473,6 +478,8 @@ Equation \eqref{mba:eq:backprop} follows from the chain rule applied to $v_\ell(
 \end{proof}
 
 \Cref{ch:agency} generalizes Theorem~\ref{mba:thm:backprop} to arbitrary DAG and cyclic production economies via \emph{price recursion} and entropic mirror ascent on routing shares.
+
+The two results of this section are special cases of the theory of \cref{ch:agency}, and it is useful to say in what way. \Cref{mba:thm:backprop} is \cref{agency:thm:chainmlp} once a discount $\gamma$ between layers and a reward at each layer are added. There the same statement is read off the general price recursion~\eqref{agency:eq:adjoint-a}--\eqref{agency:eq:adjoint-b}, in which a reward is the utility of an intermediate node. The price half of \cref{mba:thm:pagerank} is that recursion for an economy that only routes goods, where it is the Bellman equation of \cref{agency:sec:mdp}. What this chapter adds to those statements is the mechanism. Here the prices emerge from an auction among agents with limited budgets; they are not adjoint variables computed by a planner.
 \end{draftblock}
 
 \subsection{Search, dynamic scale, complete feedback, and LLM markets}
@@ -480,7 +487,7 @@ Equation \eqref{mba:eq:backprop} follows from the chain rule applied to $v_\ell(
 
 \textbf{Search and dynamic scale.} \emph{Reasoning} is widely touted as a key limitation of current-day LLMs \citep{huangReasoningLargeLanguage2023, mclauAISearchBitterer2024}. A view held by researchers including \citet{yannlecunMachinesThatCan2023} is that this stems from neural networks producing their answers with a fixed number of computational steps between input and output, independent of problem complexity. Proposed remedies include dynamic neural networks \citep{hanDynamicNeuralNetworks2021}, adaptive computation time \citep{gravesAdaptiveComputationTime2017}, and chain-of-thought reasoning models such as \texttt{o1} \citep{openaiLearningReasonLLMs2024}. Markets provide a principled alternative, as the structure and depth of the active computational graph are themselves learned via prices.
 
-\textbf{Complete feedback---scope and limits.} Informally speaking, markets allow any local aspect of a learner (a feature, hyperparameter, or subroutine) to be modified by introducing a competing trader who profits if the change improves downstream value, evoking the alignment notion of \emph{complete feedback} \citep{demskiCompleteFeedback2024}. \draft{Our theoretical results sharpen both the reach and the limits of this property: Theorem~\ref{mba:thm:wide-opt} confirms that when goods are private and externalities are internalized, any value-improving modification takes over exponentially fast; conversely, complete feedback breaks down under unpriced \emph{public goods / non-rival information externalities} \citep{hansonIPBarbedWire2011} or non-convex \emph{coordination failures} (such as economic Stag Hunts).}
+\textbf{Complete feedback---scope and limits.} Informally speaking, markets allow any local aspect of a learner (a feature, hyperparameter, or subroutine) to be modified by introducing a competing trader who profits if the change improves downstream value, evoking the alignment notion of \emph{complete feedback} \citep{demskiCompleteFeedback2024}. \draft{Our theoretical results sharpen our understanding of how far this property can be pushed and where it stops. Theorem~\ref{mba:thm:wide-opt} confirms that, when goods are private and externalities are internalized, any value-improving modification takes over exponentially fast. Conversely, complete feedback breaks down when there are unpriced \emph{public goods / non-rival information externalities} \citep{hansonIPBarbedWire2011} or non-convex \emph{coordination failures} (such as economic Stag Hunts).}
 
 \textbf{Markets of LLMs.} A more immediately feasible practical application is to develop \emph{markets comprised of LLMs}, where $\agents$ is a collection of LLM agents. For instance, one may let $\statevecs = \obss = \messages$ be a message space, and let actions append chain-of-thought items to the current message, with final reward determined by human feedback and intermediate rewards by bids---yielding a market-based reasoning model analogous to \texttt{o1}. Extending to a wide market allows agents to bid for slices of context or sub-problems (using amnestic inspection to prevent information theft \citep{rahamanLanguageModelsCan2024}), implementing parallel credit assignment over trees of thought \citep{yaoTreeThoughtsDeliberate2024}.
 
@@ -488,7 +495,7 @@ Equation \eqref{mba:eq:backprop} follows from the chain rule applied to $v_\ell(
 \label{mba:sec:experiments}
 
 \begin{draftblock}
-We implement all algorithms, reductions, and verification suites in the companion Python library \texttt{marketic-agents} (with exact $O(N\log N)$ separable clearing and convex KKT verification $< 10^{-6}$ for Leontief complements). All experiments below are reproducible via \texttt{experiments/run\_all.py}.
+The algorithms, reductions, and verification suites are all implemented in the companion Python library \texttt{marketic-agents} (with exact $O(N\log N)$ separable clearing, and with convex KKT verification $< 10^{-6}$ in the case of Leontief complements). All experiments reported below can be reproduced using \texttt{experiments/run\_all.py}.
 
 \subsection{Wide vs.\ deep scaling and Leontief assembly}
 
@@ -500,8 +507,8 @@ We implement all algorithms, reductions, and verification suites in the companio
 \end{figure}
 
 We evaluate Proposition~\ref{mba:prop:separation} on a $K$-pipeline, $2$-stage factored resource MDP ($K \in \{1,\dots,5\}$, $M=3$ recipes/stage, $\gamma=0.9$, $8$ seeds, $80$ episodes). Each pipeline maps $\mathrm{Raw}_k \to \mathrm{Mid}_k \to \text{reward}$ with $1$ optimal and $M-1$ suboptimal decoy recipes. We compare:
-(i) \textbf{Wide Market} ($2KM$ local specialist \texttt{RecipeTrader}s starting with $w_0 = 0.5$, learning prices online via EMA with zero oracle knowledge);
-(ii) \textbf{Deep-Sequential} (the same $2KM$ local agents acting sequentially over generous horizon $2K$, using exact state keys and optimistic TD bidding with $w_0 = 5000$ to eliminate wealth lock-in); and
+(i) \textbf{Wide Market} ($2KM$ local specialist \texttt{RecipeTrader}s. They start with $w_0 = 0.5$, and learn about prices on their own, online, using EMA without any oracle knowledge);
+(ii) \textbf{Deep-Sequential} (in which the same $2KM$ local agents act in turn, for a relatively large horizon $2K$, but bids are based on exact state keys and use optimistic temporal-difference estimates with $w_0 = 5000$ to eliminate wealth lock-in effects); and
 (iii) \textbf{Deep-Joint} ($2 M^K$ joint-action agents executing $K$ recipes simultaneously in $2$ steps, also with exact state keys and $w_0 = 5000$).
 
 \begin{table}[t]
@@ -524,20 +531,20 @@ $K$ & \multicolumn{2}{c}{\textbf{Wide Market}} & \multicolumn{2}{c}{\textbf{Deep
 \end{tabular}
 \end{table}
 
-Table~\ref{mba:tab:scaling} and Figure~\ref{mba:fig:wide-vs-deep}(a--b) confirm Proposition~\ref{mba:prop:separation} sharply. At $K=1$, all three methods reach $1.000 \pm 0.000$. For $K \ge 2$, the wide market stays at $1.000 \pm 0.000$ within $\approx 5$ episodes and recovers exact shadow prices ($\mathrm{MAE} < 10^{-4}$) using only $6K$ agents, whereas deep-joint degrades to $\approx 0.40$ as its joint action space explodes ($486$ agents at $K=5$) and deep-sequential decays to $0.267$.
+Proposition~\ref{mba:prop:separation} is confirmed sharply by Table~\ref{mba:tab:scaling} and Figure~\ref{mba:fig:wide-vs-deep}(a--b). All three methods reach $1.000 \pm 0.000$ when $K=1$. When $K \ge 2$, the wide market remains at $1.000 \pm 0.000$ within $\approx 5$ episodes. It also recovers exact shadow prices ($\mathrm{MAE} < 10^{-4}$), and it does so using only $6K$ agents. Deep-joint performs much worse: it degrades to $\approx 0.40$ as its joint action space explodes ($486$ agents at $K=5$). Deep-sequential decays to $0.267$.
 
-Figure~\ref{mba:fig:wide-vs-deep}(c) evaluates a $6$-good, $3$-stage \textbf{Leontief complementary assembly} economy ($\mathrm{Ore}+\mathrm{Coal}\to\mathrm{Steel}$, $\mathrm{Wood}\to\mathrm{Frame}$, $\mathrm{Steel}+\mathrm{Frame}\to\mathrm{Machine}\to 15.0$) competing against $8$ wasteful and myopic direct-sale decoys. Using general convex Quasilinear Fisher clearing, the wide market converges to optimal steady-state welfare $15.000$ and exact Bellman/LP shadow prices ($p_{\text{Machine}} = 15.0$, $p_{\text{Steel}} + p_{\text{Frame}} = 13.5 = \gamma p_{\text{Machine}}$, $p_{\text{Ore}} + p_{\text{Coal}} = 10.35 = \gamma p_{\text{Steel}}$, $p_{\text{Wood}} = 1.8 = \gamma p_{\text{Frame}}$).
+Figure~\ref{mba:fig:wide-vs-deep}(c) evaluates a $6$-good, $3$-stage \textbf{Leontief complementary assembly} economy ($\mathrm{Ore}+\mathrm{Coal}\to\mathrm{Steel}$, $\mathrm{Wood}\to\mathrm{Frame}$, $\mathrm{Steel}+\mathrm{Frame}\to\mathrm{Machine}\to 15.0$) in competition with $8$ wasteful and myopic direct-sale decoys. With general convex Quasilinear Fisher clearing, the wide market converges to the optimal steady-state welfare $15.000$ and to the exact Bellman/LP shadow prices ($p_{\text{Machine}} = 15.0$, $p_{\text{Steel}} + p_{\text{Frame}} = 13.5 = \gamma p_{\text{Machine}}$, $p_{\text{Ore}} + p_{\text{Coal}} = 10.35 = \gamma p_{\text{Steel}}$, $p_{\text{Wood}} = 1.8 = \gamma p_{\text{Frame}}$).
 
 \subsection{General RL: entity-factored benchmarks}
 \label{mba:sec:exp-rl}
 
 The benchmarks above are production economies. To test wide markets on \emph{general} RL problems, we use three standard non-economic benchmarks of the entity-factored form (Definition~\ref{mba:def:entity}), each at a range of population sizes $N$:
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Circulant restless bandit} \cite{fuTowardsQLearningWhittle2019, avrachenkovWhittleIndexQlearning2022}: $N$ four-state arms, $B = \lceil N/5 \rceil$ activations per step, $\gamma = 0.95$. It is a standard test for learning Whittle indices: the resource-free ($\lambda = 0$) values tie two of its states that the Whittle order separates.
-    \item \textbf{SysAdmin} \cite{guestrinEfficientSolutionAlgorithms2003, sannerRDDL2010}: $N$ machines on a unidirectional ring with IPPC-2011 dynamics (a crashed machine degrades its successor), $B = \lceil N/4 \rceil$ reboots per step, $\gamma = 0.95$. Entities interact outside the priced resource, so this benchmark lies \emph{outside} Definition~\ref{mba:def:entity} and Theorem~\ref{mba:thm:fluid}; the local type of machine $i$ is the status pair $(\mathrm{up}_i, \mathrm{up}_{i-1})$.
-    \item \textbf{Multi-robot FrozenLake}: $N$ robots on the slippery $4 \times 4$ FrozenLake map \cite{brockmanOpenAIGym2016}, of which $B = \lceil N/4 \rceil$ may move per step (each move slips perpendicular with probability $2/3$); reaching the goal pays $1$ and returns the robot to the start, as does falling into a hole; $\gamma = 0.99$.
+    \item \textbf{Circulant restless bandit} \citep{fuTowardsQLearningWhittle2019, avrachenkovWhittleIndexQlearning2022}: $N$ four-state arms, $B = \lceil N/5 \rceil$ activations per step, $\gamma = 0.95$. It is a standard test for learning Whittle indices: the resource-free ($\lambda = 0$) values tie two of its states that the Whittle order separates.
+    \item \textbf{SysAdmin} \citep{guestrinEfficientSolutionAlgorithms2003, sannerRDDL2010}: $N$ machines on a unidirectional ring with IPPC-2011 dynamics (a crashed machine degrades its successor), $B = \lceil N/4 \rceil$ reboots per step, $\gamma = 0.95$. Entities interact outside the priced resource, so this benchmark lies \emph{outside} Definition~\ref{mba:def:entity} and Theorem~\ref{mba:thm:fluid}; the local type of machine $i$ is the status pair $(\mathrm{up}_i, \mathrm{up}_{i-1})$.
+    \item \textbf{Multi-robot FrozenLake}: $N$ robots on the slippery $4 \times 4$ FrozenLake map \citep{brockmanOpenAIGym2016}, of which $B = \lceil N/4 \rceil$ may move per step (each move slips perpendicular with probability $2/3$); reaching the goal pays $1$ and returns the robot to the start, as does falling into a hole; $\gamma = 0.99$.
 \end{itemize}
-All learners are model-free and share the same $\epsilon$-greedy schedule ($1 \to 0.05$ over the first half of training) and step budget ($10^5$ steps; $2 \times 10^5$ for FrozenLake). We compare: the \textbf{wide market} learner of Section~\ref{mba:sec:entity} with $|\Theta||U|$ agents ($8$, $8$ and $80$, independent of $N$); an \textbf{unpriced} ablation whose agents bootstrap on $\max_u Q(\theta', u)$ instead of the clearing price $p_{t+1}(\theta')$ (independent Q-learners \cite{tanMultiagentIndependent1993} with top-$B$ arbitration, i.e.\ treating future resources as free); a \textbf{tabular deep market} with one agent per feasible joint action and 2-clone Vickrey clearing, which by Theorem~\ref{mba:thm:deep-opt} is joint Q-learning \cite{changDecentralizedReinforcementLearning2020} (we give it the exchangeable count representation of the joint state, its strongest tabular form, and run it while the table fits in memory); and a \textbf{neural deep market} whose joint-action bidders share one Double-DQN network \cite{mnihHumanlevelControl2015, vanhasseltDoubleQ2016} (run while there are $\le 2 \times 10^4$ joint actions). References are the exact average-reward optimum $g^*$ (relative value iteration on the joint MDP, where tractable), the model-based Whittle-index policy, the fluid LP upper bound of Theorem~\ref{mba:thm:fluid}(b) (average-reward form), and a random feasible policy. We report the long-run average reward of each final greedy policy ($5$ seeds; $3$ for the neural deep market).
+All learners are model-free and share the same $\epsilon$-greedy schedule ($1 \to 0.05$ over the first half of training) and step budget ($10^5$ steps; $2 \times 10^5$ for FrozenLake). We compare: the \textbf{wide market} learner of Section~\ref{mba:sec:entity} with $|\Theta||U|$ agents ($8$, $8$ and $80$, independent of $N$); an \textbf{unpriced} ablation whose agents bootstrap on $\max_u Q(\theta', u)$ instead of the clearing price $p_{t+1}(\theta')$ (independent Q-learners \citep{tanMultiagentIndependent1993} with top-$B$ arbitration, i.e.\ treating future resources as free); a \textbf{tabular deep market} with one agent per feasible joint action and 2-clone Vickrey clearing, which by Theorem~\ref{mba:thm:deep-opt} is joint Q-learning \citep{changDecentralizedReinforcementLearning2020} (we give it the exchangeable count representation of the joint state, its strongest tabular form, and run it while the table fits in memory); and a \textbf{neural deep market} whose joint-action bidders share one Double-DQN network \citep{mnihHumanlevelControl2015, vanhasseltDoubleQ2016} (run while there are $\le 2 \times 10^4$ joint actions). References are the exact average-reward optimum $g^*$ (relative value iteration on the joint MDP, where tractable), the model-based Whittle-index policy, the fluid LP upper bound of Theorem~\ref{mba:thm:fluid}(b) (average-reward form), and a random feasible policy. We report the long-run average reward of each final greedy policy ($5$ seeds; $3$ for the neural deep market).
 
 \begin{figure}[t]
     \centering
@@ -573,7 +580,7 @@ FrozenLake & 4 & 65 & $0.017 \pm 0.001$ & $0.017 \pm 0.000$ & --- & $0.018$ \\
 
 \noindent\textbf{Prices are what make the wide market correct.} On the restless bandit the unpriced ablation collapses to random-level reward on $4$ of $25$ runs (Figure~\ref{mba:fig:rl-scaling}, dashed). The reason is visible in the learned bids (Figure~\ref{mba:fig:rl-prices}b): with future resources treated as free, the advantages of states $1$ and $2$ are exactly tied ($0.905$ each), so which state is served first is decided by noise, whereas pricing the resource at $\lambda^*$ separates them ($0.05$ vs.\ $0.95$) in the Whittle order. The learned clearing prices concentrate on the equilibrium price $\lambda^* = 0.948$ of Theorem~\ref{mba:thm:fluid}(c) as $N$ grows (standard deviation $0.47$ at $N = 5$, $0.09$ at $N = 100$; Figure~\ref{mba:fig:rl-prices}a), and on FrozenLake the learned cell prices match the equilibrium prices $p^*(\theta)$ to a mean absolute error of $0.011$ (Figure~\ref{mba:fig:rl-prices}c). On SysAdmin and FrozenLake the resource-free and priced orders coincide, and so do the two learners.
 
-\noindent\textbf{Limits.} SysAdmin violates the assumptions of Theorem~\ref{mba:thm:fluid}, yet the wide market matches the exact optimum there ($7.127$ vs.\ $7.126$ at $N = 8$): under IPPC dynamics the neighbour externality does not change the optimal priority order (reboot crashed machines, preferring those whose predecessor is up), so these benchmarks do not exhibit the unpriced-externality failure mode, which remains a theoretical limitation. Finally, the wide market's advantage here is that it exploits the entity structure the deep market ignores; on these problems it is a model-free learner of Lagrangian/Whittle index policies, closely related to Whittle-index and Lagrange-policy Q-learning \cite{fuTowardsQLearningWhittle2019, avrachenkovWhittleIndexQlearning2022, killianQLearningLagrangePolicies2021}. What the market formulation adds is the derivation: the index is a clearing price, and the same mechanism extends unchanged to several resources (\cref{mba:sec:exp-coupled}), multi-action entities and production networks, where no index policy exists.
+\noindent\textbf{Limits.} SysAdmin violates the assumptions of Theorem~\ref{mba:thm:fluid}, yet the wide market matches the exact optimum there ($7.127$ vs.\ $7.126$ at $N = 8$): under IPPC dynamics the neighbour externality does not change the optimal priority order (reboot crashed machines, preferring those whose predecessor is up), so these benchmarks do not exhibit the unpriced-externality failure mode, which remains a theoretical limitation. Finally, the wide market's advantage here is that it exploits the entity structure the deep market ignores; on these problems it is a model-free learner of Lagrangian/Whittle index policies, closely related to Whittle-index and Lagrange-policy Q-learning \citep{fuTowardsQLearningWhittle2019, avrachenkovWhittleIndexQlearning2022, killianQLearningLagrangePolicies2021}. What the market formulation adds is the derivation: the index is a clearing price, and the same mechanism extends unchanged to several resources (\cref{mba:sec:exp-coupled}), multi-action entities and production networks, where no index policy exists.
 
 \begin{figure}[t]
     \centering
@@ -590,7 +597,7 @@ The benchmarks of Section~\ref{mba:sec:exp-rl} have exchangeable entities and on
     \item \textbf{Contested docks}: three robots on a $3 \times 3$ grid must each reach one of three docks (all two moves away) and deliver at $t = 2$. Delivery values $\bigl(\begin{smallmatrix} 15 & 6 & 4 \\ 11 & 10 & 5 \\ 10 & 8.5 & 8 \end{smallmatrix}\bigr)$ make every robot prefer dock $0$, so the optimum ($33\gamma^2$) requires robots $1$ and $2$ to give way. Rewards are sparse and the robots must commit two steps before the contest is resolved.
     \item \textbf{Server queues}: four job queues (lengths $0$--$3$, Bernoulli arrivals $0.65$--$0.80$) and two servers whose payoffs differ by queue ($\bigl(\begin{smallmatrix} 12 & 10 & 6 & 4 \\ 3 & 5 & 8 & 4 \end{smallmatrix}\bigr)^{\!\top}$), $H = 15$. The queues are almost always non-empty, so myopic max-weight matching attains $0.9999$ of the exact optimum: this task tests multi-resource clearing, not long-horizon planning.
 \end{itemize}
-All learners use local tables $Q_k(u_k, a)$ (joint tables for joint Q-learning), the same per-entity $\epsilon$-greedy exploration and the same evaluation. The \textbf{wide market} clears at minimal resource prices and bootstraps on $p_k(s')$. Two \textbf{constrained IQL} learners execute the same capacity-feasible argmax as the market and differ from it \emph{only} in the bootstrap: on $\max_a Q_k(u'_k, a)$, or on $Q_k$ of the action entity $k$ actually receives in the feasible argmax at $s'$. We also run unconstrained \textbf{IQL} \cite{tanMultiagentIndependent1993}, \textbf{VDN} \cite{sunehagValueDecompositionNetworks2018} trained on the team reward (also with constrained execution and bootstrap), \textbf{joint Q-learning}, and the wide market with \textbf{binding budgets} (initial wealth $w_0$, stake fraction $\beta$ of wealth per bid, quasilinear Fisher clearing with lottery execution of fractional allocations, wealth never negative). Each method's step size, initial value and exploration rate are tuned on a $3 \times 3 \times 2$ grid over $10$ seeds (for binding budgets: $w_0 \in \{1, 5, 25\}$, $\beta \in \{0.25, 1\}$ on top of the best wide schedule), and the best configuration is reported on $30$ fresh seeds after $200$ (docks) or $150$ (queues) training episodes.
+All learners use local tables $Q_k(u_k, a)$ (joint tables for joint Q-learning), the same per-entity $\epsilon$-greedy exploration and the same evaluation. The \textbf{wide market} clears at minimal resource prices and bootstraps on $p_k(s')$. Two \textbf{constrained IQL} learners execute the same capacity-feasible argmax as the market and differ from it \emph{only} in the bootstrap: on $\max_a Q_k(u'_k, a)$, or on $Q_k$ of the action entity $k$ actually receives in the feasible argmax at $s'$. We also run unconstrained \textbf{IQL} \citep{tanMultiagentIndependent1993}, \textbf{VDN} \citep{sunehagValueDecompositionNetworks2018} trained on the team reward (also with constrained execution and bootstrap), \textbf{joint Q-learning}, and the wide market with \textbf{binding budgets} (initial wealth $w_0$, stake fraction $\beta$ of wealth per bid, quasilinear Fisher clearing with lottery execution of fractional allocations, wealth never negative). Each method's step size, initial value and exploration rate are tuned on a $3 \times 3 \times 2$ grid over $10$ seeds (for binding budgets: $w_0 \in \{1, 5, 25\}$, $\beta \in \{0.25, 1\}$ on top of the best wide schedule), and the best configuration is reported on $30$ fresh seeds after $200$ (docks) or $150$ (queues) training episodes.
 
 \begin{table}[t]
 \centering
@@ -629,7 +636,7 @@ Joint Q-learning & $0.243 \pm 0.028$ & $0.697 \pm 0.006$ \\
     \label{mba:fig:wealth-monopoly}
 \end{figure}
 
-Figure~\ref{mba:fig:wealth-monopoly}(a--b) validates Theorem~\ref{mba:thm:wide-opt}(b--c): facing a $10^4\times$ wealthier incumbent and an adversarial overbidder, the wide-market challenger compounds wealth geometrically and captures $100\%$ of supply in $11$ steps ($10$ suboptimal steps clean $\le T_{0.05} \le 134$) while the overbidder goes exponentially bankrupt; the deep market remains permanently locked at $5.0$. Figure~\ref{mba:fig:wealth-monopoly}(c) confirms Theorem~\ref{mba:thm:deep-opt}(b) over $20$ seeds: Vickrey without clones converges to suboptimal return $6.0$, whereas 2-clone competition or competitive first-price clearing immediately achieves $10.0$.
+Figure~\ref{mba:fig:wealth-monopoly}(a--b) validates Theorem~\ref{mba:thm:wide-opt}(b--c). In the presence of an adversarial overbidder and a $10^4\times$ wealthier incumbent, the wide-market challenger grows its wealth geometrically and captures $100\%$ of the supply in $11$ steps ($10$ suboptimal steps, which is comfortably $\le T_{0.05} \le 134$), while the overbidder goes exponentially bankrupt; the deep market stays locked at $5.0$ permanently. Figure~\ref{mba:fig:wealth-monopoly}(c) confirms Theorem~\ref{mba:thm:deep-opt}(b) over $20$ seeds: the Vickrey auction without clones converges to the suboptimal return $6.0$, while 2-clone competition or competitive first-price clearing reaches $10.0$ immediately.
 
 \subsection{Pooled-quality POMDP: market for lemons and assaying}
 \label{mba:sec:exp-lemons}
@@ -641,7 +648,7 @@ Figure~\ref{mba:fig:wealth-monopoly}(a--b) validates Theorem~\ref{mba:thm:wide-o
     \label{mba:fig:pomdp-lemons}
 \end{figure}
 
-Figure~\ref{mba:fig:pomdp-lemons} validates Definition~\ref{mba:def:pomdp-wide} on a $3$-good, $2$-quality \texttt{LemonsAssayingPOMDP} ($\gamma=0.9$). Each step supplies $1$ Pure and $1$ Impure unit of unlabeled \texttt{RawOre}; a precision forge earns $10$ on Pure and $0$ on Impure (average $5.0$, total $10.0$), while a slag recycler earns $4.0$ on either quality. Adding an assaying firm ($w_0=0.2$) that sorts \texttt{RawOre} into observable \texttt{CertifiedPure} and \texttt{CertifiedImpure} lifts steady-state welfare by $+40\%$ ($10.0 \to 14.0$) and drives observable prices to the exact arbitrage equilibrium $(6.3, 10.0, 4.0)$ while maintaining exact hidden mass conservation and observation consistency.
+Definition~\ref{mba:def:pomdp-wide} is validated in Figure~\ref{mba:fig:pomdp-lemons}, on a $3$-good, $2$-quality \texttt{LemonsAssayingPOMDP} ($\gamma=0.9$). Each step supplies $1$ Pure and $1$ Impure unit of \texttt{RawOre}, and the ore is not labelled; a precision forge earns $10$ on Pure and $0$ on Impure (average $5.0$, total $10.0$), while a slag recycler earns $4.0$ on either quality. Adding an assaying firm ($w_0=0.2$) that sorts \texttt{RawOre} into observable \texttt{CertifiedPure} and \texttt{CertifiedImpure} leads to an increase in steady-state welfare of $+40\%$ ($10.0 \to 14.0$), and the observable prices move exactly to their arbitrage equilibrium values $(6.3, 10.0, 4.0)$; the total hidden mass is exactly conserved, and observations stay exactly consistent.
 
 \subsection{Machine-precision verification of PageRank and backprop}
 
@@ -652,7 +659,7 @@ Figure~\ref{mba:fig:pomdp-lemons} validates Definition~\ref{mba:def:pomdp-wide} 
     \label{mba:fig:identities}
 \end{figure}
 
-Figure~\ref{mba:fig:identities} verifies Theorems~\ref{mba:thm:pagerank} and~\ref{mba:thm:backprop}. On an $8$-node stochastic trade and routing economy ($\gamma=0.85$), wealth, goods flow, and price iterations converge to exact Personalized PageRank with $\ell_1$ errors $6.7\times 10^{-16}$, $8.9\times 10^{-16}$, and $2.3\times 10^{-14}$, and primal--dual welfare gap $4.3\times 10^{-14}$. Across layered differentiable wide markets (widths $(4,6,5,3)$, $(5,8,8,4)$, $(3,5,4,2)$ and $\gamma \in \{0.8, 0.9, 1.0\}$), clearing prices match finite-difference backpropagation adjoints to $\le 4.9 \times 10^{-8}$, and local firm profit gradients match exact global weight gradients to $\le 5.3 \times 10^{-8}$.
+Figure~\ref{mba:fig:identities} shows numerical validation of Theorems~\ref{mba:thm:pagerank} and~\ref{mba:thm:backprop}. On an $8$-node stochastic trade and routing economy ($\gamma=0.85$), the iterates for wealth, goods flow, and prices converge to the exact Personalized PageRank solution with $\ell_1$ errors $6.7\times 10^{-16}$, $8.9\times 10^{-16}$, and $2.3\times 10^{-14}$, respectively, and primal--dual welfare gap $4.3\times 10^{-14}$. We also find that clearing prices computed in layered differentiable wide markets (with widths $(4,6,5,3)$, $(5,8,8,4)$, $(3,5,4,2)$ and $\gamma \in \{0.8, 0.9, 1.0\}$) agree with adjoints computed using backpropagation with finite differences to precision $\le 4.9 \times 10^{-8}$, and that the gradients of local firm profits agree with the exact gradients of the global objective with respect to the weights to precision $\le 5.3 \times 10^{-8}$.
 
 \subsection{Scope and limitations}
 \label{mba:sec:limitations}
@@ -670,7 +677,9 @@ Figure~\ref{mba:fig:identities} verifies Theorems~\ref{mba:thm:pagerank} and~\re
 \label{mba:sec:conclusion}
 
 \begin{draftblock}
-We have placed market-based RL architectures on a unified mathematical and empirical footing: unifying classical program markets as deep markets, reformulating wide markets cleanly for both factored resource MDPs and pooled-quality POMDPs via Quasilinear Fisher clearing, proving optimality, exponential takeover, monopoly tightness, PageRank duality, and exact backpropagation equivalence, and demonstrating empirical advantages of wide markets over deep markets both in production economies and on general entity-factored RL benchmarks, where the wide market learns Lagrangian/Whittle-index policies model-free from its own clearing prices. Against tuned multi-agent RL baselines its price bootstrap is one good way, though not the only one, to make independent learners respect the coupling. In \cref{ch:agency}, we step back from discrete auction and program-market mechanics to ask what a continuous production economy computes at equilibrium, developing the general theory of \emph{price recursion} and entropic mirror ascent.
+Beyond economies, the wide market applies to general entity-factored RL problems, where it learns Lagrangian/Whittle-index policies model-free from its own clearing prices and outperforms deep markets at every population size we tested. Against tuned multi-agent RL baselines its price bootstrap is one good way, though not the only one, to make independent learners respect the coupling between entities.
+
+We have thus put market-based RL architectures on a unified mathematical and empirical footing. On the theoretical side, we showed how the classical program markets are unified as deep markets, gave a clean reformulation of wide markets for both factored resource MDPs and pooled-quality POMDPs using Quasilinear Fisher clearing, and proved optimality, exponential takeover, monopoly tightness, PageRank duality, and exact backpropagation equivalence. Experimentally, wide markets had decisive advantages over deep markets. In \cref{ch:agency}, we step back from discrete auction and program-market mechanics to ask what a continuous production economy computes at equilibrium, developing the general theory of \emph{price recursion} and entropic mirror ascent.
 \end{draftblock}
 
 \begin{subappendices}
@@ -679,26 +688,26 @@ We have placed market-based RL architectures on a unified mathematical and empir
 \label{mba:app:special}
 
 \begin{draftblock}
-We give explicit constructions showing how each classical market-based RL and program-market algorithm arises as a specialization of the deep market (Definition~\ref{mba:def:deep}, Algorithm~\ref{mba:alg:deep}) or its extended birth--death form (\cref{mba:app:macro}).
+We provide explicit constructions showing how each of the classical market-based RL and program-market algorithms is a special case of the deep market (Definition~\ref{mba:def:deep}, Algorithm~\ref{mba:alg:deep}) or of its extended birth--death form (\cref{mba:app:macro}).
 
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{Schmidhuber's Credit-Conserving Bucket Brigade \citep{schmidhuberEvolutionaryPrinciplesSelfreferential1987, schmidhuberLocalLearningAlgorithm1989}.}
-    Take a finite MDP (or message-board POMDP) with $\gamma = 1$, $\operatorname{Auc} = \textsc{FirstPrice}$, and a finite pool $\agents$ of adaptive rule-based agents, giving $\Delta \wealth[\agent^*_t] = r_t + p_{t+1} - p_t$ and exact global credit conservation.
+ \item \textbf{Schmidhuber's Credit-Conserving Bucket Brigade \citep{schmidhuberEvolutionaryPrinciplesSelfreferential1987, schmidhuberLocalLearningAlgorithm1989}.}
+ Consider a finite MDP (or message-board POMDP) with $\gamma = 1$, $\operatorname{Auc} = \textsc{FirstPrice}$, and a finite pool $\agents$ of adaptive rule-based agents. This gives $\Delta \wealth[\agent^*_t] = r_t + p_{t+1} - p_t$ and exact global credit conservation.
 
-    \item \textbf{Baum's Hayek Machine \citep{baumModelIntelligenceEconomy1999}.}
-    Set $\obss = \statevecs$, $\operatorname{Auc} = \textsc{FirstPrice}$, and $\gamma = 1 - \tau$ where $\tau \in (0, 1)$ is the per-step holding rent. Each agent $\agent \in \agents$ is a condition--action rule with $\agentbid(\statevec) = -\infty$ outside its precondition, plus evolutionary entry/exit via $\DAT(t)$ and pruning in Algorithm~\ref{mba:alg:deep-ext}.
+ \item \textbf{Baum's Hayek Machine \citep{baumModelIntelligenceEconomy1999}.}
+ Set $\obss = \statevecs$, $\operatorname{Auc} = \textsc{FirstPrice}$, and $\gamma = 1 - \tau$, where $\tau \in (0, 1)$ denotes the holding rent at each step. Each agent $\agent \in \agents$ is a condition--action rule with $\agentbid(\statevec) = -\infty$ outside its precondition, and there is evolutionary entry/exit through $\DAT(t)$ and pruning in Algorithm~\ref{mba:alg:deep-ext}.
 
-    \item \textbf{Kwee, Hutter \& Schmidhuber's POMDP Market \citep{kweeMarketBasedReinforcementLearning2001}.}
-    Augment any POMDP with external memory $\mathcal{M}$: $\statevecs' = \statevecs \times \mathcal{M}$, $\obss' = \obss \times \mathcal{M}$, $\obsd'((\obs, m) \mid (\statevec, m')) = \obsd(\obs \mid \statevec)\,\mathbf{1}[m = m']$, and run Algorithm~\ref{mba:alg:deep}.
+ \item \textbf{Kwee, Hutter \& Schmidhuber's POMDP Market \citep{kweeMarketBasedReinforcementLearning2001}.}
+ Augment any POMDP with an external memory $\mathcal{M}$: $\statevecs' = \statevecs \times \mathcal{M}$, $\obss' = \obss \times \mathcal{M}$, $\obsd'((\obs, m) \mid (\statevec, m')) = \obsd(\obs \mid \statevec)\,\mathbf{1}[m = m']$, and then run Algorithm~\ref{mba:alg:deep}.
 
-    \item \textbf{Chang et al.'s Decentralized RL \citep{changDecentralizedReinforcementLearning2020}.}
-    Take a discounted MDP ($\gamma \in (0, 1)$), instantiate $\operatorname{Auc} = \textsc{Vickrey}$ ($p_t = b_{(2)}$), and let each agent update its bid $\agentbid(\statevec)$ toward $\Expect[r_t + \gamma p_{t+1}]$ via local RL. By Theorem~\ref{mba:thm:deep-opt}(b), global optimality additionally requires 2-clone competitive redundancy.
+ \item \textbf{Chang et al.'s Decentralized RL \citep{changDecentralizedReinforcementLearning2020}.}
+ Consider a discounted MDP ($\gamma \in (0, 1)$), instantiate $\operatorname{Auc} = \textsc{Vickrey}$ ($p_t = b_{(2)}$), and have each agent revise its bid $\agentbid(\statevec)$ toward $\Expect[r_t + \gamma p_{t+1}]$ by local RL. By Theorem~\ref{mba:thm:deep-opt}(b), global optimality additionally requires 2-clone competitive redundancy.
 
-    \item \textbf{Oesterheld, Demski \& Conitzer's BRIA \citep{oesterheldTheoryBoundedInductive2023}.}
-    Model contextual decision problems as 1-step episodes terminating at absorbing $s_\perp$ ($p(s_\perp) = 0$) with countable $\agents = \{\agent_i\}_{i \ge 1}$, summable initial budgets $\sum_i \wealth_0[\agent_i] < \infty$, exogenous initial owner $\agent_0$, and $\operatorname{Auc} = \textsc{FirstPrice}$.
+ \item \textbf{Oesterheld, Demski \& Conitzer's BRIA \citep{oesterheldTheoryBoundedInductive2023}.}
+ Contextual decision problems are represented as 1-step episodes that terminate at an absorbing state $s_\perp$ ($p(s_\perp) = 0$), with countable $\agents = \{\agent_i\}_{i \ge 1}$, summable initial budgets $\sum_i \wealth_0[\agent_i] < \infty$, an exogenous initial owner $\agent_0$, and $\operatorname{Auc} = \textsc{FirstPrice}$.
 
-    \item \textbf{Holland's Learning Classifier Systems (LCS) \citep{hollandPropertiesBucketBrigade1985a}.}
-    Single-winner LCS on $\statevecs \times \mathcal{M}$ corresponds to strength $\wealth[\agent]$, tax $\tau = 1 - \gamma$, and wealth-dependent bid $b[\agent] = c_{\text{bid}}\,\operatorname{spec}(\agent)\,\wealth[\agent]$; multi-winner top-$k$ LCS is a discrete multi-slot wide market.
+ \item \textbf{Holland's Learning Classifier Systems (LCS) \citep{hollandPropertiesBucketBrigade1985a}.}
+ Single-winner LCS on $\statevecs \times \mathcal{M}$ corresponds to strength $\wealth[\agent]$, tax $\tau = 1 - \gamma$, and a wealth-dependent bid $b[\agent] = c_{\text{bid}}\,\operatorname{spec}(\agent)\,\wealth[\agent]$; multi-winner top-$k$ LCS is a discrete multi-slot wide market.
 \end{enumerate}
 \end{draftblock}
 
@@ -707,9 +716,9 @@ We give explicit constructions showing how each classical market-based RL and pr
 
 \begin{draftblock}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Credit conservation and discounting.} With holding factor $\gamma \in (0, 1]$, total wealth across all agents plus the principal satisfies $\Delta W_t = r_t - (1-\gamma) p_t$. Setting $\gamma = 1$ enforces strict credit conservation; setting $\gamma < 1$ levies a Harberger holding tax $\tau = 1 - \gamma$ \citep{ericaposnerRadicalMarkets2018} that implements MDP discounting and eliminates infinite self-sale holdouts.
-    \item \textbf{Birth, death, and countable enumeration.} For countably infinite $\agents$, agents enter via a finite-support schedule $\DAT : \Nats \to (\agents \too \Reals_{\ge 0})$ ($\sum_{t,\agent} \DAT(t,\agent) < \infty$) and bankrupt agents ($\wealth[\agent] \le 0$) are pruned.
-    \item \textbf{Working capital vs.\ simultaneous settlement.} In multi-stage wide markets, pure cash-in-advance settlement requires $2\times$ single-period working capital to avoid two-period cobweb cycles, whereas simultaneous Arrow--Debreu clearing ($B_\agent = \wealth_t[\agent] + \gamma \price_t \cdot e_t[\agent]$) eliminates this friction while preserving $\wealth_{t+1}[\agent] \ge 0$.
+ \item \textbf{Credit conservation and discounting.} With holding factor $\gamma \in (0, 1]$, the total wealth of all agents plus the principal satisfies $\Delta W_t = r_t - (1-\gamma) p_t$. Setting $\gamma = 1$ enforces strict credit conservation, while setting $\gamma < 1$ levies a Harberger holding tax $\tau = 1 - \gamma$ \citep{ericaposnerRadicalMarkets2018}; this implements discounting as in MDPs and removes holdouts that could last forever because an agent keeps selling to itself.
+ \item \textbf{Birth, death, and countable enumeration.} For countably infinite $\agents$, agents enter according to a schedule with finite support $\DAT : \Nats \to (\agents \too \Reals_{\ge 0})$ ($\sum_{t,\agent} \DAT(t,\agent) < \infty$) and bankrupt agents ($\wealth[\agent] \le 0$) are pruned.
+ \item \textbf{Working capital vs.\ simultaneous settlement.} In multi-stage wide markets, pure cash-in-advance settlement needs $2\times$ the single-period working capital in order to avoid two-period cobweb cycles, whereas simultaneous Arrow--Debreu clearing ($B_\agent = \wealth_t[\agent] + \gamma \price_t \cdot e_t[\agent]$) eliminates this friction while preserving $\wealth_{t+1}[\agent] \ge 0$.
 \end{itemize}
 
 \begin{algorithm}[H]
@@ -751,6 +760,7 @@ We give explicit constructions showing how each classical market-based RL and pr
 \caption{All general-RL results: long-run average total reward (mean $\pm\sigma$; $5$ seeds, $3$ for the neural deep market). ``Opt./Bound'' is the exact optimum $g^*$ where tractable, then the fluid LP upper bound. ``---'': not run (memory or output size) or excluded (see text).}
 \label{mba:tab:rl-full}
 \footnotesize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}l r r r r r r r r r@{}}
 \toprule
  & $N$ & $B$ & Wide agents & Joint actions & \textbf{Wide} & Unpriced & Deep (tabular) & Deep (neural) & Opt.\ / Bound \\
@@ -772,7 +782,7 @@ FrozenLake & 8 & 2 & 80 & 2\,145 & $0.035 \pm 0.002$ & $0.036 \pm 0.001$ & --- &
 FrozenLake & 16 & 4 & 80 & 814\,385 & $0.069 \pm 0.004$ & $0.071 \pm 0.003$ & --- & --- & $\le 0.072$ \\
 FrozenLake & 32 & 8 & 80 & $10^{10}$ & $0.136 \pm 0.002$ & $0.128 \pm 0.016$ & --- & --- & $\le 0.144$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{figure}[t]
