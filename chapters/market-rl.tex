@@ -16,6 +16,8 @@
 In \cref{ch:intro}, we argued that economies are agents made up of much simpler agents, and that this suggests an economic theory of agency. The most direct way of testing that idea is to build agents that are economies: reinforcement learners who delegate decisions to an internal economy of sub-agents, each paid out of the rewards its decisions eventually bring in. This idea is not new: it shows up in Holland's classifier systems and Baum's Hayek machine, and the idea of evaluating a market as an intelligence goes back further still. These algorithms all auction off the entire world to a single winner at each decision step, however, which is precisely what real markets do not do. Economies have many different goods which are owned and traded separately, and much of their power comes from that separation.
 
 In this chapter, we first unify existing market-based RL algorithms as exact special cases of a \emph{deep market} abstraction equipped with an explicit discount/holding factor $\gamma \in (0, 1]$. We then propose \emph{wide markets} over factored resource cones $\Reals_{\ge 0}^d$ that are cleared using Quasilinear Fisher (Eisenberg--Gale) convex programming, along with a \emph{pooled-quality} extension to POMDPs that maintains observation consistency and hidden mass conservation exactly. We prove Bellman-optimality and monopoly-tightness results for deep markets; static welfare optimality and a finite-time \emph{exponential takeover} mistake bound for wide markets (showing that they avoid the wealth-trap lock-in suffered by deep markets and achieve an exponential combinatorial separation in multi-good MDPs); an exact \emph{PageRank--market duality}; and an exact correspondence between layered wide markets, Mixture-of-Experts/feedforward neural networks, and reverse-mode backpropagation. Finally, we verify every theoretical result empirically using the \texttt{marketic-agents} library. \Cref{ch:agency} then develops the theory of continuous price recursion and mirror ascent on general production graphs.
+
+Beyond economies, the same machinery applies to general reinforcement learning whenever the environment consists of many entities that evolve separately and compete for shared resources. For such entity-factored MDPs we identify wide-market equilibrium with the fluid Lagrangian relaxation, and per-step clearing prices with each entity's marginal contribution. On three standard non-economic RL benchmarks (restless bandits, SysAdmin network repair, multi-robot FrozenLake) a model-free wide market with a fixed number of agents attains the optimum or the fluid upper bound at every population size tested, while tabular and neural deep markets degrade as the population grows; against tuned multi-agent RL baselines on small multi-resource problems it is best in one of two tasks.
 \end{draftblock}
 
 In this chapter, we make the following contributions:
@@ -28,6 +30,8 @@ In this chapter, we make the following contributions:
 \textbf{Optimality, exponential takeover, and separation (\cref{mba:sec:optimality}).} For deep markets, we prove Bellman optimality and give a tight 3-state counterexample for a Vickrey monopoly. For wide markets, we prove static LP welfare optimality (the First Welfare Theorem) and a mistake bound of $O(\delta^{-1}\log(1/w_0))$, which establishes that dynamic exponential takeover happens even in the presence of adversarial overbidders. Finally, we prove an exponential combinatorial separation against both sequential and joint-action deep markets.
 
 \textbf{PageRank duality, neural-network/backprop equivalence, and empirical verification (\cref{mba:sec:connections,mba:sec:experiments}).} We prove the exact PageRank--market duality for stationary wealth, goods flows, and prices. We formalize forward embeddings of feedforward networks and Mixture-of-Experts architectures into deep and wide markets (which clarifies the distinction between rivalry vs.\ broadcast), and we prove exact equilibrium price backpropagation together with local-profit weight gradients. We empirically validate all results in \texttt{marketic-agents}.
+
+\textbf{General RL (\cref{mba:sec:entity,mba:sec:exp-rl,mba:sec:exp-coupled}).} For entity-factored MDPs we show that wide-market equilibrium prices are exactly the multipliers of the fluid Lagrangian relaxation, so the market value upper-bounds every policy and price-priority clearing recovers Whittle-index policies; for few heterogeneous entities, per-step clearing prices are each entity's marginal contribution, which makes the market's TD target a difference reward. We test both on non-economic benchmarks against tabular and neural deep markets and against tuned independent, value-decomposition and joint Q-learners.
 \end{draftblock}
 
 \begin{notation}
@@ -327,6 +331,65 @@ Consider a $K$-pipeline, $2$-stage factored resource MDP with $M$ recipes that c
 \end{itemize}
 \label{mba:prop:separation}
 \end{proposition}
+
+\subsection{Entity-factored MDPs: market equilibrium as Lagrangian relaxation}
+\label{mba:sec:entity}
+
+The results above concern production economies. The class of \emph{general} RL problems for which wide markets are the natural architecture is the class of \emph{entity-factored} (weakly coupled) MDPs \citep{meuleauSolvingVeryLarge1998, hawkinsLagrangianDecomposition2003, adelmanRelaxationsWeaklyCoupled2008}: a population of entities (arms, machines, robots, jobs, packages) evolving locally, coupled only through shared per-step resources. Restless bandits \citep{whittleRestlessBandits1988}, network maintenance \citep{guestrinEfficientSolutionAlgorithms2003}, multi-robot control and scheduling are all of this form.
+
+\begin{definition}[Entity-Factored MDP]
+An \emph{entity-factored MDP} has $N$ entities with local types $\theta_{i,t} \in \Theta$ ($|\Theta| < \infty$), local actions $u \in U$ with resource requirements $c(u) \in \Reals_{\ge 0}^m$, a per-step resource endowment $B \in \Reals_{\ge 0}^m$, a local kernel $\trans(\theta' \mid \theta, u)$ and local reward $r(\theta, u) \ge 0$.\footnote{Non-negativity is without loss of generality: with a fixed population, adding a constant to every local reward shifts every policy's return by the same amount.} A joint action $(u_i)_{i \le N}$ is feasible iff $\sum_i c(u_i) \le B$; entities then transition independently, $\theta_{i,t+1} \sim \trans(\cdot \mid \theta_{i,t}, u_{i,t})$, and the reward is $\sum_i r(\theta_{i,t}, u_{i,t})$.
+\label{mba:def:entity}
+\end{definition}
+
+\noindent\textbf{As a wide market.} Goods are entity types and resources, $G = \Theta \sqcup [m]$; the state is the goods vector $\statevec_t = (n_t, B)$ with $n_t(\theta) = |\{i : \theta_{i,t} = \theta\}|$. Agent $\agent = (\theta, u)$ is a Leontief firm that buys one entity of type $\theta$ plus $c(u)$ resources, applies $u$, earns $r(\theta, u)$ and owns (and resells) the resulting entity. A wide market therefore needs $|\Theta||U|$ agents, each valuing one \emph{local} state, whereas a deep market must price \emph{joint} states---$|\Theta|^N$ of them, or $\binom{N + |\Theta| - 1}{|\Theta| - 1}$ under exchangeability---and needs one agent per feasible joint action, which grows as $\binom{|\Theta||U| + B}{B}$ for a single resource. This is the precise sense in which wide markets allow \emph{simpler agents}.
+
+\noindent\textbf{Representation.} In any wide market the market value of the economy, $\price_t \cdot \statevec_t = \sum_i p_t(\theta_{i,t}) + \lambda_t \cdot B$, is \emph{linear in the goods vector}: a wide market is an approximate linear-programming value-function approximator whose basis functions are the goods \citep{defariasLinearProgrammingApproach2003}, while a deep market (one indivisible good per joint state) is tabular. The next theorem identifies exactly what the linear architecture computes.
+
+\begin{theorem}[wide-market Equilibrium = Fluid Lagrangian Relaxation]
+Fix an entity-factored MDP, horizon $H \le \infty$, $\gamma \in (0,1)$, and initial counts $n_0$. Call $(y_t, p_t, \lambda_t)_{t < H}$, with masses $y_t(\theta, u) \ge 0$ traded to agent $(\theta, u)$, good prices $p_t \in \Reals^\Theta$, resource prices $\lambda_t \in \Reals^m_{\ge 0}$ and $p_H \equiv 0$, a \emph{fluid wide-market equilibrium} if
+\begin{enumerate}[leftmargin=*]
+    \item[(i)] \emph{clearing:} $\sum_u y_t(\theta, u) = m_t(\theta)$ with $m_0 = n_0$, $m_{t+1}(\theta') = \sum_{\theta,u} \trans(\theta' \mid \theta, u)\, y_t(\theta, u)$, and $\sum_{\theta,u} c(u)\, y_t(\theta,u) \le B$ with $\lambda_t \cdot (B - \sum c(u) y_t(\theta,u)) = 0$;
+    \item[(ii)] \emph{no arbitrage:} $r(\theta, u) - \lambda_t \cdot c(u) + \gamma \sum_{\theta'} \trans(\theta' \mid \theta, u)\, p_{t+1}(\theta') \le p_t(\theta)$ for all $(\theta, u)$;
+    \item[(iii)] \emph{zero profit:} (ii) holds with equality whenever $y_t(\theta, u) > 0$.
+\end{enumerate}
+Then:
+\begin{enumerate}[leftmargin=*]
+    \item[(a)] $(y_t, p_t, \lambda_t)$ is a fluid equilibrium if and only if $(y_t)$ solves the \emph{fluid linear program} $F(n_0) := \max \sum_{t<H} \gamma^t \sum_{\theta,u} r(\theta,u)\, y_t(\theta,u)$ subject to (i), and $(p_t, \lambda_t)$ solves its dual. The market value then equals the fluid optimum: $\sum_\theta p_0(\theta)\, n_0(\theta) + \sum_{t<H} \gamma^t \lambda_t \cdot B = F(n_0)$.
+    \item[(b)] \emph{Upper bound.} For every (history-dependent, randomized) policy $\pi$ of the stochastic $N$-entity MDP, $V^\pi(\statevec_0) \le F(n_0) \le \sum_\theta p_0(\theta)\, n_0(\theta) + \sum_{t<H} \gamma^t \lambda_t \cdot B$ for \emph{every} price path satisfying (ii); the right-hand side is the Lagrangian relaxation bound of \citet{hawkinsLagrangianDecomposition2003, adelmanRelaxationsWeaklyCoupled2008}, with $\lambda_t$ the Lagrange multiplier of the linking constraint at time $t$.
+    \item[(c)] \emph{Stationary equilibrium.} With stationary prices $(p, \lambda)$, a stationary mass, and non-binding cash budgets, (ii)--(iii) reduce to the local Bellman equation with priced resources, $p(\theta) = \max_u \{ r(\theta,u) - \lambda \cdot c(u) + \gamma \sum_{\theta'} \trans(\theta' \mid \theta, u)\, p(\theta') \}$, and (i) to $\sum_{\theta,u} c(u)\, y(\theta,u) \le B$ with complementary slackness: a stationary (mean-field) equilibrium of price-taking firms \citep{hopenhaynEntryExitFirm1992}. For binary actions, a single resource and indexable entities, firms activate exactly the entities whose Whittle index \citep{whittleRestlessBandits1988} exceeds $\lambda$.
+\end{enumerate}
+\label{mba:thm:fluid}
+\end{theorem}
+
+\begin{proof}
+(a) Attach multiplier $\gamma^t p_t(\theta)$ to the clearing equality of $(t, \theta)$ (after substituting the mass dynamics) and $\gamma^t \lambda_t \ge 0$ to the budget at $t$. The coefficient of $y_t(\theta,u)$ in the Lagrangian is $\gamma^t [ r(\theta,u) - \lambda_t \cdot c(u) + \gamma \sum_{\theta'} \trans(\theta'\mid\theta,u) p_{t+1}(\theta') - p_t(\theta) ]$, so dual feasibility is (ii), complementary slackness in $y$ is (iii), complementary slackness in the budget is the last clause of (i), and the dual objective is $\sum_\theta p_0(\theta) n_0(\theta) + \sum_t \gamma^t \lambda_t \cdot B$. The KKT conditions of a linear program are necessary and sufficient for primal--dual optimality, and the objectives coincide by strong duality. (For $H = \infty$ apply this to every finite truncation; bounded rewards and $\gamma < 1$ make the tails vanish.)
+
+(b) Let $\bar{y}_t(\theta, u) := \Expect^\pi |\{i : \theta_{i,t} = \theta, u_{i,t} = u\}|$. Conditional on the history up to $t$, each entity in $(\theta, u)$ lands in $\theta'$ with probability $\trans(\theta' \mid \theta, u)$, so by linearity of expectation $\Expect^\pi n_{t+1}(\theta') = \sum_{\theta,u} \trans(\theta' \mid \theta, u)\, \bar{y}_t(\theta,u)$; the budget holds on every sample path and hence in expectation. Thus $\bar{y}$ is feasible for the fluid LP and $V^\pi(\statevec_0) = \sum_t \gamma^t \sum r\, \bar{y}_t \le F(n_0)$. The second inequality is weak LP duality.
+
+(c) Substituting stationary values into (ii)--(iii) gives the Bellman equation. In the binary case the advantage $Q_\lambda(\theta, 1) - Q_\lambda(\theta, 0)$ is positive iff $\lambda$ is below the activation price that makes $\theta$ indifferent, which is the definition of the Whittle index (for indexable arms).
+\end{proof}
+
+\noindent\textbf{Consequences.} Theorem~\ref{mba:thm:fluid} says what a wide market \emph{computes}: its equilibrium prices are the optimal Lagrange multipliers of the entity-factored problem---entity-type prices are the decomposed value function, resource prices are the shadow prices of the coupling constraints---and its market value is the tightest bound of the Lagrangian/fluid family. Index and LP-priority policies built from these fluid prices are asymptotically optimal as $N \to \infty$ with $B/N$ fixed: for indexable restless bandits with a global attractor \citep{weberIndexPolicyRestless1990}, for finite horizons with an $O(\sqrt{N})$ optimality gap without indexability \citep{zayascabanAsymptoticallyOptimalHeuristic2019, brownIndexPoliciesPerformance2020}, and under the conditions of \citet{gastLinearProgramBased2023}. The wide market's loss is therefore a finite-$N$ integrality effect that vanishes per entity, while the deep market's cost is an exponential blow-up of both its state space and its agent population. Conversely, Theorem~\ref{mba:thm:fluid} marks the limit of wide markets: when entities interact \emph{outside} the priced resources (e.g.\ a crashed machine degrading its neighbor), the interaction is an unpriced externality and the linear market value can be strictly worse than the optimum; Section~\ref{mba:sec:exp-rl} tests this on SysAdmin.
+
+\noindent\textbf{Model-free learning.} Algorithm~\ref{mba:alg:goods} turns into a model-free RL algorithm when agent $(\theta, u)$ learns its bid $Q(\theta, u)$ from its own realized profit: having bought an entity at $t$, it resells the successor at the next clearing price and updates $Q(\theta, u) \gets Q(\theta, u) + \eta\,[\, r + \gamma\, p_{t+1}(\theta') - Q(\theta, u) \,]$. With a single resource and unit requirements, Quasilinear Fisher clearing with non-binding budgets (Lemma~\ref{mba:lem:qlf}) is a uniform-price auction: entities are ranked by the advantage bids $Q(\theta, u_{\text{costly}}) - Q(\theta, u_{\text{free}})$, the $B$ highest win the resource, $\lambda_t$ is the highest losing advantage (or $0$), and $p_t(\theta) = \max_u [Q(\theta, u) - \lambda_t c(u)]$. In the large-$N$ limit, where $\lambda_t$ concentrates, the fixed points of these TD dynamics are exactly the stationary equilibria of Theorem~\ref{mba:thm:fluid}(c).
+
+\noindent\textbf{Small populations: prices as marginal contributions.} For a few heterogeneous entities (local tables $Q_k(u_k, a)$, several resources), the per-step clearing prices are functions of the \emph{joint} state and do not concentrate, so Theorem~\ref{mba:thm:fluid} says little. What they compute instead is credit assignment. The clearing problem at state $s$ is the linear program $W(s) = \max \{ \sum_{k,a} Q_k(u_k, a)\, y_{k,a} : \sum_a y_{k,a} \le 1,\ \sum_{k,a} d_k(u_k, a)\, y_{k,a} \le C,\ y \ge 0 \}$, whose dual variables are the entity prices $p_k(s)$ and resource prices $\mu(s)$; its equilibrium prices are generally not unique, and we select those with minimal resource prices (the uniform-price rule above is the single-resource case).
+
+\begin{proposition}[Clearing Prices are Marginal Contributions]
+Let bids be non-negative, let every local action use at most one unit of one resource, and let $C$ be integral. Then the clearing allocation can be taken integral, and with minimal resource prices
+\[
+    p_k(s) = W(s) - W^{-k}(s) \qquad \text{for every entity } k,
+\]
+where $W^{-k}(s)$ is the welfare of the clearing problem with entity $k$ removed. The wide-market TD target $r_k + \gamma\, p_k(s')$ is therefore a difference-reward target \citep{wolpertOptimalPayoffFunctions2001}: entity $k$ is credited with what it adds to everyone's continuation value, net of the congestion it causes.
+\label{mba:prop:pivot}
+\end{proposition}
+
+\begin{proof}
+The constraint matrix has one entry in an entity row and at most one in a resource row per column, so it is the incidence matrix of a bipartite graph and is totally unimodular. Splitting each resource into $C_j$ unit copies gives an assignment game \citep{shapleyAssignmentGame1971} between entities and resource units in which entity $k$ values a unit of resource $j$ at $\max_{a : d_k(a) = e_j} Q_k(a) - v^0_k$, where $v^0_k$ is its best resource-free bid. Its LP dual prices are $p_k = v^0_k + \pi_k$, with $\pi_k$ the buyer surplus of the assignment game. Minimal resource prices are the buyer-optimal core point, at which each buyer's surplus equals its marginal contribution to the assignment value \citep{leonardElicitationHonestPreferences1983, demangeMultiItemAuctions1986}, so $\pi_k = M - M^{-k}$. Since $W = \sum_i v^0_i + M$ and $W^{-k} = \sum_{i \ne k} v^0_i + M^{-k}$, we get $p_k = W - W^{-k}$.
+\end{proof}
+
+\noindent Proposition~\ref{mba:prop:pivot} is the per-step counterpart of Theorem~\ref{mba:thm:fluid}: the same Leontief market, but with prices read as Clarke pivots rather than as stationary Lagrange multipliers. It predicts where pricing should help most: when two entities want the same resource, the losing entity's price drops to its fallback value and the winner's drops by the loser's foregone value, so both learn the congestion cost of the joint state that produced the contest. Independent learners, which bootstrap on their own $\max_a Q_k$, never see it.
 \end{draftblock}
 
 \section{PageRank duality and neural network connections}
@@ -472,6 +535,98 @@ Proposition~\ref{mba:prop:separation} is confirmed sharply by Table~\ref{mba:tab
 
 Figure~\ref{mba:fig:wide-vs-deep}(c) evaluates a $6$-good, $3$-stage \textbf{Leontief complementary assembly} economy ($\mathrm{Ore}+\mathrm{Coal}\to\mathrm{Steel}$, $\mathrm{Wood}\to\mathrm{Frame}$, $\mathrm{Steel}+\mathrm{Frame}\to\mathrm{Machine}\to 15.0$) in competition with $8$ wasteful and myopic direct-sale decoys. With general convex Quasilinear Fisher clearing, the wide market converges to the optimal steady-state welfare $15.000$ and to the exact Bellman/LP shadow prices ($p_{\text{Machine}} = 15.0$, $p_{\text{Steel}} + p_{\text{Frame}} = 13.5 = \gamma p_{\text{Machine}}$, $p_{\text{Ore}} + p_{\text{Coal}} = 10.35 = \gamma p_{\text{Steel}}$, $p_{\text{Wood}} = 1.8 = \gamma p_{\text{Frame}}$).
 
+\subsection{General RL: entity-factored benchmarks}
+\label{mba:sec:exp-rl}
+
+The benchmarks above are production economies. To test wide markets on \emph{general} RL problems, we use three standard non-economic benchmarks of the entity-factored form (Definition~\ref{mba:def:entity}), each at a range of population sizes $N$:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Circulant restless bandit} \citep{fuTowardsQLearningWhittle2019, avrachenkovWhittleIndexQlearning2022}: $N$ four-state arms, $B = \lceil N/5 \rceil$ activations per step, $\gamma = 0.95$. It is a standard test for learning Whittle indices: the resource-free ($\lambda = 0$) values tie two of its states that the Whittle order separates.
+    \item \textbf{SysAdmin} \citep{guestrinEfficientSolutionAlgorithms2003, sannerRDDL2010}: $N$ machines on a unidirectional ring with IPPC-2011 dynamics (a crashed machine degrades its successor), $B = \lceil N/4 \rceil$ reboots per step, $\gamma = 0.95$. Entities interact outside the priced resource, so this benchmark lies \emph{outside} Definition~\ref{mba:def:entity} and Theorem~\ref{mba:thm:fluid}; the local type of machine $i$ is the status pair $(\mathrm{up}_i, \mathrm{up}_{i-1})$.
+    \item \textbf{Multi-robot FrozenLake}: $N$ robots on the slippery $4 \times 4$ FrozenLake map \citep{brockmanOpenAIGym2016}, of which $B = \lceil N/4 \rceil$ may move per step (each move slips perpendicular with probability $2/3$); reaching the goal pays $1$ and returns the robot to the start, as does falling into a hole; $\gamma = 0.99$.
+\end{itemize}
+All learners are model-free and share the same $\epsilon$-greedy schedule ($1 \to 0.05$ over the first half of training) and step budget ($10^5$ steps; $2 \times 10^5$ for FrozenLake). We compare: the \textbf{wide market} learner of Section~\ref{mba:sec:entity} with $|\Theta||U|$ agents ($8$, $8$ and $80$, independent of $N$); an \textbf{unpriced} ablation whose agents bootstrap on $\max_u Q(\theta', u)$ instead of the clearing price $p_{t+1}(\theta')$ (independent Q-learners \citep{tanMultiagentIndependent1993} with top-$B$ arbitration, i.e.\ treating future resources as free); a \textbf{tabular deep market} with one agent per feasible joint action and 2-clone Vickrey clearing, which by Theorem~\ref{mba:thm:deep-opt} is joint Q-learning \citep{changDecentralizedReinforcementLearning2020} (we give it the exchangeable count representation of the joint state, its strongest tabular form, and run it while the table fits in memory); and a \textbf{neural deep market} whose joint-action bidders share one Double-DQN network \citep{mnihHumanlevelControl2015, vanhasseltDoubleQ2016} (run while there are $\le 2 \times 10^4$ joint actions). References are the exact average-reward optimum $g^*$ (relative value iteration on the joint MDP, where tractable), the model-based Whittle-index policy, the fluid LP upper bound of Theorem~\ref{mba:thm:fluid}(b) (average-reward form), and a random feasible policy. We report the long-run average reward of each final greedy policy ($5$ seeds; $3$ for the neural deep market).
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figs/market-rl/rl_benchmarks_scaling.pdf}
+    \caption{\textbf{General RL benchmarks.} Long-run average reward per entity of the final greedy policy (mean $\pm 1\sigma$ over seeds) against the number of entities $N$. The wide market uses $8$, $8$ and $80$ agents at every $N$; deep markets need one agent per joint action ($10^4$ at $N=100$ for the restless bandit) and are run only where they fit in memory. Exact optima are shown where the joint MDP is tractable; the fluid LP bound is an upper bound for every policy.}
+    \label{mba:fig:rl-scaling}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Long-run average reward (mean $\pm\sigma$ over seeds). ``Opt.'' is the exact optimum $g^*$ where tractable, otherwise the fluid LP upper bound (marked $\le$). Differences below $\approx 0.01$ are within evaluation error.}
+\label{mba:tab:rl}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+ & $N$ & Joint acts & \textbf{Wide} & Deep (tab.) & Deep (NN) & Opt. \\
+\midrule
+RMAB & 5 & 5 & $0.875 \pm 0.023$ & $0.896 \pm 0.008$ & $0.895 \pm 0.004$ & $0.888$ \\
+ & 20 & 70 & $3.938 \pm 0.016$ & $2.196 \pm 0.070$ & $3.786 \pm 0.090$ & $3.944$ \\
+ & 50 & $1001$ & $9.969 \pm 0.021$ & $2.282 \pm 0.043$ & $5.436 \pm 2.597$ & $\le 10.00$ \\
+ & 100 & $10^4$ & $20.045 \pm 0.082$ & --- & $6.634 \pm 0.965$ & $\le 20.00$ \\
+SysAdmin & 8 & 37 & $7.127 \pm 0.008$ & $6.974 \pm 0.032$ & $6.541 \pm 0.468$ & $7.126$ \\
+ & 16 & $2517$ & $14.275 \pm 0.008$ & --- & $9.509 \pm 1.027$ & --- \\
+ & 32 & $10^7$ & $28.555 \pm 0.028$ & --- & --- & --- \\
+FrozenLake & 4 & 65 & $0.017 \pm 0.001$ & $0.017 \pm 0.000$ & --- & $0.018$ \\
+ & 32 & $10^{10}$ & $0.136 \pm 0.002$ & --- & --- & $\le 0.144$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Wide markets reach the optimum at every scale.} Wherever the exact optimum is computable, the wide market is within one seed standard deviation of it (Table~\ref{mba:tab:rl}); where it is not, it attains the fluid upper bound on the restless bandit ($20.05 \pm 0.08$ vs.\ $\le 20.00$ at $N = 100$, the excess being evaluation noise) and $94\%$ of it on FrozenLake at $N = 32$, a problem with $10^{10}$ joint actions and $7.5 \times 10^{11}$ joint states. It matches the model-based Whittle-index policy throughout, while learning it model-free, within $5 \times 10^3$ steps on the restless bandit (Figure~\ref{mba:fig:rl-curves}). Deep markets degrade as $N$ grows: the tabular deep market falls to $23\%$ of the bound at $N = 50$ on the restless bandit, because its agent population and state space grow combinatorially; neural bidders help at moderate $N$ but still reach only $33\%$ of the bound at $N=100$, and $67\%$ of the wide market's reward on SysAdmin at $N=16$. On FrozenLake the neural deep market fails even with a single robot ($3$ of $7$ runs at $N=1$, across six hyperparameter settings, end at zero reward): the cost of standing still is only $(1-\gamma)V \approx 0.02$ against action values $Q \approx 1.2$, below the network's approximation error, so any state in which ``stay'' is overestimated freezes the robots forever. This is a failure of DQN on this problem rather than of the deep market structure, so we omit those runs; the full results are in Appendix~\ref{mba:app:rl}.
+
+\noindent\textbf{Prices are what make the wide market correct.} On the restless bandit the unpriced ablation collapses to random-level reward on $4$ of $25$ runs (Figure~\ref{mba:fig:rl-scaling}, dashed). The reason is visible in the learned bids (Figure~\ref{mba:fig:rl-prices}b): with future resources treated as free, the advantages of states $1$ and $2$ are exactly tied ($0.905$ each), so which state is served first is decided by noise, whereas pricing the resource at $\lambda^*$ separates them ($0.05$ vs.\ $0.95$) in the Whittle order. The learned clearing prices concentrate on the equilibrium price $\lambda^* = 0.948$ of Theorem~\ref{mba:thm:fluid}(c) as $N$ grows (standard deviation $0.47$ at $N = 5$, $0.09$ at $N = 100$; Figure~\ref{mba:fig:rl-prices}a), and on FrozenLake the learned cell prices match the equilibrium prices $p^*(\theta)$ to a mean absolute error of $0.011$ (Figure~\ref{mba:fig:rl-prices}c). On SysAdmin and FrozenLake the resource-free and priced orders coincide, and so do the two learners.
+
+\noindent\textbf{Limits.} SysAdmin violates the assumptions of Theorem~\ref{mba:thm:fluid}, yet the wide market matches the exact optimum there ($7.127$ vs.\ $7.126$ at $N = 8$): under IPPC dynamics the neighbour externality does not change the optimal priority order (reboot crashed machines, preferring those whose predecessor is up), so these benchmarks do not exhibit the unpriced-externality failure mode, which remains a theoretical limitation. Finally, the wide market's advantage here is that it exploits the entity structure the deep market ignores; on these problems it is a model-free learner of Lagrangian/Whittle index policies, closely related to Whittle-index and Lagrange-policy Q-learning \citep{fuTowardsQLearningWhittle2019, avrachenkovWhittleIndexQlearning2022, killianQLearningLagrangePolicies2021}. What the market formulation adds is the derivation: the index is a clearing price, and the same mechanism extends unchanged to several resources (\cref{mba:sec:exp-coupled}), multi-action entities and production networks, where no index policy exists.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figs/market-rl/rl_benchmarks_prices.pdf}
+    \caption{\textbf{Learned prices vs.\ equilibrium.} (a) Restless bandit: clearing price $\lambda_t$ over the second half of training (mean $\pm 1\sigma$ over steps and seeds) concentrates on $\lambda^*$ as $N$ grows. (b) Learned advantage bids at $N = 100$ (bars: mean; dots: seeds; ticks: theory). Without prices, states $1$ and $2$ tie and the priority order is arbitrary. (c) FrozenLake, $N = 8$: learned vs.\ equilibrium cell prices ($5$ seeds).}
+    \label{mba:fig:rl-prices}
+\end{figure}
+
+\subsection{Heterogeneous entities and several resources}
+\label{mba:sec:exp-coupled}
+
+The benchmarks of Section~\ref{mba:sec:exp-rl} have exchangeable entities and one resource. To test Proposition~\ref{mba:prop:pivot}, where clearing is a genuine multi-good assignment market, and to compare against multi-agent RL rather than deep markets, we use two small problems with heterogeneous entities and several unit-capacity resources:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Contested docks}: three robots on a $3 \times 3$ grid must each reach one of three docks (all two moves away) and deliver at $t = 2$. Delivery values $\bigl(\begin{smallmatrix} 15 & 6 & 4 \\ 11 & 10 & 5 \\ 10 & 8.5 & 8 \end{smallmatrix}\bigr)$ make every robot prefer dock $0$, so the optimum ($33\gamma^2$) requires robots $1$ and $2$ to give way. Rewards are sparse and the robots must commit two steps before the contest is resolved.
+    \item \textbf{Server queues}: four job queues (lengths $0$--$3$, Bernoulli arrivals $0.65$--$0.80$) and two servers whose payoffs differ by queue ($\bigl(\begin{smallmatrix} 12 & 10 & 6 & 4 \\ 3 & 5 & 8 & 4 \end{smallmatrix}\bigr)^{\!\top}$), $H = 15$. The queues are almost always non-empty, so myopic max-weight matching attains $0.9999$ of the exact optimum: this task tests multi-resource clearing, not long-horizon planning.
+\end{itemize}
+All learners use local tables $Q_k(u_k, a)$ (joint tables for joint Q-learning), the same per-entity $\epsilon$-greedy exploration and the same evaluation. The \textbf{wide market} clears at minimal resource prices and bootstraps on $p_k(s')$. Two \textbf{constrained IQL} learners execute the same capacity-feasible argmax as the market and differ from it \emph{only} in the bootstrap: on $\max_a Q_k(u'_k, a)$, or on $Q_k$ of the action entity $k$ actually receives in the feasible argmax at $s'$. We also run unconstrained \textbf{IQL} \citep{tanMultiagentIndependent1993}, \textbf{VDN} \citep{sunehagValueDecompositionNetworks2018} trained on the team reward (also with constrained execution and bootstrap), \textbf{joint Q-learning}, and the wide market with \textbf{binding budgets} (initial wealth $w_0$, stake fraction $\beta$ of wealth per bid, quasilinear Fisher clearing with lottery execution of fractional allocations, wealth never negative). Each method's step size, initial value and exploration rate are tuned on a $3 \times 3 \times 2$ grid over $10$ seeds (for binding budgets: $w_0 \in \{1, 5, 25\}$, $\beta \in \{0.25, 1\}$ on top of the best wide schedule), and the best configuration is reported on $30$ fresh seeds after $200$ (docks) or $150$ (queues) training episodes.
+
+\begin{table}[t]
+\centering
+\caption{Heterogeneous entities, several resources: discounted return of the final greedy policy as a fraction of the exact optimum (mean $\pm$ s.e.m., $30$ seeds, each method tuned separately).}
+\label{mba:tab:coupled}
+\scriptsize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Method & Contested docks & Server queues \\
+\midrule
+Wide market & $0.776 \pm 0.037$ & $\mathbf{0.991 \pm 0.002}$ \\
+Wide market, binding budgets & $0.168 \pm 0.032$ & $0.823 \pm 0.021$ \\
+\midrule
+Constrained IQL, feasible bootstrap & $\mathbf{0.883 \pm 0.027}$ & $0.926 \pm 0.008$ \\
+Constrained IQL, max bootstrap & $0.565 \pm 0.028$ & $0.888 \pm 0.008$ \\
+IQL & $0.679 \pm 0.036$ & $0.841 \pm 0.011$ \\
+Constrained VDN & $0.577 \pm 0.035$ & $0.907 \pm 0.010$ \\
+VDN & $0.572 \pm 0.037$ & $0.842 \pm 0.013$ \\
+Joint Q-learning & $0.243 \pm 0.028$ & $0.697 \pm 0.006$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{The bootstrap target is what matters.} Holding execution fixed, bootstrapping on the unconstrained $\max_a Q_k(u'_k, a)$ is the dominant failure (Table~\ref{mba:tab:coupled}): a robot that keeps losing dock $0$ never lowers its value of heading there, because the delivery it is denied still sets its continuation value. Team-reward training does not repair this (constrained VDN: $0.58$ and $0.91$). Both bootstraps that respect feasibility do, and on the queues the price bootstrap is clearly best ($0.991$ vs.\ $0.926$), with the learned clearing prices ranking the servers as their payoffs do ($\mu_{\mathrm{GPU}} = 10.1$, $\mu_{\mathrm{CPU}} = 6.9$ at the initial state).
+
+\noindent\textbf{Marginal credit is not always the faster signal.} On the docks the feasible bootstrap beats the price bootstrap ($0.88$ vs.\ $0.78$, and by a similar margin at the other configurations we checked). A likely reason is visible in Proposition~\ref{mba:prop:pivot}: in a contest at dock $0$ the \emph{winner} is also charged, receiving $15 - 11 = 4$ rather than $15$, so robot $0$, which conditions only on its own state, is pushed away from dock $0$ as well. The feasible bootstrap credits the winner in full, which is correct here because the highest-value claimant is the right winner. Marginal credit gives each entity the right incentive, but it is not always the signal that is fastest to learn from.
+
+\noindent\textbf{Binding budgets trade exploration against solvency.} With wealth-constrained bids, dense rewards let winning agents compound their wealth (median total wealth $991$ from $w_0 = 25$ per agent on the queues, reaching $0.82$ of optimal), but on the sparse dock task agents spend their wealth on optimistic early bids before any reward arrives and the market learns little ($0.17$). Every other general-RL experiment uses non-binding budgets, so learning there is driven by TD updates of the bids rather than by wealth selection.
+
 \subsection{Wealth-trap escape and Vickrey monopoly distortion}
 
 \begin{figure}[t]
@@ -505,12 +660,25 @@ Definition~\ref{mba:def:pomdp-wide} is validated in Figure~\ref{mba:fig:pomdp-le
 \end{figure}
 
 Figure~\ref{mba:fig:identities} shows numerical validation of Theorems~\ref{mba:thm:pagerank} and~\ref{mba:thm:backprop}. On an $8$-node stochastic trade and routing economy ($\gamma=0.85$), the iterates for wealth, goods flow, and prices converge to the exact Personalized PageRank solution with $\ell_1$ errors $6.7\times 10^{-16}$, $8.9\times 10^{-16}$, and $2.3\times 10^{-14}$, respectively, and primal--dual welfare gap $4.3\times 10^{-14}$. We also find that clearing prices computed in layered differentiable wide markets (with widths $(4,6,5,3)$, $(5,8,8,4)$, $(3,5,4,2)$ and $\gamma \in \{0.8, 0.9, 1.0\}$) agree with adjoints computed using backpropagation with finite differences to precision $\le 4.9 \times 10^{-8}$, and that the gradients of local firm profits agree with the exact gradients of the global objective with respect to the weights to precision $\le 5.3 \times 10^{-8}$.
+
+\subsection{Scope and limitations}
+\label{mba:sec:limitations}
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Known structure.} Casting an RL problem as a wide market assumes the entity factorization and the resources each local action uses are known, as in Lagrangian and Whittle-index methods. Monolithic problems (pixels, board games, tightly coupled control) are outside this scope unless a factored representation is learned first.
+    \item \textbf{Wealth.} The general-RL learners use non-binding budgets; with binding budgets learning depends on reward density (Section~\ref{mba:sec:exp-coupled}), and wealth dynamics then need risk management (staking rules, credit) that we have not studied.
+    \item \textbf{Spot clearing.} Per-step clearing prices resources contested at the same step. Contention across steps (single-use resources, different arrival times) needs intertemporal goods such as futures.
+    \item \textbf{Unpriced interactions.} Interactions outside the priced resources, which violate the assumptions of Theorem~\ref{mba:thm:fluid}, and non-convex complementarities between entities are predicted to break the market, but none of our benchmarks exhibits them: SysAdmin's neighbour effect does not change the optimal priorities.
+    \item \textbf{Tabular bidders.} All general-RL wide markets here use tabular local bids; neural local bidders are compatible with the framework (Theorem~\ref{mba:thm:backprop}) but untested.
+\end{enumerate}
 \end{draftblock}
 
 \section{Conclusion and outlook}
 \label{mba:sec:conclusion}
 
 \begin{draftblock}
+Beyond economies, the wide market applies to general entity-factored RL problems, where it learns Lagrangian/Whittle-index policies model-free from its own clearing prices and outperforms deep markets at every population size we tested. Against tuned multi-agent RL baselines its price bootstrap is one good way, though not the only one, to make independent learners respect the coupling between entities.
+
 We have thus put market-based RL architectures on a unified mathematical and empirical footing. On the theoretical side, we showed how the classical program markets are unified as deep markets, gave a clean reformulation of wide markets for both factored resource MDPs and pooled-quality POMDPs using Quasilinear Fisher clearing, and proved optimality, exponential takeover, monopoly tightness, PageRank duality, and exact backpropagation equivalence. Experimentally, wide markets had decisive advantages over deep markets. In \cref{ch:agency}, we step back from discrete auction and program-market mechanics to ask what a continuous production economy computes at equilibrium, developing the general theory of \emph{price recursion} and entropic mirror ascent.
 \end{draftblock}
 
@@ -575,6 +743,54 @@ We provide explicit constructions showing how each of the classical market-based
 \EndWhile
 \end{algorithmic}
 \end{algorithm}
+\end{draftblock}
+
+\begin{draftblock}
+\section{General RL benchmarks: details and full results}
+\label{mba:app:rl}
+
+\noindent\textbf{Environments.} \emph{Circulant restless bandit}: states $\{0,1,2,3\}$, passive kernel $P_0$ moves $\theta \to \theta - 1 \pmod 4$ w.p.\ $1/2$ and stays otherwise, active kernel $P_1 = P_0^\top$; reward $(-1, 0, 0, 1)$ in either action. \emph{SysAdmin}: a running machine stays up w.p.\ $0.45 + 0.5\,(1 + \mathrm{up}_{i-1})/2$, a crashed one restarts w.p.\ $0.1$, a rebooted one is up next step; reward $\sum_i \mathrm{up}_i - 0.75 \cdot \#\text{reboots}$. \emph{Multi-robot FrozenLake}: local action ``stay'' is free and the four moves cost one mover each; the $4 \times 4$ map, slip model and reward are those of Gym's \texttt{FrozenLake-v1} with \texttt{is\_slippery}.
+
+\noindent\textbf{Learners.} Tabular learners use visit-count step sizes $\eta_n = \max(0.02, (1+n)^{-0.6})$. The wide market applies all same-type trades of a step as one batched update. The neural deep market is a Double DQN with a two-layer $256$-unit MLP, Adam (learning rate $5 \times 10^{-4}$), Huber loss, batch $64$, replay buffer $10^5$, target update every $10^3$ steps and per-entity reward normalization; infeasible joint actions are masked in both action selection and the bootstrap. The exact optimum is computed by relative value iteration on the aperiodicity-transformed joint MDP over count states (identity states for SysAdmin). Evaluation runs each greedy policy for $2 \times 10^4$ steps ($5 \times 10^4$ for FrozenLake) after a burn-in of $200$, using the expected reward $r(\theta, u)$ where it is available.
+
+\noindent\textbf{Neural deep market on FrozenLake.} At $N=1$ the problem is ordinary slippery FrozenLake with an added free ``stay'' action. Across six hyperparameter settings (learning rate $\{2.5 \times 10^{-4}, 5 \times 10^{-4}, 10^{-3}\}$, target period $\{250, 1000, 2000\}$, batch $\{64, 256\}$, width $\{64, 256\}$) and two seeds of the default, $3$ of $7$ runs end at zero reward. The learned action values at the start state agree to within $0.02$ (values $\approx 1.2$), the size of the true gap $(1-\gamma)V$, so the greedy choice is decided by approximation error; a state where ``stay'' wins is absorbing.
+
+\begin{table}[t]
+\centering
+\caption{All general-RL results: long-run average total reward (mean $\pm\sigma$; $5$ seeds, $3$ for the neural deep market). ``Opt./Bound'' is the exact optimum $g^*$ where tractable, then the fluid LP upper bound. ``---'': not run (memory or output size) or excluded (see text).}
+\label{mba:tab:rl-full}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l r r r r r r r r r@{}}
+\toprule
+ & $N$ & $B$ & Wide agents & Joint actions & \textbf{Wide} & Unpriced & Deep (tabular) & Deep (neural) & Opt.\ / Bound \\
+\midrule
+RMAB & 5 & 1 & 8 & 5 & $0.875 \pm 0.023$ & $0.889 \pm 0.010$ & $0.896 \pm 0.008$ & $0.895 \pm 0.004$ & 0.888 / $\le 1.000$ \\
+RMAB & 10 & 2 & 8 & 15 & $1.912 \pm 0.012$ & $1.192 \pm 0.979$ & $1.665 \pm 0.043$ & $1.894 \pm 0.006$ & 1.905 / $\le 2.000$ \\
+RMAB & 20 & 4 & 8 & 70 & $3.938 \pm 0.016$ & $3.938 \pm 0.017$ & $2.196 \pm 0.070$ & $3.786 \pm 0.090$ & 3.944 / $\le 4.000$ \\
+RMAB & 50 & 10 & 8 & 1\,001 & $9.969 \pm 0.021$ & $7.981 \pm 4.465$ & $2.282 \pm 0.043$ & $5.436 \pm 2.597$ & $\le 10.000$ \\
+RMAB & 100 & 20 & 8 & 10\,626 & $20.045 \pm 0.082$ & $16.029 \pm 8.941$ & --- & $6.634 \pm 0.965$ & $\le 20.000$ \\
+SysAdmin & 4 & 1 & 8 & 5 & $3.536 \pm 0.011$ & $3.536 \pm 0.011$ & $3.537 \pm 0.006$ & $3.537 \pm 0.006$ & 3.538 \\
+SysAdmin & 8 & 2 & 8 & 37 & $7.127 \pm 0.008$ & $7.126 \pm 0.007$ & $6.974 \pm 0.032$ & $6.541 \pm 0.468$ & 7.126 \\
+SysAdmin & 12 & 3 & 8 & 299 & $10.699 \pm 0.018$ & $10.699 \pm 0.018$ & $10.182 \pm 0.205$ & $8.636 \pm 0.275$ & --- \\
+SysAdmin & 16 & 4 & 8 & 2\,517 & $14.275 \pm 0.008$ & $14.275 \pm 0.008$ & --- & $9.509 \pm 1.027$ & --- \\
+SysAdmin & 32 & 8 & 8 & $10^{7}$ & $28.555 \pm 0.028$ & $28.555 \pm 0.028$ & --- & --- & --- \\
+FrozenLake & 1 & 1 & 80 & 65 & $0.018 \pm 0.001$ & $0.018 \pm 0.001$ & $0.018 \pm 0.000$ & --- & 0.018 / $\le 0.018$ \\
+FrozenLake & 2 & 1 & 80 & 65 & $0.017 \pm 0.001$ & $0.018 \pm 0.001$ & $0.017 \pm 0.001$ & --- & 0.018 / $\le 0.018$ \\
+FrozenLake & 4 & 1 & 80 & 65 & $0.017 \pm 0.001$ & $0.017 \pm 0.001$ & $0.017 \pm 0.000$ & --- & 0.018 / $\le 0.018$ \\
+FrozenLake & 8 & 2 & 80 & 2\,145 & $0.035 \pm 0.002$ & $0.036 \pm 0.001$ & --- & --- & $\le 0.036$ \\
+FrozenLake & 16 & 4 & 80 & 814\,385 & $0.069 \pm 0.004$ & $0.071 \pm 0.003$ & --- & --- & $\le 0.072$ \\
+FrozenLake & 32 & 8 & 80 & $10^{10}$ & $0.136 \pm 0.002$ & $0.128 \pm 0.016$ & --- & --- & $\le 0.144$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figs/market-rl/rl_benchmarks_curves.pdf}
+    \caption{Learning curves (average reward per entity of the greedy policy, mean $\pm 1\sigma$ over seeds) at one population size per benchmark.}
+    \label{mba:fig:rl-curves}
+\end{figure}
 \end{draftblock}
 
 \end{subappendices}
