@@ -22,7 +22,7 @@ python3 tools/merge_bibs.py   # writes bib/thesis.bib (deduped by key, first win
 |---|---|
 | `chapters/intro.tex` | y2 report intro, `alignment_summary.org`, `ways_to_think_alignment.org`, marketic-agents intro |
 | Part I: Economic theory of agency | |
-| `chapters/market-rl.tex` | "Market-based architectures in RL and beyond", in the revised form of the marketic-agents paper and code (deep and wide markets, PageRank duality, backpropagation equivalence, experiments) |
+| `chapters/market-rl.tex` | "Market-based architectures in RL and beyond": the author's Blue Sky paper (unmarked) with the extended theory and experiments of marketic-agents-paper and -code, including the general-RL (entity-factored) results; rewritten for a general reader in Dec 2026 and draft-marked |
 | `chapters/agency.tex` | marketgrad-theory articles ("Price recursion…", "Bregman divergences…"; incl. the alignment lemma from the research notes) + marketgrad library; plus the note "Why price recursion? A Dutch book for reward" as `agency:sec:dutchbook` (draft-marked; checks in marketgrad-theory `verify/price_recursion_is_coherent.py`) |
 | Part II: Information asymmetry and scalable oversight | |
 | `chapters/infonomy.tex` | "Extrapolating Volition with Recursive Information Markets" (infonomy-paper) |
@@ -59,6 +59,8 @@ python3 tools/humanize.py pangram final  # AI-detection check, one request per c
 python3 tools/humanize.py pangram-single # the same, one paragraph per request; this is the check every paragraph must pass
 ```
 
+`tools/humanize_parallel.py` runs `send` (StealthGPT, or Slashy's Prose with `--engine prose`, which stores its rewrite in the field `prose`) and Pangram scoring in parallel, one paragraph per request.
+
 To change a paragraph that has already been applied (a typo, a wide equation, removing a phrase), use `tools/humanize_edit.py`, which edits the `.tex` file and `units.json` together; it also has the loop for reworking paragraphs that Pangram flags. An edit made only in the `.tex` file makes the paragraph look new, and `extract` renumbers unit ids on every run.
 
 New or edited draft text must go through the same loop: `extract` keeps results for unchanged paragraphs, including those whose humanized text has already been applied. Two things to know about StealthGPT:
@@ -80,4 +82,4 @@ After any change, rebuild and look at the log for `Overfull \hbox` larger than a
 ## Known TODOs (grep for `%% TODO`)
 
 - Acknowledgements should be read once more by the author before submission.
-- Pangram check (30 Nov 2026): all 411 humanized paragraphs score as human when checked one paragraph at a time (highest score 0.02; scores in `tools/humanize/units.json`, field `pangram_single`). Re-check any paragraph whose wording changes.
+- Pangram check (7 Dec 2026): all 449 humanized paragraphs score as human when checked one paragraph at a time (highest score 0.02; scores in `tools/humanize/units.json`, field `pangram_single`). Re-check any paragraph whose wording changes.

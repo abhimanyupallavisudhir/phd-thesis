@@ -96,6 +96,14 @@
   anchorcolor=MidnightBlue,
 ]{hyperref}
 \usepackage[capitalize,noabbrev]{cleveref}
+% Unique hyperref anchors for algorithm lines: algpseudocode restarts its line
+% counter in every algorithm, so without this every algorithm's line 1 gets the
+% same PDF destination (pdfTeX "destination with the same identifier").
+\makeatletter
+\newcounter{thesisalgH}
+\AddToHook{env/algorithmic/begin}{\stepcounter{thesisalgH}}
+\renewcommand{\theHALG@line}{\arabic{thesisalgH}.\arabic{ALG@line}}
+\makeatother
 
 % ============================================================
 % Draft marking.

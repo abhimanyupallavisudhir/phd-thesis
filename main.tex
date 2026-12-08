@@ -51,7 +51,11 @@
 % FRONT MATTER
 % ============================================================
 \frontmatter
+% The title page has no page number; without this it would share the anchor
+% of roman page i with the first page of the contents.
+\hypersetup{pageanchor=false}
 \input{frontmatter/titlepage.tex}
+\hypersetup{pageanchor=true}
 
 \withallchaptermacros{%
   \begingroup\nouppercasemarks
