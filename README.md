@@ -25,7 +25,7 @@ python3 tools/merge_bibs.py   # writes bib/thesis.bib (deduped by key, first win
 | `chapters/market-rl.tex` | "Market-based architectures in RL and beyond": the author's Blue Sky paper (unmarked) with the extended theory and experiments of marketic-agents-paper and -code, including the general-RL (entity-factored) results; rewritten for a general reader in Dec 2026 and draft-marked |
 | `chapters/agency.tex` | marketgrad-theory articles ("Price recursion…", "Bregman divergences…"; incl. the alignment lemma from the research notes) + marketgrad library; plus the note "Why price recursion? A Dutch book for reward" as `agency:sec:dutchbook` (draft-marked; checks in marketgrad-theory `verify/price_recursion_is_coherent.py`) |
 | Part II: Information asymmetry and scalable oversight | |
-| `chapters/infonomy.tex` | "Extrapolating Volition with Recursive Information Markets" (infonomy-paper) |
+| `chapters/infonomy.tex` | "Extrapolating Volition with Recursive Information Markets" (infonomy-paper), revised Dec 2026 (marginal value mechanism, cost of defense, fee shifting, named price, limited reading, markets, experiments); draft-marked except the author's own introduction paragraphs and implementation text. The workshop version's optimality theorem is false and is not reproduced; `infonomy:sec:earlier` (an appendix) explains this and the other changes |
 | `chapters/solib.tex` | First half: "A Benchmark for Scalable Oversight Mechanisms" (solib-paper). Second half (draft-marked): so-arena `docs/theory.md`, the library, and the working paper `docs/paper/main.tex` on conceptual reasoning (figures in `figs/solib/eic/`). The "Empirical incentive compatibility" framing at the start of that section is the author's own text and is not draft-marked |
 | Part III: Eliciting beliefs on subjective questions | |
 | `chapters/nonvf.tex` | The revised paper "Scoring agents for what is neither verifiable nor falsifiable" (nonvf-paper-succint), with the Garrabrant appendix of the long arXiv version. The long version's program market is not reproduced: its convergence claim cannot hold for a computable market, which `nonvf:sec:earlier` explains |
@@ -61,6 +61,8 @@ python3 tools/humanize.py pangram-single # the same, one paragraph per request; 
 
 `tools/humanize_parallel.py` runs `send` (StealthGPT, or Slashy's Prose with `--engine prose`, which stores its rewrite in the field `prose`) and Pangram scoring in parallel, one paragraph per request.
 
+`tools/humanize_correct.py` is for correcting rewrites against their originals: `prep` maps each rewrite onto its original's placeholders, `show` prints them side by side, and `set FILE.py` writes finals written as placeholder text and checks them.
+
 To change a paragraph that has already been applied (a typo, a wide equation, removing a phrase), use `tools/humanize_edit.py`, which edits the `.tex` file and `units.json` together; it also has the loop for reworking paragraphs that Pangram flags. An edit made only in the `.tex` file makes the paragraph look new, and `extract` renumbers unit ids on every run.
 
 New or edited draft text must go through the same loop: `extract` keeps results for unchanged paragraphs, including those whose humanized text has already been applied. Two things to know about StealthGPT:
@@ -74,7 +76,7 @@ New or edited draft text must go through the same loop: `extract` keeps results 
 The PDF is built in submission form (November 2026). Checked against the guide:
 
 - title page wording and order; contents, lists of figures and tables, acknowledgements, declaration, abstract, abbreviations, in that order, all listed in the contents;
-- abstract at most 300 words on one page (296); main text about 70,000 words excluding appendices, footnotes, tables and bibliography (limit 80,000; `detex` count per chapter); appendices about 3,000 words (limit 5,000);
+- abstract at most 300 words on one page (296); main text about 70,000 words excluding appendices, footnotes, tables and bibliography (limit 80,000); appendices (limit 5,000). Count with `python3 tools/wordcount.py PATH/TO/texcount.pl` (texcount from CTAN; excludes tables, figures, algorithms, footnotes and comments). Dec 2026: 79,522 main and 4,930 appendix words, so the margins are thin;
 - 1.5 line spacing, A4, 40 mm binding margin, page numbers at least 1.5 cm into the page, all fonts embedded.
 
 After any change, rebuild and look at the log for `Overfull \hbox` larger than about 20pt (text in the margin).

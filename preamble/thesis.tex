@@ -102,6 +102,7 @@
 \makeatletter
 \newcounter{thesisalgH}
 \AddToHook{env/algorithmic/begin}{\stepcounter{thesisalgH}}
+\providecommand{\theHALG@line}{}% not predefined by every hyperref version
 \renewcommand{\theHALG@line}{\arabic{thesisalgH}.\arabic{ALG@line}}
 \makeatother
 
