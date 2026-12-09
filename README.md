@@ -76,7 +76,7 @@ New or edited draft text must go through the same loop: `extract` keeps results 
 The PDF is built in submission form (November 2026). Checked against the guide:
 
 - title page wording and order; contents, lists of figures and tables, acknowledgements, declaration, abstract, abbreviations, in that order, all listed in the contents;
-- abstract at most 300 words on one page (296); main text about 70,000 words excluding appendices, footnotes, tables and bibliography (limit 80,000); appendices (limit 5,000). Count with `python3 tools/wordcount.py PATH/TO/texcount.pl` (texcount from CTAN; excludes tables, figures, algorithms, footnotes and comments). Dec 2026: 79,522 main and 4,930 appendix words, so the margins are thin;
+- abstract at most 300 words on one page (296); main text about 70,000 words excluding appendices, footnotes, tables and bibliography (limit 80,000); appendices (limit 5,000). Count with `python3 tools/wordcount.py PATH/TO/texcount.pl` (texcount from CTAN; excludes tables, figures, algorithms, footnotes and comments). Dec 2026: 79,578 main and 4,953 appendix words, so the margins are thin;
 - 1.5 line spacing, A4, 40 mm binding margin, page numbers at least 1.5 cm into the page, all fonts embedded.
 
 After any change, rebuild and look at the log for `Overfull \hbox` larger than about 20pt (text in the margin).
@@ -84,4 +84,4 @@ After any change, rebuild and look at the log for `Overfull \hbox` larger than a
 ## Known TODOs (grep for `%% TODO`)
 
 - Acknowledgements should be read once more by the author before submission.
-- Pangram check (7 Dec 2026): all 449 humanized paragraphs score as human when checked one paragraph at a time (highest score 0.02; scores in `tools/humanize/units.json`, field `pangram_single`). Re-check any paragraph whose wording changes.
+- Pangram check (9 Dec 2026): all 558 humanized paragraphs score as human when checked one paragraph at a time (highest score 0.19; scores in `tools/humanize/units.json`, field `pangram_single`). Re-check any paragraph whose wording changes.

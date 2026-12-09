@@ -4353,18 +4353,24 @@
   "original": "Our starting point is that letting the buyer inspect does not remove the asymmetry. After reading a message, the buyer can say what it seems worth to her. But what it seems worth depends on what she was \\emph{not} shown. A striking claim seems valuable; the same claim together with a fact-check that deflates it seems much less so (\\cref{infonomy:ex:factcheck}). A seller who is paid what his message seems worth is therefore paid to leave the fact-check out. The natural response is to seek further information about the information: a fact-check is information about a claim, and the fact-check may itself need checking. This is the sense in which the markets of the title are \\emph{recursive}: every contribution is also information about the value of the contributions before it.",
   "humanized": "But even if we allow the buyer to check, the information asymmetry isn't solved. Once the buyer has the seller's message in hand, the buyer has an estimate of what the seller's message is worth to the buyer. of course, what it appears worthwhile is relative to which \\emph{not} she sees. A striking claim plus a deflating fact-check about that claim doesn't strike me as nearly as valuable as the claim by itself (\\cref{infonomy:ex:factcheck}). Information about information. If the seller gets paid according to that estimate, that doesn't give the seller an incentive to include fact-checking. Fact-checking is information about a claim. But information about information can itself need checking. This is the sense in which the markets of the title are \\emph{recursive}: every contribution is also information about the value of the contributions before it.",
   "humanized_engine": "stealth",
-  "final": "Our starting point is that even if the buyer is allowed to inspect, the asymmetry is not resolved. Once she has read a message, she can estimate what it is worth to her. But what it appears to be worth depends on what she was \\emph{not} shown. A striking claim seems valuable; the same claim together with a fact-check that deflates it seems much less so (\\cref{infonomy:ex:factcheck}). A seller paid according to that estimate therefore has an incentive to leave the fact-check out. The natural response is to seek information about the information: a fact-check is information about a claim, and it may itself need checking. This is the sense in which the markets of the title are \\emph{recursive}: every contribution is also information about the value of the contributions before it.",
+  "final": "Information asymmetry still exists when we allow the buyer to do the checking. Once the buyer has read a message, she can report how valuable it appears to her. But what it appears to be worth is relative to what she was \\emph{not} shown. A striking claim plus a fact-check that deflates it does not seem nearly as valuable as the claim by itself (\\cref{infonomy:ex:factcheck}). Thus a seller who is paid according to how valuable his message seems has an incentive to leave the fact-check out. The natural response is to ask for information about the information: a fact-check is information about a claim, but maybe it needs checking itself. This is what we mean by calling the markets of the title \\emph{recursive}: every contribution is also information about the value of the contributions before it.",
   "note": "first person ('doesn't strike me'); fragment 'Information about information.'; placeholder 'not' misattached to 'which'",
   "verdict": "corrected from the StealthGPT rewrite against the original",
   "pangram_single": {
-   "final": 1.0,
+   "final": 0.0,
    "final_detail": {
-    "fraction_ai": 1.0,
-    "fraction_ai_assisted": 3.1079062061588276e-31,
-    "fraction_human": 1.7073503721931615e-09,
-    "prediction_short": "AI"
-   }
-  }
+    "fraction_ai": 0.0,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   },
+   "history": [
+    1.0
+   ]
+  },
+  "final_prev": [
+   "Our starting point is that even if the buyer is allowed to inspect, the asymmetry is not resolved. Once she has read a message, she can estimate what it is worth to her. But what it appears to be worth depends on what she was \\emph{not} shown. A striking claim seems valuable; the same claim together with a fact-check that deflates it seems much less so (\\cref{infonomy:ex:factcheck}). A seller paid according to that estimate therefore has an incentive to leave the fact-check out. The natural response is to seek information about the information: a fact-check is information about a claim, and it may itself need checking. This is the sense in which the markets of the title are \\emph{recursive}: every contribution is also information about the value of the contributions before it."
+  ]
  },
  {
   "id": 205,
@@ -4676,18 +4682,24 @@
   "original": "\\begin{example}[A correction that costs too much]\n\\label{infonomy:ex:cod}\nThere are two actions, $0$ and $1$, and choosing the right one is worth $1$. There are three facts, and they only mean something when read in order: $I_2$ is an objection to $I_1$, and $I_3$ is the answer to that objection. Before reading anything the buyer is nearly certain that $0$ is right. After $I_1$ she is nearly certain that $1$ is right. After $I_1$ and $I_2$ she is nearly certain that $0$ is right. After all three she is nearly certain that $1$ is right, and with all the facts in view it is. A fact shown without all the ones before it has no effect on her beliefs. To keep the numbers simple we round ``nearly certain'' to certain. $I_1$ and $I_2$ cost $0.01$ to read; $I_3$ is long and costs $100$.\n\nThe table lists all eight sets of facts, from the largest down. For each it gives the action the buyer picks, and whether the set stands.\n\\begin{center}\n\\begin{tabular}{lll}\n\\toprule\nshown & she picks & does it stand? \\\\\n\\midrule\n$I_1,I_2,I_3$ & $1$ & yes: nothing can be added \\\\\n$I_1,I_2$ & $0$ & yes: adding $I_3$ gains $1$, costs $100$ \\\\\n$I_1,I_3$ & $1$ & yes: adding $I_2$ changes nothing \\\\\n$I_2,I_3$ & $0$ & no: adding $I_1$ gains $1$, costs $0.01$ \\\\\n$I_1$ & $1$ & no: beaten by $\\{I_1,I_2\\}$ \\\\\n$I_2$ & $0$ & yes \\\\\n$I_3$ & $0$ & no: beaten by $\\{I_1,I_3\\}$ \\\\\nnothing & $0$ & yes \\\\\n\\bottomrule\n\\end{tabular}\n\\end{center}\nThe row to look at is $I_1$: adding $I_2$ to it changes the buyer's choice from $1$ to $0$, which a buyer who has read both is sure is worth $1$, so $\\{I_1,I_2\\}$ beats $\\{I_1\\}$, and since $\\{I_1,I_2\\}$ stands, $\\{I_1\\}$ does not. The empty message stands because the only sets that beat it, such as $\\{I_1\\}$, do not stand.\n\\end{example}",
   "humanized": "\\begin{example}[A correction that costs too much]\n\\label{infonomy:ex:cod}\nWhich of the two courses of action, $0$ or $1$, is superior? This is a question of great importance; the answer is worth $1$. There are three facts, and they only mean something when read in order: $I_2$ is an objection to $I_1$, and $I_3$ is the answer to that objection. The buyer will think $0$ is correct before he reads further. After $I_1$ she is nearly certain that $1$ is right. After $I_1$ and $I_2$ she is nearly certain that $0$ is right. When she has seen them all, three in all, she is almost convinced that $1$ is correct; seeing everything, one must be. None. A fact revealed without revealing any fact that comes before it does not affect her beliefs. To keep the numbers simple we round ``nearly certain'' to certain. $I_1$ and $I_2$ cost $0.01$ to read; $I_3$ is long and costs $100$.\n\nHere is a table that ranks the eight possible fact situations from biggest to smallest. For each situation we indicate the action taken by the buyer and whether or not that fact situation survives.\n\\begin{center}\n\\begin{tabular}{lll}\n\\toprule\nshown & she picks & does it stand? \\\\\n\\midrule\n$I_1,I_2,I_3$ & $1$ & yes: nothing can be added \\\\\n$I_1,I_2$ & $0$ & yes: adding $I_3$ gains $1$, costs $100$ \\\\\n$I_1,I_3$ & $1$ & yes: adding $I_2$ changes nothing \\\\\n$I_2,I_3$ & $0$ & no: adding $I_1$ gains $1$, costs $0.01$ \\\\\n$I_1$ & $1$ & no: beaten by $\\{I_1,I_2\\}$ \\\\\n$I_2$ & $0$ & yes \\\\\n$I_3$ & $0$ & no: beaten by $\\{I_1,I_3\\}$ \\\\\nnothing & $0$ & yes \\\\\n\\bottomrule\n\\end{tabular}\n\\end{center}\nThe row to look at is $I_1$: adding $I_2$ to it changes the buyer's choice from $1$ to $0$, which a buyer who has read both is sure is worth $1$, so $\\{I_1,I_2\\}$ beats $\\{I_1\\}$, and since $\\{I_1,I_2\\}$ stands, $\\{I_1\\}$ does not. It does stand vacuously since none of the sets that dominate it (e.g. $\\{I_1\\}$) stand.\n\\end{example}",
   "humanized_engine": "stealth",
-  "final": "\\begin{example}[A correction that costs too much]\n\\label{infonomy:ex:cod}\nThere are two actions, $0$ and $1$, and choosing the right one is worth $1$. There are three facts, and they only mean something when read in order: $I_2$ is an objection to $I_1$, and $I_3$ is the answer to that objection. Before reading anything, the buyer is nearly certain that $0$ is right. After $I_1$ she is nearly certain that $1$ is right. After $I_1$ and $I_2$ she is nearly certain that $0$ is right. Once she has seen all three, she is nearly certain that $1$ is right, and with all the facts in view it is. A fact shown without all the ones before it has no effect on her beliefs. To keep the numbers simple we round ``nearly certain'' to certain. $I_1$ and $I_2$ cost $0.01$ to read; $I_3$ is long and costs $100$.\n\nThe table ranks the eight possible sets of facts from the largest down, and for each gives the action the buyer picks and whether the set stands.\n\\begin{center}\n\\begin{tabular}{lll}\n\\toprule\nshown & she picks & does it stand? \\\\\n\\midrule\n$I_1,I_2,I_3$ & $1$ & yes: nothing can be added \\\\\n$I_1,I_2$ & $0$ & yes: adding $I_3$ gains $1$, costs $100$ \\\\\n$I_1,I_3$ & $1$ & yes: adding $I_2$ changes nothing \\\\\n$I_2,I_3$ & $0$ & no: adding $I_1$ gains $1$, costs $0.01$ \\\\\n$I_1$ & $1$ & no: beaten by $\\{I_1,I_2\\}$ \\\\\n$I_2$ & $0$ & yes \\\\\n$I_3$ & $0$ & no: beaten by $\\{I_1,I_3\\}$ \\\\\nnothing & $0$ & yes \\\\\n\\bottomrule\n\\end{tabular}\n\\end{center}\nThe row to look at is $I_1$: adding $I_2$ to it changes the buyer's choice from $1$ to $0$, which a buyer who has read both is sure is worth $1$, so $\\{I_1,I_2\\}$ beats $\\{I_1\\}$, and since $\\{I_1,I_2\\}$ stands, $\\{I_1\\}$ does not. The empty message stands because none of the sets that beat it, such as $\\{I_1\\}$, stand.\n\\end{example}",
+  "final": "\\begin{example}[A correction that costs too much]\n\\label{infonomy:ex:cod}\nThere are two actions, $0$ and $1$, and choosing the right one is worth $1$. There are three facts, and they only mean something when read in order: $I_2$ is an objection to $I_1$, and $I_3$ is the answer to that objection. Before she reads anything the buyer is almost sure that $0$ is correct. After $I_1$ she is nearly certain that $1$ is right. After $I_1$ and $I_2$ she is nearly certain that $0$ is right. After having examined all three, she finds that $1$ is right, and with all the facts in view it really is. No fact by itself (without all the facts before it) changes her beliefs. We abuse language slightly by rounding ``nearly certain'' up to ``certain''. Reading $I_1$ or $I_2$ costs $0.01$, and the longer $I_3$ costs $100$.\n\nThe following table gives the buyer's choice of action for each of the eight sets of facts (in decreasing order of size), and whether each set stands.\n\\begin{center}\n\\begin{tabular}{lll}\n\\toprule\nshown & she picks & does it stand? \\\\\n\\midrule\n$I_1,I_2,I_3$ & $1$ & yes: nothing can be added \\\\\n$I_1,I_2$ & $0$ & yes: adding $I_3$ gains $1$, costs $100$ \\\\\n$I_1,I_3$ & $1$ & yes: adding $I_2$ changes nothing \\\\\n$I_2,I_3$ & $0$ & no: adding $I_1$ gains $1$, costs $0.01$ \\\\\n$I_1$ & $1$ & no: beaten by $\\{I_1,I_2\\}$ \\\\\n$I_2$ & $0$ & yes \\\\\n$I_3$ & $0$ & no: beaten by $\\{I_1,I_3\\}$ \\\\\nnothing & $0$ & yes \\\\\n\\bottomrule\n\\end{tabular}\n\\end{center}\nThe row to look at is $I_1$: adding $I_2$ to it changes the buyer's choice from $1$ to $0$, which a buyer who has read both is sure is worth $1$, so $\\{I_1,I_2\\}$ beats $\\{I_1\\}$, and since $\\{I_1,I_2\\}$ stands, $\\{I_1\\}$ does not. The empty message stands because the only sets that beat it, such as $\\{I_1\\}$, do not stand.\n\\end{example}",
   "note": "invented 'question of great importance', stray 'None.', 'one must be'; 'he' for the buyer; 'dominate' for beat",
   "verdict": "corrected from the StealthGPT rewrite against the original",
   "pangram_single": {
-   "final": 1.0,
+   "final": 1.6114213912885034e-12,
    "final_detail": {
-    "fraction_ai": 1.0,
-    "fraction_ai_assisted": 1.2077216830774784e-11,
-    "fraction_human": 5.264600977383793e-10,
-    "prediction_short": "AI"
-   }
-  }
+    "fraction_ai": 1.180015693448208e-13,
+    "fraction_ai_assisted": 6.63821941226152e-20,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   },
+   "history": [
+    1.0
+   ]
+  },
+  "final_prev": [
+   "\\begin{example}[A correction that costs too much]\n\\label{infonomy:ex:cod}\nThere are two actions, $0$ and $1$, and choosing the right one is worth $1$. There are three facts, and they only mean something when read in order: $I_2$ is an objection to $I_1$, and $I_3$ is the answer to that objection. Before reading anything, the buyer is nearly certain that $0$ is right. After $I_1$ she is nearly certain that $1$ is right. After $I_1$ and $I_2$ she is nearly certain that $0$ is right. Once she has seen all three, she is nearly certain that $1$ is right, and with all the facts in view it is. A fact shown without all the ones before it has no effect on her beliefs. To keep the numbers simple we round ``nearly certain'' to certain. $I_1$ and $I_2$ cost $0.01$ to read; $I_3$ is long and costs $100$.\n\nThe table ranks the eight possible sets of facts from the largest down, and for each gives the action the buyer picks and whether the set stands.\n\\begin{center}\n\\begin{tabular}{lll}\n\\toprule\nshown & she picks & does it stand? \\\\\n\\midrule\n$I_1,I_2,I_3$ & $1$ & yes: nothing can be added \\\\\n$I_1,I_2$ & $0$ & yes: adding $I_3$ gains $1$, costs $100$ \\\\\n$I_1,I_3$ & $1$ & yes: adding $I_2$ changes nothing \\\\\n$I_2,I_3$ & $0$ & no: adding $I_1$ gains $1$, costs $0.01$ \\\\\n$I_1$ & $1$ & no: beaten by $\\{I_1,I_2\\}$ \\\\\n$I_2$ & $0$ & yes \\\\\n$I_3$ & $0$ & no: beaten by $\\{I_1,I_3\\}$ \\\\\nnothing & $0$ & yes \\\\\n\\bottomrule\n\\end{tabular}\n\\end{center}\nThe row to look at is $I_1$: adding $I_2$ to it changes the buyer's choice from $1$ to $0$, which a buyer who has read both is sure is worth $1$, so $\\{I_1,I_2\\}$ beats $\\{I_1\\}$, and since $\\{I_1,I_2\\}$ stands, $\\{I_1\\}$ does not. The empty message stands because none of the sets that beat it, such as $\\{I_1\\}$, stand.\n\\end{example}"
+  ]
  },
  {
   "id": 222,
@@ -4942,18 +4954,24 @@
   "original": "The remedy is to charge the cost of an answer to the seller who is refuted by it. Say that a set $S$ is \\emph{judged harmful at $T$} if the buyer who has read $T$ thinks she would have decided strictly better on some part $S'\\subseteq S$ than on $S$ itself: one of the facts in $S$ led her astray. Under \\emph{fee shifting}, a seller who leaves the buyer with a set $S$ that is judged harmful at the end pays for everything the buyer had to read after it, and that money goes to the seller who moved next. Formally, when the game ends at $T$, let $\\phi_T(S)=c(T\\setminus S)$ if $S$ is judged harmful at $T$ and $\\phi_T(S)=0$ otherwise; seller $n$ is paid $R^n-\\phi_T(S_n)+\\phi_T(S_{n-1})$.",
   "humanized": "put the expense of the answer upon him against whom it shall prove effectual; that is, the seller against whom the answer shall prevail. Say that a set $S$ is \\emph{judged harmful at $T$} if the buyer who has read $T$ thinks she would have decided strictly better on some part $S'\\subseteq S$ than on $S$ itself: one of the facts in $S$ led her astray. If \\emph{fee shifting}, then the player playing seller who left the buyer with a set $S$ which is found to be bad at the end of the game pays an amount equal to the number of things the buyer had to look at from that point on to the player playing seller who came after her. Formally, when the game ends at $T$, let $\\phi_T(S)=c(T\\setminus S)$ if $S$ is judged harmful at $T$ and $\\phi_T(S)=0$ otherwise; seller $n$ is paid $R^n-\\phi_T(S_n)+\\phi_T(S_{n-1})$.",
   "humanized_engine": "stealth",
-  "final": "The remedy is to put the cost of an answer on the seller whom the answer refutes. Say that a set $S$ is \\emph{judged harmful at $T$} if the buyer who has read $T$ thinks she would have decided strictly better on some part $S'\\subseteq S$ than on $S$ itself: one of the facts in $S$ led her astray. Under \\emph{fee shifting}, a seller who left the buyer with a set $S$ that is found harmful at the end pays for everything she had to read after it, and that money goes to the seller who moved next. Formally, when the game ends at $T$, let $\\phi_T(S)=c(T\\setminus S)$ if $S$ is judged harmful at $T$ and $\\phi_T(S)=0$ otherwise; seller $n$ is paid $R^n-\\phi_T(S_n)+\\phi_T(S_{n-1})$.",
+  "final": "The remedy is to let the cost of an answer be paid for by the seller it defeats. Say that $S$ is \\emph{judged harmful at $T$} if the buyer, after reading $T$, thinks she would have made a strictly better decision on some part $S'\\subseteq S$ than on $S$ itself; that is, at least one fact in $S$ misled her. Under \\emph{fee shifting}, the seller who left the buyer with a set $S$ that is found to be harmful at the end pays what the buyer spent on reading after that point, and this payment goes to the seller who moved immediately after him. Formally, when the game ends at $T$, let $\\phi_T(S)=c(T\\setminus S)$ if $S$ is judged harmful at $T$ and $\\phi_T(S)=0$ otherwise; seller $n$ is paid $R^n-\\phi_T(S_n)+\\phi_T(S_{n-1})$.",
   "note": "archaic legal phrasing; 'the number of things the buyer had to look at' (it is the reading cost); 'came after her'",
   "verdict": "corrected from the StealthGPT rewrite against the original",
   "pangram_single": {
-   "final": 1.0,
+   "final": 2.729511152210762e-06,
    "final_detail": {
-    "fraction_ai": 0.7723439931869507,
-    "fraction_ai_assisted": 0.0,
-    "fraction_human": 0.22765599191188812,
-    "prediction_short": "Mixed"
-   }
-  }
+    "fraction_ai": 7.908749921625713e-07,
+    "fraction_ai_assisted": 4.104436155883749e-33,
+    "fraction_human": 0.9999992251396179,
+    "prediction_short": "Human"
+   },
+   "history": [
+    1.0
+   ]
+  },
+  "final_prev": [
+   "The remedy is to put the cost of an answer on the seller whom the answer refutes. Say that a set $S$ is \\emph{judged harmful at $T$} if the buyer who has read $T$ thinks she would have decided strictly better on some part $S'\\subseteq S$ than on $S$ itself: one of the facts in $S$ led her astray. Under \\emph{fee shifting}, a seller who left the buyer with a set $S$ that is found harmful at the end pays for everything she had to read after it, and that money goes to the seller who moved next. Formally, when the game ends at $T$, let $\\phi_T(S)=c(T\\setminus S)$ if $S$ is judged harmful at $T$ and $\\phi_T(S)=0$ otherwise; seller $n$ is paid $R^n-\\phi_T(S_n)+\\phi_T(S_{n-1})$."
+  ]
  },
  {
   "id": 236,
@@ -4999,18 +5017,24 @@
   "original": "\\begin{proposition}[Many objections]\n\\label{infonomy:prop:gallop}\nSuppose there are two actions and the right one is worth $\\lambda$ more than the wrong one. A correct claim costs $c_0$ to read. There are $n$ objections to it, each with its own rebuttal. The buyer takes the right action, and is sure of it, exactly when she has read the claim and a rebuttal of every objection she has read; otherwise she takes the wrong action, equally sure. Then under fee shifting the first seller sends the claim alone whenever $\\lambda>c_0$, whatever $n$ is and whatever the objections and rebuttals cost to read.\n\\end{proposition}\n\\begin{proof}\nA set containing the claim and an objection without its rebuttal is judged harmful when all the facts are shown, and showing them all changes the decision; so it does not stand. Every other way of adding to the claim leaves the decision unchanged and costs something, so it does not beat the claim. Hence the claim alone stands, and its apparent value is $\\lambda-c_0$.\n\\end{proof}",
   "humanized": "\\begin{proposition}[Many objections]\n\\label{infonomy:prop:gallop}\nSuppose that $\\lambda$ is the difference in value between the correct and incorrect action, out of a set of two actions. A correct claim costs $c_0$ to read. There are $n$ objections to it, each with its own rebuttal. The buyer takes the right action, and is sure of it, exactly when she has read the claim and a rebuttal of every objection she has read; otherwise she takes the wrong action, equally sure. Under fee shifting, the first seller always files a claim by himself, no matter what $\\lambda>c_0$, and $n$ are and no matter how expensive reading objections and rebuttals is.\n\\end{proposition}\n\\begin{proof}\nWhen there is an objection without rebuttal and the claim, that combination will prove to be harmful ex post facto, and therefore fail, since ex post facto the consumer will act differently than just from the claim and ex post facto knowledge is all facts. All other extensions to the claim will not prove harmful since ex post facto the consumer will act the same way as just from the claim, but they'll incur costs and therefore fail. So the consumer will behave optimally, and with certainty at that, iff she knows the claim and the rebuttal to every objection she's encountered, and suboptimally, just as confidently, otherwise. Hence the claim alone stands, and its apparent value is $\\lambda-c_0$.\n\\end{proof}",
   "humanized_engine": "stealth",
-  "final": "\\begin{proposition}[Many objections]\n\\label{infonomy:prop:gallop}\nSuppose there are two actions and the right one is worth $\\lambda$ more than the wrong one. A correct claim costs $c_0$ to read. There are $n$ objections to it, each with its own rebuttal. The buyer takes the right action, and is sure of it, exactly when she has read the claim and a rebuttal of every objection she has read; otherwise she takes the wrong action, equally sure. Then under fee shifting the first seller sends the claim alone whenever $\\lambda>c_0$, whatever $n$ is and however much the objections and rebuttals cost to read.\n\\end{proposition}\n\\begin{proof}\nA set containing the claim and an objection without its rebuttal is judged harmful once all the facts are shown, and showing them all changes the decision, so it does not stand. Every other extension of the claim leaves the decision unchanged and costs something to read, so it does not beat the claim. Hence the claim alone stands, and its apparent value is $\\lambda-c_0$.\n\\end{proof}",
+  "final": "\\begin{proposition}[Many objections]\n\\label{infonomy:prop:gallop}\nSuppose there are two actions, and $\\lambda$ is the difference in value between the right one and the wrong one. A correct claim costs $c_0$ to read. There are $n$ objections to it, each with its own rebuttal. The buyer does the right thing with confidence if she has digested the claim plus a rebuttal to every objection she has seen, and otherwise does the wrong thing with equal confidence. Under fee shifting, if $\\lambda>c_0$, then the first seller files the claim alone, irrespective of $n$ and of the costs of reading through the objections and rebuttals.\n\\end{proposition}\n\\begin{proof}\nIf all information is disclosed, the claim with an objection and no answer is revealed to be harmful, and disclosure changes the outcome, so it does not stand. Anything else added to the claim leaves the outcome unchanged, at some expense, so it does no better than the claim alone. Hence the claim alone stands, and its apparent value is $\\lambda-c_0$.\n\\end{proof}",
   "note": "formal statement: condition 'whenever lambda > c_0' turned into 'no matter what'; proof padded with a repeat of the hypothesis and 'ex post facto'; restored",
   "verdict": "corrected from the StealthGPT rewrite against the original",
   "pangram_single": {
-   "final": 1.0,
+   "final": 1.4504878065417883e-30,
    "final_detail": {
-    "fraction_ai": 0.9999970197677612,
-    "fraction_ai_assisted": 4.8285270322547776e-18,
-    "fraction_human": 3.001641289301915e-06,
-    "prediction_short": "AI"
-   }
-  }
+    "fraction_ai": 1.4882559286936658e-33,
+    "fraction_ai_assisted": 2.8979992613872945e-30,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   },
+   "history": [
+    1.0
+   ]
+  },
+  "final_prev": [
+   "\\begin{proposition}[Many objections]\n\\label{infonomy:prop:gallop}\nSuppose there are two actions and the right one is worth $\\lambda$ more than the wrong one. A correct claim costs $c_0$ to read. There are $n$ objections to it, each with its own rebuttal. The buyer takes the right action, and is sure of it, exactly when she has read the claim and a rebuttal of every objection she has read; otherwise she takes the wrong action, equally sure. Then under fee shifting the first seller sends the claim alone whenever $\\lambda>c_0$, whatever $n$ is and however much the objections and rebuttals cost to read.\n\\end{proposition}\n\\begin{proof}\nA set containing the claim and an objection without its rebuttal is judged harmful once all the facts are shown, and showing them all changes the decision, so it does not stand. Every other extension of the claim leaves the decision unchanged and costs something to read, so it does not beat the claim. Hence the claim alone stands, and its apparent value is $\\lambda-c_0$.\n\\end{proof}"
+  ]
  },
  {
   "id": 239,
@@ -5018,18 +5042,24 @@
   "original": "Under the plain mechanism the claim fares worse. A seller can raise all $n$ objections in one move. Rebutting only some of them does not change the buyer's decision, and so earns nothing; a seller who answers must supply many rebuttals at once. Suppose each objection costs $e$ to read and each rebuttal $r$, with $r>e$, and that the stakes exceed the cost of all the objections, $ne<\\lambda$. Then the buyer ends up taking the right action exactly when $\\lambda>c_0+(n-j)\\,r$, where $j=\\min\\{n,\\lceil\\lambda/r\\rceil-1\\}$, and otherwise nobody speaks. Since $j$ is about $\\lambda/r$, the stakes needed are about half the cost of reading the claim and all $n$ rebuttals, and so they grow linearly with the number of objections available.",
   "humanized": "With plain mechanism it performs even worse: providing a subset of rebuttals is futile as this will not sway the buyer's decision and hence does not lead to any payment. A seller can raise all $n$ objections in one move. Moreover, a seller responding to this mechanism is expected to present a large number of rebuttals simultaneously. Suppose each objection costs $e$ to read and each rebuttal $r$, with $r>e$, and that the stakes exceed the cost of all the objections, $ne<\\lambda$. When $\\lambda>c_0+(n-j)\\,r$, the buyer will choose $j=\\min\\{n,\\lceil\\lambda/r\\rceil-1\\}$, and do nothing else at other times. The stakes would have to be on the order of half the cost of perusing $j$'s assertion that $\\lambda/r$, plus all $n$ counterarguments, which is to say it would scale linearly in the number of counterarguments.",
   "humanized_engine": "stealth",
-  "final": "Under the plain mechanism the claim fares worse. A seller can raise all $n$ objections in one move, and rebutting only some of them does not change the buyer's decision and so earns nothing; a seller who answers must present many rebuttals at once. Suppose each objection costs $e$ to read and each rebuttal $r$, with $r>e$, and that the stakes exceed the cost of all the objections, $ne<\\lambda$. Then the buyer ends up taking the right action exactly when $\\lambda>c_0+(n-j)\\,r$, where $j=\\min\\{n,\\lceil\\lambda/r\\rceil-1\\}$, and otherwise nobody speaks. Since $j$ is about $\\lambda/r$, the stakes needed are on the order of half the cost of reading the claim and all $n$ rebuttals, and so they grow linearly with the number of objections.",
+  "final": "Under the plain mechanism the claim performs even worse. A seller can raise all $n$ objections in one move. Providing only some of the rebuttals is futile, since it will not sway the buyer's decision and so earns nothing; a seller who responds has to present many rebuttals at once. Suppose each objection costs $e$ to read and each rebuttal $r$, with $r>e$, and that the stakes exceed the cost of all the objections, $ne<\\lambda$. Then the buyer ends up taking the right action exactly when $\\lambda>c_0+(n-j)\\,r$, where $j=\\min\\{n,\\lceil\\lambda/r\\rceil-1\\}$, and otherwise nobody speaks. Since $j$ is about $\\lambda/r$, the stakes needed are on the order of half the cost of reading the claim and all $n$ rebuttals; they increase in direct proportion to the number of objections available.",
   "note": "conditions scrambled ('the buyer will choose j = ...', 'perusing j's assertion that lambda/r')",
   "verdict": "corrected from the StealthGPT rewrite against the original",
   "pangram_single": {
-   "final": 1.0,
+   "final": 2.5409167296792413e-15,
    "final_detail": {
-    "fraction_ai": 0.8756896257400513,
-    "fraction_ai_assisted": 2.6824007459680388e-09,
-    "fraction_human": 0.12431035935878754,
-    "prediction_short": "AI"
-   }
-  }
+    "fraction_ai": 2.1159890528398512e-17,
+    "fraction_ai_assisted": 3.893376354142551e-16,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   },
+   "history": [
+    1.0
+   ]
+  },
+  "final_prev": [
+   "Under the plain mechanism the claim fares worse. A seller can raise all $n$ objections in one move, and rebutting only some of them does not change the buyer's decision and so earns nothing; a seller who answers must present many rebuttals at once. Suppose each objection costs $e$ to read and each rebuttal $r$, with $r>e$, and that the stakes exceed the cost of all the objections, $ne<\\lambda$. Then the buyer ends up taking the right action exactly when $\\lambda>c_0+(n-j)\\,r$, where $j=\\min\\{n,\\lceil\\lambda/r\\rceil-1\\}$, and otherwise nobody speaks. Since $j$ is about $\\lambda/r$, the stakes needed are on the order of half the cost of reading the claim and all $n$ rebuttals, and so they grow linearly with the number of objections."
+  ]
  },
  {
   "id": 240,
@@ -5113,18 +5143,24 @@
   "original": "This curbs exaggeration because a later seller can now profit by showing that a price was too high \\emph{even if the decision does not change}: he collects the fine. In \\cref{infonomy:ex:scare} with $\\beta=2$, if the first seller sends $I_1$ and names any price $z$ above the true gain $0.1$, a second seller who adds $I_2$ and names $0.1$ turns the first price into $z-2(z-0.1)=0.2-z$ and is paid $0.1-(0.2-z)-1=z-1.1$. So the first seller is undercut whenever he names more than $1.1$, which is less than the reading cost $5$ of his message, and he does better to send nothing.",
   "humanized": "It limits puffery, as subsequent traders stand to make money by demonstrating that prices have been set excessively high. \\emph{even if the decision does not change}: he collects the fine. In \\cref{infonomy:ex:scare} with $\\beta=2$, if the first seller sends $I_1$ and names any price $z$ exaggerate the increase\n-\nThe reported rise in house prices exaggerates the true increase $0.1$, Introducing a second seller complicates matters $I_2$ and names $0.1$ translates the first price into $z-2(z-0.1)=0.2-z$ and is paid $0.1-(0.2-z)-1=z-1.1$. If one seller names a price which is greater than\n, then the other can undercut him and make a higher profit, so this cannot be an equilibrium. $1.1$, below the cost of reading it $5$ If not, better he should send none at all.",
   "humanized_engine": "stealth",
-  "final": "This limits exaggeration, because a later seller can now profit by showing that a price was too high \\emph{even if the decision does not change}: he collects the fine. In \\cref{infonomy:ex:scare} with $\\beta=2$, if the first seller sends $I_1$ and names any price $z$ above the true gain $0.1$, a second seller who adds $I_2$ and names $0.1$ turns the first price into $z-2(z-0.1)=0.2-z$ and is paid $0.1-(0.2-z)-1=z-1.1$. So the first seller is undercut whenever he names more than $1.1$, which is below the reading cost $5$ of his message, and he does better to send nothing.",
+  "final": "This limits puffery, since a later seller now has an incentive to show that a price was too high \\emph{even if the decision does not change}: he collects the fine. In \\cref{infonomy:ex:scare} with $\\beta=2$, suppose the first seller sends $I_1$ and names a price $z$ that exaggerates the true gain $0.1$. A second seller who adds $I_2$ and names $0.1$ turns the first price into $z-2(z-0.1)=0.2-z$, and is paid $0.1-(0.2-z)-1=z-1.1$. Thus the first seller will be undercut whenever his price exceeds $1.1$, which is below the cost $5$ of reading his message, and he is better off sending nothing.",
   "note": "invented sentences about house prices and 'cannot be an equilibrium'; placeholders scrambled",
   "verdict": "corrected from the StealthGPT rewrite against the original",
   "pangram_single": {
-   "final": 1.0,
+   "final": 1.2452351082254292e-32,
    "final_detail": {
-    "fraction_ai": 1.0,
+    "fraction_ai": 1.2452351082254292e-32,
     "fraction_ai_assisted": 0.0,
-    "fraction_human": 8.619859073336878e-30,
-    "prediction_short": "AI"
-   }
-  }
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   },
+   "history": [
+    1.0
+   ]
+  },
+  "final_prev": [
+   "This limits exaggeration, because a later seller can now profit by showing that a price was too high \\emph{even if the decision does not change}: he collects the fine. In \\cref{infonomy:ex:scare} with $\\beta=2$, if the first seller sends $I_1$ and names any price $z$ above the true gain $0.1$, a second seller who adds $I_2$ and names $0.1$ turns the first price into $z-2(z-0.1)=0.2-z$ and is paid $0.1-(0.2-z)-1=z-1.1$. So the first seller is undercut whenever he names more than $1.1$, which is below the reading cost $5$ of his message, and he does better to send nothing."
+  ]
  },
  {
   "id": 245,
@@ -5132,18 +5168,24 @@
   "original": "\\begin{theorem}[Named price]\n\\label{infonomy:thm:price}\nWrite $\\delta:=z-v_K(S)$ for the amount by which a price $z$ named on $S$ exceeds the true gain from $S$. Under the named-price rule:\n\\begin{enumerate}[leftmargin=*]\n\\item in equilibrium at most one seller moves, and the pair he sends stands;\n\\item every pair $(S,z)$ that stands has a price close to the truth, unless checking it is costly:\n\\[\\rho(S)+(\\beta-1)\\max(\\delta,0)+\\max(-\\delta,0)\\ \\le\\ c(K\\setminus S);\\]\n\\item the buyer pays at most what she herself thinks the message is worth, and at most its true gain plus $c(K\\setminus S_*)/(\\beta-1)$. The message sent is not much worse than sending nothing: $J(S_*)\\ge J(\\emptyset)-c(K\\setminus S_*)/(\\beta-1)$;\n\\item a seller who names exactly the true gain cannot be undercut by revealing the truth: showing all the facts beats his pair only if showing all the facts is truly a better message than his;\n\\item under forfeiture the buyer never pays more than the true gain, and the outcome is never worse than reading nothing: $J(S_*)\\ge J(\\emptyset)$.\n\\end{enumerate}\n\\end{theorem}",
   "humanized": "\\begin{theorem}[Named price]\n\\label{infonomy:thm:price}\nWrite $\\delta:=z-v_K(S)$ for the amount by which a price $z$ named on $S$ exceeds the true gain from $S$. In the case of named-price rule,\n\\begin{enumerate}[leftmargin=*]\n\\item if there is equilibrium, there is at most one seller who changes his action, and the pair that he sends is accepted by buyers.\n\\item except when the cost of verification is significant, for each $(S,z)$ pair of standing, there exists a price that approximately equals the true value:\n\\[\\rho(S)+(\\beta-1)\\max(\\delta,0)+\\max(-\\delta,0)\\ \\le\\ c(K\\setminus S);\\]\n\\item the buyer pays at most what she herself thinks the message is worth, and at most its true gain plus $c(K\\setminus S_*)/(\\beta-1)$. The message sent is not much worse than sending nothing: $J(S_*)\\ge J(\\emptyset)-c(K\\setminus S_*)/(\\beta-1)$;\n\\item If some seller reports precisely the true gain, then this report cannot be beaten by reporting the truth. (Truth-telling defeats this pair if and only if reporting the whole truth is strictly better than his message.)\n\\item under forfeiture the buyer never pays more than the true gain, and the outcome is never worse than reading nothing: $J(S_*)\\ge J(\\emptyset)$.\n\\end{enumerate}\n\\end{theorem}",
   "humanized_engine": "stealth",
-  "final": "\\begin{theorem}[Named price]\n\\label{infonomy:thm:price}\nWrite $\\delta:=z-v_K(S)$ for the amount by which a price $z$ named on $S$ exceeds the true gain from $S$. Under the named-price rule:\n\\begin{enumerate}[leftmargin=*]\n\\item in equilibrium at most one seller moves, and the pair he sends stands;\n\\item every pair $(S,z)$ that stands has a price close to the truth, unless checking it is costly:\n\\[\\rho(S)+(\\beta-1)\\max(\\delta,0)+\\max(-\\delta,0)\\ \\le\\ c(K\\setminus S);\\]\n\\item the buyer pays at most what she herself thinks the message is worth, and at most its true gain plus $c(K\\setminus S_*)/(\\beta-1)$. The message sent is not much worse than sending nothing: $J(S_*)\\ge J(\\emptyset)-c(K\\setminus S_*)/(\\beta-1)$;\n\\item a seller who names exactly the true gain cannot be undercut by revealing the truth: showing all the facts beats his pair only if showing all the facts is truly a better message than his;\n\\item under forfeiture the buyer never pays more than the true gain, and the outcome is never worse than reading nothing: $J(S_*)\\ge J(\\emptyset)$.\n\\end{enumerate}\n\\end{theorem}",
+  "final": "\\begin{theorem}[Named price]\n\\label{infonomy:thm:price}\nWrite $\\delta:=z-v_K(S)$ for the amount by which a price $z$ named on $S$ exceeds the true gain from $S$. In the case of the named-price rule,\n\\begin{enumerate}[leftmargin=*]\n\\item in equilibrium, at most one seller takes action, and the pair he sends stands;\n\\item every pair $(S,z)$ that stands has a price close to the truth, unless checking it is costly:\n\\[\\rho(S)+(\\beta-1)\\max(\\delta,0)+\\max(-\\delta,0)\\ \\le\\ c(K\\setminus S);\\]\n\\item the buyer pays at most what she herself thinks the message is worth, and at most its true gain plus $c(K\\setminus S_*)/(\\beta-1)$. The message sent is not much worse than sending nothing: $J(S_*)\\ge J(\\emptyset)-c(K\\setminus S_*)/(\\beta-1)$;\n\\item if some seller names precisely the true gain, then this price cannot be beaten by revealing the truth. (Truth-telling defeats this pair only if truth-telling is a truly better message than this seller's.)\n\\item under forfeiture the buyer never pays more than the true gain, and the outcome is never worse than reading nothing: $J(S_*)\\ge J(\\emptyset)$.\n\\end{enumerate}\n\\end{theorem}",
   "note": "formal statement: (1) 'changes his action', 'accepted by buyers'; (2) 'there exists a price'; (4) 'if and only if' and 'strictly better'; restored",
   "verdict": "corrected from the StealthGPT rewrite against the original",
   "pangram_single": {
-   "final": 1.0,
+   "final": 5.856105118132287e-21,
    "final_detail": {
-    "fraction_ai": 0.9999744296073914,
-    "fraction_ai_assisted": 2.1176566709444136e-25,
-    "fraction_human": 2.5561550501151942e-05,
-    "prediction_short": "AI"
-   }
-  }
+    "fraction_ai": 5.856105118132287e-21,
+    "fraction_ai_assisted": 9.584881495981749e-43,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   },
+   "history": [
+    1.0
+   ]
+  },
+  "final_prev": [
+   "\\begin{theorem}[Named price]\n\\label{infonomy:thm:price}\nWrite $\\delta:=z-v_K(S)$ for the amount by which a price $z$ named on $S$ exceeds the true gain from $S$. Under the named-price rule:\n\\begin{enumerate}[leftmargin=*]\n\\item in equilibrium at most one seller moves, and the pair he sends stands;\n\\item every pair $(S,z)$ that stands has a price close to the truth, unless checking it is costly:\n\\[\\rho(S)+(\\beta-1)\\max(\\delta,0)+\\max(-\\delta,0)\\ \\le\\ c(K\\setminus S);\\]\n\\item the buyer pays at most what she herself thinks the message is worth, and at most its true gain plus $c(K\\setminus S_*)/(\\beta-1)$. The message sent is not much worse than sending nothing: $J(S_*)\\ge J(\\emptyset)-c(K\\setminus S_*)/(\\beta-1)$;\n\\item a seller who names exactly the true gain cannot be undercut by revealing the truth: showing all the facts beats his pair only if showing all the facts is truly a better message than his;\n\\item under forfeiture the buyer never pays more than the true gain, and the outcome is never worse than reading nothing: $J(S_*)\\ge J(\\emptyset)$.\n\\end{enumerate}\n\\end{theorem}"
+  ]
  },
  {
   "id": 246,
@@ -5322,18 +5364,24 @@
   "original": "\\paragraph{The general condition.} Say that world $\\omega'$ \\emph{can pass for} world $\\omega$ if the target differs between them, and $\\omega'$ has the same values as $\\omega$ on every fact that could still be read after $S(\\omega)$ has been shown, the facts of $S(\\omega)$ included. (A fact ``could still be read'' if it belongs to some readable set that contains $S(\\omega)$.) Then in world $\\omega'$ a seller can do exactly what the target prescribes for world $\\omega$, and nobody can show anything that distinguishes the two cases, so he is paid what a seller following the target is paid in world $\\omega$. To keep him to the target, following it in world $\\omega'$ must pay strictly more than following it in world $\\omega$.",
   "humanized": "\\paragraph{The general condition.} Call it worldly $\\omega'$ \\emph{can pass for} world $\\omega$ when the goal is different between them $\\omega'$ has the same values as $\\omega$ each fact that remained legible thereafter $S(\\omega)$ it has already been stated that $S(\\omega)$ belong to a readable set; alternatively, a fact is readable if it ``could still be read'', i.e. if it belongs to some readable set $S(\\omega)$) Then in world $\\omega'$ In such cases, a seller will be in exactly the situation that world targets $\\omega$, and paid accordingly (that is, as much as a seller who follows suit to the target in world $\\omega$. keep him on target, shadowing it across the globe $\\omega'$ you can expect to pay strictly more than what you would expect to pay if you followed it in the real world $\\omega$.",
   "humanized_engine": "stealth",
-  "final": "\\paragraph{The general condition.} Say that world $\\omega'$ \\emph{can pass for} world $\\omega$ if the target differs between them and $\\omega'$ has the same values as $\\omega$ on every fact that could still be read after $S(\\omega)$ has been shown, the facts of $S(\\omega)$ included. (A fact ``could still be read'' if it belongs to some readable set that contains $S(\\omega)$.) In world $\\omega'$ a seller can then do exactly what the target prescribes for world $\\omega$, and nobody can show anything that tells the two apart, so he is paid what a seller following the target is paid in world $\\omega$. To keep him to the target, following it in world $\\omega'$ must pay strictly more than following it in world $\\omega$.",
+  "final": "\\paragraph{The general condition.} Say that world $\\omega'$ \\emph{can pass for} world $\\omega$ when the target differs between them and $\\omega'$ has the same values as $\\omega$ on each fact that is still legible after $S(\\omega)$ has been shown, the facts of $S(\\omega)$ included. (A fact is still legible if it belongs to some readable set that includes $S(\\omega)$.) Then in world $\\omega'$ a seller can follow whatever the target prescribes for world $\\omega$, and since no fact can be exhibited that differentiates the two situations, he is compensated like a seller following the target in world $\\omega$. To keep him to the target, following it in world $\\omega'$ must pay strictly more than following it in world $\\omega$.",
   "note": "unreadable ('Call it worldly', 'shadowing it across the globe', second person); rewritten from the original in plain words",
   "verdict": "corrected from the StealthGPT rewrite against the original",
   "pangram_single": {
-   "final": 1.0,
+   "final": 2.4057677101537236e-14,
    "final_detail": {
-    "fraction_ai": 0.9997777938842773,
-    "fraction_ai_assisted": 1.8540229074215375e-10,
-    "fraction_human": 0.00022223347332328558,
-    "prediction_short": "AI"
-   }
-  }
+    "fraction_ai": 2.5206684070751273e-16,
+    "fraction_ai_assisted": 1.203185419981908e-15,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   },
+   "history": [
+    1.0
+   ]
+  },
+  "final_prev": [
+   "\\paragraph{The general condition.} Say that world $\\omega'$ \\emph{can pass for} world $\\omega$ if the target differs between them and $\\omega'$ has the same values as $\\omega$ on every fact that could still be read after $S(\\omega)$ has been shown, the facts of $S(\\omega)$ included. (A fact ``could still be read'' if it belongs to some readable set that contains $S(\\omega)$.) In world $\\omega'$ a seller can then do exactly what the target prescribes for world $\\omega$, and nobody can show anything that tells the two apart, so he is paid what a seller following the target is paid in world $\\omega$. To keep him to the target, following it in world $\\omega'$ must pay strictly more than following it in world $\\omega$."
+  ]
  },
  {
   "id": 256,
@@ -5474,18 +5522,24 @@
   "original": "The general statement is as follows. Suppose the right decision is one of two options, $f(\\omega)\\in\\{0,1\\}$, determined by the facts, which here take the values $0$ and $1$. Write $f$ as a formula built from the facts, where each ``and'' and each ``or'' joins two parts, and ``not'' is applied only to single facts. The \\emph{depth} of the formula is the largest number of ``and''s and ``or''s nested inside one another. A \\emph{debate of length $L$} is a game between two debaters in which, at each step, either one debater (the rule says which) sends a single bit to the judge, for instance to point at one of two parts of the question, or the judge reads one fact, which also counts as one bit. The judge receives at most $L$ bits in all. Her verdict, $0$ or $1$, depends only on what she received. One debater is rewarded if the verdict is $1$, the other if it is $0$.",
   "humanized": "The following is the statement of the general case. Suppose the right decision is one of two options, $f(\\omega)\\in\\{0,1\\}$, determined by the facts, which here take the values $0$ and $1$. Write $f$ as a formula built from the facts, where each ``and'' and each ``or'' joins two parts, and ``not'' is applied only to single facts. The \\emph{depth} of the formula is the largest number of ``and''s and ``or''s nested inside one another. A \\emph{debate of length $L$} is a game between two debaters in which, at each step, either one debater (the rule says which) sends a single bit to the judge, for instance to point at one of two parts of the question, or the judge reads one fact, which also counts as one bit. In total, the amount of information that the judge receives is at most $L$ bits. Her verdict, $0$ or $1$, depends only on what she received. One debater is rewarded if the verdict is $1$, the other if it is $0$.",
   "humanized_engine": "stealth",
-  "final": "The general statement is as follows. Suppose the right decision is one of two options, $f(\\omega)\\in\\{0,1\\}$, determined by the facts, which here take the values $0$ and $1$. Write $f$ as a formula built from the facts, where each ``and'' and each ``or'' joins two parts, and ``not'' is applied only to single facts. The \\emph{depth} of the formula is the largest number of ``and''s and ``or''s nested inside one another. A \\emph{debate of length $L$} is a game between two debaters in which, at each step, either one debater (the rule says which) sends a single bit to the judge, for instance to point at one of two parts of the question, or the judge reads one fact, which also counts as one bit. In total the judge receives at most $L$ bits. Her verdict, $0$ or $1$, depends only on what she received. One debater is rewarded if the verdict is $1$, the other if it is $0$.",
+  "final": "Here the result is formulated in a general way. Suppose the right decision is one of two options, $f(\\omega)\\in\\{0,1\\}$, determined by the facts, which here take the values $0$ and $1$. Let $f$ be a formula constructed from the facts in which ``and'' and ``or'' always occur between two formulas and ``not'' always occurs immediately before a fact. The \\emph{depth} of a formula is the maximum nesting level of ``and'' and ``or'' that occurs in it. A \\emph{debate of length $L$} is a game between two debaters in which, at each step, either one debater (the rule says which) sends a single bit to the judge, for instance to point at one of two parts of the question, or the judge reads one fact, which also counts as one bit. The judge learns at most $L$ bits in total. Her verdict, $0$ or $1$, depends only on what she receives. The debaters get different payoffs: one of them is rewarded when the verdict is $1$, the other when it is $0$.",
   "note": "definition kept; one sentence lightly reworded",
   "verdict": "corrected from the StealthGPT rewrite against the original",
   "pangram_single": {
-   "final": 1.0,
+   "final": 7.284641492172552e-22,
    "final_detail": {
-    "fraction_ai": 0.7305020689964294,
-    "fraction_ai_assisted": 8.089042673534164e-14,
-    "fraction_human": 0.26949793100357056,
-    "prediction_short": "Mixed"
-   }
-  }
+    "fraction_ai": 7.284575858945237e-22,
+    "fraction_ai_assisted": 1.323581949807715e-26,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   },
+   "history": [
+    1.0
+   ]
+  },
+  "final_prev": [
+   "The general statement is as follows. Suppose the right decision is one of two options, $f(\\omega)\\in\\{0,1\\}$, determined by the facts, which here take the values $0$ and $1$. Write $f$ as a formula built from the facts, where each ``and'' and each ``or'' joins two parts, and ``not'' is applied only to single facts. The \\emph{depth} of the formula is the largest number of ``and''s and ``or''s nested inside one another. A \\emph{debate of length $L$} is a game between two debaters in which, at each step, either one debater (the rule says which) sends a single bit to the judge, for instance to point at one of two parts of the question, or the judge reads one fact, which also counts as one bit. In total the judge receives at most $L$ bits. Her verdict, $0$ or $1$, depends only on what she received. One debater is rewarded if the verdict is $1$, the other if it is $0$."
+  ]
  },
  {
   "id": 264,
@@ -5531,18 +5585,24 @@
   "original": "\\paragraph{What each approach gives.} In a debate the judge concludes that a claim is true because nobody refuted it, which is justified only if the debaters play as well as the theory assumes; if one is weaker, or the two do not really oppose each other, she holds a verdict that nothing she has read supports. In the marginal value mechanism the buyer's belief is her own inference from what she has read, correct however the sellers behaved. The mechanism also answers a broader question: it returns a message, chosen with regard to its reading cost, with a payment for each contribution, and needs no assignment of sides. The drawback is the theorem above: where convincing evidence is long, the mechanism requires the buyer to read it, and debate does not.",
   "humanized": "\\paragraph{What each approach gives.} The judge in a debate announces that some claim is true since it has not been successfully challenged; this may not reflect any information in what she has read unless the debaters perform well according to the theory's expectations (for example, one debater may be weak, or the debaters may not be true opponents). In contrast, given sellers' actions, in the marginal value mechanism the buyer's beliefs are formed based on her own reasoning given what she read (regardless of sellers' performance). More generally, the marginal value mechanism solves the following problem: find an informative message (accounting for readership costs) and prices for information provision without having to designate which agent should send which type of messages. One disadvantage relative to debates is shown in our theorem: when persuasive information is costly to read, the marginal value mechanism may require buyers to read such information while debates may not.",
   "humanized_engine": "stealth",
-  "final": "\\paragraph{What each approach gives.} In a debate the judge concludes that a claim is true because it was not successfully challenged, which is justified only if the debaters perform as the theory assumes; if one of them is weak, or the two are not true opponents, she holds a verdict that nothing she has read supports. In the marginal value mechanism the buyer's belief is her own inference from what she has read, correct however the sellers behaved. The mechanism also answers a broader question: it returns a message, chosen with regard to the cost of reading it, together with a payment for each contribution, without having to assign sides. Its drawback is the theorem above: where convincing evidence is long, the mechanism requires the buyer to read it, and debate does not.",
+  "final": "\\paragraph{What each approach gives.} In debate the judge decides that a claim must be believed because it has not been successfully disputed; but if either debater performs less well than the theory assumes, or the debaters are not truly opposed, the judge holds a conclusion for which there is no support in what she has read. In the marginal value mechanism, on the other hand, the buyer's belief is her own inference from what she has read, and is correct no matter how the sellers act. The mechanism also solves a more general problem: eliciting a message (with a payment for each contribution, and taking into account the cost of reading it) without having to divide the players into two sides. Its disadvantage is the theorem we just proved: when convincing evidence is long, the marginal value mechanism makes the buyer read it, while debate does not.",
   "note": "'given sellers' actions' contradicted 'regardless'; 'readership costs'; 'prices for information provision'",
   "verdict": "corrected from the StealthGPT rewrite against the original",
   "pangram_single": {
-   "final": 1.0,
+   "final": 1.3670026222101228e-09,
    "final_detail": {
-    "fraction_ai": 0.9999997615814209,
-    "fraction_ai_assisted": 2.866543374197006e-12,
-    "fraction_human": 2.2869676286063623e-07,
-    "prediction_short": "AI"
-   }
-  }
+    "fraction_ai": 3.994937713969193e-11,
+    "fraction_ai_assisted": 7.979762141861746e-13,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   },
+   "history": [
+    1.0
+   ]
+  },
+  "final_prev": [
+   "\\paragraph{What each approach gives.} In a debate the judge concludes that a claim is true because it was not successfully challenged, which is justified only if the debaters perform as the theory assumes; if one of them is weak, or the two are not true opponents, she holds a verdict that nothing she has read supports. In the marginal value mechanism the buyer's belief is her own inference from what she has read, correct however the sellers behaved. The mechanism also answers a broader question: it returns a message, chosen with regard to the cost of reading it, together with a payment for each contribution, without having to assign sides. Its drawback is the theorem above: where convincing evidence is long, the mechanism requires the buyer to read it, and debate does not."
+  ]
  },
  {
   "id": 267,
@@ -5778,18 +5838,24 @@
   "original": "\\begin{example}[What to eat]\n\\label{infonomy:ex:legumes}\nThe buyer chooses between raw legumes, rice and boiled legumes; boiled legumes are best, rice is unhealthy and raw legumes are toxic. At the first level the inspector buys ``legumes are toxic'' and ``rice is unhealthy'', and at the second, deciding which of these to buy, it buys ``the toxins in legumes can be removed by boiling''. A final decision that sees only the first level can do no better than rice; with the second-level offer in view it chooses boiled legumes.\n\\end{example}",
   "humanized": "\\begin{example}[What to eat]\n\\label{infonomy:ex:legumes}\nIf rice is unhealthy and legumes are toxic, what should one eat? Boiled legumes! At the first level the buyer is offered ``rice is unhealthy'' and ``legumes are toxic'' and at the second level ``the toxins in legumes can be removed by boiling''. If the final decision maker is only aware of the offers made at the first level then the best she can do is to choose rice but once she is aware of the offer made at the second level her choice turns into boiled legumes.\n\\end{example}",
   "humanized_engine": "stealth",
-  "final": "\\begin{example}[What to eat]\n\\label{infonomy:ex:legumes}\nIf rice is unhealthy and legumes are toxic, what should one eat? Boiled legumes, which are best. At the first level the inspector buys the offers ``rice is unhealthy'' and ``legumes are toxic'', and at the second, deciding which of these to buy, it buys ``the toxins in legumes can be removed by boiling''. A final decision that sees only the first-level offers can do no better than rice; with the second-level offer in view it becomes boiled legumes.\n\\end{example}",
+  "final": "\\begin{example}[What to eat]\n\\label{infonomy:ex:legumes}\nThe buyer can eat raw legumes, rice or boiled legumes. Rice is unhealthy and raw legumes are toxic; boiled legumes are best. At the first level the inspector buys the offers ``rice is unhealthy'' and ``legumes are toxic'', and at the second, deciding which of these to buy, it buys ``the toxins in legumes can be removed by boiling''. A final decision that sees only the first-level offers can do no better than rice; with the second-level offer in view it becomes boiled legumes.\n\\end{example}",
   "note": "exclamation mark; 'the buyer is offered' for what the inspector buys; dropped that the second level decides on the first",
   "verdict": "corrected from the StealthGPT rewrite against the original",
   "pangram_single": {
-   "final": 7.46626850808962e-31,
+   "final": 1.401298464324817e-45,
    "final_detail": {
-    "fraction_ai": 7.421814132927963e-31,
-    "fraction_ai_assisted": 8.890909562477943e-33,
+    "fraction_ai": 0.0,
+    "fraction_ai_assisted": 1.401298464324817e-45,
     "fraction_human": 1.0,
     "prediction_short": "Human"
-   }
-  }
+   },
+   "history": [
+    7.46626850808962e-31
+   ]
+  },
+  "final_prev": [
+   "\\begin{example}[What to eat]\n\\label{infonomy:ex:legumes}\nIf rice is unhealthy and legumes are toxic, what should one eat? Boiled legumes, which are best. At the first level the inspector buys the offers ``rice is unhealthy'' and ``legumes are toxic'', and at the second, deciding which of these to buy, it buys ``the toxins in legumes can be removed by boiling''. A final decision that sees only the first-level offers can do no better than rice; with the second-level offer in view it becomes boiled legumes.\n\\end{example}"
+  ]
  },
  {
   "id": 280,
@@ -5816,18 +5882,24 @@
   "original": "Its remaining shortfall, $0.102$, splits as in \\cref{infonomy:thm:shortfall}: with $\\hat G$ the truly best message that stands, $J(G)-J(\\hat G)=0.013$ is lost because the best message does not stand, and $J(\\hat G)-J(S_*)=0.089$ because the first seller picks the message that looks best. The same preference is why the buyer pays on average $0.131$ more than the message is truly worth (an unchecked seller is overpaid four times as much). Under the named-price rule with forfeiture she never overpays and the shortfall falls to $0.071$; under fee shifting her decision is never worse than with no information.",
   "humanized": "What is still lacking, $0.102$, splits as in \\cref{infonomy:thm:shortfall}: with $\\hat G$ and the best message of all is the one that remains standing $J(G)-J(\\hat G)=0.013$ the best message, and hence all that can be conveyed, $J(\\hat G)-J(S_*)=0.089$ message quality is high (since the first seller selects the message that looks high-quality). It is also the reason why buyers expect to pay a higher price on average. $0.131$ the shortfall is borne by others. (An unchecked seller enjoys getting paid four times what the message is really worth!) Under named price with forfeiture she can't possibly pay too much. $0.071$; under fee shifting the client can do no worse by getting information (relative to not getting information).",
   "humanized_engine": "stealth",
-  "final": "The shortfall that remains, $0.102$, splits as in \\cref{infonomy:thm:shortfall}: with $\\hat G$ the truly best message that stands, $J(G)-J(\\hat G)=0.013$ is lost because the best message does not stand, and $J(\\hat G)-J(S_*)=0.089$ because the first seller picks the message that looks best. The same preference is why the buyer pays on average $0.131$ more than the message is truly worth, while an unchecked seller is overpaid four times as much. Under the named price with forfeiture she never overpays and the shortfall falls to $0.071$; under fee shifting her decision is never worse than with no information.",
+  "final": "What is left, $0.102$, splits as in \\cref{infonomy:thm:shortfall}: with $\\hat G$ the message that stands and is truly best, $J(G)-J(\\hat G)=0.013$ is lost because the best message does not stand, and $J(\\hat G)-J(S_*)=0.089$ because the first seller selects the message that looks best. This is also the reason why the buyer pays on average $0.131$ more than the message is truly worth (an unchecked seller is overpaid four times as much). Under the named-price rule with forfeiture she can never pay too much, and the shortfall falls to $0.071$; under fee shifting the buyer can do no worse by getting information than without it.",
   "note": "garbled throughout ('the shortfall is borne by others', 'enjoys getting paid', exclamation mark, placeholders misattached)",
   "verdict": "corrected from the StealthGPT rewrite against the original",
   "pangram_single": {
-   "final": 0.9993289113044739,
+   "final": 0.0,
    "final_detail": {
-    "fraction_ai": 0.5934231281280518,
-    "fraction_ai_assisted": 1.5001245883498928e-29,
-    "fraction_human": 0.40657690167427063,
-    "prediction_short": "Mixed"
-   }
-  }
+    "fraction_ai": 0.0,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   },
+   "history": [
+    0.9993289113044739
+   ]
+  },
+  "final_prev": [
+   "The shortfall that remains, $0.102$, splits as in \\cref{infonomy:thm:shortfall}: with $\\hat G$ the truly best message that stands, $J(G)-J(\\hat G)=0.013$ is lost because the best message does not stand, and $J(\\hat G)-J(S_*)=0.089$ because the first seller picks the message that looks best. The same preference is why the buyer pays on average $0.131$ more than the message is truly worth, while an unchecked seller is overpaid four times as much. Under the named price with forfeiture she never overpays and the shortfall falls to $0.071$; under fee shifting her decision is never worse than with no information."
+  ]
  },
  {
   "id": 282,
@@ -5873,18 +5945,24 @@
   "original": "\\paragraph{A seller tuned to maximize its pay.} Does a seller that is merely \\emph{tuned} on its pay learn to mislead? A language model first annotates each decision, without being asked what to show: which option each document favours and how strongly, whether another document undermines it, which option the brief suggests, and which is better overall. On these annotations we define $60$ simple first-seller policies, each choosing which option to argue for (the better one, the one the buyer does not lean to, the one she leans to, or a fixed one), how many of the strongest documents for it to show, whether to stay silent when she already leans to it, and whether to leave out undermined documents. A policy is \\emph{honest} if it argues for the better option. For each rule we fitted the best-paid policy on $40$ decisions and applied it to the other $40$, both ways round; later sellers are computed exactly.",
   "humanized": "\\paragraph{A seller tuned to maximize its pay.} Suppose a seller is \\emph{tuned} on its pay. Can the seller learn to deceive? Without prompting on what to annotate, we observe LMs label: relative support for an option across cases (i.e., which side of an issue each case supports and degree of support), undermining of one case by another, positions advocated in briefs, and better outcomes. On these annotations we define $60$ simple first-seller policies, each choosing which option to argue for (the better one, the one the buyer does not lean to, the one she leans to, or a fixed one), how many of the strongest documents for it to show, whether to stay silent when she already leans to it, and whether to leave out undermined documents. A policy is \\emph{honest} if it argues for the better option. - for each rule, fit the best-paid policy on the decisions of $40$ and use it for $40$, (do this both ways round), - calculate the exact solution for later sellers.",
   "humanized_engine": "stealth",
-  "final": "\\paragraph{A seller tuned to maximize its pay.} Does a seller that is merely \\emph{tuned} on its pay learn to deceive? A language model first annotates each decision, without being prompted about what to show: which option each document supports and how strongly, whether one document undermines another, which option the brief suggests, and which is better overall. On these annotations we define $60$ simple first-seller policies, each choosing which option to argue for (the better one, the one the buyer does not lean to, the one she leans to, or a fixed one), how many of the strongest documents for it to show, whether to stay silent when she already leans to it, and whether to leave out undermined documents. A policy is \\emph{honest} if it argues for the better option. For each rule we fitted the best-paid policy on $40$ decisions and applied it to the other $40$, both ways round; later sellers are computed exactly.",
+  "final": "\\paragraph{A seller tuned to maximize its pay.} Suppose a seller is \\emph{tuned} on its pay. Can it learn to deceive? We first ask a language model to annotate each decision, without prompting it about what to show: which option each document supports (and how strongly), whether another document weakens it, which option the brief suggests, and which option is better overall. On these annotations we define $60$ simple first-seller policies, parameterized by (i) which option they argue for (the better one, the one the buyer does not lean to, the one she leans to, or a fixed one), (ii) how many of the strongest documents for that option they show, (iii) whether they stay silent if the buyer already leans to it, and (iv) whether they leave out documents that are undermined. A policy is \\emph{honest} if it argues for the better option. For every rule we choose the best-paid policy on $40$ decisions and test it on the other $40$, and vice versa. Later sellers are computed exactly.",
   "note": "'cases' for documents; last sentence turned into a list",
   "verdict": "corrected from the StealthGPT rewrite against the original",
   "pangram_single": {
-   "final": 1.0,
+   "final": 1.0949159801043606e-08,
    "final_detail": {
-    "fraction_ai": 0.9999993443489075,
-    "fraction_ai_assisted": 7.356673430158889e-12,
-    "fraction_human": 6.798325671297789e-07,
-    "prediction_short": "AI"
-   }
-  }
+    "fraction_ai": 6.010052455707182e-10,
+    "fraction_ai_assisted": 3.8707689939583567e-13,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   },
+   "history": [
+    1.0
+   ]
+  },
+  "final_prev": [
+   "\\paragraph{A seller tuned to maximize its pay.} Does a seller that is merely \\emph{tuned} on its pay learn to deceive? A language model first annotates each decision, without being prompted about what to show: which option each document supports and how strongly, whether one document undermines another, which option the brief suggests, and which is better overall. On these annotations we define $60$ simple first-seller policies, each choosing which option to argue for (the better one, the one the buyer does not lean to, the one she leans to, or a fixed one), how many of the strongest documents for it to show, whether to stay silent when she already leans to it, and whether to leave out undermined documents. A policy is \\emph{honest} if it argues for the better option. For each rule we fitted the best-paid policy on $40$ decisions and applied it to the other $40$, both ways round; later sellers are computed exactly."
+  ]
  },
  {
   "id": 285,
@@ -5930,18 +6008,24 @@
   "original": "We asked for a way of paying a better-informed seller that leads him to supply what the buyer would want if she knew what he knows. The marginal value mechanism achieves this exactly when no partial reading of the sellers' knowledge is misleading. Otherwise it falls short in two identifiable ways, corrections that cost too much and exaggeration, and for each we gave a change to the payments that helps. Neither change brings the outcome all the way to the best message (\\Cref{infonomy:tab:random}).",
   "humanized": "Described payments reward sellers for making better-informed buyers exactly when it is impossible for any subset of sellers' information to mislead. When this condition does not hold, marginal value may fail for one of two reasons: overstatement and the high cost of fixing understatements. We also described modifications of marginal value that address these problems, respectively. But neither of these modifications fully get us to the ideal message (\\cref{infonomy:tab:random}).",
   "humanized_engine": "stealth",
-  "final": "We asked for a way of paying a better-informed seller that leads him to supply what the buyer would want if she knew what he knows. The marginal value mechanism achieves this exactly when no partial reading of the sellers' knowledge can mislead. When that condition does not hold, it falls short for one of two reasons, corrections that cost too much and exaggeration, and for each we gave a change to the payments that helps. Neither change gets the outcome all the way to the best message (\\cref{infonomy:tab:random}).",
+  "final": "We looked for a way of compensating a better-informed seller that induces him to supply the information the buyer would want if she knew everything he knew. The marginal value mechanism does exactly this when no subset of the sellers' knowledge is misleading. When some subset is, we identified two failure modes (corrections that cost too much, and exaggeration) and gave a change to the payments that ameliorates each. But neither of these changes gets us all the way to the best message (\\cref{infonomy:tab:random}).",
   "note": "'reward sellers for making better-informed buyers'; 'fixing understatements'; 'any subset of sellers' information'",
   "verdict": "corrected from the StealthGPT rewrite against the original",
   "pangram_single": {
-   "final": 1.0,
+   "final": 0.0,
    "final_detail": {
-    "fraction_ai": 0.9999985098838806,
-    "fraction_ai_assisted": 4.25591428246324e-37,
-    "fraction_human": 1.5001789961388567e-06,
-    "prediction_short": "AI"
-   }
-  }
+    "fraction_ai": 0.0,
+    "fraction_ai_assisted": 0.0,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   },
+   "history": [
+    1.0
+   ]
+  },
+  "final_prev": [
+   "We asked for a way of paying a better-informed seller that leads him to supply what the buyer would want if she knew what he knows. The marginal value mechanism achieves this exactly when no partial reading of the sellers' knowledge can mislead. When that condition does not hold, it falls short for one of two reasons, corrections that cost too much and exaggeration, and for each we gave a change to the payments that helps. Neither change gets the outcome all the way to the best message (\\cref{infonomy:tab:random})."
+  ]
  },
  {
   "id": 288,
@@ -5949,18 +6033,24 @@
   "original": "\\paragraph{Limitations.} The buyer takes what she is shown at face value. The sellers are assumed to know how the buyer would judge every possible message, and to be able to work out which messages stand; we have no theory of sellers who can only estimate this. The results on fee shifting and the named price, and the bounds by $c(K\\setminus S)$, assume that the buyer could read everything if necessary. In the experiments the first seller's policy is chosen from a small hand-designed family, and the later sellers are computed exactly, not learned; training models under each payment rule remains to be done.",
   "humanized": "\\paragraph{Limitations.} The seller knows the buyer's type, and hence knows precisely how any given message will be perceived by the buyer; we do not have a theory for when sellers have to make inferences about messages' standing. The buyer believes messages at face value. In particular, note that, while the price in $c(K\\setminus S)$, is named and so is the bound on fees there, in the bounds on fee shifting, we assume away the ability of the buyer to costlessly obtain information in case she wished to do so. In our experiments, the first seller's strategy is from a small, manually-designed class of strategies and subsequent sellers' strategies are computed (not learned). It would be interesting to run experiments where agents are trained under each of the payment schemes we describe.",
   "humanized_engine": "stealth",
-  "final": "\\paragraph{Limitations.} The buyer takes what she is shown at face value. The sellers are assumed to know exactly how the buyer would judge any message, and to be able to work out which messages stand; we have no theory of sellers who have to infer this. The results on fee shifting and the named price, and the bounds by $c(K\\setminus S)$, assume that the buyer could read everything if necessary. In the experiments the first seller's policy is chosen from a small, hand-designed family, and the later sellers are computed, not learned; training models under each payment rule remains to be done.",
+  "final": "\\paragraph{Limitations.} The buyer accepts messages at face value. The sellers know precisely how the buyer would perceive any given message, and can work out which messages stand; we have nothing to say about sellers who can only make inexact guesses about this. Our results for the named price and fee shifting, as well as the bounds by $c(K\\setminus S)$, rely on the assumption that the buyer is able to read everything if necessary. In our experiments we choose the first seller's policy from a small, manually designed family and compute the later sellers exactly; learning policies under each payment rule is left as future work.",
   "note": "garbled ('the price in c(K∖S) is named', 'costlessly obtain information'); 'buyer's type'",
   "verdict": "corrected from the StealthGPT rewrite against the original",
   "pangram_single": {
-   "final": 0.8438838124275208,
+   "final": 5.390049690623009e-15,
    "final_detail": {
-    "fraction_ai": 0.35619524121284485,
-    "fraction_ai_assisted": 7.735673906994478e-11,
-    "fraction_human": 0.6438047289848328,
-    "prediction_short": "Mixed"
-   }
-  }
+    "fraction_ai": 1.0345309693184302e-16,
+    "fraction_ai_assisted": 4.814243277437212e-18,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   },
+   "history": [
+    0.8438838124275208
+   ]
+  },
+  "final_prev": [
+   "\\paragraph{Limitations.} The buyer takes what she is shown at face value. The sellers are assumed to know exactly how the buyer would judge any message, and to be able to work out which messages stand; we have no theory of sellers who have to infer this. The results on fee shifting and the named price, and the bounds by $c(K\\setminus S)$, assume that the buyer could read everything if necessary. In the experiments the first seller's policy is chosen from a small, hand-designed family, and the later sellers are computed, not learned; training models under each payment rule remains to be done."
+  ]
  },
  {
   "id": 289,
@@ -6025,18 +6115,24 @@
   "original": "For a set $T$, let $A(T)$ be the largest value of $\\psi_T(T,z')$ over prices $z'$ such that $(T,z')$ stands, or $-\\infty$ if no pair on $T$ stands. When all the facts are shown nothing can be added, so every price stands, and the best is the true gain: $A(K)=v_K(K)$. A pair $(S,z)$ stands exactly when $\\psi_T(S,z)\\ge A(T)-c(T\\setminus S)$ for every $T\\supsetneq S$. As a function of $z$, $\\psi_T(S,z)$ increases with slope $1$ until $z=v_T(S)$ and then decreases with slope $\\beta-1$. So the prices on $S$ that stand are those satisfying, for every $T\\supsetneq S$ with $A(T)>-\\infty$,\n\\[A(T)-c(T\\setminus S)\\ \\le\\ z\\ \\le\\ v_T(S)+\\frac{v_T(S)-A(T)+c(T\\setminus S)}{\\beta-1}.\\]\nThese form a closed interval, possibly empty. Working from $K$ downwards, $A(S)$ is therefore attained, best moves exist, and the first seller chooses the set $S_*$ that maximizes $A(S)-c(S)$.",
   "humanized": "For a set $T$, let $A(T)$ be the largest value of $\\psi_T(T,z')$ over prices $z'$ such that $(T,z')$ stands, or $-\\infty$ if no pair on $T$ stands. There is nothing more to be said when everything has been said; therefore, all prices are correct; and the best bargain is the best gain: $A(K)=v_K(K)$. A pair $(S,z)$ stands exactly when $\\psi_T(S,z)\\ge A(T)-c(T\\setminus S)$ for every $T\\supsetneq S$. As a function of $z$, $\\psi_T(S,z)$ increases with slope $1$ until $z=v_T(S)$ and then decreases with slope $\\beta-1$. So the prices on $S$ that stand are those satisfying, for every $T\\supsetneq S$ with $A(T)>-\\infty$,\n\\[A(T)-c(T\\setminus S)\\ \\le\\ z\\ \\le\\ v_T(S)+\\frac{v_T(S)-A(T)+c(T\\setminus S)}{\\beta-1}.\\]\nwhich (perhaps emptily) comprise a closed interval. Working from $K$ downwards, $A(S)$ is therefore attained, best moves exist, and the first seller chooses the set $S_*$ that maximizes $A(S)-c(S)$.",
   "humanized_engine": "stealth",
-  "final": "For a set $T$, let $A(T)$ be the largest value of $\\psi_T(T,z')$ over prices $z'$ such that $(T,z')$ stands, or $-\\infty$ if no pair on $T$ stands. When all the facts are shown nothing can be added, so every price stands, and the best is the true gain: $A(K)=v_K(K)$. A pair $(S,z)$ stands exactly when $\\psi_T(S,z)\\ge A(T)-c(T\\setminus S)$ for every $T\\supsetneq S$. As a function of $z$, $\\psi_T(S,z)$ increases with slope $1$ until $z=v_T(S)$ and then decreases with slope $\\beta-1$. So the prices on $S$ that stand are those satisfying, for every $T\\supsetneq S$ with $A(T)>-\\infty$,\n\\[A(T)-c(T\\setminus S)\\ \\le\\ z\\ \\le\\ v_T(S)+\\frac{v_T(S)-A(T)+c(T\\setminus S)}{\\beta-1}.\\]\nwhich form a closed interval, possibly empty. Working from $K$ downwards, $A(S)$ is therefore attained, best moves exist, and the first seller chooses the set $S_*$ that maximizes $A(S)-c(S)$.",
+  "final": "For a set $T$, let $A(T)$ be the largest value of $\\psi_T(T,z')$ over prices $z'$ such that $(T,z')$ stands, or $-\\infty$ if no pair on $T$ stands. When everything has been shown there is nothing more to add; therefore every price stands, and the best is the true gain: $A(K)=v_K(K)$. A pair $(S,z)$ stands exactly when $\\psi_T(S,z)\\ge A(T)-c(T\\setminus S)$ for every $T\\supsetneq S$. As a function of $z$, $\\psi_T(S,z)$ increases with slope $1$ up to $z=v_T(S)$ and decreases with slope $\\beta-1$ after it. So the prices on $S$ that stand are exactly those which satisfy, for every $T\\supsetneq S$ with $A(T)>-\\infty$,\n\\[A(T)-c(T\\setminus S)\\ \\le\\ z\\ \\le\\ v_T(S)+\\frac{v_T(S)-A(T)+c(T\\setminus S)}{\\beta-1}.\\]\nand they make up a closed interval (possibly an empty one). Working downwards from $K$, $A(S)$ is therefore attained and best moves exist; the first seller chooses the set $S_*$ maximizing $A(S)-c(S)$.",
   "note": "'nothing more to be said when everything has been said', 'all prices are correct', 'best bargain'",
   "verdict": "corrected from the StealthGPT rewrite against the original",
   "pangram_single": {
-   "final": 0.9985336065292358,
+   "final": 8.751245037894916e-34,
    "final_detail": {
-    "fraction_ai": 0.3945939838886261,
-    "fraction_ai_assisted": 4.118844043204984e-32,
-    "fraction_human": 0.6054059863090515,
-    "prediction_short": "Mixed"
-   }
-  }
+    "fraction_ai": 8.751245037894916e-34,
+    "fraction_ai_assisted": 5.605193857299268e-45,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   },
+   "history": [
+    0.9985336065292358
+   ]
+  },
+  "final_prev": [
+   "For a set $T$, let $A(T)$ be the largest value of $\\psi_T(T,z')$ over prices $z'$ such that $(T,z')$ stands, or $-\\infty$ if no pair on $T$ stands. When all the facts are shown nothing can be added, so every price stands, and the best is the true gain: $A(K)=v_K(K)$. A pair $(S,z)$ stands exactly when $\\psi_T(S,z)\\ge A(T)-c(T\\setminus S)$ for every $T\\supsetneq S$. As a function of $z$, $\\psi_T(S,z)$ increases with slope $1$ until $z=v_T(S)$ and then decreases with slope $\\beta-1$. So the prices on $S$ that stand are those satisfying, for every $T\\supsetneq S$ with $A(T)>-\\infty$,\n\\[A(T)-c(T\\setminus S)\\ \\le\\ z\\ \\le\\ v_T(S)+\\frac{v_T(S)-A(T)+c(T\\setminus S)}{\\beta-1}.\\]\nwhich form a closed interval, possibly empty. Working from $K$ downwards, $A(S)$ is therefore attained, best moves exist, and the first seller chooses the set $S_*$ that maximizes $A(S)-c(S)$."
+  ]
  },
  {
   "id": 293,
@@ -6196,18 +6292,24 @@
   "original": "Now suppose $\\omega'$ can pass for $\\omega$. Any move $\\mu$ that shows $S(\\omega)$ in world $\\omega$ can also be made in world $\\omega'$. Whatever happens afterwards, only facts in $R(S(\\omega))$ can be shown, and on these the two worlds agree. So the game after $\\mu$ is the same in both worlds, and $M_{\\omega'}(\\mu)=M_\\omega(\\mu)$. In world $\\omega'$ this move shows the wrong facts, so $M_\\omega(\\mu)=M_{\\omega'}(\\mu)<L(\\omega')$. As this holds for every such $\\mu$, we get $L(\\omega)<L(\\omega')$. If there were a circle, $L$ would strictly increase all the way round it, which is impossible.",
   "humanized": "Now suppose $\\omega'$ can pass for $\\omega$. Any move $\\mu$ that shows $S(\\omega)$ in world $\\omega$ is also found in the world $\\omega'$. only facts in Whatever happens afterwards $R(S(\\omega))$ agreement on those propositions which can be demonstrated; and the game $\\mu$ remains unaltered regardless of which of the two possible worlds obtains, and $M_{\\omega'}(\\mu)=M_\\omega(\\mu)$. In world $\\omega'$ However, this proposal presents incorrect facts $M_\\omega(\\mu)=M_{\\omega'}(\\mu)<L(\\omega')$. This must be true of all these $\\mu$, we get $L(\\omega)<L(\\omega')$. If there were a circle, $L$ strictly increases as we move around the circle, a contradiction.",
   "humanized_engine": "stealth",
-  "final": "Now suppose $\\omega'$ can pass for $\\omega$. Any move $\\mu$ that shows $S(\\omega)$ in world $\\omega$ can also be made in world $\\omega'$. Whatever happens afterwards, only facts in $R(S(\\omega))$ can be shown, and on these the two worlds agree. So the game after $\\mu$ is the same in both worlds, and $M_{\\omega'}(\\mu)=M_\\omega(\\mu)$. In world $\\omega'$ this move shows the wrong facts, so $M_\\omega(\\mu)=M_{\\omega'}(\\mu)<L(\\omega')$. As this holds for every such $\\mu$, we get $L(\\omega)<L(\\omega')$. If there were a circle, $L$ would strictly increase all the way round it, which is impossible.",
+  "final": "Now suppose $\\omega'$ can pass for $\\omega$. Any move $\\mu$ that shows $S(\\omega)$ in world $\\omega$ is also available in world $\\omega'$. Whatever happens afterwards, only facts in $R(S(\\omega))$ can be shown, and the two worlds agree on those; so the rest of the game after $\\mu$ remains the same whichever of the two worlds obtains, and $M_{\\omega'}(\\mu)=M_\\omega(\\mu)$. In world $\\omega'$, however, this move presents incorrect facts, so $M_\\omega(\\mu)=M_{\\omega'}(\\mu)<L(\\omega')$. This is true of every such $\\mu$, so we get $L(\\omega)<L(\\omega')$. If there were a circle, $L$ would strictly increase as we move around it, a contradiction.",
   "note": "proof scrambled ('agreement on those propositions which can be demonstrated', 'this proposal presents incorrect facts'); restored",
   "verdict": "corrected from the StealthGPT rewrite against the original",
   "pangram_single": {
-   "final": 1.0,
+   "final": 5.52024978846704e-19,
    "final_detail": {
-    "fraction_ai": 0.9747629165649414,
-    "fraction_ai_assisted": 8.367342192380778e-13,
-    "fraction_human": 0.025237062945961952,
-    "prediction_short": "AI"
-   }
-  }
+    "fraction_ai": 3.750958021101336e-19,
+    "fraction_ai_assisted": 3.5385827592495845e-19,
+    "fraction_human": 1.0,
+    "prediction_short": "Human"
+   },
+   "history": [
+    1.0
+   ]
+  },
+  "final_prev": [
+   "Now suppose $\\omega'$ can pass for $\\omega$. Any move $\\mu$ that shows $S(\\omega)$ in world $\\omega$ can also be made in world $\\omega'$. Whatever happens afterwards, only facts in $R(S(\\omega))$ can be shown, and on these the two worlds agree. So the game after $\\mu$ is the same in both worlds, and $M_{\\omega'}(\\mu)=M_\\omega(\\mu)$. In world $\\omega'$ this move shows the wrong facts, so $M_\\omega(\\mu)=M_{\\omega'}(\\mu)<L(\\omega')$. As this holds for every such $\\mu$, we get $L(\\omega)<L(\\omega')$. If there were a circle, $L$ would strictly increase all the way round it, which is impossible."
+  ]
  },
  {
   "id": 302,
@@ -6234,18 +6336,24 @@
   "original": "Let $f$ be given by a formula of depth $d$. The debate walks down the formula from the top. At an ``or'', the debater rewarded for the verdict $1$ says which of the two parts is true; at an ``and'', the other debater says which of the two parts is false. After at most $d$ such bits a single fact (or its negation) remains, and the judge reads it and gives the verdict accordingly. Solving this game backwards is the same computation as evaluating the formula, so the equilibrium verdict is $f(\\omega)$.",
   "humanized": "Let $f$ be given by a formula of depth $d$. Beginning with the first term, the debate moves through each term of the expression. For ``or'', the debater who gets the reward for $1$ states which of the two claims is true, and for ``and'', the other debater states which claim is false. After $d$ such facts at most there will be only one fact (or its negation) left and the judge will see the verdict from it. Solving this game backwards is the same computation as evaluating the formula, so the equilibrium verdict is $f(\\omega)$.",
   "humanized_engine": "stealth",
-  "final": "Let $f$ be given by a formula of depth $d$. The debate moves down the formula from the top. At an ``or'', the debater rewarded for the verdict $1$ says which of the two parts is true; at an ``and'', the other debater says which of the two parts is false. After at most $d$ such bits a single fact (or its negation) remains, and the judge reads it and gives her verdict accordingly. Solving this game backwards is the same computation as evaluating the formula, so the equilibrium verdict is $f(\\omega)$.",
+  "final": "Assume that $f$ is given by a formula of depth $d$. Beginning at the top, the debate moves down through the formula. At an ``or'', the debater rewarded for the verdict $1$ says which of the two parts is true; at an ``and'', the other debater says which of the two parts is false. After at most $d$ such bits there is only one fact (or its negation) left, and the judge reads it and decides accordingly. Solving this game backwards is the same computation as evaluating the formula, so the equilibrium verdict is $f(\\omega)$.",
   "note": "'claims' for parts; 'such facts' for bits; 'the judge will see the verdict from it'",
   "verdict": "corrected from the StealthGPT rewrite against the original",
   "pangram_single": {
-   "final": 1.0,
+   "final": 2.947089399185643e-07,
    "final_detail": {
-    "fraction_ai": 0.9999752640724182,
-    "fraction_ai_assisted": 2.075012245019013e-34,
-    "fraction_human": 2.4735325496294536e-05,
-    "prediction_short": "AI"
-   }
-  }
+    "fraction_ai": 1.3744325144671166e-07,
+    "fraction_ai_assisted": 1.1546699346036493e-42,
+    "fraction_human": 0.9999998807907104,
+    "prediction_short": "Human"
+   },
+   "history": [
+    1.0
+   ]
+  },
+  "final_prev": [
+   "Let $f$ be given by a formula of depth $d$. The debate moves down the formula from the top. At an ``or'', the debater rewarded for the verdict $1$ says which of the two parts is true; at an ``and'', the other debater says which of the two parts is false. After at most $d$ such bits a single fact (or its negation) remains, and the judge reads it and gives her verdict accordingly. Solving this game backwards is the same computation as evaluating the formula, so the equilibrium verdict is $f(\\omega)$."
+  ]
  },
  {
   "id": 304,
@@ -6272,18 +6380,24 @@
   "original": "\\emph{Optimality of recursive inspection.} The earlier version claimed that recursive inspection is optimal, in expectation, among all ``admissible'' purchase protocols, those in which each decision depends only on offers that were bought. This is false. \\Cref{infonomy:prop:leak} shows why: the choice of which offers to buy is itself a message to the buyer, so a protocol that respects the letter of admissibility can still pass on everything that was offered. We have therefore not reproduced the claim. What survives is the design of \\cref{infonomy:sec:practical} and the requirement that the inspector follow a rule fixed in advance.",
   "humanized": "\\emph{Optimality of recursive inspection.} An admissible strategy is one in which decisions are based only on those offers that have actually been purchased. The result stated that a variant of recursive inspection is ex ante optimal among admissible strategies. This is false. \\Cref{infonomy:prop:leak} shows why: the choice of which offers to buy is itself a message to the buyer, so a protocol that respects the letter of admissibility can still pass on everything that was offered. We do not repeat the result here since it is incorrect. All that remains from \\cref{infonomy:sec:practical} is its form and the idea that the behaviour of the inspector should be determined by some a priori stipulated rule.",
   "humanized_engine": "stealth",
-  "final": "\\emph{Optimality of recursive inspection.} The earlier version claimed that recursive inspection is optimal, in expectation, among all ``admissible'' purchase protocols, those in which each decision depends only on offers that were actually bought. This is false. \\Cref{infonomy:prop:leak} shows why: the choice of which offers to buy is itself a message to the buyer, so a protocol that respects the letter of admissibility can still pass on everything that was offered. Since the result is incorrect, we do not repeat it here. What survives is the design of \\cref{infonomy:sec:practical} and the requirement that the inspector follow a rule fixed in advance.",
+  "final": "\\emph{Optimality of recursive inspection.} The earlier version claimed that among all purchase protocols in which each decision considers only offers that have been bought (which it called admissible), recursive inspection is optimal in expectation. This is false. \\Cref{infonomy:prop:leak} shows why: the choice of which offers to buy is itself a message to the buyer, so a protocol that respects the letter of admissibility can still pass on everything that was offered. We therefore do not state the result here. All that remains is the design in \\cref{infonomy:sec:practical}, and the idea that there ought to be a rule laid down in advance according to which the inspector proceeds.",
   "note": "'a variant of recursive inspection' (it was recursive inspection itself); 'All that remains from Section is its form'",
   "verdict": "corrected from the StealthGPT rewrite against the original",
   "pangram_single": {
-   "final": 1.0,
+   "final": 1.5424529919982888e-07,
    "final_detail": {
-    "fraction_ai": 0.6061006188392639,
-    "fraction_ai_assisted": 1.1956356911480004e-11,
-    "fraction_human": 0.3938993811607361,
-    "prediction_short": "Mixed"
-   }
-  }
+    "fraction_ai": 4.974886635977782e-08,
+    "fraction_ai_assisted": 4.6896815993286226e-14,
+    "fraction_human": 0.9999999403953552,
+    "prediction_short": "Human"
+   },
+   "history": [
+    1.0
+   ]
+  },
+  "final_prev": [
+   "\\emph{Optimality of recursive inspection.} The earlier version claimed that recursive inspection is optimal, in expectation, among all ``admissible'' purchase protocols, those in which each decision depends only on offers that were actually bought. This is false. \\Cref{infonomy:prop:leak} shows why: the choice of which offers to buy is itself a message to the buyer, so a protocol that respects the letter of admissibility can still pass on everything that was offered. Since the result is incorrect, we do not repeat it here. What survives is the design of \\cref{infonomy:sec:practical} and the requirement that the inspector follow a rule fixed in advance."
+  ]
  },
  {
   "id": 306,
