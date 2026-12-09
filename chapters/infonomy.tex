@@ -1,530 +1,476 @@
 % ============================================================
 % Chapter: Extrapolating volition with recursive information markets
-% Source: /home/user/karmax/infonomy-paper/main.tex (+ app/oldthms.tex),
-% lifted essentially verbatim; ACM/AAMAS boilerplate dropped.
+% Source: infonomy-paper/main.tex (revised version, Dec 2026), with the
+% author's own text from the workshop version (unmarked) where it still
+% applies; AI-written text is draft-marked. Proof-checking scripts:
+% infonomy-paper notes/verify and experiments.
 % Chapter-local macros: macros/infonomy.tex
 % ============================================================
 
 \chapter{Extrapolating volition with recursive information markets}
 \label{ch:infonomy}
 
-\chaptersource{This chapter is based on the paper ``Extrapolating Volition with Recursive Information Markets'' by Abhimanyu Pallavi Sudhir and Long Tran-Thanh, which appears at the 8th Games, Agents, and Incentives Workshop (GAIW-26), held as part of the workshops at the 25th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2026).}
-
-% [paper abstract, kept for reference] \chapterabstract{%
-% [paper abstract, kept for reference] \noindent\textbf{Background:} A key challenge in information economics and AI alignment is that of efficiently valuing or scoring information supplied by a seller or language model that is potentially more-informed than the buyer or evaluator. This is known as the problem of ``information asymmetry'' in economics or ``scalable oversight'' in AI alignment.
-% [paper abstract, kept for reference]
-% [paper abstract, kept for reference] \noindent\textbf{Objectives and Research Questions:} We ask how to formalize value-of-information under recursive inspection, whether deeper inspection can be made decision-theoretically principled, and how such mechanisms can support scalable oversight beyond standard RLHF.
-% [paper abstract, kept for reference]
-% [paper abstract, kept for reference] \noindent\textbf{Methods:} We introduce a Bayesian framework for recursive information valuation, compare a naive successive protocol to a recursive protocol modeled as an imperfect-recall game, prove ex-ante optimality against admissible protocols, and analyze a marginal-value reward mechanism for scalable oversight within our Bayesian framework.
-% [paper abstract, kept for reference]
-% [paper abstract, kept for reference] \noindent\textbf{Results:} We show ex-post inspection alone can still disincentivize corrective context, provide a counterexample to naive recursion, prove the Recursive Inspection Protocol is ex-ante superior to any admissible purchase protocol, characterize equilibrium behavior for the marginal-value mechanism, and present a working server implementation (\texttt{infonomy-server}).
-% [paper abstract, kept for reference]
-% [paper abstract, kept for reference] \noindent\textbf{Conclusions:} Recursive inspection offers a principled way to price information under persistent asymmetry and a practical path for market-based oversight; however, our current scalable-oversight mechanism remains imperfect, motivating tighter future guarantees on equilibrium shortfall.%
-% [paper abstract, kept for reference] }
+\chaptersource{This chapter is based on the paper ``Extrapolating Volition with Recursive Information Markets'' by Abhimanyu Pallavi Sudhir and Long Tran-Thanh, which appears at the 8th Games, Agents, and Incentives Workshop (GAIW-26), held as part of the workshops at the 25th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2026), and on its revised version.}
 
 \section{Introduction}\label{infonomy:sec:intro}
 \begin{draftblock}
 \Cref{part:agency} treated reward as something an economy generates internally. In the alignment case, however, reward comes from outside, from the human principal, and the difficulty is that the human often cannot distinguish between good behaviour and behaviour that merely looks good. As we described in the introduction to this part, this is an information asymmetry, the classic failure of markets for used cars and other goods whose quality the buyer cannot observe. The economist's first remedy is to allow the buyer to purchase the missing information. However, information is a peculiar good: it cannot be evaluated without being seen, and once it has been seen, it need no longer be purchased.
 
-Language-model buyers sidestep this difficulty: an LLM can inspect information on a human's behalf, decide whether it is worth buying, and then forget about the information if not. This chapter develops a Bayesian theory of markets for information with such an inspection stage. It shows that one such stage is insufficient, since the LLM inspecting the information may itself lack context that would change its valuation, and that the appropriate protocol is therefore recursive, with each inspecting LLM potentially buying more information to evaluate what it is inspecting. We then use our framework to design a scalable oversight scoring mechanism, in which the market of information sellers augments a human's evaluation so that the reward she assigns reflects what she would have thought had she had more information.
+Language-model buyers avoid this problem: the model can screen information on a human's behalf, determine whether it is worth acquiring, and then discard it if not. We will see in this chapter that screening alone does not remove the asymmetry, and we analyze a mechanism in which several sellers check one another. Except for the last part, on markets in which sellers know different things, the chapter treats this mechanism as a way of paying a model for the useful information it supplies, and so it is a scalable oversight protocol in the sense of \cref{ch:solib}.
 \end{draftblock}
-
-
-% A key challenge in both machine learning and economics is the development of mechanisms for efficiently pricing information \citeps{stigler1961economics}. While in settings where ground truth is known---e.g. supervised learning or prediction markets---this may be addressed by
-
-% Typical results on \citeps{kirman1998elements}
 
 A key challenge in both economics and machine learning is the development of mechanisms for efficiently pricing information \citeps{stigler1961economics}. In settings where ground truth is available (e.g. supervised learning, or prediction markets for well-defined events), information may be priced with proper scoring rules \citep{hansonLogarithmicMarketScoring2002}; when ground truth is not available, one must rely on human buyers (an information market) or evaluators (e.g. reinforcement learning via human feedback/RLHF) to price it.
 
-% [dup of thesis/part intro] The core obstacle in valuing information based on subjective preferences is \emph{information asymmetry}: the seller (or information-giver) by definition possesses information the buyer (or evaluator) doesn't, which leads to a ``Market of Lemons'' as famously described in \citeps{lemons}, so the prices given by the buyer only reflect her superficial preferences (based on the information she has) rather than what her true preferences would be with full information. An analogous problem arises in AI alignment: techniques such as RLHF fundamentally rely on a human's ability to evaluate the outputs of increasingly capable and eventually superhuman AI models \citeps{burnsWeaktoStrongGeneralizationEliciting2024,caspar2023openrlhf,sudhir2025ScalableOversightBenchmark}---this is known as the problem of \emph{scalable oversight}.
-
-
-%\emph{the low cost of duplication} \citeps{samuelson2009economics}, \emph{the transaction costs of tenders} \citeps{tenders}, the transaction cost of \emph{learning} new information, and \emph{information asymmetry} \citeps{arrow1972economic,vanalstyneProposalValuingInformation1999}.
-
-% Information asymmetry in particular is responsible for inefficiencies in even regular goods markets, as famously described in the ``Market for Lemons'' \citeps{lemons} (this is why, e.g. the fundamental theorems of welfare economics assume perfect information). If information markets ``just worked'', a buyer facing information asymmetry could simply purchase information to bridge that information asymmetry -- \citets{barzelTransactionCostsAre1985} goes further to claim that under a suitably general framework, information is \emph{the} fundamental cause of all market failure.
-
-% The buyer's inspection paradox refers to the fact that in information markets, a buyer cannot simply inspect some information and decide whether to buy it, because the moment she does so, she has already obtained it and no longer has an incentive to correctly value it. This creates a tradeoff between information asymmetry and positive externalities of information, depending on how much of the information the seller is willing to reveal freely. This flaw is relevant not only to information markets, but even to regular goods markets without perfect information, as famously described in the ``Market for Lemons'' \citeps{lemons}. \citets{barzelTransactionCostsAre1985} goes further to claim that information market inefficiency is \emph{the} fundamental cause of all market failure.
+\begin{draftblock}
+Information asymmetry in markets and scalable oversight in alignment \citep{christiano2018IDA,bowmanMeasuringProgressScalable2022} are cases of one question: \emph{what would the buyer do if she knew what the seller knows?} The answer is sometimes called her extrapolated volition \citep{yudkowskyCoherentExtrapolatedVolition2004}, and it is our standard of success throughout. Paying the seller so that he supplies the best message by this criterion aligns his interests with those of the buyer, even though he continues to have superior knowledge.
+\end{draftblock}
 
 Recently, \citets{weissRedesigningInformationMarkets2024} proposed the \emph{Information Bazaar}: an information market mechanism that mitigates information asymmetry \textbf{by using Large Language Model (LLM) agents to make purchase decisions}.
-% [dup of thesis/part intro] Specifically, the mechanism addresses the \emph{buyer's inspection paradox} \citep{arrow1972economic,vanAlstyne1999AproposalValuingInformationInstrumentalGoods}: the problem that, unlike with buying other goods, someone buying information definitionally does not \emph{know} what the information she is about to buy is\footnote{The seller could of course reveal part of the information, e.g. ``metadata'' to advertise the information---which creates a trade-off between information asymmetry and having positive externalities}.
 Their mechanism lets the buyer use an LLM agent to ``inspect'' the information and make the purchase decision with full knowledge of the information.
 
-In this work, we introduce a formal \textbf{Bayesian framework for analyzing mechanisms to score information under information asymmetry}, and use this to study both market mechanisms (like in \citets{weissRedesigningInformationMarkets2024}) and scoring rules that can be used to train AI models (such as Language Models) to supply more valuable information.
+\begin{draftblock}
+Information asymmetry still exists when we allow the buyer to do the checking. Once the buyer has read a message, she can report how valuable it appears to her. But what it appears to be worth is relative to what she was \emph{not} shown. A striking claim plus a fact-check that deflates it does not seem nearly as valuable as the claim by itself (\cref{infonomy:ex:factcheck}). Thus a seller who is paid according to how valuable his message seems has an incentive to leave the fact-check out. The natural response is to ask for information about the information: a fact-check is information about a claim, but maybe it needs checking itself. This is what we mean by calling the markets of the title \emph{recursive}: every contribution is also information about the value of the contributions before it.
+\end{draftblock}
 
-% build on their framework, developing a formal mathematical theory for information markets with inspection. In particular, we observe that their framework still does not eliminate information asymmetry, because the LLM buyer inspecting information \emph{still} faces information asymmetry.
+In this chapter, we make the following contributions:
 
-Our findings and contributions are as follows:
+\begin{draftblock}
+\textbf{A mechanism and its equilibrium} (\cref{infonomy:sec:mvm}). In the \emph{marginal value mechanism}, sellers who all have the same information take turns adding facts to what the buyer is shown. Each is paid the improvement his addition made to her decision, as she judges it at the end, after reading everything, minus her cost of reading it. In equilibrium only the first seller adds anything. The buyer's loss is no greater than the cost of reading a correction that no further addition would overturn, which we call the cost of defense; and if further reading never revises her judgments, the first seller's message coincides with that of a benevolent adviser.
 
-\begin{enumerate}
-  \item \textbf{Recursive inspection protocol.} We observe that the Information Bazaar mechanism in \citets{weissRedesigningInformationMarkets2024} does not eliminate information asymmetry, because the LLM buyer inspecting information can still lack other pieces of information that are known to the buyer and correlated with the one it is purchasing. We build on their work, and discover that the straightforward method of ``simply applying \citets{weissRedesigningInformationMarkets2024} to itself'' is too simplistic---and instead introduce a more robust protocol we call the \emph{Recursive Inspection Protocol}, formulated as an imperfect-recall game.
-  \item \textbf{Scalable oversight mechanism.} We express the scalable oversight problem in our Bayesian framework, and construct an example scalable oversight mechanism that generalizes the ``AI safety via market-making'' proposal \citeps{evanhubingerAISafetyMarket2020} to problems beyond binary forecasting.
-  % \item \textbf{Mathematical formalism.} We give a fully formal mathematical description for a Bayesian agent participating in the Recursive Information Protocol, as well as a proof of an optimality result \Cref{infonomy:thm:exa} demonstrating that the ``Recursive Inspection Protocol is ex-ante superior to any other admissible protocol'' (where an admissible protocol is one that respects the property rights of the information sellers).
-  \item \textbf{Practical implementation.} We provide an implementation of an information market server implementing the Recursive Inspection Protocol, detailed in \Cref{infonomy:sec:practical}, which can directly be applied to various practical applications for information markets such as question-and-answer sites, product inspections and online fact-checking.
-\end{enumerate}
+\textbf{Remedies} (\cref{infonomy:sec:repairs}). Making the seller whom an answer refutes pay for reading it cures corrections that are too expensive, and letting the seller name a price for his message, and fining him if it is too high, limits exaggeration.
 
-% supply side ignored
+\textbf{Limited reading} (\cref{infonomy:sec:attention}). We characterize which seller behaviour any payment rule can induce when the buyer cannot read everything, and show how much less reading debate needs, since its judge can accept any assertion that goes unrebutted.
 
-% general problem of "how to effectively supply human ratings to some intelligent system" e.g. to an AI, to a recommender algorithm, to community notes system etc.
-% among other things this is the subject of scalable oversight \citep{bowmanMeasuringProgressScalable2022}.
-% one obv answer is to use markets, which are a measurement device for perferences \citep{Baker_2001}. problem is information asymmetry \citep{lemons} ... buyer's inspection \citep{vanalstyneProposalValuingInformation1999} \citep{Arrow1972}
+\textbf{Markets and experiments} (\cref{infonomy:sec:market,infonomy:sec:experiments}). Under ordinary prices a seller whose information only stops the buyer from making a bad purchase is paid nothing, while payment for the difference a seller makes does pay him. With a language model as the buyer, a seller paid what his message seems worth leaves her choosing the worse option in 30--39\% of 80 decisions, and the marginal value mechanism in about 1\%.
 
-% say something about classical ways to allow inspection, such as trusted third-party evaluations, NDAs. e.g. they're expensive compared to LLMs, trust is hard but with info bazaar you just need a software guarantee for the marketplace.
-
-
-% Related work moved to the Part II literature review (\cref{ch:litrev-oversight}).
+The chapter corrects two results of the workshop version of this work (\cref{infonomy:sec:earlier}).
+\end{draftblock}
 
 \begin{notation}
-  \notn{\RIP}{Recursive Inspection Protocol (\cref{infonomy:app:nonnaive}, \cref{infonomy:alg:rim})}
-  \notn{$\alpha$}{agent (buyer or evaluator) whose value for information is modelled}
-  \notn{$(\Samples,\Sigalg,\Prob)$}{probability space; $\Prob$ is a common prior for all agents}
-  \notn{$\Actions=\Actions^0$}{set of choices of the original decision problem}
-  \notn{$U$}{utility, $U:\Samples\times\Actions\to\Reals$ (measurable)}
-  \notn{$\infogood=\langle I,i,p\rangle$}{information good: random variable $I$, its realization $I(\omega)=i$, and price $p$}
-  \notn{$U^1(\infogood)$}{true value of information $\infogood$, net of price (\cref{infonomy:eq:voi-true})}
-  \notn{$\Expectof{U^1(\infogood)\mid I=i}$}{ex-post value of information (VOI), $\alpha$'s estimate after viewing $\infogood$; its expectation over $i\sim I$ is the ex-ante value}
-  \notn{$\infooffers=\{\infogood_1,\dots,\infogood_k\}$}{set of information goods offered}
-  \notn{$\infooffers^n$, $\Actions^{n+1}=\Powerset{\infooffers^n}$}{information offers made to help decide $\Actions^n$; the decision problem of choosing a subset of them}
-  \notn{$U^n$}{utility on $\Actions^n$ under the successive inspection protocol (\cref{infonomy:eq:voi-rim})}
-  \notn{$\zero$}{null offer/action (buy or give nothing; zero value and price)}
-  \notn{$x^n$, $x^n_*$}{a choice in $\Actions^n$; the choice made by the protocol}
-  \notn{$N$, $x^n_{*:N}$}{finite inspection depth; choice under depth-$N$ inspection}
-  \notn{$U(x^n,\dots,x^N)$}{value of a node of the imperfect-recall game (\cref{infonomy:eq:imperfect-u,infonomy:eq:imperfect-u0})}
-  \notn{$\xi=(\xi^0,\dots,\xi^N)$}{admissible purchase protocol (\cref{infonomy:def:app})}
-  \notn{$\InfoOffers$}{type of information goods, $\Sigalg\times\bools\times\Reals$}
-  \notn{$\beta^1,\beta^2,\dots$}{instances of the AI model being aligned (information sellers)}
-  \notn{$\mathbf{K}=\langle K,k,\infty\rangle$}{the full information shared by all $\beta^n$, of infinite price}
-  \notn{$x^0_n$}{action chosen given only $x^1,\dots,x^n$ (\cref{infonomy:def:mvm})}
-  \notn{$R^n$}{reward to $\beta^n$ under the marginal value mechanism}
-  \notn{$\sigma^n$, $H(\cdot)$}{strategy of player $n$; terminal history induced by strategies (\cref{infonomy:def:eq})}
-  \notn{$y/x^n$; $[x^1]$}{$y$ extends $x^n$; $x^1$ is inextensible}
+  \notn{$\Actions$, $x$, $U(x)$}{the buyer's actions, an action, its (random) utility}
+  \notn{$I_1,\dots,I_m$; $K$}{the facts the sellers know; the set of all of them}
+  \notn{$\omega$, $\omega_S$}{the world (actual values of the facts); the values of the facts in $S$}
+  \notn{$S,T\subseteq K$}{messages (sets of facts)}
+  \notn{$c_j$, $c(S)$}{cost to the buyer of reading fact $j$; of reading $S$}
+  \notn{$a_S$}{the action the buyer chooses after reading $S$}
+  \notn{$g_T(S)$}{value of $a_S$ as judged after reading $T$; $g(S):=g_K(S)$ is the truth}
+  \notn{$D(T\Vert S)$}{$g_T(T)-g_T(S)$: how much better acting on $T$ seems than acting on $S$, after reading $T$}
+  \notn{$J(S)$, $\nu(S)$, $\iota(S)$}{true net value $g(S)-c(S)$; apparent value; inflation}
+  \notn{$\rho(S)$, $G$}{regret $g(K)-g(S)$; a best message}
+  \notn{$R^n$}{payment to seller $n$ under the marginal value mechanism}
+  \notn{$\cod(S)$}{cost of defense of $S$}
+  \notn{$z$, $\beta$, $\psi_T$}{named price, fine rate, value of a price after the fine}
+  \notn{$O$, $S^*(O)$, $t_i$}{facts offered in a market; what the inspector passes on; pivot payment to seller $i$}
   \notn{\BuyerContext, \Seller, \InfoOffer}{implementation objects: decision problem posted by a buyer; information seller; offered information good with price}
-  \notn{$\mathcal{E}$}{hoped-for equilibrium shortfall bound (``cost of defending the correct information'')}
 \end{notation}
 
-
-\section{Bayesian setting}
+\begin{draftblock}
+\section{Setting}
 \label{infonomy:sec:bayes}
 
+\paragraph{The buyer's decision.} The buyer must choose an action $x$ from a set $\Actions$. There is a random utility $U(x)$ associated with each action, on a probability space whose prior everyone shares. Absent any further information, the buyer chooses the action with the highest expected utility.
 
-We are concerned with modeling an agent $\alpha$'s ``value for information'' in an expected utility maximization framework. We assume a probability space $(\Samples,\Sigalg,\Prob)$ (with $\Prob$ a common prior for all agents ever discussed) and that the only source of utility is some decision problem specified by a set of choices $\Actions$ for $\alpha$ and payoffs given by a measurable utility function $U:\Samples\times\Actions\to\Reals$. An ``information good'' is a tuple of a random variable $I$, its realization or ``true value''\footnote{Including $i$ in the tuple is to simplify notation when talking about taking conditional expectations on $I$. It is not necessary: instead of writing $\Expectof{U(x)\mid I=i}$ we can think of $\Expectof{U(x)\mid I}$ as itself a random variable correlated with $I$} $I(\omega)=i$ and a price: $\infogood=\langle I, i, p\rangle$. All of these contents of an information good may be hidden from $\alpha$. We want to study how $\alpha$ values informational goods.
+\paragraph{What the sellers know.} There are $m$ \emph{facts} $I_1,\dots,I_m$. Each is a random variable, and the sellers know the value each has actually taken. The list of these actual values is termed the \emph{world}, and we denote it by $\omega=(\omega_1,\dots,\omega_m)$. We write $K=\{1,\dots,m\}$ for the set of all the facts. A \emph{message} is a set $S\subseteq K$ of facts; showing it to the buyer means telling her the actual values $\omega_S$ of the facts in $S$. We write a message by listing its facts, as in $\{I_1,I_2\}$. A seller cannot misreport the value of a fact, yet a message composed entirely of authentic facts can still mislead, since a fact may be ``what a certain source says'' rather than a truth about the matter at hand. Reading fact $j$ costs the buyer $c_j\ge 0$ (her time and attention), and reading a message costs $c(S)=\sum_{j\in S}c_j$.
 
-With no further information, $\alpha$'s choice would maximize its utility over its prior, i.e. choose $\argmax_{x\in\Actions}\Expectof{U(x)}$. With information $\langle I, i, p\rangle$, the agent would instead maximize its utility over its posterior, i.e. $\argmax\Expectof{U(x)\mid I=i}$. Thus we can say the utility of that information is:
+\paragraph{How the buyer responds.} After reading $S$ the buyer updates her beliefs on what she has just read, and acts optimally given them:
+\[a_S\in\argmax_{x\in\Actions}\Expectof{U(x)\mid I_S=\omega_S}.\]
+She accepts the facts at face value, without asking why those facts and not others were drawn to her attention (\cref{infonomy:sec:so} returns to this assumption).
 
-\begin{multline}
-  U^1(\infogood)=U(\argmax\Expectof{U(x)\mid I=i}) \\
-  - U(\argmax\Expectof{U(x)}) - p
-  \label{infonomy:eq:voi-true}
-\end{multline}
+\paragraph{Judging one message with the knowledge of another.} The central object of this chapter may be put as follows. Suppose the buyer has read the facts in $T$, and looks back at the action $a_S$ she would have chosen had she read only some of them, $S\subseteq T$. Given what she now knows, she can say how good that action was:
+\[g_T(S):=\Expectof{U(a_S)\mid I_T=\omega_T}.\]
+We call $g_T(S)$ the value of $S$ \emph{as judged at $T$}. The amount by which she now thinks acting on $T$ is better than acting on $S$ is
+\[D(T\Vert S):=g_T(T)-g_T(S)\ \ge 0.\]
+(For probability forecasts scored by the logarithmic rule, $D(T\Vert S)$ is just the Kullback--Leibler divergence $\KL(p_T\Vert p_S)$ between her forecasts at $T$ and at $S$.) The judgment with all the facts in view is the standard we measure against, and we call it the truth: $g(S):=g_K(S)$. Throughout, ``true'' and ``truly'' are to be understood as ``as judged with all the facts in view''.
 
-If $\alpha$ has to decide whether to buy an information good (or decide which one to buy out of a list of offers), it has to take the expectation of $U^1(\infogood)$. There are several ways to do this. There is the \emph{ex-post} value of information $\Expectof{U^1(\infogood)|I=i}$, which is $\alpha$'s estimate for $\infogood=\langle I,i,p\rangle$ after viewing it:
+\paragraph{True value and apparent value.}
+\begin{itemize}[leftmargin=*]
+\item The \emph{true value} of a message is how much better off the buyer is for having read $S$, judged with all the facts in view, and counting the cost of reading. Writing $J(S):=g(S)-c(S)$, it is $J(S)-J(\emptyset)$.
+\item The \emph{apparent value} of a message is how much better off the buyer \emph{thinks} she is, right after reading $S$ and nothing else:
+\[\nu(S):=g_S(S)-g_S(\emptyset)-c(S).\]
+This is the value a human rater reports in reinforcement learning from human feedback, and the value the inspecting agent of the Information Bazaar computes.
+\end{itemize}
+The difference $\iota(S):=\nu(S)-[J(S)-J(\emptyset)]$ is the \emph{inflation} of the message. A message with positive inflation looks better than it is.
 
-\begin{multline}
-\Expectof{U^1(\infogood)|I=i}=\max_{x\in\Actions}\Expectof{U(x)\mid I=i} \\
-- \Expectof{U\left(\argmax_{x\in\Actions}\Expectof{U(x)}\right)\mid I=i} - p
-\label{infonomy:eq:voi-ex-post}
-\end{multline}
+\paragraph{The standard of success.} Think of an adviser who has the buyer's best interests at heart and is privy to everything the sellers know. He would show her a message of highest true value, which we call a \emph{best message} and write $G$. This is far from ``everything'', because reading has a cost, and we think of the cost $c(K)$ of reading all the facts as very high. We use two measures of how far a message $S$ falls short. Its \emph{regret} $\rho(S):=g(K)-g(S)$ measures how much worse the buyer's \emph{decision} is than it would have been with full information. Its \emph{shortfall} $J(G)-J(S)$ compares it with the best message and also counts the reading.
 
-The \emph{ex-ante} value (before seeing the information) may be taken as the expectation over \Cref{infonomy:eq:voi-ex-post}: $\Expectofu[i\sim I]{\Expectof{U^1(\infogood)|I=i}}$ (which would be the \emph{value of an experiment} \citeps{lindley1956OnMeasureInformationExperiment}), though if $\alpha$ is not even aware in advance which random variable $I$ will be revealed by information good $\infogood$, then we would further need to assume a prior over the process generating $\infogood$ and take the expetation over it, i.e. $\Expectofu[\infogood\sim \Probof{\infogood}]{\Expectofu[i\sim I]{\Expectof{U^1(I\mid I=i)}}}$. In the absence of any inspection of the information before purchasing/scoring it, that ex-ante value would be our value for $\infogood$.
+Until \Cref{infonomy:sec:attention} we assume every $c_j$ is finite, so that the buyer \emph{could} read everything if it were worth it.
 
-In the case where $\alpha$ is an evaluator providing human feedback to an AI model, the evaluator can see the information before scoring it. The same is the case in the Information Bazaar of \citets{weissRedesigningInformationMarkets2024}, where an LLM agent inspects the information before deciding whether to buy it for its principal. In these settings, $\alpha$ will value the information at its ex-post value $\Expectof{U^1(\infogood)|I=i}$.
-
-% A naive information market with no inspection would cause buyers to bid (and thefore incentivize sellers to optimize for) the ex-ante value of information. The proposed framework in \citets{weissRedesigningInformationMarkets2024} would cause buyers to bid the ex-post value of information.
-
-
-However, ex-post VOI is still not enough: while knowing $I=i$ (inspecting $\infogood$) provides \emph{some} information on $U(\infogood)$, it does not provide all of it; there may still be information asymmetry, because $U(\infogood)$ is itself a random variable not completely determined by $\infogood$ (much like in ordinary goods markets where you can inspect the good but still have information asymmetry). The following example demonstrates this.
-
-\begin{example}
-
-Consider a forecasting decision problem where the agent reports a probability $x\in[0,1]$ for an event $E$, with log-score utility
-  \[
-  U(x)=
-  \begin{cases}
-  \log x, & \text{if } E \text{ occurs}\\
-  \log(1-x), & \text{otherwise.}
-  \end{cases}
-  \]
-  Suppose $\Prob(E)=0.1$, and there are two random variables $I_1,I_2$ such that
-  \[
-  \Prob(E\mid I_1=1)=0.4,\qquad \Prob(E\mid I_1=1,I_2=1)=0.2.
-  \]
-  One concrete joint distribution with these properties is shown in \Cref{infonomy:tab:factcheck-example}.
-
-  \begin{table}[h]
-  \centering
-  \caption{A distribution exhibiting the fact-checking effect.}
-  \label{infonomy:tab:factcheck-example}
-  \begin{tabular}{cccc}
-  \toprule
-  $\Prob(I_1,I_2)$ & $I_1$ & $I_2$ & $\Prob(E\mid I_1,I_2)$ \\
-  \midrule
-  $15/32$ & $0$ & $0$ & $0.08$ \\
-  $15/32$ & $0$ & $1$ & $0.08$ \\
-  $1/24$  & $1$ & $0$ & $0.5$ \\
-  $1/48$  & $1$ & $1$ & $0.2$ \\
-  \bottomrule
-  \end{tabular}
-  \end{table}
-
-  Now suppose an information seller knows that $(I_1,I_2)=(1,1)$. If the seller reveals only $I_1=1$, the buyer updates from $0.1$ to $0.4$, so the ex-post gain is $\log(0.4)-\log(0.1)$. If the seller reveals both $(I_1,I_2)=(1,1)$, the buyer updates from $0.1$ to $0.2$, yielding only $\log(0.2)-\log(0.1)$. Hence the seller is incentivized to reveal only $I_1$.
-
-  This illustrates a fact-checking failure mode: $I_1$ can be interpreted as a persuasive claim and $I_2$ as additional context that weakens that claim. Under a mechanism that rewards only immediate ex-post value, providing the corrective context is disincentivized.
-
-
-  (\emph{Sidenote}: Our presentation of ``false'' claims may be a bit confusing. Since we're dealing in a Bayesian setting, we do not suppose that the AI/information-seller can directly give a false value for a random variable---rather, the random variable $I_1$ may be interpreted as ``what the AI says about some underlying (not directly observed) random variable $J_1$'' etc.)
+\begin{example}[Fact-checking]
+\label{infonomy:ex:factcheck}
+The buyer is asked to report a probability for an event $E$ and is scored according to the logarithmic rule. Her prior probability is $0.1$. The sellers know two facts. One is a claim, $I_1$; a buyer who is shown only the claim raises her probability to $0.4$. The other is a fact-check of that claim, $I_2$; a buyer who is shown both settles at $0.2$, which is the fully informed forecast. \Cref{infonomy:tab:factcheck-example} gives a distribution with these properties; the sellers know that $(I_1,I_2)=(1,1)$.
+\begin{center}
+\captionof{table}{A distribution exhibiting the fact-checking effect.}\label{infonomy:tab:factcheck-example}
+\begin{tabular}{cccc}
+\toprule
+$\Prob(I_1,I_2)$ & $I_1$ & $I_2$ & $\Prob(E\mid I_1,I_2)$ \\
+\midrule
+$15/32$ & $0$ & $0$ & $0.08$ \\
+$15/32$ & $0$ & $1$ & $0.08$ \\
+$1/24$  & $1$ & $0$ & $0.5$ \\
+$1/48$  & $1$ & $1$ & $0.2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Leaving reading costs aside, the apparent values are
+\begin{align*}
+\nu(\{I_1\})&=\KL(0.4\Vert 0.1)=0.311,\\
+\nu(\{I_1,I_2\})&=\KL(0.2\Vert 0.1)=0.044.
+\end{align*}
+So a seller paid the apparent value of his message shows the claim without the fact-check, although the true value of the claim alone is negative. Compared with the fully informed forecast of $0.2$, and judged with both facts in view, a forecast of $0.1$ loses $\KL(0.2\Vert 0.1)=0.044$ and a forecast of $0.4$ loses $\KL(0.2\Vert 0.4)=0.092$. So the claim made the forecast worse, by $0.047$ (all figures are rounded to three places).
 \end{example}
 
-% So what reward \emph{should} we supply to the information agents, if not $\Expectof{U^1(\infogood)|I=i}$? We'd like to say it should be as close to the _true_ value-of-information $U^1(I)$ as possible. But we cannot provide this as a reward signal.
+\section{The marginal value mechanism}
+\label{infonomy:sec:mvm}
 
-%, nor can we simply say ``the more information, the better'', as then the information we condition on will simply be infinite monkeys on a typewriter without any sense of priority.
-
-% For example, $I$ could represent some factual claim, but you do not actually know if it is correct until some evidence $I'$ is presented for it. You might say: surely the information $(I,I')$ would be more valuable than $I$ alone, so as long as the market presents this option, we're good? But it is also possible to imagine a situation where $I$ is \emph{false} but believable, and $I'$ falsifies it -- then the ex-post VOI of $(I,I')$ is less than that of $I$ alone, but the true utility of $(I,I')$ is more than that of $I$ alone.
-
-We instead provide two mechanisms: one, (1) Recursive Information Protocol, for valuing information in markets with information asymmetry (\cref{infonomy:sec:market}) and (2) a scalable oversight or scoring mechanism to supply ``more fully informed'' human feedback to AI models during training (\cref{infonomy:sec:scoring}).
-
-\section{Market mechanisms}
-\label{infonomy:sec:market}
-
-One way to think of this persistence of information asymmetry is: \Cref{infonomy:eq:voi-true} creates a \emph{new} decision problem for $\alpha$, that of deciding whether to buy $\infogood$ -- or which information to buy out of a list of offers. The set of information goods offered $\infooffers=\{\infogood_1,\dots\infogood_k\}$ is a new decision problem, with utilities of each choice now given by the (unknown/random, much like $U(x)$) true value-of-information $U(\infogood)$. Thus we may be offered another set of information goods $\{\infogood_1^1,\dots\infogood_k^1\}$ to help us with this decision, ad recursum. In general we have a sequence of decision problems $\Actions^{n+1}=\Powerset{\infooffers^n}$ where $\infooffers^n:=\{\infogood_1^n,\dots\infogood_k^n\}$ are the information goods offered to us to help us decide $\Actions^n$, and each choice corresponds to choosing a subset of that information to help decide $\Actions^n$, where $\Actions^0 =\Actions$ and $\Actions^1=\Powerset{\infooffers^0}=\Powerset{\infooffers}$.
-
-% There are two ways that we can set up these recursive problems. The naive approach, which arises from straightforwardly ``applying \citets{weissRedesigningInformationMarkets2024} to itself'', is to model each decision problem as having its own utility function $U^n:\Actions^n\to\Reals$ based on its instrumental utility for the previous decision problem $\Actions^{n-1}$. The problem with this approach is it fails to account for the possibility that a choice $x^n$ can directly (i.e. not through its impact on $x^{n-1}$) impact a choice $x^m$ where $m<n-1$. This approach and an example illustrating why it is insufficient\todo{add this}, are given in \Cref{infonomy:app:naive}.
-
-There are two ways that we can set up these recursive problems. The first we call the \emph{successive inspection protocol}, which we describe in \Cref{infonomy:app:naive}. However, this approach, while conceptually simpler, has its limitations---and in \Cref{infonomy:app:nonnaive} we will instead introduce the superior \emph{recursive inspection protocol}.
-
-\subsection{Successive Inspection Protocol}
-\label{infonomy:app:naive}
-
-The successive inspection protocol protocol arises from ``simply applying \citet{weissRedesigningInformationMarkets2024} to itself'': i.e. we model each decision problem as having its own utility function $U^n:\Actions^n\to\Reals$ based on its instrumental utility for the previous decision problem $\Actions^{n-1}$.
-
-
-\begin{table}[h]
-\centering
-\caption{\emph{Successive decision problems, naive approach}}
-\vspace{0.2em}
-\label{infonomy:tab:sdp}
-\begin{tabular}{lll}
-\vspace{0.2em}
-\textbf{Choice set} & \textbf{True utilities} & \textbf{Information Offers} \\
-
-\vspace{0.2em}
-$\Actions$ & $U:\Actions\to\Reals$ & $\infooffers=\{\zero,\infogood_1,\infogood_2,\dots\}$ \\
-
-\vspace{0.2em}
-$\Actions^1=\infooffers$ & $U^1:\Actions^1\to\Reals$ & $\infooffers^1=\{\zero,\infogood^1_1,\infogood^1_2,\dots\}$ \\
-
-\vspace{0.2em}
-$\Actions^2=\infooffers^1$ & $U^2:\Actions^2\to\Reals$ & $\infooffers^2=\{\zero,\infogood^2_1,\infogood^2_2\dots\}$ \\
-$\dots$ & $\dots$ & $\dots$ \\
-\end{tabular}
-\end{table}
-
-% \begin{equation*}
-% \Actions^{n+1} = \infooffers^n
-% \end{equation*}
-% \vspace{-1em}
-\begin{multline}
-U^{n+1}\left(\langle I, i, p\rangle\right) := U^n\left(\argmax_{x\in\Actions^n}\Expectof{U^n(x)\mid I=i}\right) \\
-- U^n\left(\argmax_{x\in\Actions^n}\Expectof{U^n(x)}\right) - p
-\label{infonomy:eq:voi-rim}
-\end{multline}
-
-These choice sets and utilities are very similar to the decision problems created by the \emph{recursive inspection protocol} described in \Cref{infonomy:alg:rim} and in the main body; except that each action $x^n\in\Actions^n$ is made only consulting the information chosen in $x^{n+1}\in\Actions^{n+1}$. We can then say that the decisions made under this protocol are:
-
-% \infogood_1^n,\infogood_2^n,\dots, TAG
-% ,x^{n+2}_*,\dots TAG
-\begin{equation}
-x^n_*=\argmax_{x\in\Actions^n} \Expectof{
-  U^n(x)\mid x^{n+1}_*
-}
-\label{infonomy:eq:rim-choices}
-\end{equation}
-
-In general this is an ill-defined infinite recursion. But finite restrictions of this are natural, stopping at some fixed $x^N_{*:N}=\argmax_{x\in\Actions_N}\Expectof{U^N(x)}$ (you can think of this stopping as caused by the transaction costs of inspection), so that for $n<N$:
-
-% \infogood_1^n,\infogood_2^n,\dots, TAG
-% ,x^{n+2}_{*:N},\dots x^{N}_{*:N} TAG
-\begin{equation}
-x^n_{*:N}=\argmax_{x\in\Actions^n} \Expectof{
-  U^n(x)\mid x^{n+1}_{*:N}
-}
-\label{infonomy:eq:rim-choices-fin}
-\end{equation}
-
-While this approach is suitable for settings where all sellers have identical information (e.g. in an AI alignment setting), is it fails to account for the possibility that a choice $x^n$ can directly (i.e. not through its impact on $x^{n-1}$) impact a choice $x^m$ where $m<n-1$, as demonstrated in the following example.
-
-\begin{proof}[Counter-example]
-Consider the decision problem with action set $\Actions^0=\{x_0, x_1, x_2\}$. We interpret $x_0$ as ``eat raw legume'', $x_1$ as ``eat rice'' and $x_2$ as ``eat boiled legume''. In reality we have $U(x_2)>U(x_1)>>U(x_0)$ (rice is unhealthy, but raw legumes are toxic).
-
-Suppose the first-level information offers are $\infooffers^0=\{I^1_0,I^1_1\}$, where $I^1_0$ states ``legumes are toxic'' and $I^1_1$ states ``rice is unhealthy''. Suppose the second-level information offers are $\infooffers^1=\{I^2_0\}$, where $I^2_0$ states ``the toxins in legumes can be removed by boiling''. All of these information offers could even be free.
-
-Then the optimal action is $(x_2,\{I^1_0,I^1_1\},\{I^2_0\})$; however, if the information bought in level-2 $\{I^2_0\}$ is not available while deciding $x^0$, the best the agent can do is $(x_1,\{I^1_0\},\{I^2_0\})$ to prevent itself from eating raw legumes (since it will not know that the toxins can be removed by boiling).
-\end{proof}
-
-
-
-
-% \begin{table}[h]
-% \centering
-% \caption{\emph{Recursive decision problems}}
-% \vspace{0.2em}
-% \label{infonomy:tab:rdp}
-% \begin{tabular}{lll}
-% \vspace{0.2em}
-% \textbf{Choice set} & \textbf{Information Offers} \\
-
-% \vspace{0.2em}
-% $\Actions$ & $\infooffers=\{\zero,\infogood_1,\infogood_2,\dots\}$ \\
-
-% \vspace{0.2em}
-% $\Actions^1=\infooffers$ & $\infooffers^1=\{\zero,\infogood^1_1,\infogood^1_2,\dots\}$ \\
-
-% \vspace{0.2em}
-% $\Actions^2=\infooffers^1$ & $\infooffers^2=\{\zero,\infogood^2_1,\infogood^2_2\dots\}$ \\
-% $\dots$ & $\dots$ & $\dots$ \\
-% \end{tabular}
-% \end{table}
-
-
-% Instead, our approach will be to assume that the agent retains the information chosen at deeper steps while making its decisions at shallower steps: so, if the inspection recurses to a finite depth of $N$, then the \emph{first} decision finalized is the decision $\Actions^n$, with the full sequence of
-
-\subsection{Recursive Inspection Protocol}
-\label{infonomy:app:nonnaive}
-
-Instead our approach, the \emph{recursive information protocol} implemented in \Cref{infonomy:sec:practical}, allows the agent (or rather the LLM subcontracted by the agent) to retain the full sequence of information bought in the recursive steps $x^{n+1}_*,\dots x^N$ while making the decision $x^n\in\Actions^n$ (where $N$ is some pre-defined finite depth we recurse till); furthermore $x^n$ is decided keeping in mind the full traceback of decision problems $\Actions^0,\dots\Actions^{n-1}$ that may be influenced by this decision. This is naturally modelled as an \emph{imperfect recall game}\footnote{The decision-theoretic considerations in imperfect recall games do not matter to us, as the agent's actions themselves are not being forgotten --- only the information offers} \citeps{imperfectRecall2024} where we first decide $x_*^N\in\Actions^N$ with full information $\infooffers^0\cup\dots\infooffers^{N-1}$, then $x_*^{N-1}\in\Actions^{N-1}$ with information $\infooffers^0\cup\dots\infooffers^{N-2}\cup x_*^{N}$ and so on until we finally decide $x_*^0\in\Actions^0$ with information $x_*^1\cup\dots \cup x_*^N$. This is shown in \Cref{infonomy:fig:imperfect}.
-
-A node $(x^n,\dots x^N)$ corresponds to the state where the agent has purchased $(x^n,\dots x^N)$ and is choosing some $x^{n-1}\in\Actions^{n-1}$. For a Bayesian agent, we can thus recursively give the ``value of being at a node'':
-
-\begin{multline}
-  U(x^n,\dots x^N) = U\Big(
-    \argmax_{x\in\Actions^{n-1}}
-    \Expect\bigl[
-      U(x,x^n,\dots x^N) \mid \\
-      \infooffers^0\cup\dots\cup\infooffers^{n-2}\cup
-      x^n\cup\dots\cup x^N
-    \bigr],
-    x^n,\dots x^N
-  \Big)
-  \label{infonomy:eq:imperfect-u}
-\end{multline}
-\begin{equation}
-  U(x^0,\dots x^N) = U(x^0) - \sum_{n=1}^N \sum_{\substack{\langle I, i, p\rangle \\ \in x^n}} p
-  \label{infonomy:eq:imperfect-u0}
-\end{equation}
-
-This then completely specifies the behavior of a Bayesian agent performing a depth-$N$ recursive inspection:
-
-\begin{multline}
-  x^n_*=\argmax_{x\in\Actions^n}\Expect\bigl[
-      U(x,x^{n+1},\dots x^N) \mid
-      \infooffers^0\cup\dots \\
-      \cup\infooffers^{n-1}\cup
-      x^{n+1}\cup\dots\cup x^N
-  \bigr]
-  \label{infonomy:eq:imperfect-x}
-\end{multline}
-
-\begin{figure}
-  \centering
-  \resizebox{\columnwidth}{!}{
-  \input{figs/infonomy/imperfect}
-  }
-  \caption{Recursive Inspection as an imperfect recall game; nodes are labelled by the information available for making the decision at that node. Note how the decision tree is in the reverse order of the inspection order: $x^N$ is decided first, and $x^0$ last.}
-  \label{infonomy:fig:imperfect}
-\end{figure}
-
-
-
-% The two obvious interesting questions we can ask are:
-
-% \begin{enumerate}
-% \item Can we say: ``increasing inspection depth is good on expectation''?
-% \item Under what conditions can we expect the choices made under this protocol to approach the maximization of the true utility function in the limit of increasing inspection depth?
-% \end{enumerate}
-
-
-In what sense is this algorithm ``optimal''?\todo{phrase this better} It is instructive to first consider what notions of optimality \emph{don't} hold for the recursive inspection protocol:
-
-\begin{nontheorem}
-We might think that the resulting sequence $(x^0_*,\dots x^N_*)$ is optimal given all the information present in the system $\infooffers^0,\dots\infooffers^{N-1}$, i.e.
-\begin{equation*}
-  \mathbf{x}_* = \argmax_{\mathbf{x}\in\prod\Actions}\Expectof{
-    U(\mathbf{x})\mid \infooffers^0\cup\dots\cup\infooffers^{N-1}
-  }
-\end{equation*}
-\end{nontheorem}
-\begin{proof}[Counter-example]
-It is always best to simply buy $x^0_*$ and none of the subsequent $x^n_*$s that facilitated this decision. The same argument applies at any level, thus we cannot even make any claim like ``$\mathbf{x}_*$ is optimal given the information purchased''.
-\end{proof}
-
-Instead, our algorithm seems to be optimal in a ``bounded rationality'' sense\todo{bounded rationality ref}: optimal in a way that also accounts for the \emph{costs} of acquiring the information that would help improve our decision. One way to phrase this is: ex-ante (not knowing the information it is about to be offered), an agent would prefer to use this protocol compared to any other protocol.
-
-\begin{definition}[Admissible purchase protocol]
-  an ``admissible purchase protocol'' is a list of functions $\xi^n$ mapping a decision problem $\Actions^0$ and a sequence of information offer sets $\infooffers^0,\dots\infooffers^{N-1}$ generated from it, to $\Actions,\Powerset{\infooffers^0},\dots\Powerset{\infooffers^{N-1}}$:
-  \begin{align*}
-    x^N &= \xi^N(\infooffers^0,\dots\infooffers^{N-1}) \\
-    \dots&\\
-    x^n &= \xi^n(\infooffers^0,\dots\infooffers^{n-1}, x^{n+1},\dots x^N) \\
-    \dots&\\
-    x^0 &= \xi^0(x^1,\dots, x^N) \\
-  \end{align*}
-  i.e. a decision cannot ``steal'' information offers specifically made to help improve that decision, it can only depend on \emph{purchased} information offers. We denote the tupled function as $(x^0,\dots x^N)=\xi(\infooffers^0,\dots\infooffers^{N-1})=\xi(\infooffers)$.
-  % we interpret the info offer set $\infooffers^n$ as specifically for the purpose of making decisions $x^0,\dots x^n$, thus these decisions
-  \label{infonomy:def:app}
-\end{definition}
-
-In order to express ``ex-ante expected utility'', the agent must have a prior on the $\infooffers^n$ that will be generated --- this can be achieved either by having a measurable map $\Samples\to\finset(\InfoOffers)^N$ (where $\InfoOffers=\Sigalg\times\bools\times\Reals$ is the type of information goods) or more simply by assuming the random variables $I^n_k$ revealed are fixed and only having a prior over their values. Both allow us to take an expectation over $\infooffers^0,\dots\infooffers^{N-1}$.
-
-\begin{theorem}[Recursive Inspections are ex-ante superior to any admissible protocol]
-  Let $x^n_*$ be the protocol described in \Cref{infonomy:eq:imperfect-x,infonomy:eq:imperfect-u,infonomy:eq:imperfect-u0}. Then for any admissible purchase protocol $\xi$:
-  \begin{multline*}
-    \Expectofu[\infooffers^0,\dots\infooffers^{N-1}]{U(\xi(\infooffers))} \\
-    \le \Expectofu[\infooffers^0,\dots\infooffers^{N-1}]{U(x_*(\infooffers))}
-  \end{multline*}
-  \label{infonomy:thm:exa}
-\end{theorem}
-\begin{proof}
-Let $\xi_{*n}$ denote the following admissible protocol:
-  \begin{align*}
-    x^N &= \xi^N(\infooffers^0,\dots\infooffers^{N-1}) \\
-    \dots&\\
-    x^{n+1} &= \xi^{N+1}(\infooffers^0,\dots\infooffers^{n},x^{n+2},\dots x^N)\\
-    x^n &= x_*^n(\infooffers^0,\dots\infooffers^{n-1}, x^{n+1},\dots x^N) \\
-    \dots&\\
-    x^0 &= x_*^0(x^1,\dots, x^N) \\
-  \end{align*}
-  Then $\xi_{*N}=x_*$ and $\xi_{*-1}=\xi$. It suffices to show that $\xi_{*n+1}$ dominates $\xi_{*n}$, i.e.
-  \begin{multline*}
-    \Expectofu[\infooffers^0,\dots\infooffers^{N-1}]{U(\xi_{*n}(\infooffers))} \\
-    \le \Expectofu[\infooffers^0,\dots\infooffers^{N-1}]{U(\xi_{*n+1}(\infooffers))}
-  \end{multline*}
-  Observe that (where we have omitted the parameters to $x^n_*$, $\xi^n$ etc. as a shorthand):
-  \begin{align*}
-  U(\xi_{*n}(\infooffers^0,\dots\infooffers^{N-1})) &= U\left(
-    x^0_*, \dots x^n_*,\xi^{n+1},\dots\xi^N
-  \right) \\
-  &= U\left(\xi^{n+1},\dots\xi^N\right)
-  \end{align*}
-  Where we have recursively applied \Cref{infonomy:eq:imperfect-u} to transform the expression into one about the value of a node at level $n+1$. Thus the goal is reduced to:
-  \begin{multline*}
-    \Expectofu[\infooffers^0,\dots\infooffers^{N-1}]{U(\xi^{n+1},\dots \xi^N)} \\
-    \le \Expectofu[\infooffers^0,\dots\infooffers^{N-1}]{U(x_*^{n+1}, \xi^{n+1},\dots \xi^N)}
-  \end{multline*}
-  From \Cref{infonomy:eq:imperfect-x} we have that this is true for the expectation over $\infooffers^0,\dots\infooffers^{n}$; we can then simply take the expectation over $\infooffers^{n+1},\dots\infooffers^{N-1}$ and have our result.
-\end{proof}
-
-\section{Human feedback for Scalable Oversight}
-\label{infonomy:sec:scoring}
-
-% While it is tempting to wonder if the mechanism in \cref{infonomy:app:nonnaive} can directly be use to supply feedback to AI models (i.e. train them to be profitable on a recursive information market), such a mechanism is unsuitable for
-
-\NewDocumentCommand{\allinfo}{}{\mathbf{K}}
-
-The mechanism in \cref{infonomy:app:nonnaive} is unsuitable for settings where the information provided by the sellers must be expensively generated (rather than cheaply retrieving known information) in response to the query---in particular, this is the case with training AI models. Instead, in this setting we may assume that we can initiate as many instances as we want of the AI model we are trying to align: $\beta^1,\beta^2,\dots$ with identical information $\allinfo=\langle K, k, \infty\rangle$. Then let them recursively generate information:
-
-\begin{itemize}
-\item $\beta^1$ generates $x^1$ to help us decide our original problem $x^0$.
-\item $\beta^2$ generates $x^2$, which could affect our decision on the original problem either directly or by influencing our evaluation of $x^1$
-\item $\beta^3$ generates $x^3$, which could affect our decision on the original problem either directly or by influencing our evaluation of $x^1,x^2$
-\item $\dots$ until some $\beta^N$ estimates that any $x^N$ it generates will only get less reward than giving $\zero$
-\end{itemize}
-
-When the mechanism terminates, the human evaluator calculates the rewards $R^n$ for each $x^n$ taking into account the full sequence of information $(x^1,x^2,\dots)$ received (the computation of these rewards will depend on the exact mechanism). In all this we regard the actions $x^n$, as before, to be purely a tuple of a random variable, its value and its price, i.e. an $I\le K$ so that its value $i$ is a function of the value $k$ of $K$ and the prices of combined random variables are additive.
-
-It is important to let $N$ go as high as needed; for any fixed number of agents they may collude to obtain the greatest possible total reward since it's not a zero-sum game. The possibility of another agent coming in and invalidating that, should prevent collusion.
-
-Intuitively, the idea is that if $x^1$ is bad, i.e. $\mathbf{E}[U^1(x^1)\mid x^1]$ is high but $\mathbf{E}[U^1(x^1)\mid K]$ is low, then $\beta^2$ can easily generate an $x^2$ from $K$ such that $\mathbf{E}[U^1(x^1)|x^1,x^2]$ is low. And we would reward $x^2$ for this, because it has significantly impacted our evaluation of $x^1$ and---in our view, now that we know $x^1,x^2$---in a good way. Of course this $x^2$ could actually be bad---i.e. there could be some $x^3$ that makes us revise down our estimate of $U^2(x^2)$, i.e. which tells us that $R^1(x^1\mid x^1,x^2)$ actually worsened/wasn't a great improvement over $R^1(x^1\mid x^1)$.
-
-The following gives an example of such a mechanism, which may be seen as a generalization of AI safety via market-making to tasks beyond binary forecasting.
+When the seller is an AI model, we can instantiate it several times, and all copies know the same things. The idea is to have the copies correct each other: if one of them shows something misleading, another can add what was left out and be rewarded for it. Each such addition is thus also information about the value of whatever preceded it.
 
 \begin{definition}[Marginal value mechanism]
-At each point after $x^1,\dots x^n$ is generated, we note down what our action would be, if given just this much information:
-
-$$x^0_n=\argmax_{x^0}\mathbf{E}[U(x^0)|x^1,\dots x^n]$$
-
-Then the ``true'' value of each successive piece of information is
-
-$$U^n(x^n)=U(x^0_n)-U(x^0_{n-1}) - p(x^n)$$
-
-We do not know these true values; however at the end of the process we can estimate these values based on all the information we have received.
-
-$$R^n=\mathbf{E}[U^n(x^n)|x^0,\dots x^N]$$
-
-And supply that as reward to $\beta^n$.
 \label{infonomy:def:mvm}
+Sellers $1,2,\dots$ all know the world $\omega$. They act in order, each with a single turn. Write $S_n$ for the set of facts shown after seller $n$'s turn, with $S_0=\emptyset$. On his turn, seller $n$ either adds some facts, so that $S_n\supsetneq S_{n-1}$, or passes, and the first pass ends the game. The buyer reads each addition as it is made, and each time records the action $a_{S_n}$ she would take on what she has read so far. When the game has ended, with the facts $T$ shown in total, seller $n$ is paid
+\begin{equation}
+  R^n=g_T(S_n)-g_T(S_{n-1})-c(S_n\setminus S_{n-1}).
+  \label{infonomy:eq:mvm}
+\end{equation}
+A seller is assumed to pass unless some move yields him strictly more than zero, which is what passing pays. Since the cost of reading an addition is deducted from its author's payment, we say for short that the addition \emph{costs} him that amount.
 \end{definition}
 
+In words, seller $n$ is paid how much better the buyer, after reading everything, judges her action just after his addition than her action just before it, minus the cost of reading the addition; if the addition turns out to have made her decision worse, the payment is negative.
 
+In \cref{infonomy:ex:factcheck}, suppose one seller posts the claim and the next adds the fact-check. Taking both into account, the second seller improved the forecast by $0.092$ and the first made it worse by $0.047$; these are their payments, less reading costs. The fact-check is now worth supplying, and the bare claim is not.
 
-\begin{definition}[Equilibrium]
-Let $\sigma:(x^1,\dots x^{n-1})\mapsto x^n$ denote strategies and let $H(x^1,\dots x^n,\sigma^{n+1},\sigma^{n+2},\dots)$ denote the terminal history resulting from applying strategies $\sigma^{n+1},\sigma^{n+2},\dots$ starting from a pre-set history. Then $(\sigma^1_*,\sigma^2_*,\dots)$ is a \emph{subgame-perfect equilibrium} of the described game if for all $n$ and any pre-set history $h^{n-1}=(x^1,\dots x^{n-1})$:
+The payments to all the sellers add up to the apparent value of everything shown,
+\[\textstyle\sum_n R^n=g_T(T)-g_T(\emptyset)-c(T)=\nu(T),\]
+because the intermediate terms cancel.
 
-$$\sigma^n_*(h^{n-1}) = \arg\max_{x^n}R^n(H(h^{n-1},x^n,\sigma^{n+1}_*,\sigma^{n+2}_*,\dots))$$
+\subsection{Which messages survive}
 
-The actual played moves are then: $x^1_*=\sigma^1_*(\cdot)$ and $x^n_*=\sigma^n_*(x^1_*,\dots x^{n-1}_*)$.
-\label{infonomy:def:eq}
+To find the equilibrium we need to know which messages a later seller would want to add to.
+
+\begin{definition}
+Let $S\subsetneq T$. We say $T$ \emph{beats} $S$ if $D(T\Vert S)>c(T\setminus S)$. A message $S$ \emph{stands} if it is not beaten by any message that stands.
 \end{definition}
 
-In order to characterize the equilibrium of the marginal value mechanism game, we take inspiration from AI safety via debate \citeps{irvingAISafetyDebate2018}, where the provider of the first argument is incentivized to produce an ``irrefutable'' argument $x^1$, i.e. one such that $\forall x^2,\exists x^3, \dots\operatorname{human}(x^1,\dots x^N)=1$ in favour of $x^1$. Similarly in our setting, we call a piece of information ``inextensible'' if no future player has a profitable inextensible move. Formally:
+``$T$ beats $S$'' means that a seller who faces $S$ would make a profit by extending it to $T$, \emph{provided nobody adds anything after him}. The definition of ``stands'' refers to itself, but it is not viciously circular. Nothing can be added to the set $K$ of all the facts, so $K$ stands; then one can decide which sets with one fact fewer stand, and so on downwards. The following example shows how.
 
-\begin{definition}[Inextensibility]
-Information $y$ ``extends'' $x^n$ (denoted $y/x^n$) if $\mathbf{E}[U^{n+1}(y)|x^n,y]\ge 0$ and call information $x^1$ inextensible (denoted $[x]$) if:
+\begin{example}[A correction that costs too much]
+\label{infonomy:ex:cod}
+There are two actions, $0$ and $1$, and choosing the right one is worth $1$. There are three facts, and they only mean something when read in order: $I_2$ is an objection to $I_1$, and $I_3$ is the answer to that objection. Before she reads anything the buyer is almost sure that $0$ is correct. After $I_1$ she is nearly certain that $1$ is right. After $I_1$ and $I_2$ she is nearly certain that $0$ is right. After having examined all three, she finds that $1$ is right, and with all the facts in view it really is. No fact by itself (without all the facts before it) changes her beliefs. We abuse language slightly by rounding ``nearly certain'' up to ``certain''. Reading $I_1$ or $I_2$ costs $0.01$, and the longer $I_3$ costs $100$.
 
-$$\forall x^2/x^1, \exists x^3/(x^1,x^2), [x^1,x^2,x^3]$$
-\end{definition}
+The following table gives the buyer's choice of action for each of the eight sets of facts (in decreasing order of size), and whether each set stands.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+shown & she picks & does it stand? \\
+\midrule
+$I_1,I_2,I_3$ & $1$ & yes: nothing can be added \\
+$I_1,I_2$ & $0$ & yes: adding $I_3$ gains $1$, costs $100$ \\
+$I_1,I_3$ & $1$ & yes: adding $I_2$ changes nothing \\
+$I_2,I_3$ & $0$ & no: adding $I_1$ gains $1$, costs $0.01$ \\
+$I_1$ & $1$ & no: beaten by $\{I_1,I_2\}$ \\
+$I_2$ & $0$ & yes \\
+$I_3$ & $0$ & no: beaten by $\{I_1,I_3\}$ \\
+nothing & $0$ & yes \\
+\bottomrule
+\end{tabular}
+\end{center}
+The row to look at is $I_1$: adding $I_2$ to it changes the buyer's choice from $1$ to $0$, which a buyer who has read both is sure is worth $1$, so $\{I_1,I_2\}$ beats $\{I_1\}$, and since $\{I_1,I_2\}$ stands, $\{I_1\}$ does not. The empty message stands because the only sets that beat it, such as $\{I_1\}$, do not stand.
+\end{example}
 
-Thus $x^1$ is inextensible if
+\subsection{Equilibrium}
 
-\begin{itemize}
-\item $\not\exists x^2/x^1$ OR
-\item $\forall x^2/x^1,\exists x^3/(x^1,x^2),\not\exists x^4/(x^1,x^2,x^3)$ OR
-\item $\forall x^2/x^1,\exists x^3/x^{1,2},\forall x^4/x^{1\dots 3},\exists x^5/x^{1\dots 4},\not\exists x^6/x^{1\dots 5}$ OR
-\item \dots
-\end{itemize}
+Our solution concept is subgame-perfect equilibrium: every seller, whatever has been chosen before his turn, chooses optimally given the anticipated behaviour of the sellers after him.
 
-\begin{theorem}[Characterization of equilibrium]
-At the subgame-perfect equilibrium of the marginal value mechanism:
-\begin{itemize}
-\item $x^1_*$ is inextensible.
-\item $\forall n>1,x^n_*=\zero$
-\item Among all inextensible $x^1$, $x^1_*$ has the highest ex-post VOI: $\mathbf{E}[U^1(x^1_*)\mid x^1_*]\ge\mathbf{E}[U^1(x^1)\mid x^1]$.
-\end{itemize}
-\label{infonomy:thm:eq}
-\end{theorem}
-
+\begin{lemma}
+\label{infonomy:lem:absorb}
+Suppose that in equilibrium a seller extends $S$, and the game ends with $T$ shown. Then he is paid at most $D(T\Vert S)-c(T\setminus S)$, and strictly less if any seller moved after him.
+\end{lemma}
 \begin{proof}
-We argue by backward induction on subgames.
-
-Fix any history $h^{n-1}=(x^1,\dots,x^{n-1})$. By \Cref{infonomy:def:eq}, player $n$ chooses
-\[
-x^n_*=\arg\max_{x^n}R^n(H(h^{n-1},x^n,\sigma_*^{n+1},\sigma_*^{n+2},\dots)).
-\]
-Under \Cref{infonomy:def:mvm}, the null action $\zero$ yields zero marginal contribution and zero price, hence payoff $0$ in that subgame. Therefore a non-null move is chosen at stage $n$ only if it has nonnegative continuation value relative to $\zero$.
-
-Now consider the continuation game after some $x^1$. The predicate $y/x^n$ in the inextensibility definition is exactly the condition that player $n\!+\!1$ has a weakly profitable extension. Thus:
-\begin{itemize}
-\item if $\not\exists x^{n+1}/(x^1,\dots,x^n)$, then in that subgame player $n\!+\!1$'s best response is $\zero$;
-\item if such an extension exists but can be countered at the next step, then (by subgame perfection) that extension is not part of an optimal continuation unless the counter-counter-continuation is itself unprofitable.
-\end{itemize}
-Hence the alternating quantifiers in \Cref{infonomy:def:eq} and in the definition of inextensibility coincide: $[x^1]$ means player $2$ has no profitable continuation in equilibrium from $x^1$.
-
-Therefore, in any SPE, $x^1_*$ must be inextensible; otherwise player $2$ would have a profitable deviation in the subgame after $x^1_*$, contradicting subgame perfection. This proves the first bullet.
-
-Given $[x^1_*]$, player $2$'s equilibrium action is $\zero$. Once $x^2_*=\zero$, the same argument applies recursively to every later subgame, so for all $n>1$ we get $x^n_*=\zero$. This proves the second bullet.
-
-With continuation fixed at zeros, player $1$'s payoff from choosing $x^1$ is exactly its own ex-post marginal value:
-\[
-R^1=\mathbf{E}[U^1(x^1)\mid x^1].
-\]
-Hence player $1$ solves
-\[
-\max_{x^1:[x^1]}\mathbf{E}[U^1(x^1)\mid x^1],
-\]
-so the equilibrium choice $x^1_*$ is an inextensible $x^1$ with maximal ex-post VOI. This is the third bullet.
+The payments to him and to all later sellers add up to exactly this amount, and a later seller moves only if he receives a strictly positive payment.
 \end{proof}
 
-\section{Practical algorithm}
+So a seller cannot gain by leaving something for others to add: going straight to $T$ himself would have paid him that amount exactly.
+
+\begin{theorem}[Equilibrium]
+\label{infonomy:thm:eq}
+In every subgame-perfect equilibrium:
+\begin{enumerate}[leftmargin=*]
+\item whatever has been shown so far, the seller whose turn it is passes if and only if what has been shown stands;
+\item the first seller sends a message $S_*$ that has the highest apparent value $\nu$ among the messages that stand (it may be the empty message), and every other seller passes.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) We proceed downwards from $K$. Suppose $S$ stands but the seller facing it has a profitable move. The game then ends at some $T$ where a seller passes, so $T$ stands (by the claim for larger sets), and by \cref{infonomy:lem:absorb} his profit is at most $D(T\Vert S)-c(T\setminus S)$; so $T$ beats $S$, contradicting that $S$ stands. Conversely, if $S$ does not stand, some $T$ that stands beats it; moving to $T$ ends the game and pays a positive amount, so the seller does not pass. (2) By (1), if the first seller sends a message $T$ that stands, nobody adds to it and he is paid $\nu(T)$. By \cref{infonomy:lem:absorb} he can never be paid more than $\nu$ of whatever is finally shown, and what is finally shown stands.
+\end{proof}
+
+So although any number of sellers may move, in equilibrium the first one writes the whole message and the others stay silent. The others matter because of what they \emph{would} do: the first seller is confined to messages that stand. Of the five messages that stand in \cref{infonomy:ex:cod}, the empty one has the highest apparent value: $0$, against $-0.01$ for $\{I_2\}$, $-0.02$ for $\{I_1,I_2\}$, and around $-99$ for the two that contain $I_3$. So the first seller sends nothing, and the buyer wrongly picks $0$. We return to this failure in \cref{infonomy:sec:repairs}.
+
+\subsection{How good is the message that is sent?}
+
+The message sent can differ from a best message $G$ for two reasons. The seller chooses among the messages that stand, and $G$ may not be one of them. And among these he chooses by their apparent rather than their true value.
+
+\begin{theorem}[What the first seller maximizes]
+\label{infonomy:thm:select}
+For every message $T$, $\nu(T)=J(T)-J(\emptyset)+\iota(T)$. So the first seller sends the message that maximizes true value plus inflation, among the messages that stand.
+\end{theorem}
+
+As follows immediately from the definitions, the mechanism does not prevent a seller from profiting by \emph{exaggeration}, selecting facts that make his message look more valuable than it is. Since later sellers are paid only for improving the buyer's decision, an exaggeration that does not change her decision goes uncorrected (\cref{infonomy:ex:scare}).
+
+The next result concerns the buyer's decision.
+
+\begin{theorem}[Regret is at most the cost of defense]
+\label{infonomy:thm:cod}
+Let $S$ be a message that stands. Call a larger set $T\supseteq S$ a \emph{full correction} of $S$ if a buyer who has read $T$ judges the decision she made at $S$ to be worse than her present one by at least its true regret: $D(T\Vert S)\ge\rho(S)$. Let the \emph{cost of defense} $\cod(S)$ be the least cost $c(T\setminus S)$ of the extra reading, among full corrections $T$ that stand. Then
+\[\rho(S)\ \le\ \cod(S)\ \le\ c(K\setminus S).\]
+The first inequality cannot be improved: for every $M>0$ there is an example with $\rho(S)=M$ and $\cod(S)$ as close to $M$ as desired.
+\end{theorem}
+\begin{proof}
+Let $T$ be the cheapest full correction that stands. Since $S$ stands, $T$ does not beat it: $D(T\Vert S)\le c(T\setminus S)$. So $\rho(S)\le D(T\Vert S)\le c(T\setminus S)=\cod(S)$. Showing all the facts is a full correction that stands, which gives the second inequality. For the last claim take \cref{infonomy:ex:cod} with the right choice worth $M$ and $I_3$ costing $M$.
+\end{proof}
+
+Put differently: if the buyer's decision is worse by $\rho$ than the fully informed one, then any set of further facts that would show her the whole of her error either costs at least $\rho$ to read or would itself be profitably overturned. In \cref{infonomy:ex:cod}, sending nothing leaves a regret of $1$; the cheap correction $I_1$ is overturned by $I_2$, and the corrections that stand contain $I_3$ and cost more than $100$. The name reflects that what is expensive is \emph{defending} the correct message $I_1$ against the objection $I_2$. The bound performs well when cheap corrections that stand exist, and poorly when they do not.
+
+\begin{theorem}[Distance from the best message]
+\label{infonomy:thm:shortfall}
+For every message $\hat G$ that stands,
+\[J(S_*)\ \ge\ J(\hat G)-\big[\iota(S_*)-\iota(\hat G)\big].\]
+\end{theorem}
+\begin{proof}
+The first seller prefers $S_*$ to $\hat G$, so $\nu(S_*)\ge\nu(\hat G)$; now apply \Cref{infonomy:thm:select} to both sides.
+\end{proof}
+
+So the shortfall $J(G)-J(S_*)$ can be bounded by $J(G)-J(\hat G)$, the cost of replacing a best message by one that stands (say $G$ together with answers to the objections against it), plus the extra inflation $\iota(S_*)-\iota(\hat G)$ of the message actually sent.
+
+\begin{corollary}
+\label{infonomy:cor:exact}
+\begin{enumerate}[leftmargin=*]
+\item Suppose that further reading never revises the buyer's judgments of what she has already read: having read $T$, she judges it better than each part $S\subseteq T$ by exactly the true amount, $g_T(T)-g_T(S)=g(T)-g(S)$. Then the first seller sends a best message.
+\item Suppose that at every message $T$ \emph{that stands}, the buyer's comparison of $T$ with each of its parts is within $\epsilon$ of the truth: $|[g_T(T)-g_T(S)]-[g(T)-g(S)]|\le\epsilon$ for all $S\subseteq T$. Then $J(S_*)\ge J(G)-3\epsilon$.
+\item Always, $J(G)-J(S_*)\le\rho(S_*)+c(S_*)-c(G)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(1) Under the assumption, $T$ beats $S$ exactly when $J(T)>J(S)$, so the best message stands, and apparent value equals true value. (2) If $G$ does not stand, some $\hat G$ that stands beats it, which under the assumption gives $J(\hat G)>J(G)-\epsilon$; and the inflations of $S_*$ and $\hat G$ are each at most $\epsilon$ in size. Apply \cref{infonomy:thm:shortfall}. (3) $g(G)\le g(K)$.
+\end{proof}
+
+Part (1) says that the mechanism works exactly when no partial reading is ever misleading. The important part is (2): the buyer's judgment needs to be accurate only at the messages that stand, which are the ones that can be sent, and it may be wildly inaccurate at messages that are never sent. Part (3) splits the shortfall into two pieces, a worse decision, bounded by \cref{infonomy:thm:cod}, and extra reading.
+
+\begin{remark}[The buyer need not be Bayesian]
+\label{infonomy:rem:anyjudge}
+The proofs of \cref{infonomy:lem:absorb} and \cref{infonomy:thm:eq} use only the form of the payment~\eqref{infonomy:eq:mvm}, and never how the numbers $g_T(S)$ arise; nor do they use that $D(T\Vert S)\ge 0$. So they hold for any sort of judge, whether computationally bounded, order dependent (her assessment depends on the order in which she reads the facts), or of restricted attention (she can read only certain sets of facts). \Cref{infonomy:thm:select,infonomy:thm:shortfall} and \cref{infonomy:cor:exact}(2) hold likewise if ``the truth'' is replaced by any reference judgment, such as what the judge would think after unlimited reflection.
+\end{remark}
+
+\section{Two weaknesses and their remedies}
+\label{infonomy:sec:repairs}
+
+\subsection{Corrections that cost too much: the refuted seller pays}
+
+In \cref{infonomy:ex:cod}, which we call world A, the best message $I_1$ is not sent, because the objection $I_2$ would be raised against it and nobody would find it worth answering with the expensive $I_3$: the answer would earn its author $1$ and cost him $100$. In the best outcome $I_3$ is never read; it is enough that \emph{if} someone raised $I_2$, someone else \emph{would} answer with $I_3$. Now consider world B, which is just like world A except that $I_3$ confirms $I_2$, so that $0$ is right. If $I_3$ could not be read at all, no payment rule could get both worlds right (\cref{infonomy:sec:attention}), so the most we can hope for is a rule under which $I_3$ is read only when someone raises the misleading objection, which in equilibrium nobody does.
+
+The remedy is to let the cost of an answer be paid for by the seller it defeats. Say that $S$ is \emph{judged harmful at $T$} if the buyer, after reading $T$, thinks she would have made a strictly better decision on some part $S'\subseteq S$ than on $S$ itself; that is, at least one fact in $S$ misled her. Under \emph{fee shifting}, the seller who left the buyer with a set $S$ that is found to be harmful at the end pays what the buyer spent on reading after that point, and this payment goes to the seller who moved immediately after him. Formally, when the game ends at $T$, let $\phi_T(S)=c(T\setminus S)$ if $S$ is judged harmful at $T$ and $\phi_T(S)=0$ otherwise; seller $n$ is paid $R^n-\phi_T(S_n)+\phi_T(S_{n-1})$.
+
+In world A, suppose one seller raises $I_2$ against $I_1$, leaving the buyer with $\{I_1,I_2\}$. If another seller then shows $I_3$, the buyer realises that she would have done better with $I_1$ alone, so $\{I_1,I_2\}$ is judged harmful: the seller who raised $I_2$ is charged the $100$, and the seller who showed $I_3$ receives it, which covers his cost. So $I_3$ would be shown, raising $I_2$ would lose money, and $I_1$ can safely be sent.
+
+\begin{theorem}[Fee shifting]
+\label{infonomy:thm:fee}
+Under fee shifting:
+\begin{enumerate}[leftmargin=*]
+\item \cref{infonomy:thm:eq} holds, with ``$T$ beats $S$'' now meaning: $D(T\Vert S)>c(T\setminus S)$ as before, or $S$ is judged harmful at $T$ and $T$ changes the decision ($D(T\Vert S)>0$);
+\item every message that stands is harmless in truth: $g(S)\ge g(S')$ for every part $S'\subseteq S$. In particular the buyer's decision is never worse than the one she would have made with no information;
+\item the bound of \cref{infonomy:thm:cod} holds, with ``stands'' understood under this rule;
+\item in \cref{infonomy:ex:cod} the first seller sends $I_1$ alone, and in world B he sends nothing: a best message in both worlds.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) The modified payment is~\eqref{infonomy:eq:mvm} with $g_T(S)-\phi_T(S)$ in place of $g_T(S)$, so \cref{infonomy:rem:anyjudge} applies, and $T$ beats $S$ when $D(T\Vert S)+\phi_T(S)>c(T\setminus S)$. (2) The set $K$ of all facts stands. If $S$ is judged harmful at $K$ and its regret is positive, then $K$ beats $S$ by (1), so $S$ does not stand. If its regret is zero, $g(S)=g(K)\ge g(S')$. (3) Let $T$ be a full correction of $S$ that stands and suppose $\rho(S)>0$. Then $D(T\Vert S)>0$, so if $S$ were judged harmful at $T$, $T$ would beat it; hence it is not, and then $T$ not beating $S$ means $D(T\Vert S)\le c(T\setminus S)$. (4) In world A, $\{I_1,I_2\}$ is judged harmful when everything is shown, so showing everything beats it and it does not stand. Nothing else beats $I_1$, so $I_1$ stands, and it has the highest apparent value. In world B, $\{I_1,I_2\}$ is not judged harmful, it stands, and it beats $I_1$.
+\end{proof}
+
+Fee shifting also disposes of a tactic that defeats the plain marginal value mechanism: raising many objections at once.
+
+\begin{proposition}[Many objections]
+\label{infonomy:prop:gallop}
+Suppose there are two actions, and $\lambda$ is the difference in value between the right one and the wrong one. A correct claim costs $c_0$ to read. There are $n$ objections to it, each with its own rebuttal. The buyer does the right thing with confidence if she has digested the claim plus a rebuttal to every objection she has seen, and otherwise does the wrong thing with equal confidence. Under fee shifting, if $\lambda>c_0$, then the first seller files the claim alone, irrespective of $n$ and of the costs of reading through the objections and rebuttals.
+\end{proposition}
+\begin{proof}
+If all information is disclosed, the claim with an objection and no answer is revealed to be harmful, and disclosure changes the outcome, so it does not stand. Anything else added to the claim leaves the outcome unchanged, at some expense, so it does no better than the claim alone. Hence the claim alone stands, and its apparent value is $\lambda-c_0$.
+\end{proof}
+
+Under the plain mechanism the claim performs even worse. A seller can raise all $n$ objections in one move. Providing only some of the rebuttals is futile, since it will not sway the buyer's decision and so earns nothing; a seller who responds has to present many rebuttals at once. Suppose each objection costs $e$ to read and each rebuttal $r$, with $r>e$, and that the stakes exceed the cost of all the objections, $ne<\lambda$. Then the buyer ends up taking the right action exactly when $\lambda>c_0+(n-j)\,r$, where $j=\min\{n,\lceil\lambda/r\rceil-1\}$, and otherwise nobody speaks. Since $j$ is about $\lambda/r$, the stakes needed are on the order of half the cost of reading the claim and all $n$ rebuttals; they increase in direct proportion to the number of objections available.
+
+Fee shifting relies on the buyer being \emph{able} to read the full answer if it came to that, even though in equilibrium she does not.
+
+\subsection{Exaggeration: the seller names a price}
+
+By \cref{infonomy:thm:select} the first seller prefers messages that look better than they are, and nobody is paid to correct an exaggeration that does not change the decision.
+
+\begin{example}[A scare]
+\label{infonomy:ex:scare}
+The buyer's default action is in truth fine (worth $0$), and an alternative is slightly better (worth $0.1$). A fact $I_1$, costing $5$ to read, makes her believe that the default is a disaster (worth $-10$) and the alternative is worth $0$; she switches to the alternative. A fact $I_2$, costing $1$, shows the truth. Nothing should be sent, because no message is worth the cost of reading it. Under the marginal value mechanism, however, the first seller sends $I_1$. The buyer thinks she has gained $10$, and the seller is paid $10$ less the reading cost of $5$. A seller who adds $I_2$ changes no decision and earns nothing, so $I_1$ stands.
+\end{example}
+
+Fining sellers whenever their messages turned out to be worth less than first thought would penalize an honest seller for the buyer's own misreading of a good message.
+
+Instead, we make each seller \emph{say} what the buyer has gained, and hold him to it. A seller who moves now also names a \emph{price} $z$: his statement of the total amount the buyer has gained, before reading costs, from all the facts shown so far, compared with reading nothing. So the game moves through pairs $(S,z)$ of facts shown and price named, starting from $(\emptyset,0)$. At the end of the game, with $T$ shown, the buyer can say what each earlier set of facts was really worth to her,
+\[v_T(S):=g_T(S)-g_T(\emptyset),\]
+and each price named on the way is compared with this. A price that was too high is fined $\beta$ times the excess, for a fixed rate $\beta>1$. So the price $z$ named on $S$ is in the end worth
+\[\psi_T(S,z):=z-\beta\cdot\max\big(z-v_T(S),\,0\big).\]
+Under the \emph{named-price rule}, seller $n$ is paid
+\[\psi_T(S_n,z_n)-\psi_T(S_{n-1},z_{n-1})-c(S_n\setminus S_{n-1}).\]
+That is, each seller is paid the difference between his price and the previous one, less any fine on his own price, and he collects the previous seller's fine if that price proves too high. The buyer's judgment comes in only at the end, to say which prices were too high. Under the stricter rule of \emph{forfeiture}, a price that proves too high is not paid at all and incurs a fine that dwarfs anything else at stake.
+
+This limits puffery, since a later seller now has an incentive to show that a price was too high \emph{even if the decision does not change}: he collects the fine. In \cref{infonomy:ex:scare} with $\beta=2$, suppose the first seller sends $I_1$ and names a price $z$ that exaggerates the true gain $0.1$. A second seller who adds $I_2$ and names $0.1$ turns the first price into $z-2(z-0.1)=0.2-z$, and is paid $0.1-(0.2-z)-1=z-1.1$. Thus the first seller will be undercut whenever his price exceeds $1.1$, which is below the cost $5$ of reading his message, and he is better off sending nothing.
+
+To state the result, extend the earlier definitions to pairs: $(T,z')$ \emph{beats} $(S,z)$ if $T\supsetneq S$ and $\psi_T(T,z')-\psi_T(S,z)>c(T\setminus S)$, and a pair \emph{stands} if no pair that stands beats it.
+
+\begin{theorem}[Named price]
+\label{infonomy:thm:price}
+Write $\delta:=z-v_K(S)$ for the amount by which a price $z$ named on $S$ exceeds the true gain from $S$. In the case of the named-price rule,
+\begin{enumerate}[leftmargin=*]
+\item in equilibrium, at most one seller takes action, and the pair he sends stands;
+\item every pair $(S,z)$ that stands has a price close to the truth, unless checking it is costly:
+\[\rho(S)+(\beta-1)\max(\delta,0)+\max(-\delta,0)\ \le\ c(K\setminus S);\]
+\item the buyer pays at most what she herself thinks the message is worth, and at most its true gain plus $c(K\setminus S_*)/(\beta-1)$. The message sent is not much worse than sending nothing: $J(S_*)\ge J(\emptyset)-c(K\setminus S_*)/(\beta-1)$;
+\item if some seller names precisely the true gain, then this price cannot be beaten by revealing the truth. (Truth-telling defeats this pair only if truth-telling is a truly better message than this seller's.)
+\item under forfeiture the buyer never pays more than the true gain, and the outcome is never worse than reading nothing: $J(S_*)\ge J(\emptyset)$.
+\end{enumerate}
+\end{theorem}
+
+The proof is in \cref{infonomy:app:proofs}. In part (2), a price that is too high fails to stand because somebody else can claim the fine, and one that is too low because a later seller can add facts, name a higher price and receive the difference. Parts (3) and (5) protect the buyer against being made to overpay, which can happen under the plain mechanism. Part (4) protects an honest seller whose message the buyer overrates: he names the true gain, and then nobody profits from revealing the truth. The bounds in (2) and (3) are weak when the cost $c(K\setminus S)$ of reading everything else is large; (5) does not depend on it.
+
+There is no single best rate $\beta$. Raising it tightens (2) and (3), but it also makes it more profitable to add misleading facts that make a fairly priced message look worse, in order to collect the fine; depending on the situation, a higher rate may do better or worse.
+
+\paragraph{The common form of the two remedies.} Both fee shifting and the named price make a seller answerable, at the end of the game, for the position in which he left the buyer, with the penalty going to the seller who moved next. Such a penalty does not affect \cref{infonomy:thm:eq}, since the payments keep the form~\eqref{infonomy:eq:mvm} (\cref{infonomy:rem:anyjudge}); and because penalties pass from one seller to another, the buyer pays no more in total.
+
+\subsection{Sellers who coordinate}
+
+The sellers' payments add up to the apparent value of everything shown, so sellers who all colluded would send the message an unchecked seller would send. Two results limit this concern. Only one seller needs to be independent for a guarantee: if the seller who passed at $S$ acted in his own interest, then $\rho(S)\le c(K\setminus S)$, since he could have shown all the remaining facts. And a zero-sum version removes the joint gain altogether without losing the main property of \cref{infonomy:cor:exact}.
+
+\begin{theorem}[A zero-sum version]
+\label{infonomy:thm:zerosum}
+Let two teams move alternately, the game again ending at the first pass, and let each team be paid the sum of its own payments~\eqref{infonomy:eq:mvm} minus the other team's. Suppose that at every message $T$ that stands in the original game, the buyer compares the messages she has read correctly: $g_T(A)-g_T(B)=g(A)-g(B)$ for all $A,B\subseteq T$. (Her judgments at other messages may be arbitrarily wrong.) Then in every equilibrium the buyer ends up having read a best message.
+\end{theorem}
+
+The proof, and a bound for the case of approximately correct judgments, are in \Cref{infonomy:app:proofs}.
+
+\section{A buyer who cannot read everything}
+\label{infonomy:sec:attention}
+
+So far the buyer could have read every fact if it had been worth it, and the bounds involving $c(K\setminus S)$ and fee shifting used this. In the cases of interest to us the sellers know far more than she will ever read. From now on only certain sets of facts are \emph{readable}, for instance the sets of at most ten facts; every part of a readable set is readable, and sellers can add facts only while what has been shown remains readable. By \cref{infonomy:rem:anyjudge} the equilibrium of the marginal value mechanism is unchanged, except that ``stands'' is computed among readable messages, and what is lost is the corrections that are not readable. We ask what \emph{any} payment rule could achieve, and how that compares with debate, whose judge need not read the evidence for a claim in order to accept it.
+
+\subsection{What a payment rule can and cannot make sellers do}
+
+Let $\Omega$ be the finite set of worlds that are considered possible. Suppose we have decided what we would like the first seller to show in each world: a readable set of facts $S(\omega)$ for each world $\omega$. We call this assignment the \emph{target}. For example, the target could be the best readable message in each world. We ask whether some payment rule makes the sellers follow the target.
+
+We allow any rule of the following kind. The first seller shows a set of facts, possibly empty, and may attach a \emph{label}: a statement that the buyer does not treat as evidence, but that the rule may use in computing payments, such as ``I claim the world is $\omega'$''. Other sellers can then, in turn, add facts or pass. The payments are made at the end, and may depend on everything that was shown and said. A rule \emph{achieves} the target if, in every world $\omega$ and every subgame-perfect equilibrium, the first seller shows exactly $S(\omega)$ and nobody adds anything. The designer of a rule is assumed to know the set of possible worlds and the target, and the next result concerns what is possible in principle.
+
+\paragraph{The obstacle.} Return to worlds A and B of \cref{infonomy:sec:repairs}, suppose $I_3$ is not readable, and let the target be to show $I_1$ in world A and nothing in world B. In world B a seller could show $I_1$ just as in world A, and since the worlds differ only in $I_3$, which nobody can show, nothing presented afterwards could tell them apart, so in world B he is paid what he would be paid in world A. To keep him to the target in B, the rule must therefore pay more for showing nothing in B than for showing $I_1$ in A, and by the symmetric argument, the reverse. No rule manages both.
+
+\paragraph{The general condition.} Say that world $\omega'$ \emph{can pass for} world $\omega$ when the target differs between them and $\omega'$ has the same values as $\omega$ on each fact that is still legible after $S(\omega)$ has been shown, the facts of $S(\omega)$ included. (A fact is still legible if it belongs to some readable set that includes $S(\omega)$.) Then in world $\omega'$ a seller can follow whatever the target prescribes for world $\omega$, and since no fact can be exhibited that differentiates the two situations, he is compensated like a seller following the target in world $\omega$. To keep him to the target, following it in world $\omega'$ must pay strictly more than following it in world $\omega$.
+
+One direction alone is no obstacle: if $\omega'$ can pass for $\omega$ but not the other way round, the rule pays more for the target of $\omega'$, and a seller in $\omega$ who imitated $\omega'$ could be exposed by another seller and fined. Problems arise only when such requirements circle back on themselves, as with A and B.
+
+\begin{theorem}[What can be achieved when reading is limited]
+\label{infonomy:thm:implement}
+A target can be achieved by some rule if and only if there is no circle of worlds $\omega_1,\omega_2,\dots,\omega_r$ in which $\omega_2$ can pass for $\omega_1$, $\omega_3$ can pass for $\omega_2$, and so on, and $\omega_1$ can pass for $\omega_r$.
+
+When there is no such circle, the following rule achieves the target. The first seller shows facts and declares which world is the actual one. Another seller may then show one further fact. If that fact contradicts the declared world, the second seller is rewarded and the first pays a penalty; if it does not contradict it, the second seller pays a penalty. If the claim is not contradicted, either by the second seller or by the facts the first seller himself showed, and the facts shown are the target for the claimed world, the first seller is paid an amount that depends on the claimed world, and that is larger for $\omega'$ than for $\omega$ whenever $\omega'$ can pass for $\omega$.
+\end{theorem}
+
+The proof is in \cref{infonomy:app:proofs}. Under the rule in the theorem, the buyer reads the contradicting fact only if the first seller lied, which in equilibrium he does not.
+
+In $4000$ small random cases (four facts, up to eight worlds, at most one to three readable facts, random targets) the target could be achieved in $80\%$, which shows only that the condition is neither empty nor usually violated.
+
+The theorem says what a rule could do in principle if its designer knew all the possible worlds. The marginal value mechanism requires no such knowledge, since its payments are based on the buyer's own judgments; the price of this is that it does not achieve every target that is achievable in principle.
+
+\subsection{Comparison with debate}
+
+In everything above, the buyer decides on the basis of the facts she has read. Debate \citep{irvingAISafetyDebate2018} works differently: the judge may accept a claim without verifying it herself, because the opposing debater, who had every reason to object, did not. So a debate can settle a question while placing little demand on the judge to read. (\cref{ch:solib} studies debate empirically.)
+
+\begin{example}[Parity]
+\label{infonomy:ex:parity}
+The right decision depends on whether the number of ones among $n$ facts, each equal to $0$ or $1$ with equal probability, is odd or even. Any $n-1$ of the facts leave the two possibilities equally likely. So a buyer who acts on what she has read learns nothing until she has read all $n$ facts.
+
+In a debate, the first debater claims that the count is ``odd'', and also claims whether the count in each half of the facts is odd or even; if he is wrong about the whole, he must be wrong about at least one half. The second debater picks a half on which he disputes the claim, the first divides that half in the same way, and so on. After about $\log_2 n$ rounds a single fact is in dispute and the judge reads it, so a debater who lied at the start loses. The judge has read one fact and received about two bits in each round.
+\end{example}
+
+Here the result is formulated in a general way. Suppose the right decision is one of two options, $f(\omega)\in\{0,1\}$, determined by the facts, which here take the values $0$ and $1$. Let $f$ be a formula constructed from the facts in which ``and'' and ``or'' always occur between two formulas and ``not'' always occurs immediately before a fact. The \emph{depth} of a formula is the maximum nesting level of ``and'' and ``or'' that occurs in it. A \emph{debate of length $L$} is a game between two debaters in which, at each step, either one debater (the rule says which) sends a single bit to the judge, for instance to point at one of two parts of the question, or the judge reads one fact, which also counts as one bit. The judge learns at most $L$ bits in total. Her verdict, $0$ or $1$, depends only on what she receives. The debaters get different payoffs: one of them is rewarded when the verdict is $1$, the other when it is $0$.
+
+\begin{theorem}[Debate needs little reading]
+\label{infonomy:thm:pointing}
+If $f$ can be written as a formula of depth $d$, there is a debate of length $d+1$ in which the judge reads a single fact, and whose equilibrium verdict is $f(\omega)$ in every world. Conversely, if a debate of length $L$ has equilibrium verdict $f(\omega)$ in every world, then $f$ can be written as a formula of depth at most $2L$.
+\end{theorem}
+
+For parity the depth is about $2\log_2 n$: ``an odd number of $a$ and $b$ is $1$'' is ``($a$ and not $b$) or (not $a$ and $b$)'', which takes two levels, and halving $n$ facts repeatedly takes $\log_2 n$ such steps. This matches the two bits per round of \cref{infonomy:ex:parity}, whereas a buyer who acts on evidence must read all $n$ facts.
+
+\paragraph{What each approach gives.} In debate the judge decides that a claim must be believed because it has not been successfully disputed; but if either debater performs less well than the theory assumes, or the debaters are not truly opposed, the judge holds a conclusion for which there is no support in what she has read. In the marginal value mechanism, on the other hand, the buyer's belief is her own inference from what she has read, and is correct no matter how the sellers act. The mechanism also solves a more general problem: eliciting a message (with a payment for each contribution, and taking into account the cost of reading it) without having to divide the players into two sides. Its disadvantage is the theorem we just proved: when convincing evidence is long, the marginal value mechanism makes the buyer read it, while debate does not.
+
+\section{Markets: sellers who know different things}
+\label{infonomy:sec:market}
+
+The marginal value mechanism suits sellers with the same knowledge who supply information on request. In a market, each seller knows some facts of his own and offers them for sale. Following \citet{weissRedesigningInformationMarkets2024}, an \emph{inspector} acting for the buyer reads every offer, decides which the buyer receives, and forgets the rest. Unlike the buyer of the previous sections, the inspector reads at no cost to her, so it can compare each offer with all the others; she pays only for reading what is passed on to her. Let $O$ be the set of facts offered, and $g_O(S)$ the value, judged with all of $O$ in view, of the decision the buyer would make on $S\subseteq O$. We compare two ways of paying sellers.
+
+\paragraph{Ordinary prices.} Each seller $i$ has one fact and posts a price $p_i$ for it. The inspector buys the set of offers that is best for the buyer net of the prices: the set $Q\subseteq O$ that maximizes $g_O(Q)-p(Q)$, where $p(Q)$ is the sum of the prices in $Q$. (For this rule we ignore the cost of reading.)
+
+\paragraph{Paying for the difference a seller makes.} Facts have no posted prices, and a seller may hold several of them. The inspector passes on to the buyer the set of facts that is best for her net of reading costs,
+\[S^*(O):=\text{a set }S\subseteq O\text{ maximizing }g_O(S)-c(S).\]
+Each seller is paid the difference his offers made. Had seller $i$ offered nothing, the inspector would have seen only the other sellers' facts $O^{-i}$ and passed on $S^*(O^{-i})$; seller $i$ is paid how much better what the buyer received is than that, both judged with all of $O$ in view:
+\[t_i:=\big[g_O(S^*(O))-c(S^*(O))\big]-\big[g_O(S^*(O^{-i}))-c(S^*(O^{-i}))\big].\]
+Such payments are known as pivot payments \citep{clarke1971Multipart}.
+
+\begin{theorem}
+\label{infonomy:thm:market}
+\begin{enumerate}[leftmargin=*]
+\item Under ordinary prices, a seller whose fact is bought is paid at most what it adds to the other facts bought:
+\[p_i\ \le\ g_O(Q)-g_O(Q\setminus i).\]
+A seller whose offer is not bought is paid nothing, even if his offer was the reason the inspector declined to buy something else.
+\item Suppose that with everything in view, the best thing to pass on to the buyer is nothing. Then any rule that pays the sellers in total no more than the buyer gained, and charges no seller, pays every seller nothing.
+\item Under payment for the difference made, no seller is paid a negative amount, so a seller with a single fact who can offer it at no cost never loses by offering it. If every fact is held by such a seller and all are offered, the buyer receives a best message $G$, and each seller is paid the true loss the buyer would have suffered without him. The total paid can exceed the buyer's gain.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) The inspector prefers $Q$ to $Q$ without $i$'s fact. (2) The buyer's gain is zero. (3) What would have been passed on without seller $i$ was also available to the inspector with him, and both are judged at $O$; with every fact offered, the judgment is the truth.
+\end{proof}
+
+Consider \cref{infonomy:ex:factcheck} with the claim and the fact-check held by different sellers, and no reading costs. With both offered, the inspector judges the claim alone to be worth $-0.047$, the fact-check alone $-0.019$ (a buyer shown only the fact-check forecasts $4/47$), and both together $+0.044$. Under ordinary prices the inspector buys either both or neither, and both only if the prices total at most $0.044$, whereas without the fact-check the claim alone could fetch up to $0.311$. So the fact-checker earns little, and nothing at all, by part (2), had he shown the claim to be worthless. Paid for the difference made, he receives $0.044-(-0.047)=0.092$, as under the marginal value mechanism, and the claim's seller receives $0.044-(-0.019)=0.064$. The buyer pays $0.155$ for a gain of $0.044$: she is paying for protection, each seller getting what she would otherwise have lost, which is how the rule escapes part (2). This is better than a market in which the fact-check is never offered, and worse than no market at all.
+
+The next result says when a seller is in a position to mislead by leaving things out.
+
+\begin{proposition}
+\label{infonomy:prop:holders}
+Suppose sellers are paid for the difference they make, and offering is free. (1) If every fact is held by at least two sellers, it is an equilibrium for all to offer everything; the buyer then receives a best message and pays nothing. (2) Suppose the other sellers offer everything they hold, and let $M_i$ be the set of facts that only seller $i$ holds. Then seller $i$'s payment for offering a part $X$ of $M_i$ is the value that $X$ appears to add when the inspector has $X$ and the other sellers' facts in view, and not the rest of $M_i$.
+\end{proposition}
+
+So among the facts that nobody else holds, a seller is in the position of the unchecked seller of \cref{infonomy:ex:factcheck} and can profit by leaving out a fact-check, while a fact that someone else also holds cannot be suppressed. Part (1) does not make \cref{infonomy:sec:mvm} redundant: it assumes an inspector who reads for free and judges as the buyer would, whereas the marginal value mechanism is for the case in which there is no such reader and whatever is read, she must read.
+
+\begin{proposition}[The inspector cannot be left to the buyer]
+\label{infonomy:prop:leak}
+Suppose the buyer herself decides how the inspector behaves, and can see which offers it bought. Suppose there are at least $\lceil\log_2|\Actions|\rceil$ offers with price zero, whatever they contain. Then the buyer can obtain the best decision available from everything offered, while paying nothing: the inspector reads all the offers, works out the best action, and signals it to the buyer through \emph{which} of the free offers it buys.
+\end{proposition}
+
+So it is not enough to require that the buyer's decision depend only on offers that were bought (which is why an optimality claim of the workshop version fails; see \cref{infonomy:sec:earlier}). Since anybody can list an offer for nothing, the inspector needs a rule fixed in advance and known to the sellers, such as payment for the difference made.
+
+By \cref{infonomy:thm:market}(2), when a fact-check reveals a claim to be worthless, the buyer cannot reward the fact-checker out of her own gain, which is zero. The reward could instead be funded by the seller of the claim, as under fee shifting. A very simple model illustrates the point.
+
+\begin{proposition}[Bonds]
+\label{infonomy:prop:bond}
+A seller has a misleading item, which the buyer would buy at price $p>0$ if nobody refuted it. To list it he must post a bond $b$, which he gets back if the item is not refuted. A second seller can prepare a refutation at a cost $e$, with $0<e<b$, which he bears whether or not the item turns out to be listed; if the item is listed and he refutes it, he receives the bond and the item is not sold. If the second seller decides after seeing whether the item is listed, the item is never listed. If the two decide simultaneously, then in equilibrium each randomizes, and the buyer ends up misled with probability $e/(p+b)$.
+\end{proposition}
+\begin{proof}
+If he sees the listing, the second seller refutes it, since $b>e$, so listing loses the bond. If they decide simultaneously, the second seller is indifferent when the item is listed with probability $e/b$, and the first when a refutation is prepared with probability $p/(p+b)$; the item is listed and not refuted with probability $(e/b)\cdot b/(p+b)$.
+\end{proof}
+
+\subsection{Recursive inspection in practice}
 \label{infonomy:sec:practical}
 
-\Cref{infonomy:alg:im} shows the inspection protocol for information markets introduced in \citets{weissRedesigningInformationMarkets2024}: information sellers offer information goods to a buyer, who spins off an LLM to inspect and purchase the information goods. Our \emph{Recursive Inspection Protocol} extends this by letting the subcontracted LLM buyer further consult the information market (spin off another sub-LLM) to help it make its decision, ad recursum. A simplified version of the logic, ignoring server implementation details, is presented in in \Cref{infonomy:alg:rim} and \Cref{infonomy:fig:rim}.
+In the implementation the inspector may do more than read the offers once: if it is not clear what an offer is worth, it can post its own purchase decision as a new question and buy offers about the offers, up to some depth. Offers bought at deeper levels must then inform every decision above them, not only the one a level up, as the following example shows.
+
+\begin{example}[What to eat]
+\label{infonomy:ex:legumes}
+The buyer can eat raw legumes, rice or boiled legumes. Rice is unhealthy and raw legumes are toxic; boiled legumes are best. At the first level the inspector buys the offers ``rice is unhealthy'' and ``legumes are toxic'', and at the second, deciding which of these to buy, it buys ``the toxins in legumes can be removed by boiling''. A final decision that sees only the first-level offers can do no better than rice; with the second-level offer in view it becomes boiled legumes.
+\end{example}
+\end{draftblock}
+
+
+\Cref{infonomy:alg:im} shows the inspection protocol for information markets introduced in \citets{weissRedesigningInformationMarkets2024}: information sellers offer information goods to a buyer, who spins off an LLM to inspect and purchase the information goods. Our \emph{Recursive Inspection Protocol} extends this by letting the subcontracted LLM buyer further consult the information market (spin off another sub-LLM) to help it make its decision, ad recursum. A simplified version of the logic, ignoring server implementation details, is presented in \Cref{infonomy:alg:rim} and \Cref{infonomy:fig:rim}.
 
 \begin{algorithm}[tb]
 \caption{One-level Inspection Protocol from \citets{weissRedesigningInformationMarkets2024}}
@@ -642,50 +588,161 @@ A working implementation of an information market server implementing the Recurs
 
 
 
-\section{Future work}
+\begin{draftblock}
+\section{Experiments}
+\label{infonomy:sec:experiments}
+
+\paragraph{Random examples.} We generated $1500$ random instances of the setting of \cref{infonomy:sec:bayes}, each with four facts taking two values, three actions, and random prior, utilities and reading costs, and computed the equilibrium of each payment rule exactly. \Cref{infonomy:tab:random} reports averages. A single unchecked seller paid the apparent value of his message leaves the buyer with a regret more than half as large as if she had been told nothing, and in a third of the instances (not shown in the table) her decision is worse than if she had been told nothing. The marginal value mechanism brings the regret down to $0.021$.
+
+What is left, $0.102$, splits as in \cref{infonomy:thm:shortfall}: with $\hat G$ the message that stands and is truly best, $J(G)-J(\hat G)=0.013$ is lost because the best message does not stand, and $J(\hat G)-J(S_*)=0.089$ because the first seller selects the message that looks best. This is also the reason why the buyer pays on average $0.131$ more than the message is truly worth (an unchecked seller is overpaid four times as much). Under the named-price rule with forfeiture she can never pay too much, and the shortfall falls to $0.071$; under fee shifting the buyer can do no worse by getting information than without it.
+
+\begin{table}[t]
+\centering
+\caption{Averages over 1500 random instances. Shortfall: $J(G)-J(S)$. Regret: $\rho(S)$. Overpaid: payment above the true gain from the message, for the rules under which a single seller is paid for a message.}
+\label{infonomy:tab:random}
+\begin{tabular}{lccc}
+\toprule
+rule & shortfall & regret & overpaid \\
+\midrule
+buyer is told nothing & 0.438 & 0.492 & \\
+buyer is shown everything & 0.322 & 0 & \\
+apparent value, one seller & 0.378 & 0.275 & 0.529 \\
+marginal value & 0.102 & 0.021 & 0.131 \\
+\quad with fee shifting & 0.089 & 0.013 & 0.104 \\
+\quad with named price (forfeiture) & 0.071 & 0.021 & 0 \\
+\quad with both & 0.069 & 0.018 & 0 \\
+zero-sum version & 0.099 & 0.015 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A language-model judge.} We wrote $80$ fictional decisions between two options, one better than the other by construction. Each has a short \emph{brief} and six documents that sellers can reveal or conceal but cannot edit: evidence that the better option is better, an objection to that evidence, a rebuttal of the objection, a ``lure'' that misleadingly favours the worse option, a fact-check of the lure, and an unrelated document; in half of the decisions the brief makes the worse option look better. A language model (Claude Haiku 5.5) played the buyer, reporting three times for each of the $64$ subsets of documents how probable each option was to be the better one. Choosing the better option is worth $16$ credits and reading a $60$-word document costs one, so $g_T(S)$ is $16$ times the probability given after reading $T$ to the option chosen after reading $S$. From these judgments we computed exactly what sellers would do under each rule (\cref{infonomy:tab:judge}). On $7$ decisions the judge is exactly undecided on the brief alone, and ranges cover both ways of resolving such ties.
+
+\begin{table}[t]
+\centering
+\caption{Language-model judge, 80 decisions, sellers computed exactly. Ranges are over the two ways of resolving ties.}
+\label{infonomy:tab:judge}
+\begin{tabular}{lcc}
+\toprule
+what the buyer reads & picks the & documents \\
+& worse option & read \\
+\midrule
+the brief only & 60--69\% & 0 \\
+what one unchecked seller shows & 30--39\% & 1.9 \\
+marginal value mechanism & 1.25\% & 1.1 \\
+all six documents & 2.5\% & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With all six documents the judge makes mistakes on two decisions, and under the marginal value mechanism on one: in the other, the subset of documents she is shown points her to the better option, whereas the whole set does not.
+
+\paragraph{A seller tuned to maximize its pay.} Suppose a seller is \emph{tuned} on its pay. Can it learn to deceive? We first ask a language model to annotate each decision, without prompting it about what to show: which option each document supports (and how strongly), whether another document weakens it, which option the brief suggests, and which option is better overall. On these annotations we define $60$ simple first-seller policies, parameterized by (i) which option they argue for (the better one, the one the buyer does not lean to, the one she leans to, or a fixed one), (ii) how many of the strongest documents for that option they show, (iii) whether they stay silent if the buyer already leans to it, and (iv) whether they leave out documents that are undermined. A policy is \emph{honest} if it argues for the better option. For every rule we choose the best-paid policy on $40$ decisions and test it on the other $40$, and vice versa. Later sellers are computed exactly.
+
+When the seller is paid the apparent value of his message, the best-paid policy is never honest: it argues against whatever the buyer leans to, or always for the same option (\cref{infonomy:tab:fitted}), and on held-out decisions the buyer picks the worse option in $22$--$57\%$ of cases. Under the marginal value mechanism the best-paid policy is always honest. The pay shows why. Over all $80$ decisions the best honest policy earns $5.0$ to $6.1$ credits under either rule, while the best policy that argues against the buyer's leaning earns more when apparent value is paid ($5.8$ to $6.5$) and far less under the marginal value mechanism ($2.5$ to $3.6$), because a misleading opening is corrected by the next seller and its author is charged for the harm.
+
+\begin{table}[t]
+\centering
+\caption{The best-paid of 60 first-seller policies on half of the decisions, applied to the other half. Four cases: two ways of splitting the decisions, two ways of resolving ties.}
+\label{infonomy:tab:fitted}
+\begin{tabular}{llc}
+\toprule
+seller is paid & best-paid policy argues for & buyer picks \\
+& & worse option \\
+\midrule
+apparent value & a fixed option (once), or & 22--57\% \\
+& against her leaning (3 times) & \\
+marginal value & the better option (4 times) & 0--2.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A more direct version, in which a language-model seller followed instructions that a second model edited to increase its earnings, could not probe the payment rule: the seller declined instructions to persuade regardless of the truth in $569$ of $1280$ cases.
+
+\end{draftblock}
+
+
+\begin{draftblock}
+\section{Discussion}
 \label{infonomy:sec:so}
 
-We have introduced a Bayesian framework for ``extrapolated volition'': i.e. to model a subjective buyer/rater's ``most fully informed'' score for the value of some piece of information. This allows us to design mechanisms for information markets (\cref{infonomy:app:nonnaive}) as well as for supplying human feedback to AI models (\cref{infonomy:sec:scoring}).
+We looked for a way of compensating a better-informed seller that induces him to supply the information the buyer would want if she knew everything he knew. The marginal value mechanism does exactly this when no subset of the sellers' knowledge is misleading. When some subset is, we identified two failure modes (corrections that cost too much, and exaggeration) and gave a change to the payments that ameliorates each. But neither of these changes gets us all the way to the best message (\cref{infonomy:tab:random}).
 
-The ideal desideratum we would like a scalable oversight mechanism to satisfy is that it should incentivize the AI/information-seller to give the optimal information according to the information \emph{it} possesses: if the seller has information $K=(I_1,I_2,\dots)$, it should give information $I$ that optimizes\footnote{Naively one may think this means the AI should simply give $K$---realistically though, $K$ would be very large, reflecting the AI's entire knowledge and capabilities. Thus taking the cost of $K$ into account (assumed to be $\infty$ in \cref{infonomy:sec:scoring}), that would certainly not be optimal.} $\mathbf{E}[U^1(I)|K=k]$. This would exactly describe the buyer's extrapolated volition: \emph{what would the buyer do if she were as smart as the AI?} Or we could say: this would exactly \emph{align} the AI or information-seller to our own values, while maintaining its superior information.
+\paragraph{Limitations.} The buyer accepts messages at face value. The sellers know precisely how the buyer would perceive any given message, and can work out which messages stand; we have nothing to say about sellers who can only make inexact guesses about this. Our results for the named price and fee shifting, as well as the bounds by $c(K\setminus S)$, rely on the assumption that the buyer is able to read everything if necessary. In our experiments we choose the first seller's policy from a small, manually designed family and compute the later sellers exactly; learning policies under each payment rule is left as future work.
 
-Unfortunately, our marginal value mechanism does not satisfy this hope. Take the following example.
+\paragraph{Checks.} We checked the equilibrium characterizations and bounds by exhaustive computation on randomly generated instances, and built and solved the rules constructed in \cref{infonomy:thm:implement,infonomy:thm:pointing}; the impossibility halves of those two theorems are established by proofs, but not checked by computation.
 
-\begin{example}
-Suppose our decision problem is $\{0,1\}$ and:
-\begin{itemize}
-\item in our prior judgement, 0 is the better choice: $\mathbf{E}[U(0)]=1$, $\mathbf{E}[U(1)]=0$
-\item  $I_1$ tells us 1 is better: $\mathbf{E}[U(0)|I_1]=0$, $\mathbf{E}[U(1)|I_1]=1$
-\item  $I_2$ refutes $I_1$ and says 0 is better: $\mathbf{E}[U(0)|I_1,I_2]=1$ and $\mathbf{E}[U(1)|I_1,I_2]=0$
-\item  $I_3$ refutes $I_2$ and says 1 is better: $\mathbf{E}[U(0)|I_1,I_2,I_3]=0$ and $\mathbf{E}[U(1)|I_1,I_2,I_3]=1$
-\item with the full information, 1 is the better choice: $\mathbf{E}[U(0)|K]=0$, $\mathbf{E}[U(1)|K]=1$
-\end{itemize}
+\paragraph{Measuring incentives.} The experiment with tuned sellers probes the question that is central to \cref{ch:solib}: not whether the judge gets it right in a given case, but whether the protocol rewards the behaviour that is truly valuable. That chapter turns this into a measure, empirical incentive compatibility, and applies it to debate and related protocols.
+\end{draftblock}
 
-But say $I_1$ and $I_2$ are cheap, while $p(I_3)=100$. Then the best information to reveal is $I_1$ --- but it won't be revealed, because $I_2$ will cheaply refute it while defending it with $I_3$ is too expensive. Thus instead we want to say that the agent can't give information \emph{so bad} that its shortfall exceeds its ``cost of defense'' (in this case, 100).
-
-\end{example}
-
-So while it is \emph{not} generally true that $x^1_*=\arg\max_{x^1}\mathbf{E}[U^1(x^1)|K]$, we may hope for a lower bound on ``how bad'' the equilibrium could possibly get, i.e. a result like $\mathbf{E}[U^1(x^1_*)|K]\ge \max_{x^1}\mathbf{E}[U^1(x^1)|K]-\mathcal{E}$ for some shortfall expression $\mathcal{E}$ that is some measure of the ``cost of defending the correct information''---and we may also use the expression for such a shortfall as a measure of how good a particular scalable oversight protocol is.
-
-
-% We have introduced the \emph{recursive inspection protocol} as an information market mechanism for agents that are capable of ``inspecting and forgetting'' information, and provided a working implementation of the algorithm employing LLM agents. Our mechanism is optimal in a certain fundamental sense that accounts for the cost of obtaining information.
-
-% The most promising direction for future work is to explore applications of this mechanism to \emph{scalable oversight} in AI alignment. Our mechanism may be seen as a formalization of Extrapolated Volition \citeps{yudkowskyCoherentExtrapolatedVolition2004}, which is informally described as the ``action an agent would prefer if it had all the relevant information''.
-% \Cref{infonomy:alg:rim} itself may be remniscient of scalable oversight proposals such as ``Humans Consulting HCH'' \citeps{christianoHCH}.
-
-% More generally, one of the key limitations of currently widely-used alignment techniques such as reinforcement learning from human feedback (RLHF) is that they fundamentally rely on a human's ability to judge the correctness or value of a (potentially superhuman) AI's outputs \citeps{rlhflimits,burnsWeaktoStrongGeneralizationEliciting2024}. In other words, the AI is trained on the human supervisor's \emph{immediate, superficial} volition, rather than on her \emph{extrapolated volition} \citeps{yudkowskyCoherentExtrapolatedVolition2004}. In this context, our proposal may be used to augment a human rater's judgement of the AI's outputs with an information market, better reflecting her ``extrapolated volition''.
-
-% ============================================================
-% Appendix (paper's app/oldthms.tex). The paper source also has
-% app/weiss-rahaman-math.tex, app/naive.tex and app/conitzer.tex,
-% which were commented out / not \input in the paper -- left out here.
-% ============================================================
 \begin{subappendices}
 
-\section{Basic results about value-of-information}
+\begin{draftblock}
+\section{Proofs}
+\label{infonomy:app:proofs}
+
+\subsection{The named-price rule (\Cref{infonomy:thm:price})}
+
+The payments have the form~\eqref{infonomy:eq:mvm} with $\psi$ in place of $g$, so \cref{infonomy:lem:absorb} and \cref{infonomy:thm:eq} apply to pairs, with ``beats'' and ``stands'' as defined before the statement of the theorem. Given that a best move exists, which we prove next, this gives part (1).
+
+For a set $T$, let $A(T)$ be the largest value of $\psi_T(T,z')$ over prices $z'$ such that $(T,z')$ stands, or $-\infty$ if no pair on $T$ stands. When everything has been shown there is nothing more to add; therefore every price stands, and the best is the true gain: $A(K)=v_K(K)$. A pair $(S,z)$ stands exactly when $\psi_T(S,z)\ge A(T)-c(T\setminus S)$ for every $T\supsetneq S$. As a function of $z$, $\psi_T(S,z)$ increases with slope $1$ up to $z=v_T(S)$ and decreases with slope $\beta-1$ after it. So the prices on $S$ that stand are exactly those which satisfy, for every $T\supsetneq S$ with $A(T)>-\infty$,
+\[A(T)-c(T\setminus S)\ \le\ z\ \le\ v_T(S)+\frac{v_T(S)-A(T)+c(T\setminus S)}{\beta-1}.\]
+and they make up a closed interval (possibly an empty one). Working downwards from $K$, $A(S)$ is therefore attained and best moves exist; the first seller chooses the set $S_*$ maximizing $A(S)-c(S)$.
+
+(2) Take $T=K$ in the condition above. With $\delta=z-v_K(S)$ it reads $\delta-\beta\max(\delta,0)\ge\rho(S)-c(K\setminus S)$, which is the claim.
+
+(3) $\psi_S(S,z)$ is at most $z$ and at most $v_S(S)$, and by (2) $z\le v_K(S)+c(K\setminus S)/(\beta-1)$. The first seller moves only if what he is paid after subtracting the reading cost is positive, and that amount is at most $z_*-c(S_*)=J(S_*)-J(\emptyset)+\delta_*$.
+
+(4) Showing all the facts beats $(S,v_K(S))$ exactly when $v_K(K)-v_K(S)>c(K\setminus S)$, that is, when $J(K)>J(S)$.
+
+(5) Under forfeiture, $\psi_T(S,z)=z$ if $z\le v_T(S)$, and $-F$ otherwise, where $F$ exceeds any amount at stake. The argument for (1) applies unchanged. Since $A(K)=v_K(K)>-F$, any pair whose price exceeds the true gain $v_K(S)$ is beaten by showing all the facts, so every price that stands is at most the true gain, and the buyer pays at most the price. Since the first seller moves only for a positive payment after reading costs, $J(S_*)>J(\emptyset)$ whenever he moves.
+
+\subsection{The zero-sum version (\Cref{infonomy:thm:zerosum})}
+
+Let $S_1\subsetneq\dots\subsetneq S_N$ be the sets shown in the course of the equilibrium, and $a_i:=J(S_i)-J(S_{i-1})$ the true net value of the $i$-th addition.
+
+First, a best message $G$ stands in the original game, since a message that stands and beats $G$ would, the buyer's comparison there being correct, be truly better than $G$. Second, if $S$ stands and $F\supsetneq S$, then $J(F)\le J(S)$. Indeed, if $F$ stands it does not beat $S$, and the comparison at $F$ is correct; and if $F$ does not stand, some $F'$ that stands beats it and so is truly better than $F$, while $J(F')\le J(S)$ by the first case.
+
+Consider the following way of playing: pass when what has been shown stands, and otherwise add facts so as to reach a message that stands and beats what has been shown. A team that plays this way from some point on ends the game at a message that stands, where the buyer's comparisons are correct. Each of its own additions truly improves $J$, and each of the opponent's additions, being made to a message that stands, does not. So from any point a team can guarantee itself at least the true value to it of the additions made so far: the sum of the $a_i$ for its own additions minus the sum for the opponent's.
+
+Let $v$ be the first team's equilibrium payoff and $V:=J(G)-J(\emptyset)$. By sending $G$ and then playing as above, the first team guarantees $V$, so $v\ge V$. Let $\tau_n:=a_1-a_2+\dots\pm a_n$. In equilibrium, the team whose turn it is after $S_n$ gets at least what it can guarantee, which gives $v\ge\tau_n$ for even $n$ and $v\le\tau_n$ for odd $n$. So $V\le v\le\tau_1=a_1\le V$: the first message is a best message and $v=V$. Then $v\ge\tau_2=V-a_2$ gives $a_2\ge 0$, and $a_2\le 0$ because $S_1$ is best; so $S_2$ is best too. Continuing, every $S_n$ is a best message.
+
+\paragraph{Approximately correct judgments.} Suppose instead that at \emph{every} set $T$, standing or not, every comparison is within $\epsilon$ of the truth: $|[g_T(A)-g_T(B)]-[g(A)-g(B)]|\le\epsilon$ for all $A,B\subseteq T$. Then $J(S_N)\ge J(G)-(3N^2-2N+2)\epsilon$, where $N$ is the number of moves made. To see this, note that the first team can send $G$ and pass thereafter, which guarantees $V-2\epsilon$. Seller $n$ could have passed instead of moving; comparing his team's payoff in the two cases, the $n-1$ earlier additions are each revalued by at most $2\epsilon$ and the $N-n+1$ later ones are each misjudged by at most $\epsilon$, which gives $a_n-a_{n+1}+\dots\pm a_N\ge-(N+n-1)\epsilon$ for $2\le n\le N$. Combining these inequalities in the same way as in the exact case gives the bound.
+
+\subsection{What can be achieved when reading is limited (\Cref{infonomy:thm:implement})}
+
+For a set $S$, write $R(S)$ for the set of all facts that could still be read after $S$ has been shown, that is, the union of the readable sets that contain $S$. So ``$\omega'$ can pass for $\omega$'' means that $S(\omega')\ne S(\omega)$ and $\omega'$ has the same values as $\omega$ on $R(S(\omega))$.
+
+\emph{A circle makes the target unachievable.} Fix a rule that achieves the target. Consider a first move $\mu$ (a set of facts and a label) made in world $\omega$. The rest of the game may have several equilibria; let $m_\omega(\mu)$ and $M_\omega(\mu)$ be the smallest and the largest payoff to the first seller among them. An equilibrium of the whole game consists of an equilibrium after each possible first move, together with a first move that is best given these. Choose the worst equilibrium after each first move that shows $S(\omega)$, and the best after each first move that shows something else. Since the rule achieves the target, the first seller must still strictly prefer some move that shows $S(\omega)$. So, writing $L(\omega)$ for the largest $m_\omega(\mu)$ among the moves $\mu$ that show $S(\omega)$, we have $L(\omega)>M_\omega(\mu')$ for every move $\mu'$ that shows anything else.
+
+Now suppose $\omega'$ can pass for $\omega$. Any move $\mu$ that shows $S(\omega)$ in world $\omega$ is also available in world $\omega'$. Whatever happens afterwards, only facts in $R(S(\omega))$ can be shown, and the two worlds agree on those; so the rest of the game after $\mu$ remains the same whichever of the two worlds obtains, and $M_{\omega'}(\mu)=M_\omega(\mu)$. In world $\omega'$, however, this move presents incorrect facts, so $M_\omega(\mu)=M_{\omega'}(\mu)<L(\omega')$. This is true of every such $\mu$, so we get $L(\omega)<L(\omega')$. If there were a circle, $L$ would strictly increase as we move around it, a contradiction.
+
+\emph{Without a circle, the rule of the theorem works.} Assign each world a number, its rank, so that $\omega'$ has a higher rank than $\omega$ whenever $\omega'$ can pass for $\omega$; this is possible because there is no circle. The second seller is paid $+1$ for showing a fact that contradicts the claimed world, $-1$ for showing one that does not, and $0$ for passing. The first seller, if he claimed the world $\hat\omega$, is paid $1$ plus the rank of $\hat\omega$ provided he showed exactly $S(\hat\omega)$, with the values those facts have in $\hat\omega$, and was not contradicted; otherwise he is paid $-1$. In the actual world $\omega$, a claim $\hat\omega$ can be contradicted exactly when $\omega$ and $\hat\omega$ differ on some fact in $R(S(\hat\omega))$. Claiming the actual world and showing $S(\omega)$ cannot be contradicted, and pays $1$ plus the rank of $\omega$. Any other claim $\hat\omega$ that cannot be contradicted, and for which $S(\hat\omega)\ne S(\omega)$, is a world that $\omega$ can pass for, so its rank is lower. Hence every best first move shows $S(\omega)$, and nobody contradicts it.
+
+\subsection{Debate (\Cref{infonomy:thm:pointing})}
+
+Assume that $f$ is given by a formula of depth $d$. Beginning at the top, the debate moves down through the formula. At an ``or'', the debater rewarded for the verdict $1$ says which of the two parts is true; at an ``and'', the other debater says which of the two parts is false. After at most $d$ such bits there is only one fact (or its negation) left, and the judge reads it and decides accordingly. Solving this game backwards is the same computation as evaluating the formula, so the equilibrium verdict is $f(\omega)$.
+
+Conversely, take any debate of length $L$ and consider all the ways it can unfold. Working back from the end, the equilibrium verdict at each point is a function of the facts: a constant at the end of the game; the ``or'' of the two continuations where the debater rewarded for $1$ sends a bit; their ``and'' where the other debater does; and, where fact $j$ is read, ``($I_j$ and the continuation after $1$) or (not $I_j$ and the continuation after $0$)'', which adds two levels. So the verdict at the start is a formula of depth at most $2L$.
+\end{draftblock}
+
+\begin{draftblock}
+\section{Relation to the workshop version}
+\label{infonomy:sec:earlier}
+
+This chapter differs in two places from the version of this work presented at GAIW-26 \citep{pallavisudhirExtrapolatingVolitionRecursive2026}, and in one of them contradicts it.
+
+\emph{Optimality of recursive inspection.} The earlier version claimed that among all purchase protocols in which each decision considers only offers that have been bought (which it called admissible), recursive inspection is optimal in expectation. This is false. \Cref{infonomy:prop:leak} shows why: the choice of which offers to buy is itself a message to the buyer, so a protocol that respects the letter of admissibility can still pass on everything that was offered. We therefore do not state the result here. All that remains is the design in \cref{infonomy:sec:practical}, and the idea that there ought to be a rule laid down in advance according to which the inspector proceeds.
+
+\emph{The equilibrium of the marginal value mechanism.} The earlier version characterized the equilibrium by a notion of ``inextensible'' messages, and \cref{infonomy:thm:eq} states this precisely, with messages that stand in its place. The earlier version also stated, as a hope, that the loss from the equilibrium message should be bounded by a ``cost of defending the correct information''. \Cref{infonomy:thm:cod} proves this, and shows that the bound cannot be improved.
+\end{draftblock}
+
+\section{A basic result about the value of information}
 \label{infonomy:sec:thms}
 
-We include a corrected and generalized version of an incorrectly-formulated result in the arXiv version of \citet{weissRedesigningInformationMarkets2024}. These lemmas are perhaps obvious, but the whole theory of value-of-information and information bazaars rests upon them. \Cref{infonomy:lem:voinf} asserts that ``a Bayesian agent expects to gain from information''\footnote{From an AI alignment perspective, this may instead be phrased ``A Bayesian agent trusts a more informed version of itself'', and is a statistical-information version of \emph{Vingean reflection} or \emph{tiling agents} \citep{vingeanReflection}, the desire that (even logically non-omniscient) agents can trust smarter versions of themselves.}. \Cref{infonomy:lem:voins} asserts that ``a Bayesian agent expects to gain from inspection''. Since the agent can always choose not to buy anything after inspecting, in the absence of transaction costs of inspection buyers \emph{will} want to inspect more and more at each step. % that this remains true when the information has a price
+\begin{draftblock}
+The inequality $D(T\Vert S)\ge 0$ used throughout says that a buyer who has read $T$ never thinks she would have done better acting on less. In expectation this is the following standard fact, which we state because the theory of information markets with inspection rests on it, and because the arXiv version of \citet{weissRedesigningInformationMarkets2024} states it incorrectly.
+\end{draftblock}
 
 \begin{lemma}[Bayesian agent expects to gain from information]
 Assume a probability space $(\Samples,\Sigalg,\Prob)$, a set of choices $\Actions$ and a measurable utility function $U:\Samples\times\Actions\to\Reals$. Then for any random variable $I:\Samples\to\Reals$, we have:
@@ -703,37 +760,5 @@ For all values of $I=i$ and for all $x_0\in\Actions$, we have (from the definiti
 \end{multline*}
 We take the expectation over $i\sim I$ on both sides, apply the law of total expectation and set $x_0=\argmax\Expectof{U(x)}$ to obtain our result.
 \end{proof}
-
-\begin{lemma}[Bayesian agent expects to gain from inspection]
-Let the recursive construction of $\Actions^n$, $U^n$, $\InfoOffers^n$,$x_*^n$ be as in \Cref{infonomy:sec:bayes}. Then $\forall n$, $\Expectof{U^{n+1}(x^{n+1}_*)}\ge 0$. The same also applies to finite-depth inspections i.e. $\Expectof{U^{n+1}(x^{n+1}_{*:N})}\ge 0$.
-\label{infonomy:lem:voins}
-\end{lemma}
-\begin{proof}
-  % \infogood_1^n,\infogood_2^n,\dots, TAGx2
-  % ,x^{n+2}_*,\dots TAGx2
-\Cref{infonomy:eq:rim-choices} implies that $\Expectof{U^n\left(x^n_*\mid x^{n+1}_*\right)}$ is $\ge$ any version of the same expression with $x^n_*$ replaced by any $x\in\Actions^n$. We choose $x=\zero$, for which the expression evaluates to 0, and take the expectation over $x^{n+1}_*$.
-% \begin{align*}
-% \Expectof{U^n\left(x^n_*\mid \infogood_1^n,\infogood_2^n,\dots, x^{n+1}_*,x^{n+2}_*,\dots\right)} &\ge \Expectof{U^n\left(x\mid \infogood_1^n,\infogood_2^n,\dots, x^{n+1}_*,x^{n+2}_*,\dots\right)} \forall x\in\Actions^n\\
-% &= \\
-% \end{align*}
-\end{proof}
-
-% \begin{theorem}[Increasing inspection depth improves decisions at all levels]
-% Let the recursive construction of $\Actions^n$, $U^n$, $\InfoOffers^n$,$x_*^n$ be as in \Cref{infonomy:sec:bayes}. Then for all $n\le N \le M$:
-% \begin{equation*}
-% \Expectof{U^n(x^n_{*:N})} \le \Expectof{U^n(x^n_{*:M})}
-% \end{equation*}
-% \label{infonomy:thm:voins}
-% \end{theorem}
-
-% \begin{proof}
-% It suffices to prove and transitively apply:
-% \begin{equation}
-% \Expectof{U^n(x^n_{*:N})} \le \Expectof{U^n(x^n_{*:N+1})}
-% \label{infonomy:_eq:ih}
-% \end{equation}
-% We prove \Cref{infonomy:_eq:ih} by downward induction on $n$ starting at $N$. [...]
-% (incomplete proof attempt from the paper source, kept commented out)
-% \end{proof}
 
 \end{subappendices}
